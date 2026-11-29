@@ -1,48 +1,48 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T02:08:12.840522+00:00",
+  "updated_at": "2026-11-29T10:30:42.119605+00:00",
   "ai_pause_reason": null,
-  "waiting_article_count": 4290,
+  "waiting_article_count": 4325,
   "oldest_wait_at": "2026-10-09T19:37:21.457421+00:00",
-  "oldest_wait_hours": 1206.51,
+  "oldest_wait_hours": 1214.89,
   "stages": {
     "collection": {
-      "group_count": 28,
-      "article_count": 28,
-      "oldest_wait_hours": 37.63
+      "group_count": 0,
+      "article_count": 0,
+      "oldest_wait_hours": 0
     },
     "status_generation": {
-      "group_count": 4176,
-      "article_count": 4229,
-      "oldest_wait_hours": 1167.61
+      "group_count": 4237,
+      "article_count": 4292,
+      "oldest_wait_hours": 1175.98
     },
     "tracking": {
       "group_count": 33,
       "article_count": 33,
-      "oldest_wait_hours": 1206.51
+      "oldest_wait_hours": 1214.89
     }
   },
   "manual_review_counts": {
     "status_generation": 0,
-    "tracking": 81
+    "tracking": 82
   },
   "collection_retained_counts": {
-    "queued": 1774,
+    "queued": 1813,
     "classified_waiting": 5,
-    "duplicate_source": 295,
-    "out_of_scope": 106,
+    "duplicate_source": 297,
+    "out_of_scope": 107,
     "already_saved": 28,
-    "downstream_waiting": 2696
+    "downstream_waiting": 2697
   },
-  "daily_accounted_usd": 0.105146,
-  "monthly_accounted_usd": 2.36385,
-  "daily_network_calls": 14,
+  "daily_accounted_usd": 0.164557,
+  "monthly_accounted_usd": 2.423261,
+  "daily_network_calls": 26,
   "alerts": [
     "waiting_article_count_at_least_100",
     "oldest_wait_at_least_48_hours",
     "waiting_increased_three_observations"
   ],
-  "daily_tracking_network_calls": 5,
-  "daily_tracking_accounted_usd": 0.080202,
+  "daily_tracking_network_calls": 7,
+  "daily_tracking_accounted_usd": 0.110333,
   "note": "Unique article revisions across active stages; archive/manual review excluded. Spend covers this repository after cost-control deployment."
 }
