@@ -533016,7 +533016,7 @@
     },
     "review_id": "89973e2c2ca8387300e2a30f",
     "schema_version": 2,
-    "observed_at": "2026-11-27T12:31:00.241660+00:00",
+    "observed_at": "2026-11-29T19:19:07.233398+00:00",
     "diagnostics": {
       "target_event_id": "0b65c57a-4dc7-4ff6-a818-fdaaf5d25ac3",
       "target_event_name": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市 - Yahoo!ニュース",
@@ -533033,7 +533033,7 @@
         "multi_event": false,
         "meaningful_change": false,
         "current_stage": "逮捕",
-        "summary": "札幌市で、路上で下半身を露出したうえ小学校に侵入したとして男が逮捕された。",
+        "summary": "札幌市で、路上で下半身を露出したうえ小学校に侵入したとして男が逮捕された段階。",
         "latest": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市",
         "next_watch": "",
         "completed": false,
@@ -533048,15 +533048,15 @@
             "anchors": [
               {
                 "kind": "case",
-                "value": "札幌市",
+                "value": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市",
                 "existing_quote": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市",
                 "incoming_quote": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市"
               },
               {
-                "kind": "detail",
-                "value": "小学校に侵入した男を逮捕",
-                "existing_quote": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市",
-                "incoming_quote": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市"
+                "kind": "entity",
+                "value": "小学校に侵入した男",
+                "existing_quote": "路上で下半身露出→小学校に侵入した男を逮捕 札幌市",
+                "incoming_quote": "路上で下半身露出→小学校に侵入した男を逮捕 札幌市"
               }
             ]
           }
@@ -533068,8 +533068,8 @@
       "raw_ai_response": null,
       "http_status": null,
       "api_error_code": null,
-      "triage_status": "needs_evidence",
-      "decision_attempts": 2
+      "triage_status": "manual_review",
+      "decision_attempts": 3
     },
     "observation_history": [
       {
@@ -533162,11 +533162,102 @@
         "last_seen_at": "2026-11-24T00:56:52.809200+00:00",
         "observation_count": 1,
         "legacy_history_present": false
+      },
+      {
+        "stage": "event_attachment",
+        "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMibkFVX3lxTFBScE5iQ2N3Zk93SGo3ZnpnZTl0WHJVQ1JUV2o0cE5hS2V4UVpzUi1wMGF5UkU3eHlYdWNLWE53eElndDhvQUZZdmxjLVdwMEhQWV9IOVRzQU9URURUZW1GcHhCRkZva0JXQmxXV0J3?oc=5",
+        "payload": {
+          "group": {
+            "event_name": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市 - au Webポータル",
+            "article_count": 1,
+            "source_article_count": 1,
+            "category": "事件・事故",
+            "tracking_value": "medium",
+            "current_stage": "逮捕報道",
+            "summary": "札幌市で、路上で下半身を露出した後に小学校へ侵入したとして男が逮捕されたとする記事です。記事タイトルと公開日時からは、逮捕が伝えられている段階までしか確認できません。",
+            "latest": "2026年10月11日19時45分時点で、男を逮捕したと報じられています。",
+            "next_watch": "現時点で明確な次の動きは確認できません。今後は、容疑の詳細や動機、余罪の有無、捜査の進展が報じられるかが注目点です。",
+            "articles": [
+              {
+                "title": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市 - au Webポータル",
+                "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBScE5iQ2N3Zk93SGo3ZnpnZTl0WHJVQ1JUV2o0cE5hS2V4UVpzUi1wMGF5UkU3eHlYdWNLWE53eElndDhvQUZZdmxjLVdwMEhQWV9IOVRzQU9URURUZW1GcHhCRkZva0JXQmxXV0J3?oc=5",
+                "published": "Sun, 11 Oct 2026 19:45:00 GMT",
+                "description": "<a href=\"https://news.google.com/rss/articles/CBMibkFVX3lxTFBScE5iQ2N3Zk93SGo3ZnpnZTl0WHJVQ1JUV2o0cE5hS2V4UVpzUi1wMGF5UkU3eHlYdWNLWE53eElndDhvQUZZdmxjLVdwMEhQWV9IOVRzQU9URURUZW1GcHhCRkZva0JXQmxXV0J3?oc=5\" target=\"_blank\">「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市</a>  <font color=\"#6f6f6f\">au Webポータル</font>",
+                "rss_source": {
+                  "name": "au Webポータル",
+                  "url": "https://article.auone.jp"
+                },
+                "collection_role": "primary"
+              }
+            ]
+          }
+        },
+        "review_id": "89973e2c2ca8387300e2a30f",
+        "schema_version": 2,
+        "observed_at": "2026-11-27T12:31:00.241660+00:00",
+        "diagnostics": {
+          "target_event_id": "0b65c57a-4dc7-4ff6-a818-fdaaf5d25ac3",
+          "target_event_name": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市 - Yahoo!ニュース",
+          "target_source_urls": [
+            "https://news.google.com/rss/articles/CBMif0FVX3lxTE12a0pFLU5ZWFJ2WWY1eEZHNHJMdUdaZGh4a3F1VXZpU0xUek1mNlduSFdSUFBQLVVyeWF3TUJsV201T2dtbDNLY3RRdDNqXzhnZC1CajhZR09ZZHk0NVFCQ1hQblloaVAzdzNCcVEwM3VKMTI2aDg2bWtTaEJoSjg?oc=5"
+          ],
+          "input_urls": [
+            "https://news.google.com/rss/articles/CBMibkFVX3lxTFBScE5iQ2N3Zk93SGo3ZnpnZTl0WHJVQ1JUV2o0cE5hS2V4UVpzUi1wMGF5UkU3eHlYdWNLWE53eElndDhvQUZZdmxjLVdwMEhQWV9IOVRzQU9URURUZW1GcHhCRkZva0JXQmxXV0J3?oc=5"
+          ],
+          "ai_report": {
+            "relation": "same_event",
+            "event_id": "0b65c57a-4dc7-4ff6-a818-fdaaf5d25ac3",
+            "confidence": "high",
+            "multi_event": false,
+            "meaningful_change": false,
+            "current_stage": "逮捕",
+            "summary": "札幌市で、路上で下半身を露出したうえ小学校に侵入したとして男が逮捕された。",
+            "latest": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市",
+            "next_watch": "",
+            "completed": false,
+            "completion_quote": "",
+            "evidence_urls": [
+              "https://news.google.com/rss/articles/CBMibkFVX3lxTFBScE5iQ2N3Zk93SGo3ZnpnZTl0WHJVQ1JUV2o0cE5hS2V4UVpzUi1wMGF5UkU3eHlYdWNLWE53eElndDhvQUZZdmxjLVdwMEhQWV9IOVRzQU9URURUZW1GcHhCRkZva0JXQmxXV0J3?oc=5"
+            ],
+            "identity_matches": [
+              {
+                "incoming_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBScE5iQ2N3Zk93SGo3ZnpnZTl0WHJVQ1JUV2o0cE5hS2V4UVpzUi1wMGF5UkU3eHlYdWNLWE53eElndDhvQUZZdmxjLVdwMEhQWV9IOVRzQU9URURUZW1GcHhCRkZva0JXQmxXV0J3?oc=5",
+                "existing_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE12a0pFLUU5ZWFJ2WWY1eEZHNHJMdUdaZGh4a3F1VXZpU0xUek1mNlduSFdSUFBQLVVyeWF3TUJsV201T2dtbDNLY3RRdDNqXzhnZC1CajhZR09ZZHk0NVFCQ1hQblloaVAzdzNCcVEwM3VKMTI2aDg2bWtTaEJoSjg?oc=5",
+                "anchors": [
+                  {
+                    "kind": "case",
+                    "value": "札幌市",
+                    "existing_quote": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市",
+                    "incoming_quote": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市"
+                  },
+                  {
+                    "kind": "detail",
+                    "value": "小学校に侵入した男を逮捕",
+                    "existing_quote": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市",
+                    "incoming_quote": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市"
+                  }
+                ]
+              }
+            ],
+            "event_identity": {},
+            "progress_evidence": [],
+            "schedules": []
+          },
+          "raw_ai_response": null,
+          "http_status": null,
+          "api_error_code": null,
+          "triage_status": "needs_evidence",
+          "decision_attempts": 2
+        },
+        "first_seen_at": "2026-11-24T00:56:52.809200+00:00",
+        "last_seen_at": "2026-11-27T12:31:00.241660+00:00",
+        "observation_count": 2,
+        "legacy_history_present": false
       }
     ],
     "first_seen_at": "2026-11-24T00:56:52.809200+00:00",
-    "last_seen_at": "2026-11-27T12:31:00.241660+00:00",
-    "observation_count": 2,
+    "last_seen_at": "2026-11-29T19:19:07.233398+00:00",
+    "observation_count": 3,
     "legacy_history_present": false
   },
   {
@@ -533493,7 +533584,7 @@
     },
     "review_id": "8b2e349b34c236fb3675457c",
     "schema_version": 2,
-    "observed_at": "2026-11-27T12:31:00.241660+00:00",
+    "observed_at": "2026-11-29T19:19:07.233398+00:00",
     "diagnostics": {
       "target_event_id": "",
       "target_event_name": null,
@@ -533507,10 +533598,10 @@
         "confidence": "medium",
         "multi_event": false,
         "meaningful_change": false,
-        "current_stage": "",
-        "summary": "札幌の民泊増加と、マンションの投資物件化を背景とする動きが報じられています。トラブル増や災害対応への懸念も示されています。",
+        "current_stage": "札幌の民泊急増と背景要因が報じられた段階",
+        "summary": "札幌で民泊が急増しており、背景としてマンションの投資物件化が挙げられています。トラブル増加や災害対応への懸念も報じられています。",
         "latest": "札幌の民泊急増、背景にマンションの投資物件化 トラブル増、災害対応懸念も",
-        "next_watch": "",
+        "next_watch": "民泊件数や規制、トラブル対応、災害時の運用に関する続報",
         "completed": false,
         "completion_quote": "",
         "evidence_urls": [
@@ -533528,8 +533619,8 @@
       "raw_ai_response": null,
       "http_status": null,
       "api_error_code": null,
-      "triage_status": "needs_evidence",
-      "decision_attempts": 2
+      "triage_status": "manual_review",
+      "decision_attempts": 3
     },
     "observation_history": [
       {
@@ -533605,11 +533696,85 @@
         "last_seen_at": "2026-11-24T00:56:52.809200+00:00",
         "observation_count": 1,
         "legacy_history_present": false
+      },
+      {
+        "stage": "event_attachment",
+        "reason": "uncertain_or_invalid_evidence",
+        "payload": {
+          "group": {
+            "event_name": "札幌の民泊急増、背景にマンションの投資物件化 トラブル増、災害対応懸念も - 北海道新聞デジタル",
+            "article_count": 1,
+            "source_article_count": 1,
+            "category": "地域・インフラ",
+            "tracking_value": "medium",
+            "current_stage": "民泊増加の背景と課題が指摘されている段階",
+            "summary": "札幌で民泊が急増しており、その背景としてマンションの投資物件化があると報じられています。あわせて、トラブルの増加や災害時の対応への懸念も指摘されています。",
+            "latest": "2026年10月9日付で、札幌の民泊急増とその背景・問題点を伝える記事が公開されています。",
+            "next_watch": "現時点で明確な次の動きは確認できません。今後、行政や関係者による対応策、規制の動き、トラブルや災害対応に関する追加報道があるかが注目点です。",
+            "articles": [
+              {
+                "title": "札幌の民泊急増、背景にマンションの投資物件化 トラブル増、災害対応懸念も - 北海道新聞デジタル",
+                "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE10WmxqRXNEaXhqeVo2Rng5d1ZEc1JBT1hoRXN2QVBrLVR2Y2E0cHJraXg1UV9USlByTURFdHlERVBtdEttQkNxWThfclc3dXBteElVbG9lektUUQ?oc=5",
+                "published": "Fri, 09 Oct 2026 08:00:00 GMT",
+                "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE10WmxqRXNEaXhqeVo2Rng5d1ZEc1JBT1hoRXN2QVBrLVR2Y2E0cHJraXg1UV9USlByTURFdHlERVBtdEttQkNxWThfclc3dXBteElVbG9lektUUQ?oc=5\" target=\"_blank\">札幌の民泊急増、背景にマンションの投資物件化 トラブル増、災害対応懸念も</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+                "rss_source": {
+                  "name": "北海道新聞デジタル",
+                  "url": "https://www.hokkaido-np.co.jp"
+                },
+                "collection_role": "primary"
+              }
+            ]
+          }
+        },
+        "review_id": "8b2e349b34c236fb3675457c",
+        "schema_version": 2,
+        "observed_at": "2026-11-27T12:31:00.241660+00:00",
+        "diagnostics": {
+          "target_event_id": "",
+          "target_event_name": null,
+          "target_source_urls": [],
+          "input_urls": [
+            "https://news.google.com/rss/articles/CBMiWkFVX3lxTE10WmxqRXNEaXhqeVo2Rng5d1ZEc1JBT1hoRXN2QVBrLVR2Y2E0cHJraXg1UV9USlByTURFdHlERVBtdEttQkNxWThfclc3dXBteElVbG9lektUUQ?oc=5"
+          ],
+          "ai_report": {
+            "relation": "new_event",
+            "event_id": "",
+            "confidence": "medium",
+            "multi_event": false,
+            "meaningful_change": false,
+            "current_stage": "",
+            "summary": "札幌の民泊増加と、マンションの投資物件化を背景とする動きが報じられています。トラブル増や災害対応への懸念も示されています。",
+            "latest": "札幌の民泊急増、背景にマンションの投資物件化 トラブル増、災害対応懸念も",
+            "next_watch": "",
+            "completed": false,
+            "completion_quote": "",
+            "evidence_urls": [
+              "https://news.google.com/rss/articles/CBMiWkFVX3lxTE10WmxqRXNEaXhqeVo2Rng5d1ZEc1JBT1hoRXN2QVBrLVR2Y2E0cHJraXg1UV9USlByTURFdHlERVBtdEttQkNxWThfclc3dXBteElVbG9lektUUQ?oc=5"
+            ],
+            "identity_matches": [],
+            "event_identity": {
+              "value": "札幌の民泊急増",
+              "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE10WmxqRXNEaXhqeVo2Rng5d1ZEc1JBT1hoRXN2QVBrLVR2Y2E0cHJraXg1UV9USlByTURFdHlERVBtdEttQkNxWThfclc3dXBteElVbG9lektUUQ?oc=5",
+              "quote": "札幌の民泊急増、背景にマンションの投資物件化 トラブル増、災害対応懸念も"
+            },
+            "progress_evidence": [],
+            "schedules": []
+          },
+          "raw_ai_response": null,
+          "http_status": null,
+          "api_error_code": null,
+          "triage_status": "needs_evidence",
+          "decision_attempts": 2
+        },
+        "first_seen_at": "2026-11-24T00:56:52.809200+00:00",
+        "last_seen_at": "2026-11-27T12:31:00.241660+00:00",
+        "observation_count": 2,
+        "legacy_history_present": false
       }
     ],
     "first_seen_at": "2026-11-24T00:56:52.809200+00:00",
-    "last_seen_at": "2026-11-27T12:31:00.241660+00:00",
-    "observation_count": 2,
+    "last_seen_at": "2026-11-29T19:19:07.233398+00:00",
+    "observation_count": 3,
     "legacy_history_present": false
   },
   {
@@ -553984,7 +554149,7 @@
     },
     "review_id": "4202c983d3e3ddc427c9f572",
     "schema_version": 2,
-    "observed_at": "2026-11-27T22:00:30.344178+00:00",
+    "observed_at": "2026-11-29T19:19:07.233398+00:00",
     "diagnostics": {
       "target_event_id": "0b65c57a-4dc7-4ff6-a818-fdaaf5d25ac3",
       "target_event_name": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市 - Yahoo!ニュース",
@@ -554001,8 +554166,8 @@
         "multi_event": false,
         "meaningful_change": false,
         "current_stage": "逮捕",
-        "summary": "",
-        "latest": "",
+        "summary": "札幌市で、路上で下半身を露出したうえ小学校に侵入したとして男が逮捕された。",
+        "latest": "路上で下半身を露出、その後小学校に侵入か「不審な男が学校に、下半身を出していたそう」と職員が110番、酒酔いの25歳男「記憶がない」札幌市豊平区",
         "next_watch": "",
         "completed": false,
         "completion_quote": "",
@@ -554012,17 +554177,17 @@
         "identity_matches": [
           {
             "incoming_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DMEs5ZENlS01aOUNMaV80SFdHLVYzY3ljS1JLRjNjOUlXbENUWk53eldPTXRFemhkR0F5RHdISVZsemNFOThkWHRWbk1WRHRzbjRvUmYxNHN3aU95Z3NVOWtIam12VlBvMkpnMU93U3JuRHVaaDRFenIwTlhoTzg?oc=5",
-            "existing_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE12a0pFLUU5ZWFJ2WWY1eEZHNHJMdUdaZGh4a3F1VXZpU0xUek1mNlduSFdSUFBQLVVyeWF3TUJsV201T2dtbDNLY3RRdDNqXzhnZC1CajhZR09ZZHk0NVFCQ1hQblloaVAzdzNCcVEwM3VKMTI2aDg2bWtTaEJoSjg?oc=5",
+            "existing_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE12a0pFLU5ZWFJ2WWY1eEZHNHJMdUdaZGh4a3F1VXZpU0xUek1mNlduSFdSUFBQLVVyeWF3TUJsV201T2dtbDNLY3RRdDNqXzhnZC1CajhZR09ZZHk0NVFCQ1hQblloaVAzdzNCcVEwM3VKMTI2aDg2bWtTaEJoSjg?oc=5",
             "anchors": [
               {
                 "kind": "case",
-                "value": "路上で下半身を露出、その後小学校に侵入",
+                "value": "札幌市豊平区",
                 "existing_quote": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市",
                 "incoming_quote": "路上で下半身を露出、その後小学校に侵入か「不審な男が学校に、下半身を出していたそう」と職員が110番、酒酔いの25歳男「記憶がない」札幌市豊平区"
               },
               {
                 "kind": "entity",
-                "value": "小学校に侵入した男",
+                "value": "下半身を露出",
                 "existing_quote": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市",
                 "incoming_quote": "路上で下半身を露出、その後小学校に侵入か「不審な男が学校に、下半身を出していたそう」と職員が110番、酒酔いの25歳男「記憶がない」札幌市豊平区"
               }
@@ -554036,8 +554201,8 @@
       "raw_ai_response": null,
       "http_status": null,
       "api_error_code": null,
-      "triage_status": "needs_evidence",
-      "decision_attempts": 2
+      "triage_status": "manual_review",
+      "decision_attempts": 3
     },
     "observation_history": [
       {
@@ -554131,11 +554296,103 @@
         "last_seen_at": "2026-11-26T19:40:21.508821+00:00",
         "observation_count": 1,
         "legacy_history_present": false
+      },
+      {
+        "stage": "event_attachment",
+        "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMif0FVX3lxTE9DMEs5ZENlS01aOUNMaV80SFdHLVYzY3ljS1JLRjNjOUlXbENUWk53eldPTXRFemhkR0F5RHdISVZsemNFOThkWHRWbk1WRHRzbjRvUmYxNHN3aU95Z3NVOWtIam12VlBvMkpnMU93U3JuRHVaaDRFenIwTlhoTzg?oc=5",
+        "payload": {
+          "group": {
+            "event_name": "路上で下半身を露出、その後小学校に侵入か「不審な男が学校に、下半身を出していたそう」と職員が110番、酒酔いの25歳男「記憶がない」札幌市豊平区 - Yahoo!ニュース",
+            "article_count": 1,
+            "source_article_count": 1,
+            "category": "事件・事故",
+            "tracking_value": "medium",
+            "current_stage": "警察が経緯を確認している段階",
+            "summary": "札幌市豊平区で、路上で下半身を露出した後に小学校へ侵入したとみられる25歳の男が、職員の110番通報で対応され、酒酔い状態で「記憶がない」と話していると報じられています。",
+            "latest": "職員が不審な男の通報を行い、酒酔いの25歳男が事情を説明している段階です。",
+            "next_watch": "警察による詳しい経緯の確認や、男の処分・送検などがあるかどうかが注目点ですが、現時点で明確な次の動きは確認できません。",
+            "articles": [
+              {
+                "title": "路上で下半身を露出、その後小学校に侵入か「不審な男が学校に、下半身を出していたそう」と職員が110番、酒酔いの25歳男「記憶がない」札幌市豊平区 - Yahoo!ニュース",
+                "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DMEs5ZENlS01aOUNMaV80SFdHLVYzY3ljS1JLRjNjOUlXbENUWk53eldPTXRFemhkR0F5RHdISVZsemNFOThkWHRWbk1WRHRzbjRvUmYxNHN3aU95Z3NVOWtIam12VlBvMkpnMU93U3JuRHVaaDRFenIwTlhoTzg?oc=5",
+                "published": "Sun, 11 Oct 2026 23:56:14 GMT",
+                "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9DMEs5ZENlS01aOUNMaV80SFdHLVYzY3ljS1JLRjNjOUlXbENUWk53eldPTXRFemhkR0F5RHdISVZsemNFOThkWHRWbk1WRHRzbjRvUmYxNHN3aU95Z3NVOWtIam12VlBvMkpnMU93U3JuRHVaaDRFenIwTlhoTzg?oc=5\" target=\"_blank\">路上で下半身を露出、その後小学校に侵入か「不審な男が学校に、下半身を出していたそう」と職員が110番、酒酔いの25歳男「記憶がない」札幌市豊平区</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+                "rss_source": {
+                  "name": "Yahoo!ニュース",
+                  "url": "https://news.yahoo.co.jp"
+                },
+                "collection_role": "supplementary",
+                "collection_reason": "original_unconfirmed_or_unavailable"
+              }
+            ]
+          }
+        },
+        "review_id": "4202c983d3e3ddc427c9f572",
+        "schema_version": 2,
+        "observed_at": "2026-11-27T22:00:30.344178+00:00",
+        "diagnostics": {
+          "target_event_id": "0b65c57a-4dc7-4ff6-a818-fdaaf5d25ac3",
+          "target_event_name": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市 - Yahoo!ニュース",
+          "target_source_urls": [
+            "https://news.google.com/rss/articles/CBMif0FVX3lxTE12a0pFLU5ZWFJ2WWY1eEZHNHJMdUdaZGh4a3F1VXZpU0xUek1mNlduSFdSUFBQLVVyeWF3TUJsV201T2dtbDNLY3RRdDNqXzhnZC1CajhZR09ZZHk0NVFCQ1hQblloaVAzdzNCcVEwM3VKMTI2aDg2bWtTaEJoSjg?oc=5"
+          ],
+          "input_urls": [
+            "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DMEs5ZENlS01aOUNMaV80SFdHLVYzY3ljS1JLRjNjOUlXbENUWk53eldPTXRFemhkR0F5RHdISVZsemNFOThkWHRWbk1WRHRzbjRvUmYxNHN3aU95Z3NVOWtIam12VlBvMkpnMU93U3JuRHVaaDRFenIwTlhoTzg?oc=5"
+          ],
+          "ai_report": {
+            "relation": "same_event",
+            "event_id": "0b65c57a-4dc7-4ff6-a818-fdaaf5d25ac3",
+            "confidence": "high",
+            "multi_event": false,
+            "meaningful_change": false,
+            "current_stage": "逮捕",
+            "summary": "",
+            "latest": "",
+            "next_watch": "",
+            "completed": false,
+            "completion_quote": "",
+            "evidence_urls": [
+              "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DMEs5ZENlS01aOUNMaV80SFdHLVYzY3ljS1JLRjNjOUlXbENUWk53eldPTXRFemhkR0F5RHdISVZsemNFOThkWHRWbk1WRHRzbjRvUmYxNHN3aU95Z3NVOWtIam12VlBvMkpnMU93U3JuRHVaaDRFenIwTlhoTzg?oc=5"
+            ],
+            "identity_matches": [
+              {
+                "incoming_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DMEs5ZENlS01aOUNMaV80SFdHLVYzY3ljS1JLRjNjOUlXbENUWk53eldPTXRFemhkR0F5RHdISVZsemNFOThkWHRWbk1WRHRzbjRvUmYxNHN3aU95Z3NVOWtIam12VlBvMkpnMU93U3JuRHVaaDRFenIwTlhoTzg?oc=5",
+                "existing_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE12a0pFLUU5ZWFJ2WWY1eEZHNHJMdUdaZGh4a3F1VXZpU0xUek1mNlduSFdSUFBQLVVyeWF3TUJsV201T2dtbDNLY3RRdDNqXzhnZC1CajhZR09ZZHk0NVFCQ1hQblloaVAzdzNCcVEwM3VKMTI2aDg2bWtTaEJoSjg?oc=5",
+                "anchors": [
+                  {
+                    "kind": "case",
+                    "value": "路上で下半身を露出、その後小学校に侵入",
+                    "existing_quote": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市",
+                    "incoming_quote": "路上で下半身を露出、その後小学校に侵入か「不審な男が学校に、下半身を出していたそう」と職員が110番、酒酔いの25歳男「記憶がない」札幌市豊平区"
+                  },
+                  {
+                    "kind": "entity",
+                    "value": "小学校に侵入した男",
+                    "existing_quote": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市",
+                    "incoming_quote": "路上で下半身を露出、その後小学校に侵入か「不審な男が学校に、下半身を出していたそう」と職員が110番、酒酔いの25歳男「記憶がない」札幌市豊平区"
+                  }
+                ]
+              }
+            ],
+            "event_identity": {},
+            "progress_evidence": [],
+            "schedules": []
+          },
+          "raw_ai_response": null,
+          "http_status": null,
+          "api_error_code": null,
+          "triage_status": "needs_evidence",
+          "decision_attempts": 2
+        },
+        "first_seen_at": "2026-11-26T19:40:21.508821+00:00",
+        "last_seen_at": "2026-11-27T22:00:30.344178+00:00",
+        "observation_count": 2,
+        "legacy_history_present": false
       }
     ],
     "first_seen_at": "2026-11-26T19:40:21.508821+00:00",
-    "last_seen_at": "2026-11-27T22:00:30.344178+00:00",
-    "observation_count": 2,
+    "last_seen_at": "2026-11-29T19:19:07.233398+00:00",
+    "observation_count": 3,
     "legacy_history_present": false
   },
   {
@@ -563079,7 +563336,7 @@
     },
     "review_id": "f29985d84281dd858f02ccaa",
     "schema_version": 2,
-    "observed_at": "2026-11-27T22:00:30.344178+00:00",
+    "observed_at": "2026-11-29T19:19:07.233398+00:00",
     "diagnostics": {
       "target_event_id": "0b65c57a-4dc7-4ff6-a818-fdaaf5d25ac3",
       "target_event_name": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市 - Yahoo!ニュース",
@@ -563096,7 +563353,7 @@
         "multi_event": false,
         "meaningful_change": false,
         "current_stage": "逮捕",
-        "summary": "札幌市で、路上で下半身を露出したうえ小学校に侵入したとして男が逮捕された段階。",
+        "summary": "札幌市で、路上で下半身を露出したうえ小学校に侵入したとして男が逮捕された件の報道です。",
         "latest": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市",
         "next_watch": "",
         "completed": false,
@@ -563112,12 +563369,12 @@
               {
                 "kind": "case",
                 "value": "札幌市",
-                "existing_quote": "札幌市",
-                "incoming_quote": "札幌市"
+                "existing_quote": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市",
+                "incoming_quote": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市"
               },
               {
                 "kind": "detail",
-                "value": "路上で下半身露出→小学校に侵入した男を逮捕",
+                "value": "下半身を出していたようだ",
                 "existing_quote": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市",
                 "incoming_quote": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市"
               }
@@ -563132,11 +563389,104 @@
       "http_status": null,
       "api_error_code": null,
       "triage_status": "needs_evidence",
-      "decision_attempts": 1
+      "decision_attempts": 2
     },
+    "observation_history": [
+      {
+        "stage": "event_attachment",
+        "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMihwFBVV95cUxNZlRwVS1Wb1BwbHVxb2txVUIzRldkcWROcy1wekxxZU43bUJObG8yeEpOQUwtUTFUa0VWZWFmNEo5QWJJVE1OWU5oQzhsSm1BSTJpTGhKeXlLM1hrU0YxMEljZWE0NExxc0t0SERETkZHRy0wZFhOZXNCMjFjR3YtQjVOQUw1TG8?oc=5",
+        "payload": {
+          "group": {
+            "event_name": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市 - 日テレNEWS NNN",
+            "article_count": 1,
+            "source_article_count": 1,
+            "category": "事件・事故",
+            "tracking_value": "medium",
+            "current_stage": "男が逮捕された段階",
+            "summary": "札幌市で、路上で下半身を露出したとみられる男が、その後小学校に侵入したとして逮捕されたという記事です。記事タイトルから確認できる範囲では、逮捕までが報じられています。",
+            "latest": "男が逮捕されたことが最新です。",
+            "next_watch": "現時点で明確な次の動きは確認できません。今後、容疑の詳細や事件の経緯に関する続報が出るかどうかが注目点です。",
+            "articles": [
+              {
+                "title": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市 - 日テレNEWS NNN",
+                "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNZlRwVS1Wb1BwbHVxb2txVUIzRldkcWROcy1wekxxZU43bUJObG8yeEpOQUwtUTFUa0VWZWFmNEo5QWJJVE1OWU5oQzhsSm1BSTJpTGhKeXlLM1hrU0YxMEljZWE0NExxc0t0SERETkZHRy0wZFhOZXNCMjFjR3YtQjVOQUw1TG8?oc=5",
+                "published": "Sun, 11 Oct 2026 19:43:00 GMT",
+                "description": "<a href=\"https://news.google.com/rss/articles/CBMihwFBVV95cUxNZlRwVS1Wb1BwbHVxb2txVUIzRldkcWROcy1wekxxZU43bUJObG8yeEpOQUwtUTFUa0VWZWFmNEo5QWJJVE1OWU5oQzhsSm1BSTJpTGhKeXlLM1hrU0YxMEljZWE0NExxc0t0SERETkZHRy0wZFhOZXNCMjFjR3YtQjVOQUw1TG8?oc=5\" target=\"_blank\">「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+                "rss_source": {
+                  "name": "日テレNEWS NNN",
+                  "url": "https://news.ntv.co.jp"
+                },
+                "collection_role": "primary"
+              }
+            ]
+          }
+        },
+        "review_id": "f29985d84281dd858f02ccaa",
+        "schema_version": 2,
+        "observed_at": "2026-11-27T22:00:30.344178+00:00",
+        "diagnostics": {
+          "target_event_id": "0b65c57a-4dc7-4ff6-a818-fdaaf5d25ac3",
+          "target_event_name": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市 - Yahoo!ニュース",
+          "target_source_urls": [
+            "https://news.google.com/rss/articles/CBMif0FVX3lxTE12a0pFLU5ZWFJ2WWY1eEZHNHJMdUdaZGh4a3F1VXZpU0xUek1mNlduSFdSUFBQLVVyeWF3TUJsV201T2dtbDNLY3RRdDNqXzhnZC1CajhZR09ZZHk0NVFCQ1hQblloaVAzdzNCcVEwM3VKMTI2aDg2bWtTaEJoSjg?oc=5"
+          ],
+          "input_urls": [
+            "https://news.google.com/rss/articles/CBMihwFBVV95cUxNZlRwVS1Wb1BwbHVxb2txVUIzRldkcWROcy1wekxxZU43bUJObG8yeEpOQUwtUTFUa0VWZWFmNEo5QWJJVE1OWU5oQzhsSm1BSTJpTGhKeXlLM1hrU0YxMEljZWE0NExxc0t0SERETkZHRy0wZFhOZXNCMjFjR3YtQjVOQUw1TG8?oc=5"
+          ],
+          "ai_report": {
+            "relation": "same_event",
+            "event_id": "0b65c57a-4dc7-4ff6-a818-fdaaf5d25ac3",
+            "confidence": "high",
+            "multi_event": false,
+            "meaningful_change": false,
+            "current_stage": "逮捕",
+            "summary": "札幌市で、路上で下半身を露出したうえ小学校に侵入したとして男が逮捕された段階。",
+            "latest": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市",
+            "next_watch": "",
+            "completed": false,
+            "completion_quote": "",
+            "evidence_urls": [
+              "https://news.google.com/rss/articles/CBMihwFBVV95cUxNZlRwVS1Wb1BwbHVxb2txVUIzRldkcWROcy1wekxxZU43bUJObG8yeEpOQUwtUTFUa0VWZWFmNEo5QWJJVE1OWU5oQzhsSm1BSTJpTGhKeXlLM1hrU0YxMEljZWE0NExxc0t0SERETkZHRy0wZFhOZXNCMjFjR3YtQjVOQUw1TG8?oc=5"
+            ],
+            "identity_matches": [
+              {
+                "incoming_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNZlRwVS1Wb1BwbHVxb2txVUIzRldkcWROcy1wekxxZU43bUJObG8yeEpOQUwtUTFUa0VWZWFmNEo5QWJJVE1OWU5oQzhsSm1BSTJpTGhKeXlLM1hrU0YxMEljZWE0NExxc0t0SERETkZHRy0wZFhOZXNCMjFjR3YtQjVOQUw1TG8?oc=5",
+                "existing_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE12a0pFLU5ZWFJ2WWY1eEZHNHJMdUdaZGh4a3F1VXZpU0xUek1mNlduSFdSUFBQLVVyeWF3TUJsV201T2dtbDNLY3RRdDNqXzhnZC1CajhZR09ZZHk0NVFCQ1hQblloaVAzdzNCcVEwM3VKMTI2aDg2bWtTaEJoSjg?oc=5",
+                "anchors": [
+                  {
+                    "kind": "case",
+                    "value": "札幌市",
+                    "existing_quote": "札幌市",
+                    "incoming_quote": "札幌市"
+                  },
+                  {
+                    "kind": "detail",
+                    "value": "路上で下半身露出→小学校に侵入した男を逮捕",
+                    "existing_quote": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市",
+                    "incoming_quote": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市"
+                  }
+                ]
+              }
+            ],
+            "event_identity": {},
+            "progress_evidence": [],
+            "schedules": []
+          },
+          "raw_ai_response": null,
+          "http_status": null,
+          "api_error_code": null,
+          "triage_status": "needs_evidence",
+          "decision_attempts": 1
+        },
+        "first_seen_at": "2026-11-27T22:00:30.344178+00:00",
+        "last_seen_at": "2026-11-27T22:00:30.344178+00:00",
+        "observation_count": 1,
+        "legacy_history_present": false
+      }
+    ],
     "first_seen_at": "2026-11-27T22:00:30.344178+00:00",
-    "last_seen_at": "2026-11-27T22:00:30.344178+00:00",
-    "observation_count": 1,
+    "last_seen_at": "2026-11-29T19:19:07.233398+00:00",
+    "observation_count": 2,
     "legacy_history_present": false
   },
   {
@@ -570285,10 +570635,30 @@
     },
     "review_id": "217ce90b6aec30e401c4e099",
     "schema_version": 2,
-    "observed_at": "2026-11-28T20:58:19.414793+00:00",
+    "observed_at": "2026-11-29T19:18:37.533074+00:00",
+    "observation_history": [
+      {
+        "stage": "group_merge",
+        "reason": "budget_deferred",
+        "payload": {
+          "remaining_from": [
+            0,
+            3
+          ],
+          "group_count": 32
+        },
+        "review_id": "217ce90b6aec30e401c4e099",
+        "schema_version": 2,
+        "observed_at": "2026-11-28T20:58:19.414793+00:00",
+        "first_seen_at": "2026-11-28T20:58:19.414793+00:00",
+        "last_seen_at": "2026-11-28T20:58:19.414793+00:00",
+        "observation_count": 1,
+        "legacy_history_present": false
+      }
+    ],
     "first_seen_at": "2026-11-28T20:58:19.414793+00:00",
-    "last_seen_at": "2026-11-28T20:58:19.414793+00:00",
-    "observation_count": 1,
+    "last_seen_at": "2026-11-29T19:18:37.533074+00:00",
+    "observation_count": 2,
     "legacy_history_present": false
   },
   {
@@ -576395,6 +576765,2485 @@
     },
     "first_seen_at": "2026-11-29T10:30:32.448465+00:00",
     "last_seen_at": "2026-11-29T10:30:32.448465+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMiggFBVV95cUxPQl80S1lkQW10MkVUcm5iVUZYcG9iYjBqOGwyOHdRRVMxMHNTaDBwb0UzVmR5bDJRcEUxRUFpTVcxM1pla0RZalZ0LURhVlhWY0NkSnBpRDhrTWN2TG41LXRUMGtRY05ROE1hbDZuRWw4QzFTRFdKUllWcm5Zd2o1MmJ3?oc=5",
+    "payload": {
+      "article_a": {
+        "title": "ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5xSWNCWU4tQXgzdm1UdHRwb1Q4UjNsSzUxMGxRVEZYTE1sLXcyU2lzSEJzbmExcHNnYXpBX0lib0xsd2JiY1p0bVBtLXItU0lreHJrOE52RUUtMHVKbHMyMHdqLUlEa2xIZWhiMk1rNEIycU9ySHkxdGhvVWo0bnM?oc=5",
+        "published": "Sun, 29 Nov 2026 00:03:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5xSWNCWU4tQXgzdm1UdHRwb1Q4UjNsSzUxMGxRVEZYTE1sLXcyU2lzSEJzbmExcHNnYXpBX0lib0xsd2JiY1p0bVBtLXItU0lreHJrOE52RUUtMHVKbHMyMHdqLUlEa2xIZWhiMk1rNEIycU9ySHkxdGhvVWo0bnM?oc=5\" target=\"_blank\">ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+        "rss_source": {
+          "name": "日テレNEWS NNN",
+          "url": "https://news.ntv.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの ｜ ニュース - ＳＴＶ札幌テレビ 放送",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPQl80S1lkQW10MkVUcm5iVUZYcG9iYjBqOGwyOHdRRVMxMHNTaDBwb0UzVmR5bDJRcEUxRUFpTVcxM1pla0RZalZ0LURhVlhWY0NkSnBpRDhrTWN2TG41LXRUMGtRY05ROE1hbDZuRWw4QzFTRFdKUllWcm5Zd2o1MmJ3?oc=5",
+        "published": "Sun, 29 Nov 2026 00:08:22 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiggFBVV95cUxPQl80S1lkQW10MkVUcm5iVUZYcG9iYjBqOGwyOHdRRVMxMHNTaDBwb0UzVmR5bDJRcEUxRUFpTVcxM1pla0RZalZ0LURhVlhWY0NkSnBpRDhrTWN2TG41LXRUMGtRY05ROE1hbDZuRWw4QzFTRFdKUllWcm5Zd2o1MmJ3?oc=5\" target=\"_blank\">ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの ｜ ニュース</a>  <font color=\"#6f6f6f\">ＳＴＶ札幌テレビ 放送</font>",
+        "rss_source": {
+          "name": "ＳＴＶ札幌テレビ 放送",
+          "url": "https://www.stv.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"same_event\", \"event_name\": \"ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの\", \"confidence\": \"high\", \"identity_matches\": [{\"incoming_url\": \"https://news.google.com/rss/articles/CBMiggFBVV95cUxPQl80S1lkQW10MkVUcm5iVUZYcG9iYjBqOGwyOHdRRVMxMHNTaDBwb0UzVmR5bDJRcEUxRUFpTVcxM1pla0RZalZ0LURhVlhWY0NkSnBpRDhrTWN2TG41LXRUMGtRY05ROE1hbDZuRWw4QzFTRFdKUllWcm5Zd2o1MmJ3?oc=5\", \"existing_url\": \"https://news.google.com/rss/articles/CBMif0FVX3lxTE5xSWNCWU4tQXgzdm1UdHRwb1Q4UjNsSzUxMGxRVEZYTE1sLXcyU2lzSEJzbmExcHNnYXpBX0lib0xsd2JiY1p0bVBtLXItU0lreHJrOE52RUUtMHVKbHMyMHdqLUlEa2xIZWhiMk1rNEIycU9ySHkxdGhvVWo0bnM?oc=5\", \"anchors\": [{\"kind\": \"case\", \"value\": \"ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの\", \"existing_quote\": \"ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの\", \"incoming_quote\": \"ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの\"}, {\"kind\": \"entity\", \"value\": \"ソープランド「THE SOAP」\", \"existing_quote\": \"ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの\", \"incoming_quote\": \"ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの\"}]}]}"
+    },
+    "review_id": "1102529d5c5eb60517490fa4",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.390069+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.390069+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.390069+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMiggFBVV95cUxPQl80S1lkQW10MkVUcm5iVUZYcG9iYjBqOGwyOHdRRVMxMHNTaDBwb0UzVmR5bDJRcEUxRUFpTVcxM1pla0RZalZ0LURhVlhWY0NkSnBpRDhrTWN2TG41LXRUMGtRY05ROE1hbDZuRWw4QzFTRFdKUllWcm5Zd2o1MmJ3?oc=5",
+    "payload": {
+      "article_a": {
+        "title": "【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5",
+        "published": "Sat, 28 Nov 2026 23:50:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5\" target=\"_blank\">【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの ｜ ニュース - ＳＴＶ札幌テレビ 放送",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPQl80S1lkQW10MkVUcm5iVUZYcG9iYjBqOGwyOHdRRVMxMHNTaDBwb0UzVmR5bDJRcEUxRUFpTVcxM1pla0RZalZ0LURhVlhWY0NkSnBpRDhrTWN2TG41LXRUMGtRY05ROE1hbDZuRWw4QzFTRFdKUllWcm5Zd2o1MmJ3?oc=5",
+        "published": "Sun, 29 Nov 2026 00:08:22 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiggFBVV95cUxPQl80S1lkQW10MkVUcm5iVUZYcG9iYjBqOGwyOHdRRVMxMHNTaDBwb0UzVmR5bDJRcEUxRUFpTVcxM1pla0RZalZ0LURhVlhWY0NkSnBpRDhrTWN2TG41LXRUMGtRY05ROE1hbDZuRWw4QzFTRFdKUllWcm5Zd2o1MmJ3?oc=5\" target=\"_blank\">ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの ｜ ニュース</a>  <font color=\"#6f6f6f\">ＳＴＶ札幌テレビ 放送</font>",
+        "rss_source": {
+          "name": "ＳＴＶ札幌テレビ 放送",
+          "url": "https://www.stv.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"same_event\", \"event_name\": \"札幌・すすきののソープランド「THE SOAP」をめぐる売春防止法違反事件（経営者と従業員の逮捕）\", \"confidence\": \"high\", \"identity_matches\": [{\"incoming_url\": \"https://news.google.com/rss/articles/CBMiggFBVV95cUxPQl80S1lkQW10MkVUcm5iVUZYcG9iYjBqOGwyOHdRRVMxMHNTaDBwb0UzVmR5bDJRcEUxRUFpTVcxM1pla0RZalZ0LURhVlhWY0NkSnBpRDhrTWN2TG41LXRUMGtRY05ROE1hbDZuRWw4QzFTRFdKUllWcm5Zd2o1MmJ3?oc=5\", \"existing_url\": \"https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5\", \"anchors\": [{\"kind\": \"case\", \"value\": \"札幌・すすきの\", \"existing_quote\": \"【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB）\", \"incoming_quote\": \"ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの\"}, {\"kind\": \"entity\", \"value\": \"ソープランド「THE SOAP」\", \"existing_quote\": \"【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB）\", \"incoming_quote\": \"ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの\"}]}]}"
+    },
+    "review_id": "9ab5ad94a6f78bb18623f183",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.390372+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.390372+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.390372+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5",
+    "payload": {
+      "article_a": {
+        "title": "ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5xSWNCWU4tQXgzdm1UdHRwb1Q4UjNsSzUxMGxRVEZYTE1sLXcyU2lzSEJzbmExcHNnYXpBX0lib0xsd2JiY1p0bVBtLXItU0lreHJrOE52RUUtMHVKbHMyMHdqLUlEa2xIZWhiMk1rNEIycU9ySHkxdGhvVWo0bnM?oc=5",
+        "published": "Sun, 29 Nov 2026 00:03:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5xSWNCWU4tQXgzdm1UdHRwb1Q4UjNsSzUxMGxRVEZYTE1sLXcyU2lzSEJzbmExcHNnYXpBX0lib0xsd2JiY1p0bVBtLXItU0lreHJrOE52RUUtMHVKbHMyMHdqLUlEa2xIZWhiMk1rNEIycU9ySHkxdGhvVWo0bnM?oc=5\" target=\"_blank\">ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+        "rss_source": {
+          "name": "日テレNEWS NNN",
+          "url": "https://news.ntv.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5",
+        "published": "Sat, 28 Nov 2026 23:50:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5\" target=\"_blank\">【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"same_event\", \"event_name\": \"札幌・すすきののソープランド「THE SOAP」を巡る売春防止法違反容疑での逮捕\", \"confidence\": \"high\", \"identity_matches\": [{\"incoming_url\": \"https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5\", \"existing_url\": \"https://news.google.com/rss/articles/CBMif0FVX3lxTE5xSWNCWU4tQXgzdm1UdHRwb1Q4UjNsSzUxMGxRVEZYTE1sLXcyU2lzSEJzbmExcHNnYXpBX0lib0xsd2JiY1p0bVBtLXItU0lreHJrOE52RUUtMHVKbHMyMHdqLUlEa2xIZWhiMk1rNEIycU9ySHkxdGhvVWo0bnM?oc=5\", \"anchors\": [{\"kind\": \"case\", \"value\": \"札幌・すすきの\", \"existing_quote\": \"ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの\", \"incoming_quote\": \"【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB）\"}, {\"kind\": \"entity\", \"value\": \"ソープランド「THE SOAP」\", \"existing_quote\": \"ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの\", \"incoming_quote\": \"【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB）\"}]}]}"
+    },
+    "review_id": "70c44d218e80aa1395026b9a",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.390640+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.390640+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.390640+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMiXEFVX3lxTE5yN2dLLUdkLW9oUUxEYzVHSy11S21hZzZZZnFsd0VyNVAwb2ZTZl94SHRDTVRWdXZjb05TRDFVb0o3Mkxyb0ZvWnBjaEkxNGl5dkhZZ2VzWFM4bFlU?oc=5",
+    "payload": {
+      "article_a": {
+        "title": "3人死傷 住宅全焼火災 住人とみられる高齢男性が死亡 50代女性が重体 80代女性も病院搬送 札幌・南区 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1UazJnZWk4QllaYldVSW1kb2Mxb0JUMlJVVUNubDBZQk5GVnBpN0lJRlJTWW5uWlh1TEdXVnpxekk3Y2lMSG5zQ09jTnVRYkFHeDB5dWJhZw?oc=5",
+        "published": "Sun, 29 Nov 2026 01:05:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE1UazJnZWk4QllaYldVSW1kb2Mxb0JUMlJVVUNubDBZQk5GVnBpN0lJRlJTWW5uWlh1TEdXVnpxekk3Y2lMSG5zQ09jTnVRYkFHeDB5dWJhZw?oc=5\" target=\"_blank\">3人死傷 住宅全焼火災 住人とみられる高齢男性が死亡 50代女性が重体 80代女性も病院搬送 札幌・南区</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "未明の住宅街で火事 3人死傷 焼け跡から高齢男性の遺体 50代女性が意識不明の重体 80代女性のどの痛みを訴えて搬送 札幌 - Infoseek",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5yN2dLLUdkLW9oUUxEYzVHSy11S21hZzZZZnFsd0VyNVAwb2ZTZl94SHRDTVRWdXZjb05TRDFVb0o3Mkxyb0ZvWnBjaEkxNGl5dkhZZ2VzWFM4bFlU?oc=5",
+        "published": "Sun, 29 Nov 2026 08:53:21 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiXEFVX3lxTE5yN2dLLUdkLW9oUUxEYzVHSy11S21hZzZZZnFsd0VyNVAwb2ZTZl94SHRDTVRWdXZjb05TRDFVb0o3Mkxyb0ZvWnBjaEkxNGl5dkhZZ2VzWFM4bFlU?oc=5\" target=\"_blank\">未明の住宅街で火事 3人死傷 焼け跡から高齢男性の遺体 50代女性が意識不明の重体 80代女性のどの痛みを訴えて搬送 札幌</a>  <font color=\"#6f6f6f\">Infoseek</font>",
+        "rss_source": {
+          "name": "Infoseek",
+          "url": "https://news.infoseek.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"same_event\", \"event_name\": \"札幌・南区の住宅全焼火災\", \"confidence\": \"high\", \"identity_matches\": [{\"incoming_url\": \"https://news.google.com/rss/articles/CBMiXEFVX3lxTE5yN2dLLUdkLW9oUUxEYzVHSy11S21hZzZZZnFsd0VyNVAwb2ZTZl94SHRDTVRWdXZjb05TRDFVb0o3Mkxyb0ZvWnBjaEkxNGl5dkhZZ2VzWFM4bFlU?oc=5\", \"existing_url\": \"https://news.google.com/rss/articles/CBMiV0FVX3lxTE1UazJnZWk4QllaYldVSW1kb2Mxb0JUMlJVVUNubDBZQk5GVnBpN0lJRlJTWW5uWlh1TEdXVnpxekk3Y2lMSG5zQ09jTnVRYkFHeDB5dWJhZw?oc=5\", \"anchors\": [{\"kind\": \"case\", \"value\": \"札幌・南区\", \"existing_quote\": \"3人死傷 住宅全焼火災 住人とみられる高齢男性が死亡 50代女性が重体 80代女性も病院搬送 札幌・南区\", \"incoming_quote\": \"未明の住宅街で火事 3人死傷 焼け跡から高齢男性の遺体 50代女性が意識不明の重体 80代女性のどの痛みを訴えて搬送 札幌\"}, {\"kind\": \"detail\", \"value\": \"3人死傷\", \"existing_quote\": \"3人死傷 住宅全焼火災 住人とみられる高齢男性が死亡 50代女性が重体 80代女性も病院搬送 札幌・南区\", \"incoming_quote\": \"未明の住宅街で火事 3人死傷 焼け跡から高齢男性の遺体 50代女性が意識不明の重体 80代女性のどの痛みを訴えて搬送 札幌\"}]}]}"
+    },
+    "review_id": "1555cf371c13b5fc508063c3",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.390833+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.390833+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.390833+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌・南区で住宅火災 男性1人死亡、女性1人意識不明 - 47NEWS",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9mTnRHejFBZjVudWtSeXI4Z2s5N0JDMHJxRW1XSFBueEhnZkFPNWZXTzlMX1NfLXdkN0JFcnRIY01MVnBKSEl0R0VUYw?oc=5",
+        "published": "Sun, 29 Nov 2026 00:12:49 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiS0FVX3lxTE9mTnRHejFBZjVudWtSeXI4Z2s5N0JDMHJxRW1XSFBueEhnZkFPNWZXTzlMX1NfLXdkN0JFcnRIY01MVnBKSEl0R0VUYw?oc=5\" target=\"_blank\">札幌・南区で住宅火災 男性1人死亡、女性1人意識不明</a>  <font color=\"#6f6f6f\">47NEWS</font>",
+        "rss_source": {
+          "name": "47NEWS",
+          "url": "https://www.47news.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌・南区で住宅火災 男性1人死亡、女性1人意識不明 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zOUp4cWxtZXI3czhLS3REcDNhc3RudEgzQVpYSmJvelFhRmx0TWhKWGx2WFA0ZlBmcHkxZ3JVc3JySXVkVGlUa19HOWNWRVFfQlI3b0taaGFxZw?oc=5",
+        "published": "Sun, 29 Nov 2026 00:12:49 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zOUp4cWxtZXI3czhLS3REcDNhc3RudEgzQVpYSmJvelFhRmx0TWhKWGx2WFA0ZlBmcHkxZ3JVc3JySXVkVGlUa19HOWNWRVFfQlI3b0taaGFxZw?oc=5\" target=\"_blank\">札幌・南区で住宅火災 男性1人死亡、女性1人意識不明</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "adcea8aab8b69976c2cee110",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.390879+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.390879+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.390879+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5",
+        "published": "Sat, 28 Nov 2026 23:50:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5\" target=\"_blank\">【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "個室付浴場経営者の男（36）と従業員の男（22）を逮捕 売春場所を提供した疑い スカウト事件の関連捜査 札幌・ススキノ - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9mVmJZZjUtS0lsWVVMRzZSbktZbFlPOFVJSTEtWnhuY21uUGprbmwzR0hVSTRGVU1qQk9EeThmZ0hPNUc5RVZqY0dfS1ExTmdFYUtzaTVPTQ?oc=5",
+        "published": "Sun, 29 Nov 2026 12:10:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE9mVmJZZjUtS0lsWVVMRzZSbktZbFlPOFVJSTEtWnhuY21uUGprbmwzR0hVSTRGVU1qQk9EeThmZ0hPNUc5RVZqY0dfS1ExTmdFYUtzaTVPTQ?oc=5\" target=\"_blank\">個室付浴場経営者の男（36）と従業員の男（22）を逮捕 売春場所を提供した疑い スカウト事件の関連捜査 札幌・ススキノ</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "6c14c323caae582166566e7c",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.390945+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.390945+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.390945+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "地域みらい留学 日頃の成果発表 道内9高校札幌で「文化祭」 開発した商品販売、体験ブース 生徒自らＰＲ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rR1V6bDItbUV1cG9QcXNXTHI2cEg3SXRSekJSemFwbUxmakZhZS1faWVIOU1rN2w2ZmZWV3pETkJOQVBIVThJaEZaYUMzWkdOOGd1SHBFajU1QQ?oc=5",
+        "published": "Sun, 29 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rR1V6bDItbUV1cG9QcXNXTHI2cEg3SXRSekJSemFwbUxmakZhZS1faWVIOU1rN2w2ZmZWV3pETkJOQVBIVThJaEZaYUMzWkdOOGd1SHBFajU1QQ?oc=5\" target=\"_blank\">地域みらい留学 日頃の成果発表 道内9高校札幌で「文化祭」 開発した商品販売、体験ブース 生徒自らＰＲ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌・南区で住宅火災 男性1人死亡、女性1人意識不明 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zOUp4cWxtZXI3czhLS3REcDNhc3RudEgzQVpYSmJvelFhRmx0TWhKWGx2WFA0ZlBmcHkxZ3JVc3JySXVkVGlUa19HOWNWRVFfQlI3b0taaGFxZw?oc=5",
+        "published": "Sun, 29 Nov 2026 00:12:49 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zOUp4cWxtZXI3czhLS3REcDNhc3RudEgzQVpYSmJvelFhRmx0TWhKWGx2WFA0ZlBmcHkxZ3JVc3JySXVkVGlUa19HOWNWRVFfQlI3b0taaGFxZw?oc=5\" target=\"_blank\">札幌・南区で住宅火災 男性1人死亡、女性1人意識不明</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "e2fb3dfd7837dc4e492a08d3",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391002+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391002+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391002+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "未明の住宅街で火事 3人死傷 焼け跡から高齢男性の遺体 50代女性が意識不明の重体 80代女性のどの痛みを訴えて搬送 札幌 - Infoseek",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5yN2dLLUdkLW9oUUxEYzVHSy11S21hZzZZZnFsd0VyNVAwb2ZTZl94SHRDTVRWdXZjb05TRDFVb0o3Mkxyb0ZvWnBjaEkxNGl5dkhZZ2VzWFM4bFlU?oc=5",
+        "published": "Sun, 29 Nov 2026 08:53:21 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiXEFVX3lxTE5yN2dLLUdkLW9oUUxEYzVHSy11S21hZzZZZnFsd0VyNVAwb2ZTZl94SHRDTVRWdXZjb05TRDFVb0o3Mkxyb0ZvWnBjaEkxNGl5dkhZZ2VzWFM4bFlU?oc=5\" target=\"_blank\">未明の住宅街で火事 3人死傷 焼け跡から高齢男性の遺体 50代女性が意識不明の重体 80代女性のどの痛みを訴えて搬送 札幌</a>  <font color=\"#6f6f6f\">Infoseek</font>",
+        "rss_source": {
+          "name": "Infoseek",
+          "url": "https://news.infoseek.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌市：木造２階住宅から出火と１１９番、成人男性の遺体を発見…女性２人を搬送し１人は意識不明 - 読売新聞",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9mbHlacnRTNXk0VWo1b3cydzRTWlYzV3hNWnJHSUNJOHZiVmlMdGZoaW5ERmJFUlRJZlVmQlZyVzlaajh2a1ZlZzVQdmtrOUNjdmVyX2hDQk9uRTA5b0Q2SWJFYTI1Zw?oc=5",
+        "published": "Sun, 29 Nov 2026 02:38:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZkFVX3lxTE9mbHlacnRTNXk0VWo1b3cydzRTWlYzV3hNWnJHSUNJOHZiVmlMdGZoaW5ERmJFUlRJZlVmQlZyVzlaajh2a1ZlZzVQdmtrOUNjdmVyX2hDQk9uRTA5b0Q2SWJFYTI1Zw?oc=5\" target=\"_blank\">札幌市：木造２階住宅から出火と１１９番、成人男性の遺体を発見…女性２人を搬送し１人は意識不明</a>  <font color=\"#6f6f6f\">読売新聞</font>",
+        "rss_source": {
+          "name": "読売新聞",
+          "url": "https://www.yomiuri.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "ab49fb8321aeea371647c107",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391042+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391042+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391042+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「株主優待で人生豊かに」 資産運用フェア札幌で桐谷さん講演 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jX04wR3pLYmU1dVVPbHZ5dHZ3QWdnMloyUWhLc1V4SUZndmM2QVZwZHhreDVSN2VYYkhsdS1weXpKWU5FT2VTejkwWnAtTWRJYlN4T0lHYVUzdw?oc=5",
+        "published": "Sun, 29 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jX04wR3pLYmU1dVVPbHZ5dHZ3QWdnMloyUWhLc1V4SUZndmM2QVZwZHhreDVSN2VYYkhsdS1weXpKWU5FT2VTejkwWnAtTWRJYlN4T0lHYVUzdw?oc=5\" target=\"_blank\">「株主優待で人生豊かに」 資産運用フェア札幌で桐谷さん講演</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌・南区で住宅火災 男性1人死亡、女性1人意識不明 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zOUp4cWxtZXI3czhLS3REcDNhc3RudEgzQVpYSmJvelFhRmx0TWhKWGx2WFA0ZlBmcHkxZ3JVc3JySXVkVGlUa19HOWNWRVFfQlI3b0taaGFxZw?oc=5",
+        "published": "Sun, 29 Nov 2026 00:12:49 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zOUp4cWxtZXI3czhLS3REcDNhc3RudEgzQVpYSmJvelFhRmx0TWhKWGx2WFA0ZlBmcHkxZ3JVc3JySXVkVGlUa19HOWNWRVFfQlI3b0taaGFxZw?oc=5\" target=\"_blank\">札幌・南区で住宅火災 男性1人死亡、女性1人意識不明</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "78e2ec12cc0b17af619a7f17",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391077+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391077+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391077+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌・南区で住宅火災 男性1人死亡、女性1人意識不明 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zOUp4cWxtZXI3czhLS3REcDNhc3RudEgzQVpYSmJvelFhRmx0TWhKWGx2WFA0ZlBmcHkxZ3JVc3JySXVkVGlUa19HOWNWRVFfQlI3b0taaGFxZw?oc=5",
+        "published": "Sun, 29 Nov 2026 00:12:49 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zOUp4cWxtZXI3czhLS3REcDNhc3RudEgzQVpYSmJvelFhRmx0TWhKWGx2WFA0ZlBmcHkxZ3JVc3JySXVkVGlUa19HOWNWRVFfQlI3b0taaGFxZw?oc=5\" target=\"_blank\">札幌・南区で住宅火災 男性1人死亡、女性1人意識不明</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "ヤングケアラー 体験率直に 札幌 元当事者がトーク - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5NYmN4ZzRyMkRaUlhZYnlXakFkTFltUFpGeTUwaVN6U0FISWVFcjdxZklQdTc2QW0zUzJabE9qOHo1N0ptVllIRG96eVRySkpSTUVYSGI5NlB2dw?oc=5",
+        "published": "Sun, 29 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5NYmN4ZzRyMkRaUlhZYnlXakFkTFltUFpGeTUwaVN6U0FISWVFcjdxZklQdTc2QW0zUzJabE9qOHo1N0ptVllIRG96eVRySkpSTUVYSGI5NlB2dw?oc=5\" target=\"_blank\">ヤングケアラー 体験率直に 札幌 元当事者がトーク</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "52e9961e8bea804bddb473d9",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391113+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391113+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391113+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌・南区で住宅火災 男性1人死亡、女性1人意識不明 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zOUp4cWxtZXI3czhLS3REcDNhc3RudEgzQVpYSmJvelFhRmx0TWhKWGx2WFA0ZlBmcHkxZ3JVc3JySXVkVGlUa19HOWNWRVFfQlI3b0taaGFxZw?oc=5",
+        "published": "Sun, 29 Nov 2026 00:12:49 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zOUp4cWxtZXI3czhLS3REcDNhc3RudEgzQVpYSmJvelFhRmx0TWhKWGx2WFA0ZlBmcHkxZ3JVc3JySXVkVGlUa19HOWNWRVFfQlI3b0taaGFxZw?oc=5\" target=\"_blank\">札幌・南区で住宅火災 男性1人死亡、女性1人意識不明</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "道内中学生 全力の芝居 札幌で全道演劇大会 最優秀に鹿追中 来年全国へ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE96dGVRMFRTVVo2b1N0ak9VRkx5WGZZOWVmUmFIMmlqcXdqMWhvVllSS3dIWWZRcFBHUHJXanEyVnJYTDl6dGVmUjc0TG9VY0hHQTVxNTM4TDluUQ?oc=5",
+        "published": "Sun, 29 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE96dGVRMFRTVVo2b1N0ak9VRkx5WGZZOWVmUmFIMmlqcXdqMWhvVllSS3dIWWZRcFBHUHJXanEyVnJYTDl6dGVmUjc0TG9VY0hHQTVxNTM4TDluUQ?oc=5\" target=\"_blank\">道内中学生 全力の芝居 札幌で全道演劇大会 最優秀に鹿追中 来年全国へ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "6da944ad97196dc45e1ee600",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391149+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391149+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391149+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "地域みらい留学 日頃の成果発表 道内9高校札幌で「文化祭」 開発した商品販売、体験ブース 生徒自らＰＲ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rR1V6bDItbUV1cG9QcXNXTHI2cEg3SXRSekJSemFwbUxmakZhZS1faWVIOU1rN2w2ZmZWV3pETkJOQVBIVThJaEZaYUMzWkdOOGd1SHBFajU1QQ?oc=5",
+        "published": "Sun, 29 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rR1V6bDItbUV1cG9QcXNXTHI2cEg3SXRSekJSemFwbUxmakZhZS1faWVIOU1rN2w2ZmZWV3pETkJOQVBIVThJaEZaYUMzWkdOOGd1SHBFajU1QQ?oc=5\" target=\"_blank\">地域みらい留学 日頃の成果発表 道内9高校札幌で「文化祭」 開発した商品販売、体験ブース 生徒自らＰＲ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "「株主優待で人生豊かに」 資産運用フェア札幌で桐谷さん講演 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jX04wR3pLYmU1dVVPbHZ5dHZ3QWdnMloyUWhLc1V4SUZndmM2QVZwZHhreDVSN2VYYkhsdS1weXpKWU5FT2VTejkwWnAtTWRJYlN4T0lHYVUzdw?oc=5",
+        "published": "Sun, 29 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jX04wR3pLYmU1dVVPbHZ5dHZ3QWdnMloyUWhLc1V4SUZndmM2QVZwZHhreDVSN2VYYkhsdS1weXpKWU5FT2VTejkwWnAtTWRJYlN4T0lHYVUzdw?oc=5\" target=\"_blank\">「株主優待で人生豊かに」 資産運用フェア札幌で桐谷さん講演</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "97ff017b75907285e155466e",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391186+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391186+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391186+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌・南区で住宅火災 男性1人死亡、女性1人意識不明 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zOUp4cWxtZXI3czhLS3REcDNhc3RudEgzQVpYSmJvelFhRmx0TWhKWGx2WFA0ZlBmcHkxZ3JVc3JySXVkVGlUa19HOWNWRVFfQlI3b0taaGFxZw?oc=5",
+        "published": "Sun, 29 Nov 2026 00:12:49 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zOUp4cWxtZXI3czhLS3REcDNhc3RudEgzQVpYSmJvelFhRmx0TWhKWGx2WFA0ZlBmcHkxZ3JVc3JySXVkVGlUa19HOWNWRVFfQlI3b0taaGFxZw?oc=5\" target=\"_blank\">札幌・南区で住宅火災 男性1人死亡、女性1人意識不明</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌（１１月３０日付）おくやみ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5sbWRaZmctQXVfaDd3dnhpdkdYZHRjUmRFR1gySVFpbnZVRW9hb1BrLWw0MU9Zd0dUV1ZmdnhkZVo5ekUwTXp3c1d6c0JzTHhzT1lRaVU5eVROdw?oc=5",
+        "published": "Sun, 29 Nov 2026 11:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5sbWRaZmctQXVfaDd3dnhpdkdYZHRjUmRFR1gySVFpbnZVRW9hb1BrLWw0MU9Zd0dUV1ZmdnhkZVo5ekUwTXp3c1d6c0JzTHhzT1lRaVU5eVROdw?oc=5\" target=\"_blank\">札幌（１１月３０日付）おくやみ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "b88fb8beb909ff90f9f111bd",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391218+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391218+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391218+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌・南区で住宅火災 男性1人死亡、女性1人意識不明 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zOUp4cWxtZXI3czhLS3REcDNhc3RudEgzQVpYSmJvelFhRmx0TWhKWGx2WFA0ZlBmcHkxZ3JVc3JySXVkVGlUa19HOWNWRVFfQlI3b0taaGFxZw?oc=5",
+        "published": "Sun, 29 Nov 2026 00:12:49 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zOUp4cWxtZXI3czhLS3REcDNhc3RudEgzQVpYSmJvelFhRmx0TWhKWGx2WFA0ZlBmcHkxZ3JVc3JySXVkVGlUa19HOWNWRVFfQlI3b0taaGFxZw?oc=5\" target=\"_blank\">札幌・南区で住宅火災 男性1人死亡、女性1人意識不明</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "クラシェ「心ほっこり冬時間」 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE14eXdmbU5BYjNmbV9XN2xSVlh6SDh2VUZWU3UyQkw1bDFtS0tibEZiQ1B3V3FreE1PRFFhUERuZVE5UThMMlVRQWl3OWFiVGJreGJGZA?oc=5",
+        "published": "Sun, 29 Nov 2026 15:21:19 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiVEFVX3lxTE14eXdmbU5BYjNmbV9XN2xSVlh6SDh2VUZWU3UyQkw1bDFtS0tibEZiQ1B3V3FreE1PRFFhUERuZVE5UThMMlVRQWl3OWFiVGJreGJGZA?oc=5\" target=\"_blank\">クラシェ「心ほっこり冬時間」</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "d6bfc2802b2eb456f80ddc74",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391248+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391248+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391248+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌・南区で住宅火災 男性1人死亡、女性1人意識不明 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zOUp4cWxtZXI3czhLS3REcDNhc3RudEgzQVpYSmJvelFhRmx0TWhKWGx2WFA0ZlBmcHkxZ3JVc3JySXVkVGlUa19HOWNWRVFfQlI3b0taaGFxZw?oc=5",
+        "published": "Sun, 29 Nov 2026 00:12:49 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zOUp4cWxtZXI3czhLS3REcDNhc3RudEgzQVpYSmJvelFhRmx0TWhKWGx2WFA0ZlBmcHkxZ3JVc3JySXVkVGlUa19HOWNWRVFfQlI3b0taaGFxZw?oc=5\" target=\"_blank\">札幌・南区で住宅火災 男性1人死亡、女性1人意識不明</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "鉢花鮮やか 気持ち華やぐ 札幌できょうまで 展示や即売 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9pZ244eDRlVjdlcjZqUXA5cS1ncGZ0Q2xSWUVmWEEzbGdXeUVtbF9PMzhDWE1FTURzQVBlVk9tTVpPak8xR3Vob00xa3ZwWTAxTHdRTVJyQlV2dw?oc=5",
+        "published": "Sat, 28 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9pZ244eDRlVjdlcjZqUXA5cS1ncGZ0Q2xSWUVmWEEzbGdXeUVtbF9PMzhDWE1FTURzQVBlVk9tTVpPak8xR3Vob00xa3ZwWTAxTHdRTVJyQlV2dw?oc=5\" target=\"_blank\">鉢花鮮やか 気持ち華やぐ 札幌できょうまで 展示や即売</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "84193d2688abf8367e06b58b",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391278+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391278+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391278+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "地域みらい留学 日頃の成果発表 道内9高校札幌で「文化祭」 開発した商品販売、体験ブース 生徒自らＰＲ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rR1V6bDItbUV1cG9QcXNXTHI2cEg3SXRSekJSemFwbUxmakZhZS1faWVIOU1rN2w2ZmZWV3pETkJOQVBIVThJaEZaYUMzWkdOOGd1SHBFajU1QQ?oc=5",
+        "published": "Sun, 29 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rR1V6bDItbUV1cG9QcXNXTHI2cEg3SXRSekJSemFwbUxmakZhZS1faWVIOU1rN2w2ZmZWV3pETkJOQVBIVThJaEZaYUMzWkdOOGd1SHBFajU1QQ?oc=5\" target=\"_blank\">地域みらい留学 日頃の成果発表 道内9高校札幌で「文化祭」 開発した商品販売、体験ブース 生徒自らＰＲ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "ヤングケアラー 体験率直に 札幌 元当事者がトーク - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5NYmN4ZzRyMkRaUlhZYnlXakFkTFltUFpGeTUwaVN6U0FISWVFcjdxZklQdTc2QW0zUzJabE9qOHo1N0ptVllIRG96eVRySkpSTUVYSGI5NlB2dw?oc=5",
+        "published": "Sun, 29 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5NYmN4ZzRyMkRaUlhZYnlXakFkTFltUFpGeTUwaVN6U0FISWVFcjdxZklQdTc2QW0zUzJabE9qOHo1N0ptVllIRG96eVRySkpSTUVYSGI5NlB2dw?oc=5\" target=\"_blank\">ヤングケアラー 体験率直に 札幌 元当事者がトーク</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "23d52f966b4a9f182db8bf01",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391315+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391315+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391315+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5xSWNCWU4tQXgzdm1UdHRwb1Q4UjNsSzUxMGxRVEZYTE1sLXcyU2lzSEJzbmExcHNnYXpBX0lib0xsd2JiY1p0bVBtLXItU0lreHJrOE52RUUtMHVKbHMyMHdqLUlEa2xIZWhiMk1rNEIycU9ySHkxdGhvVWo0bnM?oc=5",
+        "published": "Sun, 29 Nov 2026 00:03:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5xSWNCWU4tQXgzdm1UdHRwb1Q4UjNsSzUxMGxRVEZYTE1sLXcyU2lzSEJzbmExcHNnYXpBX0lib0xsd2JiY1p0bVBtLXItU0lreHJrOE52RUUtMHVKbHMyMHdqLUlEa2xIZWhiMk1rNEIycU9ySHkxdGhvVWo0bnM?oc=5\" target=\"_blank\">ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+        "rss_source": {
+          "name": "日テレNEWS NNN",
+          "url": "https://news.ntv.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "個室付浴場経営者の男（36）と従業員の男（22）を逮捕 売春場所を提供した疑い スカウト事件の関連捜査 札幌・ススキノ - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9mVmJZZjUtS0lsWVVMRzZSbktZbFlPOFVJSTEtWnhuY21uUGprbmwzR0hVSTRGVU1qQk9EeThmZ0hPNUc5RVZqY0dfS1ExTmdFYUtzaTVPTQ?oc=5",
+        "published": "Sun, 29 Nov 2026 12:10:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE9mVmJZZjUtS0lsWVVMRzZSbktZbFlPOFVJSTEtWnhuY21uUGprbmwzR0hVSTRGVU1qQk9EeThmZ0hPNUc5RVZqY0dfS1ExTmdFYUtzaTVPTQ?oc=5\" target=\"_blank\">個室付浴場経営者の男（36）と従業員の男（22）を逮捕 売春場所を提供した疑い スカウト事件の関連捜査 札幌・ススキノ</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "9f143aefba446fe969756297",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391351+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391351+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391351+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "個室付浴場経営者の男（36）と従業員の男（22）を逮捕 売春場所を提供した疑い スカウト事件の関連捜査 札幌・ススキノ - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9mVmJZZjUtS0lsWVVMRzZSbktZbFlPOFVJSTEtWnhuY21uUGprbmwzR0hVSTRGVU1qQk9EeThmZ0hPNUc5RVZqY0dfS1ExTmdFYUtzaTVPTQ?oc=5",
+        "published": "Sun, 29 Nov 2026 12:10:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE9mVmJZZjUtS0lsWVVMRzZSbktZbFlPOFVJSTEtWnhuY21uUGprbmwzR0hVSTRGVU1qQk9EeThmZ0hPNUc5RVZqY0dfS1ExTmdFYUtzaTVPTQ?oc=5\" target=\"_blank\">個室付浴場経営者の男（36）と従業員の男（22）を逮捕 売春場所を提供した疑い スカウト事件の関連捜査 札幌・ススキノ</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "3人死傷 住宅全焼火災 住人とみられる高齢男性が死亡 50代女性が重体 80代女性も病院搬送 札幌・南区 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1UazJnZWk4QllaYldVSW1kb2Mxb0JUMlJVVUNubDBZQk5GVnBpN0lJRlJTWW5uWlh1TEdXVnpxekk3Y2lMSG5zQ09jTnVRYkFHeDB5dWJhZw?oc=5",
+        "published": "Sun, 29 Nov 2026 01:05:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE1UazJnZWk4QllaYldVSW1kb2Mxb0JUMlJVVUNubDBZQk5GVnBpN0lJRlJTWW5uWlh1TEdXVnpxekk3Y2lMSG5zQ09jTnVRYkFHeDB5dWJhZw?oc=5\" target=\"_blank\">3人死傷 住宅全焼火災 住人とみられる高齢男性が死亡 50代女性が重体 80代女性も病院搬送 札幌・南区</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "b935887a019166d75b5dd3c1",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391383+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391383+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391383+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5xSWNCWU4tQXgzdm1UdHRwb1Q4UjNsSzUxMGxRVEZYTE1sLXcyU2lzSEJzbmExcHNnYXpBX0lib0xsd2JiY1p0bVBtLXItU0lreHJrOE52RUUtMHVKbHMyMHdqLUlEa2xIZWhiMk1rNEIycU9ySHkxdGhvVWo0bnM?oc=5",
+        "published": "Sun, 29 Nov 2026 00:03:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5xSWNCWU4tQXgzdm1UdHRwb1Q4UjNsSzUxMGxRVEZYTE1sLXcyU2lzSEJzbmExcHNnYXpBX0lib0xsd2JiY1p0bVBtLXItU0lreHJrOE52RUUtMHVKbHMyMHdqLUlEa2xIZWhiMk1rNEIycU9ySHkxdGhvVWo0bnM?oc=5\" target=\"_blank\">ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+        "rss_source": {
+          "name": "日テレNEWS NNN",
+          "url": "https://news.ntv.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "未来の選択肢を広げてほしい 子どもたち対象の職業体験 専門学校の卒業生が企画 札幌市 - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1Xek51SXBHVGpqYWJGaS0zQlhsakxzd0FjZ1hxVjRxRHI3YW1CVDV0TVVHREdNT0ZTWEt5ZXJqVU95S0lYYkRQSjh3R0lxXzVhZXp1OWlWeXBZeUc0TVdiM01uVVYzd25HcXpURHJXRUh2dGV5ZlZCbjFTbk8zWTA?oc=5",
+        "published": "Sun, 29 Nov 2026 10:04:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE1Xek51SXBHVGpqYWJGaS0zQlhsakxzd0FjZ1hxVjRxRHI3YW1CVDV0TVVHREdNT0ZTWEt5ZXJqVU95S0lYYkRQSjh3R0lxXzVhZXp1OWlWeXBZeUc0TVdiM01uVVYzd25HcXpURHJXRUh2dGV5ZlZCbjFTbk8zWTA?oc=5\" target=\"_blank\">未来の選択肢を広げてほしい 子どもたち対象の職業体験 専門学校の卒業生が企画 札幌市</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+        "rss_source": {
+          "name": "日テレNEWS NNN",
+          "url": "https://news.ntv.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "4e62a8b8f6fc63a975936473",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391415+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391415+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391415+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「株主優待で人生豊かに」 資産運用フェア札幌で桐谷さん講演 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jX04wR3pLYmU1dVVPbHZ5dHZ3QWdnMloyUWhLc1V4SUZndmM2QVZwZHhreDVSN2VYYkhsdS1weXpKWU5FT2VTejkwWnAtTWRJYlN4T0lHYVUzdw?oc=5",
+        "published": "Sun, 29 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jX04wR3pLYmU1dVVPbHZ5dHZ3QWdnMloyUWhLc1V4SUZndmM2QVZwZHhreDVSN2VYYkhsdS1weXpKWU5FT2VTejkwWnAtTWRJYlN4T0lHYVUzdw?oc=5\" target=\"_blank\">「株主優待で人生豊かに」 資産運用フェア札幌で桐谷さん講演</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "ヤングケアラー 体験率直に 札幌 元当事者がトーク - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5NYmN4ZzRyMkRaUlhZYnlXakFkTFltUFpGeTUwaVN6U0FISWVFcjdxZklQdTc2QW0zUzJabE9qOHo1N0ptVllIRG96eVRySkpSTUVYSGI5NlB2dw?oc=5",
+        "published": "Sun, 29 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5NYmN4ZzRyMkRaUlhZYnlXakFkTFltUFpGeTUwaVN6U0FISWVFcjdxZklQdTc2QW0zUzJabE9qOHo1N0ptVllIRG96eVRySkpSTUVYSGI5NlB2dw?oc=5\" target=\"_blank\">ヤングケアラー 体験率直に 札幌 元当事者がトーク</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "c2a2be5b2bace8536860257f",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391444+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391444+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391444+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5",
+        "published": "Sat, 28 Nov 2026 23:50:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5\" target=\"_blank\">【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "【逃走中】路上強盗 79歳男性を突き飛ばし携帯電話奪う 30〜40代くらいの男が逃走 札幌・白石区 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBvOXlvVUZUQ3JHNkZBWWFsS0Q2VDNNR0paN281aXoyTkp3UDRGWkFGcHBOWUozNjVZU2tPZTJ3Vmx3S2RjTVNfU1FzcVctR1RNWGJCUl93UDJ4WTI3SGQ1SFpPYk5TVDRGVk1YRnlvczR3c3AyRlhrZnROYTMtWHc?oc=5",
+        "published": "Sun, 29 Nov 2026 02:26:12 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBvOXlvVUZUQ3JHNkZBWWFsS0Q2VDNNR0paN281aXoyTkp3UDRGWkFGcHBOWUozNjVZU2tPZTJ3Vmx3S2RjTVNfU1FzcVctR1RNWGJCUl93UDJ4WTI3SGQ1SFpPYk5TVDRGVk1YRnlvczR3c3AyRlhrZnROYTMtWHc?oc=5\" target=\"_blank\">【逃走中】路上強盗 79歳男性を突き飛ばし携帯電話奪う 30〜40代くらいの男が逃走 札幌・白石区</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "c09a6ed76dd56c78c42882cd",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391479+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391479+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391479+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【逃走中】路上強盗 79歳男性を突き飛ばし携帯電話奪う 30〜40代くらいの男が逃走 札幌・白石区 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBvOXlvVUZUQ3JHNkZBWWFsS0Q2VDNNR0paN281aXoyTkp3UDRGWkFGcHBOWUozNjVZU2tPZTJ3Vmx3S2RjTVNfU1FzcVctR1RNWGJCUl93UDJ4WTI3SGQ1SFpPYk5TVDRGVk1YRnlvczR3c3AyRlhrZnROYTMtWHc?oc=5",
+        "published": "Sun, 29 Nov 2026 02:26:12 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBvOXlvVUZUQ3JHNkZBWWFsS0Q2VDNNR0paN281aXoyTkp3UDRGWkFGcHBOWUozNjVZU2tPZTJ3Vmx3S2RjTVNfU1FzcVctR1RNWGJCUl93UDJ4WTI3SGQ1SFpPYk5TVDRGVk1YRnlvczR3c3AyRlhrZnROYTMtWHc?oc=5\" target=\"_blank\">【逃走中】路上強盗 79歳男性を突き飛ばし携帯電話奪う 30〜40代くらいの男が逃走 札幌・白石区</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "関係自治体から悲鳴「新幹線で町が潰れかねない」北海道新幹線札幌延伸 増える事業費 のしかかる負担 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5DekVTcWtsbU4tcTVOd0VVUENWbENjVGcwUV9hdlFURnpRWVQyQmJaUDZqM2ZjZkpiZE14YTRyYV9veHgzVHdHOWVqUDhjcXhla3U1bWxUQUJTUmMyYXM2alE4dWNBVldWOWVRWU1UajdjRnFCVnRVS2c5b0hIRmM?oc=5",
+        "published": "Sat, 28 Nov 2026 08:59:40 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5DekVTcWtsbU4tcTVOd0VVUENWbENjVGcwUV9hdlFURnpRWVQyQmJaUDZqM2ZjZkpiZE14YTRyYV9veHgzVHdHOWVqUDhjcXhla3U1bWxUQUJTUmMyYXM2alE4dWNBVldWOWVRWU1UajdjRnFCVnRVS2c5b0hIRmM?oc=5\" target=\"_blank\">関係自治体から悲鳴「新幹線で町が潰れかねない」北海道新幹線札幌延伸 増える事業費 のしかかる負担</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "90ed79dcb787be31f96b1639",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391514+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391514+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391514+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【逃走中】路上強盗 79歳男性を突き飛ばし携帯電話奪う 30〜40代くらいの男が逃走 札幌・白石区 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBvOXlvVUZUQ3JHNkZBWWFsS0Q2VDNNR0paN281aXoyTkp3UDRGWkFGcHBOWUozNjVZU2tPZTJ3Vmx3S2RjTVNfU1FzcVctR1RNWGJCUl93UDJ4WTI3SGQ1SFpPYk5TVDRGVk1YRnlvczR3c3AyRlhrZnROYTMtWHc?oc=5",
+        "published": "Sun, 29 Nov 2026 02:26:12 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBvOXlvVUZUQ3JHNkZBWWFsS0Q2VDNNR0paN281aXoyTkp3UDRGWkFGcHBOWUozNjVZU2tPZTJ3Vmx3S2RjTVNfU1FzcVctR1RNWGJCUl93UDJ4WTI3SGQ1SFpPYk5TVDRGVk1YRnlvczR3c3AyRlhrZnROYTMtWHc?oc=5\" target=\"_blank\">【逃走中】路上強盗 79歳男性を突き飛ばし携帯電話奪う 30〜40代くらいの男が逃走 札幌・白石区</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "札幌地下鉄はじめてのママさん運転手―215人の運転手のうち女性は6人…前例がない“育児との両立”諦めずに動いてくれたのは上司「誰かの役に立つならやってよかった」【ママドキュ】 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBoa2I0LVFhMmRLelpYcU54WVFoWXRUU1lEZXg0VHp4ZFhsWVdVWnA4a1JGcjdhaHRLcGJSb3lLdGhWQV9BamxFeDRLeVNpQWtVZG1CU080Y3Mwd19uUlVZM3JhZDVadjV1bDRibzJwWVh0NVdnbThCUy1nRENiczA?oc=5",
+        "published": "Sat, 28 Nov 2026 10:00:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBoa2I0LVFhMmRLelpYcU54WVFoWXRUU1lEZXg0VHp4ZFhsWVdVWnA4a1JGcjdhaHRLcGJSb3lLdGhWQV9BamxFeDRLeVNpQWtVZG1CU080Y3Mwd19uUlVZM3JhZDVadjV1bDRibzJwWVh0NVdnbThCUy1nRENiczA?oc=5\" target=\"_blank\">札幌地下鉄はじめてのママさん運転手―215人の運転手のうち女性は6人…前例がない“育児との両立”諦めずに動いてくれたのは上司「誰かの役に立つならやってよかった」【ママドキュ】</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "8a615bbfa6fa91e29d54e2ab",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391548+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391548+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391548+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "地域みらい留学 日頃の成果発表 道内9高校札幌で「文化祭」 開発した商品販売、体験ブース 生徒自らＰＲ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rR1V6bDItbUV1cG9QcXNXTHI2cEg3SXRSekJSemFwbUxmakZhZS1faWVIOU1rN2w2ZmZWV3pETkJOQVBIVThJaEZaYUMzWkdOOGd1SHBFajU1QQ?oc=5",
+        "published": "Sun, 29 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rR1V6bDItbUV1cG9QcXNXTHI2cEg3SXRSekJSemFwbUxmakZhZS1faWVIOU1rN2w2ZmZWV3pETkJOQVBIVThJaEZaYUMzWkdOOGd1SHBFajU1QQ?oc=5\" target=\"_blank\">地域みらい留学 日頃の成果発表 道内9高校札幌で「文化祭」 開発した商品販売、体験ブース 生徒自らＰＲ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "道内中学生 全力の芝居 札幌で全道演劇大会 最優秀に鹿追中 来年全国へ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE96dGVRMFRTVVo2b1N0ak9VRkx5WGZZOWVmUmFIMmlqcXdqMWhvVllSS3dIWWZRcFBHUHJXanEyVnJYTDl6dGVmUjc0TG9VY0hHQTVxNTM4TDluUQ?oc=5",
+        "published": "Sun, 29 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE96dGVRMFRTVVo2b1N0ak9VRkx5WGZZOWVmUmFIMmlqcXdqMWhvVllSS3dIWWZRcFBHUHJXanEyVnJYTDl6dGVmUjc0TG9VY0hHQTVxNTM4TDluUQ?oc=5\" target=\"_blank\">道内中学生 全力の芝居 札幌で全道演劇大会 最優秀に鹿追中 来年全国へ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "e1cc8b530bec3c3460b66336",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391583+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391583+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391583+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5",
+        "published": "Sat, 28 Nov 2026 23:50:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5\" target=\"_blank\">【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "「飲酒運転しました」酒酔い運転の疑いでで大学生の女（21）現行犯逮捕 札幌市 ｜ ニュース - ＳＴＶ札幌テレビ 放送",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQNHVVOG56dEp0WXFicVAtQzFfeUVyaEJlcGJTZlFPdW9OXzBHSFlzRVlaOC12QncyNGliUGZHeF9MQktkenI4T255RnhlUGdiMHNBYUdBWnk2U0NtQVkyRFJCbzFRM29wOURHTzA0OE1BZ3dabmxJU1IyS3VoTU95b1pn?oc=5",
+        "published": "Sun, 29 Nov 2026 07:04:57 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiggFBVV95cUxQNHVVOG56dEp0WXFicVAtQzFfeUVyaEJlcGJTZlFPdW9OXzBHSFlzRVlaOC12QncyNGliUGZHeF9MQktkenI4T255RnhlUGdiMHNBYUdBWnk2U0NtQVkyRFJCbzFRM29wOURHTzA0OE1BZ3dabmxJU1IyS3VoTU95b1pn?oc=5\" target=\"_blank\">「飲酒運転しました」酒酔い運転の疑いでで大学生の女（21）現行犯逮捕 札幌市 ｜ ニュース</a>  <font color=\"#6f6f6f\">ＳＴＶ札幌テレビ 放送</font>",
+        "rss_source": {
+          "name": "ＳＴＶ札幌テレビ 放送",
+          "url": "https://www.stv.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "ce5cbec3b51437569ccce88e",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391618+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391618+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391618+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【逃走中】路上強盗 79歳男性を突き飛ばし携帯電話奪う 30〜40代くらいの男が逃走 札幌・白石区 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBvOXlvVUZUQ3JHNkZBWWFsS0Q2VDNNR0paN281aXoyTkp3UDRGWkFGcHBOWUozNjVZU2tPZTJ3Vmx3S2RjTVNfU1FzcVctR1RNWGJCUl93UDJ4WTI3SGQ1SFpPYk5TVDRGVk1YRnlvczR3c3AyRlhrZnROYTMtWHc?oc=5",
+        "published": "Sun, 29 Nov 2026 02:26:12 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBvOXlvVUZUQ3JHNkZBWWFsS0Q2VDNNR0paN281aXoyTkp3UDRGWkFGcHBOWUozNjVZU2tPZTJ3Vmx3S2RjTVNfU1FzcVctR1RNWGJCUl93UDJ4WTI3SGQ1SFpPYk5TVDRGVk1YRnlvczR3c3AyRlhrZnROYTMtWHc?oc=5\" target=\"_blank\">【逃走中】路上強盗 79歳男性を突き飛ばし携帯電話奪う 30〜40代くらいの男が逃走 札幌・白石区</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "横断歩道のない道路で…札幌と北広島の道路で９０代女性 車にはねられ死亡 北海道 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5VOVN5ZFZsQWpydEdudmxiNV9JZE9TTVlIVExjeFhWVnoxVXlPdXVxMnNWSERuZHd5UUVyeXRLcW56RjN0aXhILXVaZmc0dTVCWXFEYkM3N2xjbTZGblRhVlk5My1mMEN4OTdRWDlKT2hCNExfdzFDeHU5cjk4Zjg?oc=5",
+        "published": "Sat, 28 Nov 2026 04:01:30 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5VOVN5ZFZsQWpydEdudmxiNV9JZE9TTVlIVExjeFhWVnoxVXlPdXVxMnNWSERuZHd5UUVyeXRLcW56RjN0aXhILXVaZmc0dTVCWXFEYkM3N2xjbTZGblRhVlk5My1mMEN4OTdRWDlKT2hCNExfdzFDeHU5cjk4Zjg?oc=5\" target=\"_blank\">横断歩道のない道路で…札幌と北広島の道路で９０代女性 車にはねられ死亡 北海道</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "a5c2fef712b23064a2255651",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391655+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391655+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391655+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5",
+        "published": "Sat, 28 Nov 2026 23:50:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5\" target=\"_blank\">【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "【春高バレー】旭川実業は八王子実践、東海大札幌は東福岡と初戦 北海道代表4校の組み合わせ決定 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdnZWVE1PTXlwQnpRcU1qdkxKd1lpalpndGM1QmE3UE83YWpBV21iemZ5TkI1S21jSi1VY1lPamM3ZzV1VG9KNll5YU1XY3ZjU2FKTHFEOE4tdVdSWFFDMGxsMXZ3RjVkTVF3OUI4WUFPMS03NG5jYXlBUTJvQjBJS1otbWtGdkRWVGM4emtR?oc=5",
+        "published": "Sun, 29 Nov 2026 11:20:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMijgFBVV95cUxNdnZWVE1PTXlwQnpRcU1qdkxKd1lpalpndGM1QmE3UE83YWpBV21iemZ5TkI1S21jSi1VY1lPamM3ZzV1VG9KNll5YU1XY3ZjU2FKTHFEOE4tdVdSWFFDMGxsMXZ3RjVkTVF3OUI4WUFPMS03NG5jYXlBUTJvQjBJS1otbWtGdkRWVGM4emtR?oc=5\" target=\"_blank\">【春高バレー】旭川実業は八王子実践、東海大札幌は東福岡と初戦 北海道代表4校の組み合わせ決定</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "1ef0f161ad8738eb660debdc",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391694+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391694+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391694+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「株主優待で人生豊かに」 資産運用フェア札幌で桐谷さん講演 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jX04wR3pLYmU1dVVPbHZ5dHZ3QWdnMloyUWhLc1V4SUZndmM2QVZwZHhreDVSN2VYYkhsdS1weXpKWU5FT2VTejkwWnAtTWRJYlN4T0lHYVUzdw?oc=5",
+        "published": "Sun, 29 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jX04wR3pLYmU1dVVPbHZ5dHZ3QWdnMloyUWhLc1V4SUZndmM2QVZwZHhreDVSN2VYYkhsdS1weXpKWU5FT2VTejkwWnAtTWRJYlN4T0lHYVUzdw?oc=5\" target=\"_blank\">「株主優待で人生豊かに」 資産運用フェア札幌で桐谷さん講演</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "道内中学生 全力の芝居 札幌で全道演劇大会 最優秀に鹿追中 来年全国へ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE96dGVRMFRTVVo2b1N0ak9VRkx5WGZZOWVmUmFIMmlqcXdqMWhvVllSS3dIWWZRcFBHUHJXanEyVnJYTDl6dGVmUjc0TG9VY0hHQTVxNTM4TDluUQ?oc=5",
+        "published": "Sun, 29 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE96dGVRMFRTVVo2b1N0ak9VRkx5WGZZOWVmUmFIMmlqcXdqMWhvVllSS3dIWWZRcFBHUHJXanEyVnJYTDl6dGVmUjc0TG9VY0hHQTVxNTM4TDluUQ?oc=5\" target=\"_blank\">道内中学生 全力の芝居 札幌で全道演劇大会 最優秀に鹿追中 来年全国へ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "f1cbe559565111efe914b60b",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391725+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391725+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391725+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【逃走中】路上強盗 79歳男性を突き飛ばし携帯電話奪う 30〜40代くらいの男が逃走 札幌・白石区 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBvOXlvVUZUQ3JHNkZBWWFsS0Q2VDNNR0paN281aXoyTkp3UDRGWkFGcHBOWUozNjVZU2tPZTJ3Vmx3S2RjTVNfU1FzcVctR1RNWGJCUl93UDJ4WTI3SGQ1SFpPYk5TVDRGVk1YRnlvczR3c3AyRlhrZnROYTMtWHc?oc=5",
+        "published": "Sun, 29 Nov 2026 02:26:12 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBvOXlvVUZUQ3JHNkZBWWFsS0Q2VDNNR0paN281aXoyTkp3UDRGWkFGcHBOWUozNjVZU2tPZTJ3Vmx3S2RjTVNfU1FzcVctR1RNWGJCUl93UDJ4WTI3SGQ1SFpPYk5TVDRGVk1YRnlvczR3c3AyRlhrZnROYTMtWHc?oc=5\" target=\"_blank\">【逃走中】路上強盗 79歳男性を突き飛ばし携帯電話奪う 30〜40代くらいの男が逃走 札幌・白石区</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "【春高バレー】旭川実業は八王子実践、東海大札幌は東福岡と初戦 北海道代表4校の組み合わせ決定 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdnZWVE1PTXlwQnpRcU1qdkxKd1lpalpndGM1QmE3UE83YWpBV21iemZ5TkI1S21jSi1VY1lPamM3ZzV1VG9KNll5YU1XY3ZjU2FKTHFEOE4tdVdSWFFDMGxsMXZ3RjVkTVF3OUI4WUFPMS03NG5jYXlBUTJvQjBJS1otbWtGdkRWVGM4emtR?oc=5",
+        "published": "Sun, 29 Nov 2026 11:20:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMijgFBVV95cUxNdnZWVE1PTXlwQnpRcU1qdkxKd1lpalpndGM1QmE3UE83YWpBV21iemZ5TkI1S21jSi1VY1lPamM3ZzV1VG9KNll5YU1XY3ZjU2FKTHFEOE4tdVdSWFFDMGxsMXZ3RjVkTVF3OUI4WUFPMS03NG5jYXlBUTJvQjBJS1otbWtGdkRWVGM4emtR?oc=5\" target=\"_blank\">【春高バレー】旭川実業は八王子実践、東海大札幌は東福岡と初戦 北海道代表4校の組み合わせ決定</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "3e578537dd8b4c189d237a2b",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391759+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391759+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391759+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの ｜ ニュース - ＳＴＶ札幌テレビ 放送",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPQl80S1lkQW10MkVUcm5iVUZYcG9iYjBqOGwyOHdRRVMxMHNTaDBwb0UzVmR5bDJRcEUxRUFpTVcxM1pla0RZalZ0LURhVlhWY0NkSnBpRDhrTWN2TG41LXRUMGtRY05ROE1hbDZuRWw4QzFTRFdKUllWcm5Zd2o1MmJ3?oc=5",
+        "published": "Sun, 29 Nov 2026 00:08:22 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiggFBVV95cUxPQl80S1lkQW10MkVUcm5iVUZYcG9iYjBqOGwyOHdRRVMxMHNTaDBwb0UzVmR5bDJRcEUxRUFpTVcxM1pla0RZalZ0LURhVlhWY0NkSnBpRDhrTWN2TG41LXRUMGtRY05ROE1hbDZuRWw4QzFTRFdKUllWcm5Zd2o1MmJ3?oc=5\" target=\"_blank\">ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの ｜ ニュース</a>  <font color=\"#6f6f6f\">ＳＴＶ札幌テレビ 放送</font>",
+        "rss_source": {
+          "name": "ＳＴＶ札幌テレビ 放送",
+          "url": "https://www.stv.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "「飲酒運転しました」酒酔い運転の疑いでで大学生の女（21）現行犯逮捕 札幌市 ｜ ニュース - ＳＴＶ札幌テレビ 放送",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQNHVVOG56dEp0WXFicVAtQzFfeUVyaEJlcGJTZlFPdW9OXzBHSFlzRVlaOC12QncyNGliUGZHeF9MQktkenI4T255RnhlUGdiMHNBYUdBWnk2U0NtQVkyRFJCbzFRM29wOURHTzA0OE1BZ3dabmxJU1IyS3VoTU95b1pn?oc=5",
+        "published": "Sun, 29 Nov 2026 07:04:57 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiggFBVV95cUxQNHVVOG56dEp0WXFicVAtQzFfeUVyaEJlcGJTZlFPdW9OXzBHSFlzRVlaOC12QncyNGliUGZHeF9MQktkenI4T255RnhlUGdiMHNBYUdBWnk2U0NtQVkyRFJCbzFRM29wOURHTzA0OE1BZ3dabmxJU1IyS3VoTU95b1pn?oc=5\" target=\"_blank\">「飲酒運転しました」酒酔い運転の疑いでで大学生の女（21）現行犯逮捕 札幌市 ｜ ニュース</a>  <font color=\"#6f6f6f\">ＳＴＶ札幌テレビ 放送</font>",
+        "rss_source": {
+          "name": "ＳＴＶ札幌テレビ 放送",
+          "url": "https://www.stv.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "b06eb101b89bb2ab2620e84e",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391800+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391800+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391800+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5xSWNCWU4tQXgzdm1UdHRwb1Q4UjNsSzUxMGxRVEZYTE1sLXcyU2lzSEJzbmExcHNnYXpBX0lib0xsd2JiY1p0bVBtLXItU0lreHJrOE52RUUtMHVKbHMyMHdqLUlEa2xIZWhiMk1rNEIycU9ySHkxdGhvVWo0bnM?oc=5",
+        "published": "Sun, 29 Nov 2026 00:03:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5xSWNCWU4tQXgzdm1UdHRwb1Q4UjNsSzUxMGxRVEZYTE1sLXcyU2lzSEJzbmExcHNnYXpBX0lib0xsd2JiY1p0bVBtLXItU0lreHJrOE52RUUtMHVKbHMyMHdqLUlEa2xIZWhiMk1rNEIycU9ySHkxdGhvVWo0bnM?oc=5\" target=\"_blank\">ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+        "rss_source": {
+          "name": "日テレNEWS NNN",
+          "url": "https://news.ntv.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "3人死傷 住宅全焼火災 住人とみられる高齢男性が死亡 50代女性が重体 80代女性も病院搬送 札幌・南区 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1UazJnZWk4QllaYldVSW1kb2Mxb0JUMlJVVUNubDBZQk5GVnBpN0lJRlJTWW5uWlh1TEdXVnpxekk3Y2lMSG5zQ09jTnVRYkFHeDB5dWJhZw?oc=5",
+        "published": "Sun, 29 Nov 2026 01:05:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE1UazJnZWk4QllaYldVSW1kb2Mxb0JUMlJVVUNubDBZQk5GVnBpN0lJRlJTWW5uWlh1TEdXVnpxekk3Y2lMSG5zQ09jTnVRYkFHeDB5dWJhZw?oc=5\" target=\"_blank\">3人死傷 住宅全焼火災 住人とみられる高齢男性が死亡 50代女性が重体 80代女性も病院搬送 札幌・南区</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "f1a5d44bff6918e9cdf38374",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391832+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391832+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391832+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "地域みらい留学 日頃の成果発表 道内9高校札幌で「文化祭」 開発した商品販売、体験ブース 生徒自らＰＲ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rR1V6bDItbUV1cG9QcXNXTHI2cEg3SXRSekJSemFwbUxmakZhZS1faWVIOU1rN2w2ZmZWV3pETkJOQVBIVThJaEZaYUMzWkdOOGd1SHBFajU1QQ?oc=5",
+        "published": "Sun, 29 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rR1V6bDItbUV1cG9QcXNXTHI2cEg3SXRSekJSemFwbUxmakZhZS1faWVIOU1rN2w2ZmZWV3pETkJOQVBIVThJaEZaYUMzWkdOOGd1SHBFajU1QQ?oc=5\" target=\"_blank\">地域みらい留学 日頃の成果発表 道内9高校札幌で「文化祭」 開発した商品販売、体験ブース 生徒自らＰＲ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌（１１月３０日付）おくやみ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5sbWRaZmctQXVfaDd3dnhpdkdYZHRjUmRFR1gySVFpbnZVRW9hb1BrLWw0MU9Zd0dUV1ZmdnhkZVo5ekUwTXp3c1d6c0JzTHhzT1lRaVU5eVROdw?oc=5",
+        "published": "Sun, 29 Nov 2026 11:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5sbWRaZmctQXVfaDd3dnhpdkdYZHRjUmRFR1gySVFpbnZVRW9hb1BrLWw0MU9Zd0dUV1ZmdnhkZVo5ekUwTXp3c1d6c0JzTHhzT1lRaVU5eVROdw?oc=5\" target=\"_blank\">札幌（１１月３０日付）おくやみ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "1417f4c28900adcff5a084f8",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391863+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391863+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391863+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "個室付浴場経営者の男（36）と従業員の男（22）を逮捕 売春場所を提供した疑い スカウト事件の関連捜査 札幌・ススキノ - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9mVmJZZjUtS0lsWVVMRzZSbktZbFlPOFVJSTEtWnhuY21uUGprbmwzR0hVSTRGVU1qQk9EeThmZ0hPNUc5RVZqY0dfS1ExTmdFYUtzaTVPTQ?oc=5",
+        "published": "Sun, 29 Nov 2026 12:10:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE9mVmJZZjUtS0lsWVVMRzZSbktZbFlPOFVJSTEtWnhuY21uUGprbmwzR0hVSTRGVU1qQk9EeThmZ0hPNUc5RVZqY0dfS1ExTmdFYUtzaTVPTQ?oc=5\" target=\"_blank\">個室付浴場経営者の男（36）と従業員の男（22）を逮捕 売春場所を提供した疑い スカウト事件の関連捜査 札幌・ススキノ</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "未来の選択肢を広げてほしい 子どもたち対象の職業体験 専門学校の卒業生が企画 札幌市 - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1Xek51SXBHVGpqYWJGaS0zQlhsakxzd0FjZ1hxVjRxRHI3YW1CVDV0TVVHREdNT0ZTWEt5ZXJqVU95S0lYYkRQSjh3R0lxXzVhZXp1OWlWeXBZeUc0TVdiM01uVVYzd25HcXpURHJXRUh2dGV5ZlZCbjFTbk8zWTA?oc=5",
+        "published": "Sun, 29 Nov 2026 10:04:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE1Xek51SXBHVGpqYWJGaS0zQlhsakxzd0FjZ1hxVjRxRHI3YW1CVDV0TVVHREdNT0ZTWEt5ZXJqVU95S0lYYkRQSjh3R0lxXzVhZXp1OWlWeXBZeUc0TVdiM01uVVYzd25HcXpURHJXRUh2dGV5ZlZCbjFTbk8zWTA?oc=5\" target=\"_blank\">未来の選択肢を広げてほしい 子どもたち対象の職業体験 専門学校の卒業生が企画 札幌市</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+        "rss_source": {
+          "name": "日テレNEWS NNN",
+          "url": "https://news.ntv.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "59e9e37d3426eb53f098aee7",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391895+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391895+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391895+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "3人死傷 住宅全焼火災 住人とみられる高齢男性が死亡 50代女性が重体 80代女性も病院搬送 札幌・南区 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1UazJnZWk4QllaYldVSW1kb2Mxb0JUMlJVVUNubDBZQk5GVnBpN0lJRlJTWW5uWlh1TEdXVnpxekk3Y2lMSG5zQ09jTnVRYkFHeDB5dWJhZw?oc=5",
+        "published": "Sun, 29 Nov 2026 01:05:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE1UazJnZWk4QllaYldVSW1kb2Mxb0JUMlJVVUNubDBZQk5GVnBpN0lJRlJTWW5uWlh1TEdXVnpxekk3Y2lMSG5zQ09jTnVRYkFHeDB5dWJhZw?oc=5\" target=\"_blank\">3人死傷 住宅全焼火災 住人とみられる高齢男性が死亡 50代女性が重体 80代女性も病院搬送 札幌・南区</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "未来の選択肢を広げてほしい 子どもたち対象の職業体験 専門学校の卒業生が企画 札幌市 - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1Xek51SXBHVGpqYWJGaS0zQlhsakxzd0FjZ1hxVjRxRHI3YW1CVDV0TVVHREdNT0ZTWEt5ZXJqVU95S0lYYkRQSjh3R0lxXzVhZXp1OWlWeXBZeUc0TVdiM01uVVYzd25HcXpURHJXRUh2dGV5ZlZCbjFTbk8zWTA?oc=5",
+        "published": "Sun, 29 Nov 2026 10:04:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE1Xek51SXBHVGpqYWJGaS0zQlhsakxzd0FjZ1hxVjRxRHI3YW1CVDV0TVVHREdNT0ZTWEt5ZXJqVU95S0lYYkRQSjh3R0lxXzVhZXp1OWlWeXBZeUc0TVdiM01uVVYzd25HcXpURHJXRUh2dGV5ZlZCbjFTbk8zWTA?oc=5\" target=\"_blank\">未来の選択肢を広げてほしい 子どもたち対象の職業体験 専門学校の卒業生が企画 札幌市</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+        "rss_source": {
+          "name": "日テレNEWS NNN",
+          "url": "https://news.ntv.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "c933d42063aecb6d499c5002",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391942+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391942+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391942+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【逃走中】路上強盗 79歳男性を突き飛ばし携帯電話奪う 30〜40代くらいの男が逃走 札幌・白石区 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBvOXlvVUZUQ3JHNkZBWWFsS0Q2VDNNR0paN281aXoyTkp3UDRGWkFGcHBOWUozNjVZU2tPZTJ3Vmx3S2RjTVNfU1FzcVctR1RNWGJCUl93UDJ4WTI3SGQ1SFpPYk5TVDRGVk1YRnlvczR3c3AyRlhrZnROYTMtWHc?oc=5",
+        "published": "Sun, 29 Nov 2026 02:26:12 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBvOXlvVUZUQ3JHNkZBWWFsS0Q2VDNNR0paN281aXoyTkp3UDRGWkFGcHBOWUozNjVZU2tPZTJ3Vmx3S2RjTVNfU1FzcVctR1RNWGJCUl93UDJ4WTI3SGQ1SFpPYk5TVDRGVk1YRnlvczR3c3AyRlhrZnROYTMtWHc?oc=5\" target=\"_blank\">【逃走中】路上強盗 79歳男性を突き飛ばし携帯電話奪う 30〜40代くらいの男が逃走 札幌・白石区</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "「飲酒運転しました」酒酔い運転の疑いでで大学生の女（21）現行犯逮捕 札幌市 ｜ ニュース - ＳＴＶ札幌テレビ 放送",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQNHVVOG56dEp0WXFicVAtQzFfeUVyaEJlcGJTZlFPdW9OXzBHSFlzRVlaOC12QncyNGliUGZHeF9MQktkenI4T255RnhlUGdiMHNBYUdBWnk2U0NtQVkyRFJCbzFRM29wOURHTzA0OE1BZ3dabmxJU1IyS3VoTU95b1pn?oc=5",
+        "published": "Sun, 29 Nov 2026 07:04:57 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiggFBVV95cUxQNHVVOG56dEp0WXFicVAtQzFfeUVyaEJlcGJTZlFPdW9OXzBHSFlzRVlaOC12QncyNGliUGZHeF9MQktkenI4T255RnhlUGdiMHNBYUdBWnk2U0NtQVkyRFJCbzFRM29wOURHTzA0OE1BZ3dabmxJU1IyS3VoTU95b1pn?oc=5\" target=\"_blank\">「飲酒運転しました」酒酔い運転の疑いでで大学生の女（21）現行犯逮捕 札幌市 ｜ ニュース</a>  <font color=\"#6f6f6f\">ＳＴＶ札幌テレビ 放送</font>",
+        "rss_source": {
+          "name": "ＳＴＶ札幌テレビ 放送",
+          "url": "https://www.stv.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "aeb2ec4034a2539fc3ddd34f",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.391983+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.391983+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.391983+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「株主優待で人生豊かに」 資産運用フェア札幌で桐谷さん講演 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jX04wR3pLYmU1dVVPbHZ5dHZ3QWdnMloyUWhLc1V4SUZndmM2QVZwZHhreDVSN2VYYkhsdS1weXpKWU5FT2VTejkwWnAtTWRJYlN4T0lHYVUzdw?oc=5",
+        "published": "Sun, 29 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jX04wR3pLYmU1dVVPbHZ5dHZ3QWdnMloyUWhLc1V4SUZndmM2QVZwZHhreDVSN2VYYkhsdS1weXpKWU5FT2VTejkwWnAtTWRJYlN4T0lHYVUzdw?oc=5\" target=\"_blank\">「株主優待で人生豊かに」 資産運用フェア札幌で桐谷さん講演</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌（１１月３０日付）おくやみ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5sbWRaZmctQXVfaDd3dnhpdkdYZHRjUmRFR1gySVFpbnZVRW9hb1BrLWw0MU9Zd0dUV1ZmdnhkZVo5ekUwTXp3c1d6c0JzTHhzT1lRaVU5eVROdw?oc=5",
+        "published": "Sun, 29 Nov 2026 11:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5sbWRaZmctQXVfaDd3dnhpdkdYZHRjUmRFR1gySVFpbnZVRW9hb1BrLWw0MU9Zd0dUV1ZmdnhkZVo5ekUwTXp3c1d6c0JzTHhzT1lRaVU5eVROdw?oc=5\" target=\"_blank\">札幌（１１月３０日付）おくやみ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "0176ba12f5d7accfd1e137b5",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.392015+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.392015+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.392015+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5",
+        "published": "Sat, 28 Nov 2026 23:50:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5\" target=\"_blank\">【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "未明の住宅街で火事 3人死傷 焼け跡から高齢男性の遺体 50代女性が意識不明の重体 80代女性のどの痛みを訴えて搬送 札幌 - Infoseek",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5yN2dLLUdkLW9oUUxEYzVHSy11S21hZzZZZnFsd0VyNVAwb2ZTZl94SHRDTVRWdXZjb05TRDFVb0o3Mkxyb0ZvWnBjaEkxNGl5dkhZZ2VzWFM4bFlU?oc=5",
+        "published": "Sun, 29 Nov 2026 08:53:21 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiXEFVX3lxTE5yN2dLLUdkLW9oUUxEYzVHSy11S21hZzZZZnFsd0VyNVAwb2ZTZl94SHRDTVRWdXZjb05TRDFVb0o3Mkxyb0ZvWnBjaEkxNGl5dkhZZ2VzWFM4bFlU?oc=5\" target=\"_blank\">未明の住宅街で火事 3人死傷 焼け跡から高齢男性の遺体 50代女性が意識不明の重体 80代女性のどの痛みを訴えて搬送 札幌</a>  <font color=\"#6f6f6f\">Infoseek</font>",
+        "rss_source": {
+          "name": "Infoseek",
+          "url": "https://news.infoseek.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "265606e53d183cf3400c0ae7",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.392058+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.392058+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.392058+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5",
+        "published": "Sat, 28 Nov 2026 23:50:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5\" target=\"_blank\">【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "（北海道）札幌市豊平区月寒東付近で不審な行動　１１月２８日 - ｄメニューニュース",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPUmo3MlBraHVha00xTmwxQXJvWm43UEZYam9KTmNzcG81OEFyTHZITVU4VTZTU0FpMDVwejJwQXRONkdpc3JkN2NUTDBUTWtyT1RzN052T0RMQnc4eUpvZW1nSTV4Q2ZGN2VzXzhVeDZqak5iVkRPTG80dTdva2Jta1BtRGwzengtbEpEZV9hQkUtczJSbmVPdHIxWVbSAaIBQVVfeXFMTW14bVJtQTc4M0ZpR2Fhdm1hRWc1OXpJWlAwb05ySzBJMEd6ZUo0elVuOWk0U0RuLXljXzdJYjlGdmRQRkhjSTV4UDlpeTkwSk9WemFSbnVKN3VENmZsRkMwTmwtUDJoSTF4WVVxc1A3N01rdU9yMnBxdzY5RV9NU3c0SEstRXhGd0xUMXFnQ2RxZTdfanRWZjlaQ0xOOEpTd1hB?oc=5",
+        "published": "Sun, 29 Nov 2026 05:47:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMinAFBVV95cUxPUmo3MlBraHVha00xTmwxQXJvWm43UEZYam9KTmNzcG81OEFyTHZITVU4VTZTU0FpMDVwejJwQXRONkdpc3JkN2NUTDBUTWtyT1RzN052T0RMQnc4eUpvZW1nSTV4Q2ZGN2VzXzhVeDZqak5iVkRPTG80dTdva2Jta1BtRGwzengtbEpEZV9hQkUtczJSbmVPdHIxWVbSAaIBQVVfeXFMTW14bVJtQTc4M0ZpR2Fhdm1hRWc1OXpJWlAwb05ySzBJMEd6ZUo0elVuOWk0U0RuLXljXzdJYjlGdmRQRkhjSTV4UDlpeTkwSk9WemFSbnVKN3VENmZsRkMwTmwtUDJoSTF4WVVxc1A3N01rdU9yMnBxdzY5RV9NU3c0SEstRXhGd0xUMXFnQ2RxZTdfanRWZjlaQ0xOOEpTd1hB?oc=5\" target=\"_blank\">（北海道）札幌市豊平区月寒東付近で不審な行動　１１月２８日</a>  <font color=\"#6f6f6f\">ｄメニューニュース</font>",
+        "rss_source": {
+          "name": "ｄメニューニュース",
+          "url": "https://topics.smt.docomo.ne.jp"
+        },
+        "collection_role": "source_unconfirmed"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "5fcee1370f1d339b5e764682",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.392102+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.392102+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.392102+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの ｜ ニュース - ＳＴＶ札幌テレビ 放送",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPQl80S1lkQW10MkVUcm5iVUZYcG9iYjBqOGwyOHdRRVMxMHNTaDBwb0UzVmR5bDJRcEUxRUFpTVcxM1pla0RZalZ0LURhVlhWY0NkSnBpRDhrTWN2TG41LXRUMGtRY05ROE1hbDZuRWw4QzFTRFdKUllWcm5Zd2o1MmJ3?oc=5",
+        "published": "Sun, 29 Nov 2026 00:08:22 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiggFBVV95cUxPQl80S1lkQW10MkVUcm5iVUZYcG9iYjBqOGwyOHdRRVMxMHNTaDBwb0UzVmR5bDJRcEUxRUFpTVcxM1pla0RZalZ0LURhVlhWY0NkSnBpRDhrTWN2TG41LXRUMGtRY05ROE1hbDZuRWw4QzFTRFdKUllWcm5Zd2o1MmJ3?oc=5\" target=\"_blank\">ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの ｜ ニュース</a>  <font color=\"#6f6f6f\">ＳＴＶ札幌テレビ 放送</font>",
+        "rss_source": {
+          "name": "ＳＴＶ札幌テレビ 放送",
+          "url": "https://www.stv.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "（北海道）札幌市豊平区月寒東付近で不審な行動　１１月２８日 - ｄメニューニュース",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPUmo3MlBraHVha00xTmwxQXJvWm43UEZYam9KTmNzcG81OEFyTHZITVU4VTZTU0FpMDVwejJwQXRONkdpc3JkN2NUTDBUTWtyT1RzN052T0RMQnc4eUpvZW1nSTV4Q2ZGN2VzXzhVeDZqak5iVkRPTG80dTdva2Jta1BtRGwzengtbEpEZV9hQkUtczJSbmVPdHIxWVbSAaIBQVVfeXFMTW14bVJtQTc4M0ZpR2Fhdm1hRWc1OXpJWlAwb05ySzBJMEd6ZUo0elVuOWk0U0RuLXljXzdJYjlGdmRQRkhjSTV4UDlpeTkwSk9WemFSbnVKN3VENmZsRkMwTmwtUDJoSTF4WVVxc1A3N01rdU9yMnBxdzY5RV9NU3c0SEstRXhGd0xUMXFnQ2RxZTdfanRWZjlaQ0xOOEpTd1hB?oc=5",
+        "published": "Sun, 29 Nov 2026 05:47:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMinAFBVV95cUxPUmo3MlBraHVha00xTmwxQXJvWm43UEZYam9KTmNzcG81OEFyTHZITVU4VTZTU0FpMDVwejJwQXRONkdpc3JkN2NUTDBUTWtyT1RzN052T0RMQnc4eUpvZW1nSTV4Q2ZGN2VzXzhVeDZqak5iVkRPTG80dTdva2Jta1BtRGwzengtbEpEZV9hQkUtczJSbmVPdHIxWVbSAaIBQVVfeXFMTW14bVJtQTc4M0ZpR2Fhdm1hRWc1OXpJWlAwb05ySzBJMEd6ZUo0elVuOWk0U0RuLXljXzdJYjlGdmRQRkhjSTV4UDlpeTkwSk9WemFSbnVKN3VENmZsRkMwTmwtUDJoSTF4WVVxc1A3N01rdU9yMnBxdzY5RV9NU3c0SEstRXhGd0xUMXFnQ2RxZTdfanRWZjlaQ0xOOEpTd1hB?oc=5\" target=\"_blank\">（北海道）札幌市豊平区月寒東付近で不審な行動　１１月２８日</a>  <font color=\"#6f6f6f\">ｄメニューニュース</font>",
+        "rss_source": {
+          "name": "ｄメニューニュース",
+          "url": "https://topics.smt.docomo.ne.jp"
+        },
+        "collection_role": "source_unconfirmed"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "161d376b851650b69ee30993",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.392140+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.392140+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.392140+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "地域みらい留学 日頃の成果発表 道内9高校札幌で「文化祭」 開発した商品販売、体験ブース 生徒自らＰＲ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rR1V6bDItbUV1cG9QcXNXTHI2cEg3SXRSekJSemFwbUxmakZhZS1faWVIOU1rN2w2ZmZWV3pETkJOQVBIVThJaEZaYUMzWkdOOGd1SHBFajU1QQ?oc=5",
+        "published": "Sun, 29 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rR1V6bDItbUV1cG9QcXNXTHI2cEg3SXRSekJSemFwbUxmakZhZS1faWVIOU1rN2w2ZmZWV3pETkJOQVBIVThJaEZaYUMzWkdOOGd1SHBFajU1QQ?oc=5\" target=\"_blank\">地域みらい留学 日頃の成果発表 道内9高校札幌で「文化祭」 開発した商品販売、体験ブース 生徒自らＰＲ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "クラシェ「心ほっこり冬時間」 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE14eXdmbU5BYjNmbV9XN2xSVlh6SDh2VUZWU3UyQkw1bDFtS0tibEZiQ1B3V3FreE1PRFFhUERuZVE5UThMMlVRQWl3OWFiVGJreGJGZA?oc=5",
+        "published": "Sun, 29 Nov 2026 15:21:19 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiVEFVX3lxTE14eXdmbU5BYjNmbV9XN2xSVlh6SDh2VUZWU3UyQkw1bDFtS0tibEZiQ1B3V3FreE1PRFFhUERuZVE5UThMMlVRQWl3OWFiVGJreGJGZA?oc=5\" target=\"_blank\">クラシェ「心ほっこり冬時間」</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "e6e9bcaff207245f5e0e411f",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.392172+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.392172+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.392172+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【逃走中】路上強盗 79歳男性を突き飛ばし携帯電話奪う 30〜40代くらいの男が逃走 札幌・白石区 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBvOXlvVUZUQ3JHNkZBWWFsS0Q2VDNNR0paN281aXoyTkp3UDRGWkFGcHBOWUozNjVZU2tPZTJ3Vmx3S2RjTVNfU1FzcVctR1RNWGJCUl93UDJ4WTI3SGQ1SFpPYk5TVDRGVk1YRnlvczR3c3AyRlhrZnROYTMtWHc?oc=5",
+        "published": "Sun, 29 Nov 2026 02:26:12 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBvOXlvVUZUQ3JHNkZBWWFsS0Q2VDNNR0paN281aXoyTkp3UDRGWkFGcHBOWUozNjVZU2tPZTJ3Vmx3S2RjTVNfU1FzcVctR1RNWGJCUl93UDJ4WTI3SGQ1SFpPYk5TVDRGVk1YRnlvczR3c3AyRlhrZnROYTMtWHc?oc=5\" target=\"_blank\">【逃走中】路上強盗 79歳男性を突き飛ばし携帯電話奪う 30〜40代くらいの男が逃走 札幌・白石区</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "（北海道）札幌市豊平区月寒東付近で不審な行動　１１月２８日 - ｄメニューニュース",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPUmo3MlBraHVha00xTmwxQXJvWm43UEZYam9KTmNzcG81OEFyTHZITVU4VTZTU0FpMDVwejJwQXRONkdpc3JkN2NUTDBUTWtyT1RzN052T0RMQnc4eUpvZW1nSTV4Q2ZGN2VzXzhVeDZqak5iVkRPTG80dTdva2Jta1BtRGwzengtbEpEZV9hQkUtczJSbmVPdHIxWVbSAaIBQVVfeXFMTW14bVJtQTc4M0ZpR2Fhdm1hRWc1OXpJWlAwb05ySzBJMEd6ZUo0elVuOWk0U0RuLXljXzdJYjlGdmRQRkhjSTV4UDlpeTkwSk9WemFSbnVKN3VENmZsRkMwTmwtUDJoSTF4WVVxc1A3N01rdU9yMnBxdzY5RV9NU3c0SEstRXhGd0xUMXFnQ2RxZTdfanRWZjlaQ0xOOEpTd1hB?oc=5",
+        "published": "Sun, 29 Nov 2026 05:47:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMinAFBVV95cUxPUmo3MlBraHVha00xTmwxQXJvWm43UEZYam9KTmNzcG81OEFyTHZITVU4VTZTU0FpMDVwejJwQXRONkdpc3JkN2NUTDBUTWtyT1RzN052T0RMQnc4eUpvZW1nSTV4Q2ZGN2VzXzhVeDZqak5iVkRPTG80dTdva2Jta1BtRGwzengtbEpEZV9hQkUtczJSbmVPdHIxWVbSAaIBQVVfeXFMTW14bVJtQTc4M0ZpR2Fhdm1hRWc1OXpJWlAwb05ySzBJMEd6ZUo0elVuOWk0U0RuLXljXzdJYjlGdmRQRkhjSTV4UDlpeTkwSk9WemFSbnVKN3VENmZsRkMwTmwtUDJoSTF4WVVxc1A3N01rdU9yMnBxdzY5RV9NU3c0SEstRXhGd0xUMXFnQ2RxZTdfanRWZjlaQ0xOOEpTd1hB?oc=5\" target=\"_blank\">（北海道）札幌市豊平区月寒東付近で不審な行動　１１月２８日</a>  <font color=\"#6f6f6f\">ｄメニューニュース</font>",
+        "rss_source": {
+          "name": "ｄメニューニュース",
+          "url": "https://topics.smt.docomo.ne.jp"
+        },
+        "collection_role": "source_unconfirmed"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "dd95af7067e8998bb74fd7fa",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.392208+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.392208+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.392208+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5",
+        "published": "Sat, 28 Nov 2026 23:50:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5\" target=\"_blank\">【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "札幌市：木造２階住宅から出火と１１９番、成人男性の遺体を発見…女性２人を搬送し１人は意識不明 - 読売新聞",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9mbHlacnRTNXk0VWo1b3cydzRTWlYzV3hNWnJHSUNJOHZiVmlMdGZoaW5ERmJFUlRJZlVmQlZyVzlaajh2a1ZlZzVQdmtrOUNjdmVyX2hDQk9uRTA5b0Q2SWJFYTI1Zw?oc=5",
+        "published": "Sun, 29 Nov 2026 02:38:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZkFVX3lxTE9mbHlacnRTNXk0VWo1b3cydzRTWlYzV3hNWnJHSUNJOHZiVmlMdGZoaW5ERmJFUlRJZlVmQlZyVzlaajh2a1ZlZzVQdmtrOUNjdmVyX2hDQk9uRTA5b0Q2SWJFYTI1Zw?oc=5\" target=\"_blank\">札幌市：木造２階住宅から出火と１１９番、成人男性の遺体を発見…女性２人を搬送し１人は意識不明</a>  <font color=\"#6f6f6f\">読売新聞</font>",
+        "rss_source": {
+          "name": "読売新聞",
+          "url": "https://www.yomiuri.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "e64e0aa757ff6f973ed73272",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.392243+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.392243+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.392243+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「飲酒運転しました」酒酔い運転の疑いでで大学生の女（21）現行犯逮捕 札幌市 ｜ ニュース - ＳＴＶ札幌テレビ 放送",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQNHVVOG56dEp0WXFicVAtQzFfeUVyaEJlcGJTZlFPdW9OXzBHSFlzRVlaOC12QncyNGliUGZHeF9MQktkenI4T255RnhlUGdiMHNBYUdBWnk2U0NtQVkyRFJCbzFRM29wOURHTzA0OE1BZ3dabmxJU1IyS3VoTU95b1pn?oc=5",
+        "published": "Sun, 29 Nov 2026 07:04:57 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiggFBVV95cUxQNHVVOG56dEp0WXFicVAtQzFfeUVyaEJlcGJTZlFPdW9OXzBHSFlzRVlaOC12QncyNGliUGZHeF9MQktkenI4T255RnhlUGdiMHNBYUdBWnk2U0NtQVkyRFJCbzFRM29wOURHTzA0OE1BZ3dabmxJU1IyS3VoTU95b1pn?oc=5\" target=\"_blank\">「飲酒運転しました」酒酔い運転の疑いでで大学生の女（21）現行犯逮捕 札幌市 ｜ ニュース</a>  <font color=\"#6f6f6f\">ＳＴＶ札幌テレビ 放送</font>",
+        "rss_source": {
+          "name": "ＳＴＶ札幌テレビ 放送",
+          "url": "https://www.stv.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌市：木造２階住宅から出火と１１９番、成人男性の遺体を発見…女性２人を搬送し１人は意識不明 - 読売新聞",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9mbHlacnRTNXk0VWo1b3cydzRTWlYzV3hNWnJHSUNJOHZiVmlMdGZoaW5ERmJFUlRJZlVmQlZyVzlaajh2a1ZlZzVQdmtrOUNjdmVyX2hDQk9uRTA5b0Q2SWJFYTI1Zw?oc=5",
+        "published": "Sun, 29 Nov 2026 02:38:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZkFVX3lxTE9mbHlacnRTNXk0VWo1b3cydzRTWlYzV3hNWnJHSUNJOHZiVmlMdGZoaW5ERmJFUlRJZlVmQlZyVzlaajh2a1ZlZzVQdmtrOUNjdmVyX2hDQk9uRTA5b0Q2SWJFYTI1Zw?oc=5\" target=\"_blank\">札幌市：木造２階住宅から出火と１１９番、成人男性の遺体を発見…女性２人を搬送し１人は意識不明</a>  <font color=\"#6f6f6f\">読売新聞</font>",
+        "rss_source": {
+          "name": "読売新聞",
+          "url": "https://www.yomiuri.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "b91c181229d196c384cad5e7",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.392278+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.392278+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.392278+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「株主優待で人生豊かに」 資産運用フェア札幌で桐谷さん講演 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jX04wR3pLYmU1dVVPbHZ5dHZ3QWdnMloyUWhLc1V4SUZndmM2QVZwZHhreDVSN2VYYkhsdS1weXpKWU5FT2VTejkwWnAtTWRJYlN4T0lHYVUzdw?oc=5",
+        "published": "Sun, 29 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jX04wR3pLYmU1dVVPbHZ5dHZ3QWdnMloyUWhLc1V4SUZndmM2QVZwZHhreDVSN2VYYkhsdS1weXpKWU5FT2VTejkwWnAtTWRJYlN4T0lHYVUzdw?oc=5\" target=\"_blank\">「株主優待で人生豊かに」 資産運用フェア札幌で桐谷さん講演</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "クラシェ「心ほっこり冬時間」 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE14eXdmbU5BYjNmbV9XN2xSVlh6SDh2VUZWU3UyQkw1bDFtS0tibEZiQ1B3V3FreE1PRFFhUERuZVE5UThMMlVRQWl3OWFiVGJreGJGZA?oc=5",
+        "published": "Sun, 29 Nov 2026 15:21:19 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiVEFVX3lxTE14eXdmbU5BYjNmbV9XN2xSVlh6SDh2VUZWU3UyQkw1bDFtS0tibEZiQ1B3V3FreE1PRFFhUERuZVE5UThMMlVRQWl3OWFiVGJreGJGZA?oc=5\" target=\"_blank\">クラシェ「心ほっこり冬時間」</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "d37d029587e1621a89d9b2b8",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.392311+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.392311+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.392311+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌・南区で住宅火災 男性1人死亡、女性1人意識不明 - 47NEWS",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9mTnRHejFBZjVudWtSeXI4Z2s5N0JDMHJxRW1XSFBueEhnZkFPNWZXTzlMX1NfLXdkN0JFcnRIY01MVnBKSEl0R0VUYw?oc=5",
+        "published": "Sun, 29 Nov 2026 00:12:49 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiS0FVX3lxTE9mTnRHejFBZjVudWtSeXI4Z2s5N0JDMHJxRW1XSFBueEhnZkFPNWZXTzlMX1NfLXdkN0JFcnRIY01MVnBKSEl0R0VUYw?oc=5\" target=\"_blank\">札幌・南区で住宅火災 男性1人死亡、女性1人意識不明</a>  <font color=\"#6f6f6f\">47NEWS</font>",
+        "rss_source": {
+          "name": "47NEWS",
+          "url": "https://www.47news.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "3人死傷 住宅全焼火災 住人とみられる高齢男性が死亡 50代女性が重体 80代女性も病院搬送 札幌・南区 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1UazJnZWk4QllaYldVSW1kb2Mxb0JUMlJVVUNubDBZQk5GVnBpN0lJRlJTWW5uWlh1TEdXVnpxekk3Y2lMSG5zQ09jTnVRYkFHeDB5dWJhZw?oc=5",
+        "published": "Sun, 29 Nov 2026 01:05:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE1UazJnZWk4QllaYldVSW1kb2Mxb0JUMlJVVUNubDBZQk5GVnBpN0lJRlJTWW5uWlh1TEdXVnpxekk3Y2lMSG5zQ09jTnVRYkFHeDB5dWJhZw?oc=5\" target=\"_blank\">3人死傷 住宅全焼火災 住人とみられる高齢男性が死亡 50代女性が重体 80代女性も病院搬送 札幌・南区</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "7414d056228b00e97672723c",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.392342+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.392342+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.392342+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5",
+        "published": "Sat, 28 Nov 2026 23:50:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5\" target=\"_blank\">【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "関係自治体から悲鳴「新幹線で町が潰れかねない」北海道新幹線札幌延伸 増える事業費 のしかかる負担 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5DekVTcWtsbU4tcTVOd0VVUENWbENjVGcwUV9hdlFURnpRWVQyQmJaUDZqM2ZjZkpiZE14YTRyYV9veHgzVHdHOWVqUDhjcXhla3U1bWxUQUJTUmMyYXM2alE4dWNBVldWOWVRWU1UajdjRnFCVnRVS2c5b0hIRmM?oc=5",
+        "published": "Sat, 28 Nov 2026 08:59:40 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5DekVTcWtsbU4tcTVOd0VVUENWbENjVGcwUV9hdlFURnpRWVQyQmJaUDZqM2ZjZkpiZE14YTRyYV9veHgzVHdHOWVqUDhjcXhla3U1bWxUQUJTUmMyYXM2alE4dWNBVldWOWVRWU1UajdjRnFCVnRVS2c5b0hIRmM?oc=5\" target=\"_blank\">関係自治体から悲鳴「新幹線で町が潰れかねない」北海道新幹線札幌延伸 増える事業費 のしかかる負担</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "4afbb852b82d1733bfcaa048",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.392376+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.392376+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.392376+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5",
+        "published": "Sat, 28 Nov 2026 23:50:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5\" target=\"_blank\">【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "札幌地下鉄はじめてのママさん運転手―215人の運転手のうち女性は6人…前例がない“育児との両立”諦めずに動いてくれたのは上司「誰かの役に立つならやってよかった」【ママドキュ】 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBoa2I0LVFhMmRLelpYcU54WVFoWXRUU1lEZXg0VHp4ZFhsWVdVWnA4a1JGcjdhaHRLcGJSb3lLdGhWQV9BamxFeDRLeVNpQWtVZG1CU080Y3Mwd19uUlVZM3JhZDVadjV1bDRibzJwWVh0NVdnbThCUy1nRENiczA?oc=5",
+        "published": "Sat, 28 Nov 2026 10:00:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBoa2I0LVFhMmRLelpYcU54WVFoWXRUU1lEZXg0VHp4ZFhsWVdVWnA4a1JGcjdhaHRLcGJSb3lLdGhWQV9BamxFeDRLeVNpQWtVZG1CU080Y3Mwd19uUlVZM3JhZDVadjV1bDRibzJwWVh0NVdnbThCUy1nRENiczA?oc=5\" target=\"_blank\">札幌地下鉄はじめてのママさん運転手―215人の運転手のうち女性は6人…前例がない“育児との両立”諦めずに動いてくれたのは上司「誰かの役に立つならやってよかった」【ママドキュ】</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "58b127eaaf101d5f8601078e",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.392411+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.392411+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.392411+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "地域みらい留学 日頃の成果発表 道内9高校札幌で「文化祭」 開発した商品販売、体験ブース 生徒自らＰＲ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rR1V6bDItbUV1cG9QcXNXTHI2cEg3SXRSekJSemFwbUxmakZhZS1faWVIOU1rN2w2ZmZWV3pETkJOQVBIVThJaEZaYUMzWkdOOGd1SHBFajU1QQ?oc=5",
+        "published": "Sun, 29 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rR1V6bDItbUV1cG9QcXNXTHI2cEg3SXRSekJSemFwbUxmakZhZS1faWVIOU1rN2w2ZmZWV3pETkJOQVBIVThJaEZaYUMzWkdOOGd1SHBFajU1QQ?oc=5\" target=\"_blank\">地域みらい留学 日頃の成果発表 道内9高校札幌で「文化祭」 開発した商品販売、体験ブース 生徒自らＰＲ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "鉢花鮮やか 気持ち華やぐ 札幌できょうまで 展示や即売 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9pZ244eDRlVjdlcjZqUXA5cS1ncGZ0Q2xSWUVmWEEzbGdXeUVtbF9PMzhDWE1FTURzQVBlVk9tTVpPak8xR3Vob00xa3ZwWTAxTHdRTVJyQlV2dw?oc=5",
+        "published": "Sat, 28 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9pZ244eDRlVjdlcjZqUXA5cS1ncGZ0Q2xSWUVmWEEzbGdXeUVtbF9PMzhDWE1FTURzQVBlVk9tTVpPak8xR3Vob00xa3ZwWTAxTHdRTVJyQlV2dw?oc=5\" target=\"_blank\">鉢花鮮やか 気持ち華やぐ 札幌できょうまで 展示や即売</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "79ed27b1bc14daefb8004bcc",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.392445+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.392445+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.392445+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5",
+        "published": "Sat, 28 Nov 2026 23:50:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5\" target=\"_blank\">【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "横断歩道のない道路で…札幌と北広島の道路で９０代女性 車にはねられ死亡 北海道 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5VOVN5ZFZsQWpydEdudmxiNV9JZE9TTVlIVExjeFhWVnoxVXlPdXVxMnNWSERuZHd5UUVyeXRLcW56RjN0aXhILXVaZmc0dTVCWXFEYkM3N2xjbTZGblRhVlk5My1mMEN4OTdRWDlKT2hCNExfdzFDeHU5cjk4Zjg?oc=5",
+        "published": "Sat, 28 Nov 2026 04:01:30 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5VOVN5ZFZsQWpydEdudmxiNV9JZE9TTVlIVExjeFhWVnoxVXlPdXVxMnNWSERuZHd5UUVyeXRLcW56RjN0aXhILXVaZmc0dTVCWXFEYkM3N2xjbTZGblRhVlk5My1mMEN4OTdRWDlKT2hCNExfdzFDeHU5cjk4Zjg?oc=5\" target=\"_blank\">横断歩道のない道路で…札幌と北広島の道路で９０代女性 車にはねられ死亡 北海道</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "14fca26e98b35433cdcd3146",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.392479+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.392479+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.392479+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「株主優待で人生豊かに」 資産運用フェア札幌で桐谷さん講演 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jX04wR3pLYmU1dVVPbHZ5dHZ3QWdnMloyUWhLc1V4SUZndmM2QVZwZHhreDVSN2VYYkhsdS1weXpKWU5FT2VTejkwWnAtTWRJYlN4T0lHYVUzdw?oc=5",
+        "published": "Sun, 29 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jX04wR3pLYmU1dVVPbHZ5dHZ3QWdnMloyUWhLc1V4SUZndmM2QVZwZHhreDVSN2VYYkhsdS1weXpKWU5FT2VTejkwWnAtTWRJYlN4T0lHYVUzdw?oc=5\" target=\"_blank\">「株主優待で人生豊かに」 資産運用フェア札幌で桐谷さん講演</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "鉢花鮮やか 気持ち華やぐ 札幌できょうまで 展示や即売 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9pZ244eDRlVjdlcjZqUXA5cS1ncGZ0Q2xSWUVmWEEzbGdXeUVtbF9PMzhDWE1FTURzQVBlVk9tTVpPak8xR3Vob00xa3ZwWTAxTHdRTVJyQlV2dw?oc=5",
+        "published": "Sat, 28 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9pZ244eDRlVjdlcjZqUXA5cS1ncGZ0Q2xSWUVmWEEzbGdXeUVtbF9PMzhDWE1FTURzQVBlVk9tTVpPak8xR3Vob00xa3ZwWTAxTHdRTVJyQlV2dw?oc=5\" target=\"_blank\">鉢花鮮やか 気持ち華やぐ 札幌できょうまで 展示や即売</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "fab231af4e2c321dbed4dcab",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.392511+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.392511+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.392511+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "関係自治体から悲鳴「新幹線で町が潰れかねない」北海道新幹線札幌延伸 増える事業費 のしかかる負担 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5DekVTcWtsbU4tcTVOd0VVUENWbENjVGcwUV9hdlFURnpRWVQyQmJaUDZqM2ZjZkpiZE14YTRyYV9veHgzVHdHOWVqUDhjcXhla3U1bWxUQUJTUmMyYXM2alE4dWNBVldWOWVRWU1UajdjRnFCVnRVS2c5b0hIRmM?oc=5",
+        "published": "Sat, 28 Nov 2026 08:59:40 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5DekVTcWtsbU4tcTVOd0VVUENWbENjVGcwUV9hdlFURnpRWVQyQmJaUDZqM2ZjZkpiZE14YTRyYV9veHgzVHdHOWVqUDhjcXhla3U1bWxUQUJTUmMyYXM2alE4dWNBVldWOWVRWU1UajdjRnFCVnRVS2c5b0hIRmM?oc=5\" target=\"_blank\">関係自治体から悲鳴「新幹線で町が潰れかねない」北海道新幹線札幌延伸 増える事業費 のしかかる負担</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "【春高バレー】旭川実業は八王子実践、東海大札幌は東福岡と初戦 北海道代表4校の組み合わせ決定 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdnZWVE1PTXlwQnpRcU1qdkxKd1lpalpndGM1QmE3UE83YWpBV21iemZ5TkI1S21jSi1VY1lPamM3ZzV1VG9KNll5YU1XY3ZjU2FKTHFEOE4tdVdSWFFDMGxsMXZ3RjVkTVF3OUI4WUFPMS03NG5jYXlBUTJvQjBJS1otbWtGdkRWVGM4emtR?oc=5",
+        "published": "Sun, 29 Nov 2026 11:20:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMijgFBVV95cUxNdnZWVE1PTXlwQnpRcU1qdkxKd1lpalpndGM1QmE3UE83YWpBV21iemZ5TkI1S21jSi1VY1lPamM3ZzV1VG9KNll5YU1XY3ZjU2FKTHFEOE4tdVdSWFFDMGxsMXZ3RjVkTVF3OUI4WUFPMS03NG5jYXlBUTJvQjBJS1otbWtGdkRWVGM4emtR?oc=5\" target=\"_blank\">【春高バレー】旭川実業は八王子実践、東海大札幌は東福岡と初戦 北海道代表4校の組み合わせ決定</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "efefb8bf575780f3fb63e18c",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.392545+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.392545+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.392545+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "＜速報＞いわきＦＣ、４試合ぶり勝利 札幌に３―１ - 福島民報デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE05ZVRZX19JSHdXVnh2T3U0TlNzOFlwMW1sWFd4SUtpd0lpWDVjbmw0WkdBZkVjbGo1N0JpZHVmdjFlX3BIcUM3Q0FZTFRGT3c?oc=5",
+        "published": "Sun, 29 Nov 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiT0FVX3lxTE05ZVRZX19JSHdXVnh2T3U0TlNzOFlwMW1sWFd4SUtpd0lpWDVjbmw0WkdBZkVjbGo1N0JpZHVmdjFlX3BIcUM3Q0FZTFRGT3c?oc=5\" target=\"_blank\">＜速報＞いわきＦＣ、４試合ぶり勝利 札幌に３―１</a>  <font color=\"#6f6f6f\">福島民報デジタル</font>",
+        "rss_source": {
+          "name": "福島民報デジタル",
+          "url": "https://www.minpo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "いわきＦＣ ホームで札幌に３－１ ４試合ぶりの勝利を飾る - いわき民報社",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9BZTl6djdGVWFGLXZaRDluUU9NTGp0UHBQWGhkRzRWWmlxeFl6TkR6SHJLZXRPRVFqem1nTmpPa2FBTkZlbnpWcWVBbk9wTGdGMXYxaTNXbjk3eHdGRktkb3ZlR0E?oc=5",
+        "published": "Sun, 29 Nov 2026 13:41:39 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE9BZTl6djdGVWFGLXZaRDluUU9NTGp0UHBQWGhkRzRWWmlxeFl6TkR6SHJLZXRPRVFqem1nTmpPa2FBTkZlbnpWcWVBbk9wTGdGMXYxaTNXbjk3eHdGRktkb3ZlR0E?oc=5\" target=\"_blank\">いわきＦＣ ホームで札幌に３－１ ４試合ぶりの勝利を飾る</a>  <font color=\"#6f6f6f\">いわき民報社</font>",
+        "rss_source": {
+          "name": "いわき民報社",
+          "url": "https://iwaki-minpo.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "62e2c447c2fee23a4b4e7b7a",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.392576+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.392576+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.392576+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "地域みらい留学 日頃の成果発表 道内9高校札幌で「文化祭」 開発した商品販売、体験ブース 生徒自らＰＲ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rR1V6bDItbUV1cG9QcXNXTHI2cEg3SXRSekJSemFwbUxmakZhZS1faWVIOU1rN2w2ZmZWV3pETkJOQVBIVThJaEZaYUMzWkdOOGd1SHBFajU1QQ?oc=5",
+        "published": "Sun, 29 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rR1V6bDItbUV1cG9QcXNXTHI2cEg3SXRSekJSemFwbUxmakZhZS1faWVIOU1rN2w2ZmZWV3pETkJOQVBIVThJaEZaYUMzWkdOOGd1SHBFajU1QQ?oc=5\" target=\"_blank\">地域みらい留学 日頃の成果発表 道内9高校札幌で「文化祭」 開発した商品販売、体験ブース 生徒自らＰＲ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "＜速報＞いわきＦＣ、４試合ぶり勝利 札幌に３―１ - 福島民報デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE05ZVRZX19JSHdXVnh2T3U0TlNzOFlwMW1sWFd4SUtpd0lpWDVjbmw0WkdBZkVjbGo1N0JpZHVmdjFlX3BIcUM3Q0FZTFRGT3c?oc=5",
+        "published": "Sun, 29 Nov 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiT0FVX3lxTE05ZVRZX19JSHdXVnh2T3U0TlNzOFlwMW1sWFd4SUtpd0lpWDVjbmw0WkdBZkVjbGo1N0JpZHVmdjFlX3BIcUM3Q0FZTFRGT3c?oc=5\" target=\"_blank\">＜速報＞いわきＦＣ、４試合ぶり勝利 札幌に３―１</a>  <font color=\"#6f6f6f\">福島民報デジタル</font>",
+        "rss_source": {
+          "name": "福島民報デジタル",
+          "url": "https://www.minpo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "3bdce1f617f7e2c8941a2217",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.392609+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.392609+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.392609+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「株主優待で人生豊かに」 資産運用フェア札幌で桐谷さん講演 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jX04wR3pLYmU1dVVPbHZ5dHZ3QWdnMloyUWhLc1V4SUZndmM2QVZwZHhreDVSN2VYYkhsdS1weXpKWU5FT2VTejkwWnAtTWRJYlN4T0lHYVUzdw?oc=5",
+        "published": "Sun, 29 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jX04wR3pLYmU1dVVPbHZ5dHZ3QWdnMloyUWhLc1V4SUZndmM2QVZwZHhreDVSN2VYYkhsdS1weXpKWU5FT2VTejkwWnAtTWRJYlN4T0lHYVUzdw?oc=5\" target=\"_blank\">「株主優待で人生豊かに」 資産運用フェア札幌で桐谷さん講演</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "＜速報＞いわきＦＣ、４試合ぶり勝利 札幌に３―１ - 福島民報デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE05ZVRZX19JSHdXVnh2T3U0TlNzOFlwMW1sWFd4SUtpd0lpWDVjbmw0WkdBZkVjbGo1N0JpZHVmdjFlX3BIcUM3Q0FZTFRGT3c?oc=5",
+        "published": "Sun, 29 Nov 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiT0FVX3lxTE05ZVRZX19JSHdXVnh2T3U0TlNzOFlwMW1sWFd4SUtpd0lpWDVjbmw0WkdBZkVjbGo1N0JpZHVmdjFlX3BIcUM3Q0FZTFRGT3c?oc=5\" target=\"_blank\">＜速報＞いわきＦＣ、４試合ぶり勝利 札幌に３―１</a>  <font color=\"#6f6f6f\">福島民報デジタル</font>",
+        "rss_source": {
+          "name": "福島民報デジタル",
+          "url": "https://www.minpo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "a4850f58f30c8cebf0462ed0",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.392639+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.392639+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.392639+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "朝ドラ主人公モデル・宇野千代、札幌時代の自筆同人誌を展示 - 毎日新聞",
+        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1aVGFhLWc3THNpXzZLdWl2R3laZ3Y2V2hkWkllc2dzMzQ1YzR5b1Jmak5uQldnZXVSNlJfcWxOeTVuSFoyVThQMEdVUG9uNlMzUU40M2tmQThUenpxQzdaVlVnYlZ3MUti?oc=5",
+        "published": "Sat, 28 Nov 2026 21:15:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiaEFVX3lxTE1aVGFhLWc3THNpXzZLdWl2R3laZ3Y2V2hkWkllc2dzMzQ1YzR5b1Jmak5uQldnZXVSNlJfcWxOeTVuSFoyVThQMEdVUG9uNlMzUU40M2tmQThUenpxQzdaVlVnYlZ3MUti?oc=5\" target=\"_blank\">朝ドラ主人公モデル・宇野千代、札幌時代の自筆同人誌を展示</a>  <font color=\"#6f6f6f\">毎日新聞</font>",
+        "rss_source": {
+          "name": "毎日新聞",
+          "url": "https://mainichi.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "鉢花鮮やか 気持ち華やぐ 札幌できょうまで 展示や即売 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9pZ244eDRlVjdlcjZqUXA5cS1ncGZ0Q2xSWUVmWEEzbGdXeUVtbF9PMzhDWE1FTURzQVBlVk9tTVpPak8xR3Vob00xa3ZwWTAxTHdRTVJyQlV2dw?oc=5",
+        "published": "Sat, 28 Nov 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9pZ244eDRlVjdlcjZqUXA5cS1ncGZ0Q2xSWUVmWEEzbGdXeUVtbF9PMzhDWE1FTURzQVBlVk9tTVpPak8xR3Vob00xa3ZwWTAxTHdRTVJyQlV2dw?oc=5\" target=\"_blank\">鉢花鮮やか 気持ち華やぐ 札幌できょうまで 展示や即売</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "6637563f82c03555af456882",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.392669+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.392669+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.392669+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "ライブリークリニック、12月1日開院の札幌院で予約受付を開始｜提供施術を決定、全院共通の「ダウンタイムガイド」も公開 - 時事ドットコム",
+        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE92V3ZPY3F0RXRjeXZONWF4S0lIdG1UT1NjSkl6VTAyd1VKNXo3dEZOemQwWTRzelJEMFhwOTgya1Bqcy1KRkZpRkswYVh3VDFwVUtVMzB6VW9vQWdfWjI1OVpuYXozZnNnQ2pr?oc=5",
+        "published": "Sun, 29 Nov 2026 02:16:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMia0FVX3lxTE92V3ZPY3F0RXRjeXZONWF4S0lIdG1UT1NjSkl6VTAyd1VKNXo3dEZOemQwWTRzelJEMFhwOTgya1Bqcy1KRkZpRkswYVh3VDFwVUtVMzB6VW9vQWdfWjI1OVpuYXozZnNnQ2pr?oc=5\" target=\"_blank\">ライブリークリニック、12月1日開院の札幌院で予約受付を開始｜提供施術を決定、全院共通の「ダウンタイムガイド」も公開</a>  <font color=\"#6f6f6f\">時事ドットコム</font>",
+        "rss_source": {
+          "name": "時事ドットコム",
+          "url": "https://www.jiji.com"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【春高バレー】旭川実業は八王子実践、東海大札幌は東福岡と初戦 北海道代表4校の組み合わせ決定 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdnZWVE1PTXlwQnpRcU1qdkxKd1lpalpndGM1QmE3UE83YWpBV21iemZ5TkI1S21jSi1VY1lPamM3ZzV1VG9KNll5YU1XY3ZjU2FKTHFEOE4tdVdSWFFDMGxsMXZ3RjVkTVF3OUI4WUFPMS03NG5jYXlBUTJvQjBJS1otbWtGdkRWVGM4emtR?oc=5",
+        "published": "Sun, 29 Nov 2026 11:20:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMijgFBVV95cUxNdnZWVE1PTXlwQnpRcU1qdkxKd1lpalpndGM1QmE3UE83YWpBV21iemZ5TkI1S21jSi1VY1lPamM3ZzV1VG9KNll5YU1XY3ZjU2FKTHFEOE4tdVdSWFFDMGxsMXZ3RjVkTVF3OUI4WUFPMS03NG5jYXlBUTJvQjBJS1otbWtGdkRWVGM4emtR?oc=5\" target=\"_blank\">【春高バレー】旭川実業は八王子実践、東海大札幌は東福岡と初戦 北海道代表4校の組み合わせ決定</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "f29043ba6805f97d2a9830e4",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.392704+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.392704+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.392704+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "関係自治体から悲鳴「新幹線で町が潰れかねない」北海道新幹線札幌延伸 増える事業費 のしかかる負担 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5DekVTcWtsbU4tcTVOd0VVUENWbENjVGcwUV9hdlFURnpRWVQyQmJaUDZqM2ZjZkpiZE14YTRyYV9veHgzVHdHOWVqUDhjcXhla3U1bWxUQUJTUmMyYXM2alE4dWNBVldWOWVRWU1UajdjRnFCVnRVS2c5b0hIRmM?oc=5",
+        "published": "Sat, 28 Nov 2026 08:59:40 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5DekVTcWtsbU4tcTVOd0VVUENWbENjVGcwUV9hdlFURnpRWVQyQmJaUDZqM2ZjZkpiZE14YTRyYV9veHgzVHdHOWVqUDhjcXhla3U1bWxUQUJTUmMyYXM2alE4dWNBVldWOWVRWU1UajdjRnFCVnRVS2c5b0hIRmM?oc=5\" target=\"_blank\">関係自治体から悲鳴「新幹線で町が潰れかねない」北海道新幹線札幌延伸 増える事業費 のしかかる負担</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "札幌地下鉄はじめてのママさん運転手―215人の運転手のうち女性は6人…前例がない“育児との両立”諦めずに動いてくれたのは上司「誰かの役に立つならやってよかった」【ママドキュ】 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBoa2I0LVFhMmRLelpYcU54WVFoWXRUU1lEZXg0VHp4ZFhsWVdVWnA4a1JGcjdhaHRLcGJSb3lLdGhWQV9BamxFeDRLeVNpQWtVZG1CU080Y3Mwd19uUlVZM3JhZDVadjV1bDRibzJwWVh0NVdnbThCUy1nRENiczA?oc=5",
+        "published": "Sat, 28 Nov 2026 10:00:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBoa2I0LVFhMmRLelpYcU54WVFoWXRUU1lEZXg0VHp4ZFhsWVdVWnA4a1JGcjdhaHRLcGJSb3lLdGhWQV9BamxFeDRLeVNpQWtVZG1CU080Y3Mwd19uUlVZM3JhZDVadjV1bDRibzJwWVh0NVdnbThCUy1nRENiczA?oc=5\" target=\"_blank\">札幌地下鉄はじめてのママさん運転手―215人の運転手のうち女性は6人…前例がない“育児との両立”諦めずに動いてくれたのは上司「誰かの役に立つならやってよかった」【ママドキュ】</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "510bf8be68a7ea784acaad48",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.392760+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.392760+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.392760+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "関係自治体から悲鳴「新幹線で町が潰れかねない」北海道新幹線札幌延伸 増える事業費 のしかかる負担 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5DekVTcWtsbU4tcTVOd0VVUENWbENjVGcwUV9hdlFURnpRWVQyQmJaUDZqM2ZjZkpiZE14YTRyYV9veHgzVHdHOWVqUDhjcXhla3U1bWxUQUJTUmMyYXM2alE4dWNBVldWOWVRWU1UajdjRnFCVnRVS2c5b0hIRmM?oc=5",
+        "published": "Sat, 28 Nov 2026 08:59:40 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5DekVTcWtsbU4tcTVOd0VVUENWbENjVGcwUV9hdlFURnpRWVQyQmJaUDZqM2ZjZkpiZE14YTRyYV9veHgzVHdHOWVqUDhjcXhla3U1bWxUQUJTUmMyYXM2alE4dWNBVldWOWVRWU1UajdjRnFCVnRVS2c5b0hIRmM?oc=5\" target=\"_blank\">関係自治体から悲鳴「新幹線で町が潰れかねない」北海道新幹線札幌延伸 増える事業費 のしかかる負担</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "横断歩道のない道路で…札幌と北広島の道路で９０代女性 車にはねられ死亡 北海道 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5VOVN5ZFZsQWpydEdudmxiNV9JZE9TTVlIVExjeFhWVnoxVXlPdXVxMnNWSERuZHd5UUVyeXRLcW56RjN0aXhILXVaZmc0dTVCWXFEYkM3N2xjbTZGblRhVlk5My1mMEN4OTdRWDlKT2hCNExfdzFDeHU5cjk4Zjg?oc=5",
+        "published": "Sat, 28 Nov 2026 04:01:30 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5VOVN5ZFZsQWpydEdudmxiNV9JZE9TTVlIVExjeFhWVnoxVXlPdXVxMnNWSERuZHd5UUVyeXRLcW56RjN0aXhILXVaZmc0dTVCWXFEYkM3N2xjbTZGblRhVlk5My1mMEN4OTdRWDlKT2hCNExfdzFDeHU5cjk4Zjg?oc=5\" target=\"_blank\">横断歩道のない道路で…札幌と北広島の道路で９０代女性 車にはねられ死亡 北海道</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "e4a67bde9770a6857d8206c2",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:29.392839+00:00",
+    "first_seen_at": "2026-11-29T19:18:29.392839+00:00",
+    "last_seen_at": "2026-11-29T19:18:29.392839+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "group_merge",
+    "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMiggFBVV95cUxPQl80S1lkQW10MkVUcm5iVUZYcG9iYjBqOGwyOHdRRVMxMHNTaDBwb0UzVmR5bDJRcEUxRUFpTVcxM1pla0RZalZ0LURhVlhWY0NkSnBpRDhrTWN2TG41LXRUMGtRY05ROE1hbDZuRWw4QzFTRFdKUllWcm5Zd2o1MmJ3?oc=5",
+    "payload": {
+      "groups": [
+        {
+          "event_name": "ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの - 日テレNEWS NNN",
+          "articles": [
+            {
+              "title": "ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの - 日テレNEWS NNN",
+              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5xSWNCWU4tQXgzdm1UdHRwb1Q4UjNsSzUxMGxRVEZYTE1sLXcyU2lzSEJzbmExcHNnYXpBX0lib0xsd2JiY1p0bVBtLXItU0lreHJrOE52RUUtMHVKbHMyMHdqLUlEa2xIZWhiMk1rNEIycU9ySHkxdGhvVWo0bnM?oc=5",
+              "published": "Sun, 29 Nov 2026 00:03:00 GMT",
+              "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5xSWNCWU4tQXgzdm1UdHRwb1Q4UjNsSzUxMGxRVEZYTE1sLXcyU2lzSEJzbmExcHNnYXpBX0lib0xsd2JiY1p0bVBtLXItU0lreHJrOE52RUUtMHVKbHMyMHdqLUlEa2xIZWhiMk1rNEIycU9ySHkxdGhvVWo0bnM?oc=5\" target=\"_blank\">ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+              "rss_source": {
+                "name": "日テレNEWS NNN",
+                "url": "https://news.ntv.co.jp"
+              },
+              "collection_role": "primary"
+            }
+          ],
+          "article_count": 1
+        },
+        {
+          "event_name": "ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの ｜ ニュース - ＳＴＶ札幌テレビ 放送",
+          "articles": [
+            {
+              "title": "ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの ｜ ニュース - ＳＴＶ札幌テレビ 放送",
+              "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPQl80S1lkQW10MkVUcm5iVUZYcG9iYjBqOGwyOHdRRVMxMHNTaDBwb0UzVmR5bDJRcEUxRUFpTVcxM1pla0RZalZ0LURhVlhWY0NkSnBpRDhrTWN2TG41LXRUMGtRY05ROE1hbDZuRWw4QzFTRFdKUllWcm5Zd2o1MmJ3?oc=5",
+              "published": "Sun, 29 Nov 2026 00:08:22 GMT",
+              "description": "<a href=\"https://news.google.com/rss/articles/CBMiggFBVV95cUxPQl80S1lkQW10MkVUcm5iVUZYcG9iYjBqOGwyOHdRRVMxMHNTaDBwb0UzVmR5bDJRcEUxRUFpTVcxM1pla0RZalZ0LURhVlhWY0NkSnBpRDhrTWN2TG41LXRUMGtRY05ROE1hbDZuRWw4QzFTRFdKUllWcm5Zd2o1MmJ3?oc=5\" target=\"_blank\">ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの ｜ ニュース</a>  <font color=\"#6f6f6f\">ＳＴＶ札幌テレビ 放送</font>",
+              "rss_source": {
+                "name": "ＳＴＶ札幌テレビ 放送",
+                "url": "https://www.stv.jp"
+              },
+              "collection_role": "primary"
+            }
+          ],
+          "article_count": 1
+        }
+      ]
+    },
+    "review_id": "5060b03e624b0394a541f4ba",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:34.130716+00:00",
+    "first_seen_at": "2026-11-29T19:18:34.130716+00:00",
+    "last_seen_at": "2026-11-29T19:18:34.130716+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "group_merge",
+    "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5",
+    "payload": {
+      "groups": [
+        {
+          "event_name": "ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの - 日テレNEWS NNN",
+          "articles": [
+            {
+              "title": "ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの - 日テレNEWS NNN",
+              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5xSWNCWU4tQXgzdm1UdHRwb1Q4UjNsSzUxMGxRVEZYTE1sLXcyU2lzSEJzbmExcHNnYXpBX0lib0xsd2JiY1p0bVBtLXItU0lreHJrOE52RUUtMHVKbHMyMHdqLUlEa2xIZWhiMk1rNEIycU9ySHkxdGhvVWo0bnM?oc=5",
+              "published": "Sun, 29 Nov 2026 00:03:00 GMT",
+              "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5xSWNCWU4tQXgzdm1UdHRwb1Q4UjNsSzUxMGxRVEZYTE1sLXcyU2lzSEJzbmExcHNnYXpBX0lib0xsd2JiY1p0bVBtLXItU0lreHJrOE52RUUtMHVKbHMyMHdqLUlEa2xIZWhiMk1rNEIycU9ySHkxdGhvVWo0bnM?oc=5\" target=\"_blank\">ソープランド「THE SOAP」経営者と従業員の男を売春防止法違反の疑いで逮捕 札幌・すすきの</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+              "rss_source": {
+                "name": "日テレNEWS NNN",
+                "url": "https://news.ntv.co.jp"
+              },
+              "collection_role": "primary"
+            }
+          ],
+          "article_count": 1
+        },
+        {
+          "event_name": "【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+          "articles": [
+            {
+              "title": "【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5",
+              "published": "Sat, 28 Nov 2026 23:50:01 GMT",
+              "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8ySzNjeDE4Znd1cU9UMkdaSXo5Ukc3TXlmMDMwWkk3ckdRUURYampoUksxbE9kYk52REdQTlUyd0VGOEFnZlhWbHI0bDZDSlpydFg4WG1PaUVPbGNJLW5yMDRFaGl6WVYxekMzVGdqTlJnYjN0THFTOVdYRUNLV3c?oc=5\" target=\"_blank\">【ススキノのソープランドで売春の場所提供か】ソープランド従業員の男を現行犯逮捕→代表の男も逮捕…売春防止法違反の疑い＿性風俗店に女性をあっせんするスカウト組織の検挙から浮上〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+              "rss_source": {
+                "name": "Yahoo!ニュース",
+                "url": "https://news.yahoo.co.jp"
+              },
+              "collection_role": "supplementary",
+              "collection_reason": "original_unconfirmed_or_unavailable"
+            }
+          ],
+          "article_count": 1
+        }
+      ]
+    },
+    "review_id": "c1bf0f44db8aebba3955c806",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:18:37.467041+00:00",
+    "first_seen_at": "2026-11-29T19:18:37.467041+00:00",
+    "last_seen_at": "2026-11-29T19:18:37.467041+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "event_attachment",
+    "reason": "event_name_unproved",
+    "payload": {
+      "group": {
+        "event_name": "「盗撮のことで揉めている」下着を撮影しようとスマホを女性の胸元に…地方公務員の男（34）を逮捕 札幌市 - TVer",
+        "article_count": 1,
+        "source_article_count": 1,
+        "category": "事件・事故",
+        "tracking_value": "medium",
+        "current_stage": "逮捕直後",
+        "summary": "札幌市で、下着を撮影しようとして女性の胸元にスマートフォンを向けたとして、地方公務員の男（34）が逮捕されたと報じられています。記事タイトルからは、男が「盗撮のことで揉めている」との状況も示されています。",
+        "latest": "地方公務員の男（34）が逮捕されたことが最新の動きです。",
+        "next_watch": "今後、容疑の詳しい内容や事件の経緯、警察の捜査状況、男の身柄や処分に関する続報が出るかどうかが注目されます。現時点で明確な次の動きは確認できません。",
+        "articles": [
+          {
+            "title": "「盗撮のことで揉めている」下着を撮影しようとスマホを女性の胸元に…地方公務員の男（34）を逮捕 札幌市 - TVer",
+            "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9FZGdyeDE4SHRaS0p2S0l2YUZ5MFFjSDJ4SmpkYW0zVkpiSlI3OGR2X0dGT1dDNHlwR0lJV0NuTzBwOVR6eDdDdkNLTQ?oc=5",
+            "published": "Sun, 11 Oct 2026 23:18:15 GMT",
+            "description": "<a href=\"https://news.google.com/rss/articles/CBMiS0FVX3lxTE9FZGdyeDE4SHRaS0p2S0l2YUZ5MFFjSDJ4SmpkYW0zVkpiSlI3OGR2X0dGT1dDNHlwR0lJV0NuTzBwOVR6eDdDdkNLTQ?oc=5\" target=\"_blank\">「盗撮のことで揉めている」下着を撮影しようとスマホを女性の胸元に…地方公務員の男（34）を逮捕 札幌市</a>  <font color=\"#6f6f6f\">TVer</font>",
+            "rss_source": {
+              "name": "TVer",
+              "url": "https://tver.jp"
+            },
+            "collection_role": "primary"
+          }
+        ]
+      }
+    },
+    "review_id": "37928db9977bf911192c32ce",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:19:07.233398+00:00",
+    "diagnostics": {
+      "target_event_id": "",
+      "target_event_name": null,
+      "target_source_urls": [],
+      "input_urls": [
+        "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9FZGdyeDE4SHRaS0p2S0l2YUZ5MFFjSDJ4SmpkYW0zVkpiSlI3OGR2X0dGT1dDNHlwR0lJV0NuTzBwOVR6eDdDdkNLTQ?oc=5"
+      ],
+      "ai_report": {
+        "relation": "new_event",
+        "event_id": "",
+        "confidence": "high",
+        "multi_event": false,
+        "meaningful_change": false,
+        "current_stage": "逮捕",
+        "summary": "札幌市で、下着を撮影しようとして女性の胸元にスマホを近づけたとして地方公務員の男（34）が逮捕された。",
+        "latest": "「盗撮のことで揉めている」下着を撮影しようとスマホを女性の胸元に…地方公務員の男（34）を逮捕 札幌市",
+        "next_watch": "",
+        "completed": false,
+        "completion_quote": "",
+        "evidence_urls": [
+          "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9FZGdyeDE4SHRaS0p2S0l2YUZ5MFFjSDJ4SmpkYW0zVkpiSlI3OGR2X0dGT1dDNHlwR0lJV0NuTzBwOVR6eDdDdkNLTQ?oc=5"
+        ],
+        "identity_matches": [],
+        "event_identity": {
+          "value": "札幌市で、下着を撮影しようとスマホを女性の胸元に…地方公務員の男（34）を逮捕",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9FZGdyeDE4SHRaS0p2S0l2YUZ5MFFjSDJ4SmpkYW0zVkpiSlI3OGR2X0dGT1dDNHlwR0lJV0NuTzBwOVR6eDdDdkNLTQ?oc=5",
+          "quote": "「盗撮のことで揉めている」下着を撮影しようとスマホを女性の胸元に…地方公務員の男（34）を逮捕 札幌市"
+        },
+        "progress_evidence": [],
+        "schedules": []
+      },
+      "raw_ai_response": null,
+      "http_status": null,
+      "api_error_code": null,
+      "triage_status": "manual_review",
+      "decision_attempts": 3
+    },
+    "first_seen_at": "2026-11-29T19:19:07.233398+00:00",
+    "last_seen_at": "2026-11-29T19:19:07.233398+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "backfill",
+    "reason": "search_identity_uncertain",
+    "payload": {
+      "event_id": "0ea25e05-4ddd-4f71-88f9-4bd28fa3a62f",
+      "articles": [
+        {
+          "title": "札幌７人死亡グループホーム火災/複数夜勤だったら…肩落とす同業女性/昨年（群馬）に次ぎ、また - 日本共産党",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9nWU5OLVo1TEdIcmxFZVVXX1BlRmoyS3hLR0hFa1lVT05QcUdIdk4za2stcV8zUFhiQVQwSFZCcnVBbENuR0l0akRVM0l0MVF0djNqaGtNWGJRZTlycXpRbjJEM2N1M3g3cDJIU3BTcDA4ekRFZmc?oc=5",
+          "published": "Sun, 14 Mar 2010 08:00:00 GMT",
+          "description": "<a href=\"https://news.google.com/rss/articles/CBMidkFVX3lxTE9nWU5OLVo1TEdIcmxFZVVXX1BlRmoyS3hLR0hFa1lVT05QcUdIdk4za2stcV8zUFhiQVQwSFZCcnVBbENuR0l0akRVM0l0MVF0djNqaGtNWGJRZTlycXpRbjJEM2N1M3g3cDJIU3BTcDA4ekRFZmc?oc=5\" target=\"_blank\">札幌７人死亡グループホーム火災/複数夜勤だったら…肩落とす同業女性/昨年（群馬）に次ぎ、また</a>  <font color=\"#6f6f6f\">日本共産党</font>",
+          "rss_source": {
+            "name": "日本共産党",
+            "url": "https://www.jcp.or.jp"
+          },
+          "collection_role": "primary"
+        },
+        {
+          "title": "札幌の自立支援施設で火災、11人死亡 生活保護受給者ら - 日本経済新聞",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBHZ0syTVlkUnl6a2JSeHFkb0V2YjZIa1ItTlg1TG5IMFpEdDRMa2x3NVRrRS1uT2dkbUg4SFVjNXBEcVZBQmRUc0k4U3ExaXpnOS16SUIwVmRObl96aHVJLXhTRGNHZk9tSUREYg?oc=5",
+          "published": "Thu, 01 Feb 2018 08:00:00 GMT",
+          "description": "<a href=\"https://news.google.com/rss/articles/CBMibEFVX3lxTFBHZ0syTVlkUnl6a2JSeHFkb0V2YjZIa1ItTlg1TG5IMFpEdDRMa2x3NVRrRS1uT2dkbUg4SFVjNXBEcVZBQmRUc0k4U3ExaXpnOS16SUIwVmRObl96aHVJLXhTRGNHZk9tSUREYg?oc=5\" target=\"_blank\">札幌の自立支援施設で火災、11人死亡 生活保護受給者ら</a>  <font color=\"#6f6f6f\">日本経済新聞</font>",
+          "rss_source": {
+            "name": "日本経済新聞",
+            "url": "https://www.nikkei.com"
+          },
+          "collection_role": "primary"
+        },
+        {
+          "title": "もしも火災が起こったら - 札幌市",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5UT1E4V25na0NucjhqWVMzdXhRc2NLdmE1Z1BjLS14elJwYTJNekZEZVd0cktrN3Jnc3IzeU5OTVpCYlZ6UFI5TWFZLW9aWlJOZ2JtSG1R?oc=5",
+          "published": "Fri, 03 Mar 2023 08:00:00 GMT",
+          "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE5UT1E4V25na0NucjhqWVMzdXhRc2NLdmE1Z1BjLS14elJwYTJNekZEZVd0cktrN3Jnc3IzeU5OTVpCYlZ6UFI5TWFZLW9aWlJOZ2JtSG1R?oc=5\" target=\"_blank\">もしも火災が起こったら</a>  <font color=\"#6f6f6f\">札幌市</font>",
+          "rss_source": {
+            "name": "札幌市",
+            "url": "https://www.city.sapporo.jp"
+          },
+          "collection_role": "primary"
+        },
+        {
+          "title": "令和6年6月1日から、火災予防関係手続の方法が変わりました！ - 札幌市",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE04Ml82eHpsSHlXMFVoUlMzYUVSenBOV3FwMURHVENRZE44U3ZjRm5CY3hZT0Q0b3liVkRGRVFsbFpSZUVIVk5WcHJKRmVpaXpNS245STZ4bW5VeFV3djl2bkVZSnVfc2c?oc=5",
+          "published": "Sat, 01 Jun 2024 07:00:00 GMT",
+          "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE04Ml82eHpsSHlXMFVoUlMzYUVSenBOV3FwMURHVENRZE44U3ZjRm5CY3hZT0Q0b3liVkRGRVFsbFpSZUVIVk5WcHJKRmVpaXpNS245STZ4bW5VeFV3djl2bkVZSnVfc2c?oc=5\" target=\"_blank\">令和6年6月1日から、火災予防関係手続の方法が変わりました！</a>  <font color=\"#6f6f6f\">札幌市</font>",
+          "rss_source": {
+            "name": "札幌市",
+            "url": "https://www.city.sapporo.jp"
+          },
+          "collection_role": "primary"
+        },
+        {
+          "title": "【注意】手稲区で火災急増 - 札幌市",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE8wZm8zN1owVzdna3BMVDFmeGRpSExkWWRBWWJsOF9OdEJtaW5YY2xPd05rbDU4clhtWnR4ODVYWDQ4NklqUWkxNmlrVl9YWXF6NWVEeTNXUEZkUkdCdWhMUkV3Wk9yOGpXM3c?oc=5",
+          "published": "Fri, 02 Aug 2024 07:00:00 GMT",
+          "description": "<a href=\"https://news.google.com/rss/articles/CBMiakFVX3lxTE8wZm8zN1owVzdna3BMVDFmeGRpSExkWWRBWWJsOF9OdEJtaW5YY2xPd05rbDU4clhtWnR4ODVYWDQ4NklqUWkxNmlrVl9YWXF6NWVEeTNXUEZkUkdCdWhMUkV3Wk9yOGpXM3c?oc=5\" target=\"_blank\">【注意】手稲区で火災急増</a>  <font color=\"#6f6f6f\">札幌市</font>",
+          "rss_source": {
+            "name": "札幌市",
+            "url": "https://www.city.sapporo.jp"
+          },
+          "collection_role": "primary"
+        },
+        {
+          "title": "札幌で5人死傷の住宅爆発火災、ガス管に2mmの穴 4年前から兆候を放置 - 日経クロステック",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBFWm9LYnFwa183aE1LOFZ3RTl2QXhmMVhpVjBvSEZyU0FrUkNMMXl6SzdDTlViSGtnQUdlOWo5dU15U2RoSWE0eHZqWHBxbm16WTl6NTdyWVJIa0VLMmxOcWdfNkpjaG8?oc=5",
+          "published": "Wed, 25 Feb 2026 08:00:00 GMT",
+          "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBFWm9LYnFwa183aE1LOFZ3RTl2QXhmMVhpVjBvSEZyU0FrUkNMMXl6SzdDTlViSGtnQUdlOWo5dU15U2RoSWE0eHZqWHBxbm16WTl6NTdyWVJIa0VLMmxOcWdfNkpjaG8?oc=5\" target=\"_blank\">札幌で5人死傷の住宅爆発火災、ガス管に2mmの穴 4年前から兆候を放置</a>  <font color=\"#6f6f6f\">日経クロステック</font>",
+          "rss_source": {
+            "name": "日経クロステック",
+            "url": "https://xtech.nikkei.com"
+          },
+          "collection_role": "primary"
+        },
+        {
+          "title": "令和8年春の火災予防運動が始まります！ - 札幌市",
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9iam1TTGpiTUVpai1mT3RlSmliMzZqN2hLYTc2dXFyXzdDLUh0eUM4WUxGbXhZVWJ6T05namFwZDhucmFiazVSdmI3TElVZXVjOUtPdV84Zw?oc=5",
+          "published": "Wed, 15 Apr 2026 07:00:00 GMT",
+          "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE9iam1TTGpiTUVpai1mT3RlSmliMzZqN2hLYTc2dXFyXzdDLUh0eUM4WUxGbXhZVWJ6T05namFwZDhucmFiazVSdmI3TElVZXVjOUtPdV84Zw?oc=5\" target=\"_blank\">令和8年春の火災予防運動が始まります！</a>  <font color=\"#6f6f6f\">札幌市</font>",
+          "rss_source": {
+            "name": "札幌市",
+            "url": "https://www.city.sapporo.jp"
+          },
+          "collection_role": "primary"
+        },
+        {
+          "title": "プレハブ小屋が炎上⇒隣の住宅にも延焼 札幌市北区篠路 消火活動続くも、けが人の情報なし - TBS NEWS DIG",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1oelZNdmdBelhrbnhhNDRDbjVMMzkzem1IZEpnaG1HTGNpVGgtQzVUNERuMHBOUGpNUEs1WGlUemgybDN2N1czdy0tdlFzRWVNYlRoemZSUllIMElzd1JtM21iSXRJSTg?oc=5",
+          "published": "Wed, 06 May 2026 07:00:00 GMT",
+          "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1oelZNdmdBelhrbnhhNDRDbjVMMzkzem1IZEpnaG1HTGNpVGgtQzVUNERuMHBOUGpNUEs1WGlUemgybDN2N1czdy0tdlFzRWVNYlRoemZSUllIMElzd1JtM21iSXRJSTg?oc=5\" target=\"_blank\">プレハブ小屋が炎上⇒隣の住宅にも延焼 札幌市北区篠路 消火活動続くも、けが人の情報なし</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+          "rss_source": {
+            "name": "TBS NEWS DIG",
+            "url": "https://newsdig.tbs.co.jp"
+          },
+          "collection_role": "primary"
+        },
+        {
+          "title": "豊平消防署における林野火災への予防・警防対策！ - 札幌市",
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE93YUpRVVYxRUFFbktuWnVlNWMwVUUyN1N5M3I5V1pnck9ERmlBUUlwZWFJSzlmbUVza0NSaWRLWU50VE51MC01V2xxVk1wNVBmU0VfeHRxVFRidzUzN19ya2xLRm9BUU9tNHV5WXBVNA?oc=5",
+          "published": "Tue, 16 Jun 2026 07:00:00 GMT",
+          "description": "<a href=\"https://news.google.com/rss/articles/CBMib0FVX3lxTE93YUpRVVYxRUFFbktuWnVlNWMwVUUyN1N5M3I5V1pnck9ERmlBUUlwZWFJSzlmbUVza0NSaWRLWU50VE51MC01V2xxVk1wNVBmU0VfeHRxVFRidzUzN19ya2xLRm9BUU9tNHV5WXBVNA?oc=5\" target=\"_blank\">豊平消防署における林野火災への予防・警防対策！</a>  <font color=\"#6f6f6f\">札幌市</font>",
+          "rss_source": {
+            "name": "札幌市",
+            "url": "https://www.city.sapporo.jp"
+          },
+          "collection_role": "primary"
+        },
+        {
+          "title": "札幌市白石区の住宅地で火事 激しい炎 一時騒然 [北海道] - 朝日新聞",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBsUTliOXN3MXFkMVBjSGIyV1FkaUNSelYzRmFPM2VvazBkUXFIZ0txTVlpUlZSbmpQVnFLTFFCVm1ta0RzYV9xUS1QNVYtNUdneUctRTRJblVKSDZjT0M5YkdlNEgzLUU?oc=5",
+          "published": "Thu, 03 Sep 2026 07:00:00 GMT",
+          "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBsUTliOXN3MXFkMVBjSGIyV1FkaUNSelYzRmFPM2VvazBkUXFIZ0txTVlpUlZSbmpQVnFLTFFCVm1ta0RzYV9xUS1QNVYtNUdneUctRTRJblVKSDZjT0M5YkdlNEgzLUU?oc=5\" target=\"_blank\">札幌市白石区の住宅地で火事 激しい炎 一時騒然 [北海道]</a>  <font color=\"#6f6f6f\">朝日新聞</font>",
+          "rss_source": {
+            "name": "朝日新聞",
+            "url": "https://www.asahi.com"
+          },
+          "collection_role": "primary"
+        },
+        {
+          "title": "札幌で住宅火災 激しい炎で騒然 家にいた3人は逃げて無事 - テレ朝NEWS",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBNWExWMWJGV0J1em5kN3ZGS2JFX1BTdTVTa2NicWhYbTNnMlJxaWFZQlJtZl9RQm1maElzVWpnVWt4aEw5ZkJOOWVJNG1pMkx1N2o2VTRlc3BsVG9wT2drMXJhUmZNblZtdnlSQm8tRmtNUQ?oc=5",
+          "published": "Fri, 04 Sep 2026 07:00:00 GMT",
+          "description": "<a href=\"https://news.google.com/rss/articles/CBMickFVX3lxTFBNWExWMWJGV0J1em5kN3ZGS2JFX1BTdTVTa2NicWhYbTNnMlJxaWFZQlJtZl9RQm1maElzVWpnVWt4aEw5ZkJOOWVJNG1pMkx1N2o2VTRlc3BsVG9wT2drMXJhUmZNblZtdnlSQm8tRmtNUQ?oc=5\" target=\"_blank\">札幌で住宅火災 激しい炎で騒然 家にいた3人は逃げて無事</a>  <font color=\"#6f6f6f\">テレ朝NEWS</font>",
+          "rss_source": {
+            "name": "テレ朝NEWS",
+            "url": "https://news.tv-asahi.co.jp"
+          },
+          "collection_role": "primary"
+        },
+        {
+          "title": "居間から性別不明の遺体 札幌市厚別区の住宅で火災 自力避難の50代男性負傷 - TBS NEWS DIG",
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBBZ0hKcUtDUWhIeHRhbnpOeVNnYzRLOGVPeWQtSHJ4YjZHc1UtTWc2Y0kyckx6TmRlUFZSSGhocDlURzk1R3h4bmwtYUw2Ym8wN3dKUlUtTQ?oc=5",
+          "published": "Wed, 07 Oct 2026 07:00:00 GMT",
+          "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTFBBZ0hKcUtDUWhIeHRhbnpOeVNnYzRLOGVPeWQtSHJ4YjZHc1UtTWc2Y0kyckx6TmRlUFZSSGhocDlURzk1R3h4bmwtYUw2Ym8wN3dKUlUtTQ?oc=5\" target=\"_blank\">居間から性別不明の遺体 札幌市厚別区の住宅で火災 自力避難の50代男性負傷</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+          "rss_source": {
+            "name": "TBS NEWS DIG",
+            "url": "https://newsdig.tbs.co.jp"
+          },
+          "collection_role": "primary"
+        },
+        {
+          "title": "「窓から大量の煙」札幌市厚別区で住宅火災 1階から年齢不明の女性の遺体…約5時間後に消火されるも“住宅は全焼”…隣のアパートにも燃え移る＜北海道＞ - Yahoo!ニュース",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9Dc21maDJwNkpvbUwwNUEtcVVZa1hyTzdiZG51bVplWnNpYThIcGNuTzk2SUUxNFdJNk95MTItNVVyRC1TR3diY2s1eTlQeEJOSzZZUXJGZFAzdGtYZWhpRDJ3MVpjd1JGdWk2NVRqV3ZNWGhMblBwcHpoOXNfM0k?oc=5",
+          "published": "Wed, 07 Oct 2026 07:00:00 GMT",
+          "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9Dc21maDJwNkpvbUwwNUEtcVVZa1hyTzdiZG51bVplWnNpYThIcGNuTzk2SUUxNFdJNk95MTItNVVyRC1TR3diY2s1eTlQeEJOSzZZUXJGZFAzdGtYZWhpRDJ3MVpjd1JGdWk2NVRqV3ZNWGhMblBwcHpoOXNfM0k?oc=5\" target=\"_blank\">「窓から大量の煙」札幌市厚別区で住宅火災 1階から年齢不明の女性の遺体…約5時間後に消火されるも“住宅は全焼”…隣のアパートにも燃え移る＜北海道＞</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+          "rss_source": {
+            "name": "Yahoo!ニュース",
+            "url": "https://news.yahoo.co.jp"
+          },
+          "collection_role": "supplementary",
+          "collection_reason": "original_unconfirmed_or_unavailable"
+        },
+        {
+          "title": "【速報】大量の煙が噴出…札幌市厚別区大谷地で住宅火災_住人とみられる女性逃げ遅れか_消防車など21台で消火活動中〈北海道札幌市〉 - Yahoo!ニュース",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5jcDMycTlHNXBmM2xSU2dWZVlYYjhxMjhYMDRBLTMzX0tUWWZhWVcySGdRSktmRVRlN0pXQWRSZVBYaXAzbjd6UzF4M1pJVWdQbDFVNHdCaGluMWJzV1dvZF82WENKbnAwa0xXMlNSanhZQ2c2UzltU01OVWZIY0U?oc=5",
+          "published": "Wed, 07 Oct 2026 07:00:00 GMT",
+          "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5jcDMycTlHNXBmM2xSU2dWZVlYYjhxMjhYMDRBLTMzX0tUWWZhWVcySGdRSktmRVRlN0pXQWRSZVBYaXAzbjd6UzF4M1pJVWdQbDFVNHdCaGluMWJzV1dvZF82WENKbnAwa0xXMlNSanhZQ2c2UzltU01OVWZIY0U?oc=5\" target=\"_blank\">【速報】大量の煙が噴出…札幌市厚別区大谷地で住宅火災_住人とみられる女性逃げ遅れか_消防車など21台で消火活動中〈北海道札幌市〉</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+          "rss_source": {
+            "name": "Yahoo!ニュース",
+            "url": "https://news.yahoo.co.jp"
+          },
+          "collection_role": "supplementary",
+          "collection_reason": "original_unconfirmed_or_unavailable"
+        }
+      ]
+    },
+    "review_id": "be4326aec855bbb1f4d5e0ea",
+    "schema_version": 2,
+    "observed_at": "2026-11-29T19:19:07.233398+00:00",
+    "diagnostics": {
+      "target_event_id": "0ea25e05-4ddd-4f71-88f9-4bd28fa3a62f",
+      "target_event_name": "【速報】「一軒家が燃えている」3連休最終日の札幌で火事…近隣に建物に延焼か_消防車など11台で消火活動中〈北海道札幌市〉 - FNNプライムオンライン",
+      "ai_report": {
+        "confidence": "low",
+        "matches": [],
+        "evidence_urls": [],
+        "identity_matches": []
+      },
+      "raw_ai_response": null,
+      "http_status": null
+    },
+    "first_seen_at": "2026-11-29T19:19:07.233398+00:00",
+    "last_seen_at": "2026-11-29T19:19:07.233398+00:00",
     "observation_count": 1,
     "legacy_history_present": false
   }
