@@ -2,129 +2,109 @@
   "schema_version": 1,
   "items": [
     {
-      "review_id": "9de6dfbcf8dc548337ed7f51",
-      "stage": "event_attachment",
-      "reason": "event_name_unproved",
-      "observed_at": "2026-12-01T19:34:36.620766+00:00",
-      "diagnostics": {
-        "target_event_id": "",
-        "target_event_name": null,
-        "target_source_urls": [],
-        "input_urls": [
-          "https://news.google.com/rss/articles/CBMihwFBVV95cUxNeGxkc21IS2swZTZibjhJUjNKS0pfTHJmdnh3OWlFRTRwLW1BQlBDN3VaZ0VVNTRpRk9jU0lOd2w5bnRseWJLNlpSQ19idU4zdG1yYUZEZTlOU0lYU2k5aTBzQzE5N0Eyck5RdndnYkZaQ0xpZlZ3Z2R1OUhhN2JxS1ZLZy1xV28?oc=5"
-        ],
-        "ai_report": {
-          "relation": "new_event",
-          "event_id": "",
-          "confidence": "high",
-          "multi_event": false,
-          "meaningful_change": false,
-          "current_stage": "札幌市南区の住宅火災の発生と延焼中",
-          "summary": "札幌市南区の住宅で火事が発生し、隣の建物に延焼中と報じられている。負傷者なしとされている。",
-          "latest": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市",
-          "next_watch": "消火完了や被害の確定、負傷者の有無、延焼先の状況",
-          "completed": false,
-          "completion_quote": "",
-          "evidence_urls": [
-            "https://news.google.com/rss/articles/CBMihwFBVV95cUxNeGxkc21IS2swZTZibjhJUjNKS0pfTHJmdnh3OWlFRTRwLW1BQlBDN3VaZ0VVNTRpRk9jU0lOd2w5bnRseWJLNlpSQ19idU4zdG1yYUZEZTlOU0lYU2k5aTBzQzE5N0Eyck5RdndnYkZaQ0xpZlZ3Z2R1OUhhN2JxS1ZLZy1xV28?oc=5"
-          ],
-          "identity_matches": [],
-          "event_identity": {
-            "value": "札幌市南区の住宅火災",
-            "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNeGxkc21IS2swZTZibjhJUjNKS0pfTHJmdnh3OWlFRTRwLW1BQlBDN3VaZ0VVNTRpRk9jU0lOd2w5bnRseWJLNlpSQ19idU4zdG1yYUZEZTlOU0lYU2k5aTBzQzE5N0Eyck5RdndnYkZaQ0xpZlZ3Z2R1OUhhN2JxS1ZLZy1xV28?oc=5",
-            "quote": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市"
-          },
-          "progress_evidence": [],
-          "schedules": []
-        },
-        "raw_ai_response": null,
-        "http_status": null,
-        "api_error_code": null,
-        "triage_status": "needs_evidence",
-        "decision_attempts": 1
-      },
-      "event_id": null,
-      "event_name": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市 - 日テレNEWS NNN",
-      "article_urls": [
-        "https://news.google.com/rss/articles/CBMihwFBVV95cUxNeGxkc21IS2swZTZibjhJUjNKS0pfTHJmdnh3OWlFRTRwLW1BQlBDN3VaZ0VVNTRpRk9jU0lOd2w5bnRseWJLNlpSQ19idU4zdG1yYUZEZTlOU0lYU2k5aTBzQzE5N0Eyck5RdndnYkZaQ0xpZlZ3Z2R1OUhhN2JxS1ZLZy1xV28?oc=5"
-      ]
-    },
-    {
-      "review_id": "5087be4003c88a00f50910f8",
-      "stage": "event_attachment",
-      "reason": "event_name_unproved",
-      "observed_at": "2026-12-01T19:34:36.620766+00:00",
-      "diagnostics": {
-        "target_event_id": "",
-        "target_event_name": null,
-        "target_source_urls": [],
-        "input_urls": [
-          "https://news.google.com/rss/articles/CBMif0FVX3lxTE5XbXNZejhVTWsxZjZMZ3ZsQjBNbGlXTVhOUG95a3pIVW0wa2Zhd1NZTnRvN2JKVGlSUHRQZkJwRGJUUUREU1ZZNTR4Z1Y1RUM2TTNTZUVnNU9MVFJIbXN3ZF8xOTRzMndvbURLQTV3bzg4M3VEeVpwcGRRV29yZzg?oc=5"
-        ],
-        "ai_report": {
-          "relation": "new_event",
-          "event_id": "",
-          "confidence": "high",
-          "multi_event": false,
-          "meaningful_change": false,
-          "current_stage": "札幌市南区で木造2階建て住宅の火災が発生した段階",
-          "summary": "札幌市南区で木造2階建ての住宅が焼損し、住人は外出していて無事と報じられています。隣接する車庫が火元かとされています。",
-          "latest": "「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区",
-          "next_watch": "火元の確認、けが人の有無、焼損範囲や延焼の有無",
-          "completed": false,
-          "completion_quote": "",
-          "evidence_urls": [
-            "https://news.google.com/rss/articles/CBMif0FVX3lxTE5XbXNZejhVTWsxZjZMZ3ZsQjBNbGlXTVhOUG95a3pIVW0wa2Zhd1NZTnRvN2JKVGlSUHRQZkJwRGJUUUREU1ZZNTR4Z1Y1RUM2TTNTZUVnNU9MVFJIbXN3ZF8xOTRzMndvbURLQTV3bzg4M3VEeVpwcGRRV29yZzg?oc=5"
-          ],
-          "identity_matches": [],
-          "event_identity": {
-            "value": "木造2階建ての住宅火災",
-            "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5XbXNZejhVTWsxZjZMZ3ZsQjBNbGlXTVhOUG95a3pIVW0wa2Zhd1NZTnRvN2JKVGlSUHRQZkJwRGJUUUREU1ZZNTR4Z1Y1RUM2TTNTZUVnNU9MVFJIbXN3ZF8xOTRzMndvbURLQTV3bzg4M3VEeVpwcGRRV29yZzg?oc=5",
-            "quote": "木造2階建ての住宅が焼損"
-          },
-          "progress_evidence": [],
-          "schedules": []
-        },
-        "raw_ai_response": null,
-        "http_status": null,
-        "api_error_code": null,
-        "triage_status": "needs_evidence",
-        "decision_attempts": 1
-      },
-      "event_id": null,
-      "event_name": "「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区 - Yahoo!ニュース",
-      "article_urls": [
-        "https://news.google.com/rss/articles/CBMif0FVX3lxTE5XbXNZejhVTWsxZjZMZ3ZsQjBNbGlXTVhOUG95a3pIVW0wa2Zhd1NZTnRvN2JKVGlSUHRQZkJwRGJUUUREU1ZZNTR4Z1Y1RUM2TTNTZUVnNU9MVFJIbXN3ZF8xOTRzMndvbURLQTV3bzg4M3VEeVpwcGRRV29yZzg?oc=5"
-      ]
-    },
-    {
-      "review_id": "886e7a96a548b7a40dbc5d22",
+      "review_id": "ea11a9c9aa0d616ca34aabc4",
       "stage": "event_attachment",
       "reason": "uncertain_or_invalid_evidence",
-      "observed_at": "2026-12-01T19:34:36.620766+00:00",
+      "observed_at": "2026-12-02T16:13:58.456828+00:00",
       "diagnostics": {
         "target_event_id": "",
         "target_event_name": null,
         "target_source_urls": [],
         "input_urls": [
-          "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBnVjI4RXNwbjA5bzUtMzBwUy1mQjlmeXh1TFhja09BeE5saHRYaTJpa3ZCVDZoR1pEX0EwWjlVTmVpUFF6Y2VyYTE5cw?oc=5"
+          "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1jZUpwTVJmNlNQZU92OGNwblgxRVlQdEtkcVNsMFF4aDdINGFESlg2QmpWaWMxRDNrd0pjeEVqSFpCYlE0N1VIWDFrTzhfZm5FMUNkUmtR?oc=5"
         ],
         "ai_report": {
-          "relation": "uncertain",
+          "relation": "new_event",
           "event_id": "",
-          "confidence": "low",
+          "confidence": "medium",
           "multi_event": false,
           "meaningful_change": false,
-          "current_stage": "",
-          "summary": "",
-          "latest": "",
+          "current_stage": "住宅火災の発生と消防による消火活動中",
+          "summary": "札幌市で住宅火災が発生し、消防が消火活動を行っている段階です。",
+          "latest": "札幌市で住宅火災 消防が消火活動中",
+          "next_watch": "火災の鎮火、被害状況、けが人や延焼の有無",
+          "completed": false,
+          "completion_quote": "",
+          "evidence_urls": [
+            "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1jZUpwTVJmNlNQZU92OGNwblgxRVlQdEtkcVNsMFF4aDdINGFESlg2QmpWaWMxRDNrd0pjeEVqSFpCYlE0N1VIWDFrTzhfZm5FMUNkUmtR?oc=5"
+          ],
+          "identity_matches": [],
+          "event_identity": {
+            "value": "札幌市で住宅火災",
+            "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1jZUpwTVJmNlNQZU92OGNwblgxRVlQdEtkcVNsMFF4aDdINGFESlg2QmpWaWMxRDNrd0pjeEVqSFpCYlE0N1VIWDFrTzhfZm5FMUNkUmtR?oc=5",
+            "quote": "札幌市で住宅火災 消防が消火活動中"
+          },
+          "progress_evidence": [],
+          "schedules": []
+        },
+        "raw_ai_response": null,
+        "http_status": null,
+        "api_error_code": null,
+        "triage_status": "needs_evidence",
+        "decision_attempts": 1
+      },
+      "event_id": null,
+      "event_name": "札幌市で住宅火災 消防が消火活動中 - KSBニュース",
+      "article_urls": [
+        "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1jZUpwTVJmNlNQZU92OGNwblgxRVlQdEtkcVNsMFF4aDdINGFESlg2QmpWaWMxRDNrd0pjeEVqSFpCYlE0N1VIWDFrTzhfZm5FMUNkUmtR?oc=5"
+      ]
+    },
+    {
+      "review_id": "cafe8edce2524cd2484797b3",
+      "stage": "event_attachment",
+      "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMickFVX3lxTE9Gd2czSVZyLV85bUtiT0xac3U2LUtqcEE0YVl5ZnpyQWF6T1Z0RUJiT1BNVlVqUV9zbHFYMGpIazd2eDFUZ1FfOUlKdld0WGd1aGkzVmVDWkFBcjJyZEJoRlNqYmt1OUZ3eFAxU1l6YnhEdw?oc=5",
+      "observed_at": "2026-12-02T16:13:58.456828+00:00",
+      "diagnostics": {
+        "target_event_id": "c14a0e3e-653c-4b41-8000-b4d0597275ae",
+        "target_event_name": "札幌市厚別区の住宅火災",
+        "target_source_urls": [
+          "https://news.google.com/rss/articles/CBMif0FVX3lxTE5jcDMycTlHNXBmM2xSU2dWZVlYYjhxMjhYMDRBLTMzX0tUWWZhWVcySGdRSktmRVRlN0pXQWRSZVBYaXAzbjd6UzF4M1pJVWdQbDFVNHdCaGluMWJzV1dvZF82WENKbnAwa0xXMlNSanhZQ2c2UzltU01OVWZIY0U?oc=5",
+          "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1OejY4R1pULTNNY3Y5ckNaQjJVeElHMkJkRzJBc3lNWlQ2dmlMSGpPOWJtckptUngxZDg3ZERMVUFfRlc3T1dXcUg2RTdSYjEtM25QWlo5VQ?oc=5",
+          "https://news.google.com/rss/articles/CBMif0FVX3lxTE9KcTVXazU5S3I1cXdTN0RoWWY0M2htTDdjeGpRTjdVLXNwTDcweFI4Y2VPa2g3d210NnA5LWlQdkxVRmpkRjhHdXpvX2dRWmQ0TUpseXRJR2VIQ1JtS2xaQ2hiMmFxUldYMUkyMGs1aXMwQmRCMF9PNkRqVGE4NGc?oc=5",
+          "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBBZ0hKcUtDUWhIeHRhbnpOeVNnYzRLOGVPeWQtSHJ4YjZHc1UtTWc2Y0kyckx6TmRlUFZSSGhocDlURzk1R3h4bmwtYUw2Ym8wN3dKUlUtTQ?oc=5",
+          "https://news.google.com/rss/articles/CBMif0FVX3lxTE11TTJvd2VXc0pXR3d1SGVSSWRIQzJCU3NScjhBSnJadHRtS2hnT0txdV9NRlZZME1TVUQ1RWVLTHNwUTBDd0JsSWdJTEZNaHotZ1lXQTd4ckdBTm5pZWUzRDRrUjFPYV95YTAycm9IaDBUalNuNHZOakRIMWJxZkE?oc=5",
+          "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBEZWY1U1hrQlBnSnZLTV9nN2lUYllsOEJFd3NzVkNRUzA2YW16em9tTzgzcXZVRlFIc2trX0ZWZjNyd3hpRGpBSDMtTUgtOEotS1NROXhraw?oc=5",
+          "https://news.google.com/rss/articles/CBMiTkFVX3lxTE8ydjVaY1N4OVJVZ0JoOHpTa0tKOFNmOGdaVlgyVVJ4NEI4X0UtS3pPN2hBR2NQSTFfZ2lIVUpmTnZIdnhxTXgtX0xabFRTUQ?oc=5",
+          "https://news.google.com/rss/articles/CBMif0FVX3lxTE9Dc21maDJwNkpvbUwwNUEtcVVZa1hyTzdiZG51bVplWnNpYThIcGNuTzk2SUUxNFdJNk95MTItNVVyRC1TR3diY2s1eTlQeEJOSzZZUXJGZFAzdGtYZWhpRDJ3MVpjd1JGdWk2NVRqV3ZNWGhMblBwcHpoOXNfM0k?oc=5"
+        ],
+        "input_urls": [
+          "https://news.google.com/rss/articles/CBMickFVX3lxTE9Gd2czSVZyLV85bUtiT0xac3U2LUtqcEE0YVl5ZnpyQWF6T1Z0RUJiT1BNVlVqUV9zbHFYMGpIazd2eDFUZ1FfOUlKdld0WGd1aGkzVmVDWkFBcjJyZEJoRlNqYmt1OUZ3eFAxU1l6YnhEdw?oc=5"
+        ],
+        "ai_report": {
+          "relation": "same_event",
+          "event_id": "c14a0e3e-653c-4b41-8000-b4d0597275ae",
+          "confidence": "high",
+          "multi_event": false,
+          "meaningful_change": false,
+          "current_stage": "住宅火災の発生・消火進行と被害確認の段階",
+          "summary": "札幌市厚別区大谷地西1丁目の住宅火災について、消防が消火活動中であることが報じられています。",
+          "latest": "札幌市で住宅火災 消防が消火活動中",
           "next_watch": "",
           "completed": false,
           "completion_quote": "",
           "evidence_urls": [
-            "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBnVjI4RXNwbjA5bzUtMzBwUy1mQjlmeXh1TFhja09BeE5saHRYaTJpa3ZCVDZoR1pEX0EwWjlVTmVpUFF6Y2VyYTE5cw?oc=5"
+            "https://news.google.com/rss/articles/CBMickFVX3lxTE9Gd2czSVZyLV85bUtiT0xac3U2LUtqcEE0YVl5ZnpyQWF6T1Z0RUJiT1BNVlVqUV9zbHFYMGpIazd2eDFUZ1FfOUlKdld0WGd1aGkzVmVDWkFBcjJyZEJoRlNqYmt1OUZ3eFAxU1l6YnhEdw?oc=5"
           ],
-          "identity_matches": [],
+          "identity_matches": [
+            {
+              "incoming_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9Gd2czSVZyLV85bUtiT0xac3U2LUtqcEE0YVl5ZnpyQWF6T1Z0RUJiT1BNVlVqUV9zbHFYMGpIazd2eDFUZ1FfOUlKdld0WGd1aGkzVmVDWkFBcjJyZEJoRlNqYmt1OUZ3eFAxU1l6YnhEdw?oc=5",
+              "existing_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5jcDMycTlHNXBmM2xSU2dWZVlYYjhxMjhYMDRBLTMzX0tUWWZhWVcySGdRSktmRVRlN0pXQWRSZVBYaXAzbjd6UzF4M1pJVWdQbDFVNHdCaGluMWJzV1dvZF82WENKbnAwa0xXMlNSanhZQ2c2UzltU01OVWZIY0U?oc=5",
+              "anchors": [
+                {
+                  "kind": "case",
+                  "value": "札幌市厚別区大谷地で住宅火災",
+                  "existing_quote": "【速報】大量の煙が噴出…札幌市厚別区大谷地で住宅火災_住人とみられる女性逃げ遅れか_消防車など21台で消火活動中〈北海道札幌市〉",
+                  "incoming_quote": "札幌市で住宅火災 消防が消火活動中"
+                },
+                {
+                  "kind": "detail",
+                  "value": "消火活動中",
+                  "existing_quote": "【速報】大量の煙が噴出…札幌市厚別区大谷地で住宅火災_住人とみられる女性逃げ遅れか_消防車など21台で消火活動中〈北海道札幌市〉",
+                  "incoming_quote": "札幌市で住宅火災 消防が消火活動中"
+                }
+              ]
+            }
+          ],
           "event_identity": {},
           "progress_evidence": [],
           "schedules": []
@@ -136,22 +116,22 @@
         "decision_attempts": 1
       },
       "event_id": null,
-      "event_name": "【中継】札幌市中央区にシカ 立派な角も…オスか 札幌駅にも近い植物園 交通障害の危険も - TVer",
+      "event_name": "札幌市で住宅火災 消防が消火活動中 - テレ朝NEWS",
       "article_urls": [
-        "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBnVjI4RXNwbjA5bzUtMzBwUy1mQjlmeXh1TFhja09BeE5saHRYaTJpa3ZCVDZoR1pEX0EwWjlVTmVpUFF6Y2VyYTE5cw?oc=5"
+        "https://news.google.com/rss/articles/CBMickFVX3lxTE9Gd2czSVZyLV85bUtiT0xac3U2LUtqcEE0YVl5ZnpyQWF6T1Z0RUJiT1BNVlVqUV9zbHFYMGpIazd2eDFUZ1FfOUlKdld0WGd1aGkzVmVDWkFBcjJyZEJoRlNqYmt1OUZ3eFAxU1l6YnhEdw?oc=5"
       ]
     },
     {
-      "review_id": "cf84d49eb8d426f104707120",
+      "review_id": "8021cd9810118f6fae1a81a0",
       "stage": "event_attachment",
       "reason": "uncertain_or_invalid_evidence",
-      "observed_at": "2026-12-01T19:34:36.620766+00:00",
+      "observed_at": "2026-12-02T16:13:58.456828+00:00",
       "diagnostics": {
         "target_event_id": "",
         "target_event_name": null,
         "target_source_urls": [],
         "input_urls": [
-          "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE43WkdnYVo1RHh3U1FxT2lOcWRBak8ybnI5Qk0yVV9TMFJ1cDRjRG1mVC1zVFVQSmlpMkVzS3BldGxpRFdmUHQtNDlpNUMxMFcyVVhnT0Q2UVY5NkxhMUNLM3R4LVF3YlE?oc=5"
+          "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5nSnpzckwzTGhGQTRxV3JSM2VLbWJFbHNaWkFCTC03bGZHSlhKaFNVWVROVnVETWEtOXk5VHpRTkYzaHlNYjRIZW9zYUJsVE0?oc=5"
         ],
         "ai_report": {
           "relation": "new_event",
@@ -160,67 +140,19 @@
           "multi_event": false,
           "meaningful_change": false,
           "current_stage": "",
-          "summary": "札幌市の財政危機と再開発による借金増大が報じられている。",
-          "latest": "札幌市が直面する財政危機 再開発で膨らむ借金、「破綻」シナリオも [北海道]",
-          "next_watch": "市の財政見通しや再開発事業の具体的な影響、借金増加への対応が続報で示されるか。",
-          "completed": false,
-          "completion_quote": "",
-          "evidence_urls": [
-            "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE43WkdnYVo1RHh3U1FxT2lOcWRBak8ybnI5Qk0yVV9TMFJ1cDRjRG1mVC1zVFVQSmlpMkVzS3BldGxpRFdmUHQtNDlpNUMxMFcyVVhnT0Q2UVY5NkxhMUNLM3R4LVF3YlE?oc=5"
-          ],
-          "identity_matches": [],
-          "event_identity": {
-            "value": "札幌市が直面する財政危機",
-            "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE43WkdnYVo1RHh3U1FxT2lOcWRBak8ybnI5Qk0yVV9TMFJ1cDRjRG1mVC1zVFVQSmlpMkVzS3BldGxpRFdmUHQtNDlpNUMxMFcyVVhnT0Q2UVY5NkxhMUNLM3R4LVF3YlE?oc=5",
-            "quote": "札幌市が直面する財政危機"
-          },
-          "progress_evidence": [],
-          "schedules": []
-        },
-        "raw_ai_response": null,
-        "http_status": null,
-        "api_error_code": null,
-        "triage_status": "needs_evidence",
-        "decision_attempts": 1
-      },
-      "event_id": null,
-      "event_name": "札幌市が直面する財政危機 再開発で膨らむ借金、「破綻」シナリオも [北海道] - 朝日新聞",
-      "article_urls": [
-        "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE43WkdnYVo1RHh3U1FxT2lOcWRBak8ybnI5Qk0yVV9TMFJ1cDRjRG1mVC1zVFVQSmlpMkVzS3BldGxpRFdmUHQtNDlpNUMxMFcyVVhnT0Q2UVY5NkxhMUNLM3R4LVF3YlE?oc=5"
-      ]
-    },
-    {
-      "review_id": "bd38bdc318a2cbfc3d6e0fb0",
-      "stage": "event_attachment",
-      "reason": "uncertain_or_invalid_evidence",
-      "observed_at": "2026-12-01T19:34:36.620766+00:00",
-      "diagnostics": {
-        "target_event_id": "",
-        "target_event_name": null,
-        "target_source_urls": [],
-        "input_urls": [
-          "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9hVDN3S3o2aEFuN0hJLVJlRkVNeld5OHQ4ZDNZaTUtSGFpWlNrbjNaNGtuWEItUDhxTVZoamhzVGhnR2tITFNCelhMaWFLLVlFSW9LM2pQeE5VY09fWXU0?oc=5"
-        ],
-        "ai_report": {
-          "relation": "new_event",
-          "event_id": "",
-          "confidence": "low",
-          "multi_event": false,
-          "meaningful_change": false,
-          "current_stage": "",
-          "summary": "",
-          "latest": "札幌郊外でヒグマ対策 放棄果樹園でクリの木など伐採",
+          "summary": "札幌市の財政悪化と財政破綻懸念を報じた記事で、保存済みの札幌MICE計画や市議会での負担懸念とは同一案件と確認できない。",
+          "latest": "日本の北海道札幌市が大規模都市再開発と施設新築事業などで負債が急増し、今後20年内に財政破綻に至る恐れがあるという警告が出たと朝日新聞が12日報道した。新聞によれば札幌市が最近発表した「今後の財政運営..",
           "next_watch": "",
           "completed": false,
           "completion_quote": "",
           "evidence_urls": [
-            "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9hVDN3S3o2aEFuN0hJLVJlRkVNeld5OHQ4ZDNZaTUtSGFpWlNrbjNaNGtuWEItUDhxTVZoamhzVGhnR2tITFNCelhMaWFLLVlFSW9LM2pQeE5VY09fWXU0?oc=5"
+            "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5nSnpzckwzTGhGQTRxV3JSM2VLbWJFbHNaWkFCTC03bGZHSlhKaFNVWVROVnVETWEtOXk5VHpRTkYzaHlNYjRIZW9zYUJsVE0?oc=5"
           ],
           "identity_matches": [],
           "event_identity": {
-            "value": "札幌郊外でヒグマ対策",
-            "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9hVDN3S3o2aEFuN0hJLVJlRkVNeld5OHQ4ZDNZaTUtSGFpWlNrbjNaNGtuWEItUDhxTVZoamhzVGhnR2tITFNCelhMaWFLLVlFSW9LM2pQeE5VY09fWXU0?oc=5",
-            "quote": "札幌郊外でヒグマ対策 放棄果樹園でクリの木など伐採"
+            "value": "札幌市の財政破綻懸念",
+            "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5nSnpzckwzTGhGQTRxV3JSM2VLbWJFbHNaWkFCTC03bGZHSlhKaFNVWVROVnVETWEtOXk5VHpRTkYzaHlNYjRIZW9zYUJsVE0?oc=5",
+            "quote": "日本の北海道札幌市が大規模都市再開発と施設新築事業などで負債が急増し、今後20年内に財政破綻に至る恐れがあるという警告が出たと朝日新聞が12日報道した。"
           },
           "progress_evidence": [],
           "schedules": []
@@ -232,9 +164,9 @@
         "decision_attempts": 1
       },
       "event_id": null,
-      "event_name": "札幌郊外でヒグマ対策 放棄果樹園でクリの木など伐採 - NHKニュース",
+      "event_name": "日本の北海道札幌市が大規模都市再開発と施設新築事業などで負債が急増し、今後20年内に財政破綻に至る恐れがあるという警告が出たと朝日新聞が12日報道した。新聞によれば札幌市が最近発表した「今後の財政運営.. - 매일경제",
       "article_urls": [
-        "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9hVDN3S3o2aEFuN0hJLVJlRkVNeld5OHQ4ZDNZaTUtSGFpWlNrbjNaNGtuWEItUDhxTVZoamhzVGhnR2tITFNCelhMaWFLLVlFSW9LM2pQeE5VY09fWXU0?oc=5"
+        "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5nSnpzckwzTGhGQTRxV3JSM2VLbWJFbHNaWkFCTC03bGZHSlhKaFNVWVROVnVETWEtOXk5VHpRTkYzaHlNYjRIZW9zYUJsVE0?oc=5"
       ]
     }
   ]
