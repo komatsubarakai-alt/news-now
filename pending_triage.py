@@ -42,7 +42,9 @@ def observe(state, group, status, reason, now, decision=False, repeated=False):
     if item.get('source_fingerprint') not in (None, fingerprint(group)):
         item.setdefault('source_history', []).append({
             'group': copy.deepcopy(item['group']), 'status': item['status'],
-            'reason': item['reason'], 'last_seen_at': item['last_seen_at']})
+            'reason': item['reason'], 'last_seen_at': item['last_seen_at'],
+            **({'first_seen_at': item['first_seen_at']} if 'first_seen_at' in item else {})})
+        item['first_seen_at'] = now.isoformat()
         item['decision_attempts'] = 0
     item.update(group=copy.deepcopy(group), status=status, reason=reason,
                 last_seen_at=now.isoformat(), source_fingerprint=fingerprint(group))

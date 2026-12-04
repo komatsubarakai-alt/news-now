@@ -21,6 +21,29 @@ def article_fingerprint(article):
     return hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
+
+def revision_wait_times(record, article):
+    """Use exact source snapshots; unversioned legacy clocks stay conservative."""
+    mark = article_fingerprint(article)
+    times = []
+    for entry in [record, *record.get('source_history', [])]:
+        if 'article' in entry:
+            snapshot = entry['article']
+            matches = (isinstance(snapshot, dict) and article_fingerprint(snapshot) == mark
+                       and entry.get('source_fingerprint', mark) == mark)
+        elif 'group' in entry:
+            group = entry['group']
+            matches = (isinstance(group, dict) and
+                       entry.get('source_fingerprint', fingerprint(group)) == fingerprint(group) and
+                       any(article_fingerprint(a) == mark for a in group.get('articles', [])))
+        else:
+            matches = entry.get('source_fingerprint') in (None, mark)
+        stamp = date_time(entry.get('first_seen_at'))
+        if matches and stamp:
+            times.append(stamp)
+    return times
+
+
 def pending_articles(group):
     """Only actual, well-formed queue sources can own an upstream revision."""
     articles = group.get('articles', []) if isinstance(group, dict) else []
@@ -114,7 +137,8 @@ def triage_articles(articles, events, statuses, state, now, *,
         if prior.get('source_fingerprint') not in (None, mark):
             prior.setdefault('source_history', []).append({'article': copy.deepcopy(prior['article']),
                 'status': prior['status'], 'reason': prior['reason'], 'last_seen_at': prior['last_seen_at'],
-                'downstream_waiting': copy.deepcopy(prior.get('downstream_waiting', []))})
+                'downstream_waiting': copy.deepcopy(prior.get('downstream_waiting', [])),
+                **({'first_seen_at': prior['first_seen_at']} if 'first_seen_at' in prior else {})})
             prior['first_seen_at'] = now.isoformat()
         references = []
         status, reason = 'queued', 'needs_classification'
@@ -149,20 +173,21 @@ def prioritize_groups(groups, state, now):
     """Urgent progress, new sources, then evidence retries; oldest gets one in four."""
     def first(g):
         entry = state.get(group_key(g), {})
-        return date_time(entry.get('first_seen_at')) or now
-    def rank(g):
+        return min([t for a in g.get('articles', []) for t in revision_wait_times(entry, a)] or [now])
+    firsts = [first(g) for g in groups]
+    def rank(position, g):
         entry = state.get(group_key(g), {})
         text = ' '.join(a.get('title', '') for a in g.get('articles', []))
-        waiting = (now - first(g)).total_seconds()
+        waiting = (now - firsts[position]).total_seconds()
         # Source updates reopen even a formerly paused record.
         unchanged = entry.get('source_fingerprint') in (None, fingerprint(g))
         retry = unchanged and entry.get('status') in {'needs_evidence', 'retry_format', 'retry_system', 'retry_api'}
-        return (0 if waiting >= 48 * 3600 else 3 if retry else 1 if PROGRESS.search(text) else 2, first(g))
-    ranked = sorted(enumerate(groups), key=lambda pair: (rank(pair[1]), pair[0]))
+        return (0 if waiting >= 48 * 3600 else 3 if retry else 1 if PROGRESS.search(text) else 2, firsts[position])
+    ranked = sorted(enumerate(groups), key=lambda pair: (rank(pair[0], pair[1]), pair[0]))
     result = []
     while ranked:
         if len(result) % 4 == 3:
-            oldest = min(range(len(ranked)), key=lambda i: (first(ranked[i][1]), ranked[i][0]))
+            oldest = min(range(len(ranked)), key=lambda i: (firsts[ranked[i][0]], ranked[i][0]))
             result.append(ranked.pop(oldest)[1])
         else:
             result.append(ranked.pop(0)[1])
@@ -178,7 +203,8 @@ def retain_group(state, group, status, reason, now, decision=False, *, downstrea
     if entry.get('source_fingerprint') not in (None, mark):
         entry.setdefault('source_history', []).append({'group': copy.deepcopy(entry['group']),
             'status': entry['status'], 'reason': entry['reason'],
-            'downstream_waiting': copy.deepcopy(entry.get('downstream_waiting', []))})
+            'downstream_waiting': copy.deepcopy(entry.get('downstream_waiting', [])),
+            **({'first_seen_at': entry['first_seen_at']} if 'first_seen_at' in entry else {})})
         entry['decision_attempts'] = 0
         entry['first_seen_at'] = now.isoformat()
     set_downstream_waiting(entry, list(downstream_waiting))
