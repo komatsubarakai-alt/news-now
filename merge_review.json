@@ -299634,7 +299634,7 @@
     },
     "review_id": "289ba6617a070e34d5c1fdf7",
     "schema_version": 2,
-    "observed_at": "2026-10-23T18:55:36.183404+00:00",
+    "observed_at": "2026-12-05T19:19:05.326412+00:00",
     "observation_history": [
       {
         "stage": "group_merge",
@@ -299653,11 +299653,29 @@
         "last_seen_at": "2026-10-18T16:44:38.762030+00:00",
         "observation_count": 1,
         "legacy_history_present": false
+      },
+      {
+        "stage": "group_merge",
+        "reason": "budget_deferred",
+        "payload": {
+          "remaining_from": [
+            0,
+            6
+          ],
+          "group_count": 21
+        },
+        "review_id": "289ba6617a070e34d5c1fdf7",
+        "schema_version": 2,
+        "observed_at": "2026-10-23T18:55:36.183404+00:00",
+        "first_seen_at": "2026-10-18T16:44:38.762030+00:00",
+        "last_seen_at": "2026-10-23T18:55:36.183404+00:00",
+        "observation_count": 2,
+        "legacy_history_present": false
       }
     ],
     "first_seen_at": "2026-10-18T16:44:38.762030+00:00",
-    "last_seen_at": "2026-10-23T18:55:36.183404+00:00",
-    "observation_count": 2,
+    "last_seen_at": "2026-12-05T19:19:05.326412+00:00",
+    "observation_count": 3,
     "legacy_history_present": false
   },
   {
@@ -588562,26 +588580,27 @@
     },
     "review_id": "b540df254e0cc240470a634e",
     "schema_version": 2,
-    "observed_at": "2026-12-01T02:17:09.760099+00:00",
+    "observed_at": "2026-12-05T19:19:31.356927+00:00",
     "diagnostics": {
-      "target_event_id": "0ea25e05-4ddd-4f71-88f9-4bd28fa3a62f",
-      "target_event_name": "【速報】「一軒家が燃えている」3連休最終日の札幌で火事…近隣に建物に延焼か_消防車など11台で消火活動中〈北海道札幌市〉 - FNNプライムオンライン",
+      "target_event_id": "0ece8d75-ae7a-43ce-a475-d9bc47af498a",
+      "target_event_name": "札幌市の民泊最多更新3126件 賃貸→民泊に転換の動き 訪日客増加背景に - 47NEWS",
       "target_source_urls": [
-        "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5CalRPZUFONW9zelI0U19pcDBCS1FKNjdsNlZaeGM1bnRHVV94VFBxOXNHRDFtSTRYbnlnX3l2Q254Sk9mTEk0dnQ1MjNFUQ?oc=5"
+        "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBweWo4cl8zVUVlandORUIzZzczWVNWT3hvV0pibWVxZnhCTUt1ZFExelVEMUxSWDV1aHdJbG5jZjFHSDY0clpUVkpDVQ?oc=5",
+        "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1JT2NoMGltRGdsbVZCd19Pak9UcFhwRFFFbnMzdFJfejFHMEZtMVJCMWc4Z1BMVWh6V19XQlRMdGV5ZnNfOVhGT1pCaGtDenRhbXpiZE9sYkkzZw?oc=5"
       ],
       "input_urls": [
         "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1kaUlRY1hoQ3g0c0xsYUxOLXFrZDhTQmRSNHhGZnhEZVdHOHhaYlZUTlNpSzdMcjR3M2JydzdwaGlqU21iMG5FQzYyWTBPY29mSGgzYzFYNA?oc=5"
       ],
       "ai_report": {
         "relation": "same_event",
-        "event_id": "0ea25e05-4ddd-4f71-88f9-4bd28fa3a62f",
+        "event_id": "0ece8d75-ae7a-43ce-a475-d9bc47af498a",
         "confidence": "high",
         "multi_event": false,
         "meaningful_change": false,
         "current_stage": "火災の発生と消火活動中",
         "summary": "札幌市で一軒家の火災が発生し、消防車など11台で消火活動が行われています。近隣の建物への延焼の可能性が示されています。",
-        "latest": "札幌市で一軒家の火災が発生し、消防車など11台で消火活動が行われています。",
-        "next_watch": "消火完了の有無、延焼被害の確認、けが人や出火原因の続報",
+        "latest": "【速報】「一軒家が燃えている」3連休最終日の札幌で火事…近隣に建物に延焼か_消防車など11台で消火活動中〈北海道札幌市〉",
+        "next_watch": "消火完了や延焼・被害の確定、けが人の有無",
         "completed": false,
         "completion_quote": "",
         "evidence_urls": [
@@ -588594,13 +588613,7 @@
             "anchors": [
               {
                 "kind": "case",
-                "value": "一軒家が燃えている",
-                "existing_quote": "【速報】「一軒家が燃えている」3連休最終日の札幌で火事…近隣に建物に延焼か_消防車など11台で消火活動中〈北海道札幌市〉",
-                "incoming_quote": "【速報】「一軒家が燃えている」3連休最終日の札幌で火事…近隣に建物に延焼か_消防車など11台で消火活動中〈北海道札幌市〉"
-              },
-              {
-                "kind": "detail",
-                "value": "消防車など11台で消火活動中",
+                "value": "【速報】「一軒家が燃えている」3連休最終日の札幌で火事…近隣に建物に延焼か_消防車など11台で消火活動中〈北海道札幌市〉",
                 "existing_quote": "【速報】「一軒家が燃えている」3連休最終日の札幌で火事…近隣に建物に延焼か_消防車など11台で消火活動中〈北海道札幌市〉",
                 "incoming_quote": "【速報】「一軒家が燃えている」3連休最終日の札幌で火事…近隣に建物に延焼か_消防車など11台で消火活動中〈北海道札幌市〉"
               }
@@ -588615,11 +588628,104 @@
       "http_status": null,
       "api_error_code": null,
       "triage_status": "needs_evidence",
-      "decision_attempts": 1
+      "decision_attempts": 2
     },
+    "observation_history": [
+      {
+        "stage": "event_attachment",
+        "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMiV0FVX3lxTE1kaUlRY1hoQ3g0c0xsYUxOLXFrZDhTQmRSNHhGZnhEZVdHOHhaYlZUTlNpSzdMcjR3M2JydzdwaGlqU21iMG5FQzYyWTBPY29mSGgzYzFYNA?oc=5",
+        "payload": {
+          "group": {
+            "event_name": "【速報】「一軒家が燃えている」3連休最終日の札幌で火事…近隣に建物に延焼か_消防車など11台で消火活動中〈北海道札幌市〉 - UHB 北海道文化放送",
+            "article_count": 1,
+            "source_article_count": 1,
+            "category": "事件・事故",
+            "tracking_value": "high",
+            "current_stage": "札幌市での火災が発生し、消防が消火活動中",
+            "summary": "2026年10月12日未明、札幌市で一軒家が燃える火事が発生し、近隣建物へ延焼した可能性が報じられています。消防車など11台が出動して消火活動が続いています。",
+            "latest": "消防車など11台で消火活動中と報じられている段階です。",
+            "next_watch": "現時点で明確な次の動きは確認できません",
+            "articles": [
+              {
+                "title": "【速報】「一軒家が燃えている」3連休最終日の札幌で火事…近隣に建物に延焼か_消防車など11台で消火活動中〈北海道札幌市〉 - UHB 北海道文化放送",
+                "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1kaUlRY1hoQ3g0c0xsYUxOLXFrZDhTQmRSNHhGZnhEZVdHOHhaYlZUTlNpSzdMcjR3M2JydzdwaGlqU21iMG5FQzYyWTBPY29mSGgzYzFYNA?oc=5",
+                "published": "Mon, 12 Oct 2026 03:09:25 GMT",
+                "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE1kaUlRY1hoQ3g0c0xsYUxOLXFrZDhTQmRSNHhGZnhEZVdHOHhaYlZUTlNpSzdMcjR3M2JydzdwaGlqU21iMG5FQzYyWTBPY29mSGgzYzFYNA?oc=5\" target=\"_blank\">【速報】「一軒家が燃えている」3連休最終日の札幌で火事…近隣に建物に延焼か_消防車など11台で消火活動中〈北海道札幌市〉</a>  <font color=\"#6f6f6f\">UHB 北海道文化放送</font>",
+                "rss_source": {
+                  "name": "UHB 北海道文化放送",
+                  "url": "https://www.uhb.jp"
+                },
+                "collection_role": "primary"
+              }
+            ]
+          }
+        },
+        "review_id": "b540df254e0cc240470a634e",
+        "schema_version": 2,
+        "observed_at": "2026-12-01T02:17:09.760099+00:00",
+        "diagnostics": {
+          "target_event_id": "0ea25e05-4ddd-4f71-88f9-4bd28fa3a62f",
+          "target_event_name": "【速報】「一軒家が燃えている」3連休最終日の札幌で火事…近隣に建物に延焼か_消防車など11台で消火活動中〈北海道札幌市〉 - FNNプライムオンライン",
+          "target_source_urls": [
+            "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5CalRPZUFONW9zelI0U19pcDBCS1FKNjdsNlZaeGM1bnRHVV94VFBxOXNHRDFtSTRYbnlnX3l2Q254Sk9mTEk0dnQ1MjNFUQ?oc=5"
+          ],
+          "input_urls": [
+            "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1kaUlRY1hoQ3g0c0xsYUxOLXFrZDhTQmRSNHhGZnhEZVdHOHhaYlZUTlNpSzdMcjR3M2JydzdwaGlqU21iMG5FQzYyWTBPY29mSGgzYzFYNA?oc=5"
+          ],
+          "ai_report": {
+            "relation": "same_event",
+            "event_id": "0ea25e05-4ddd-4f71-88f9-4bd28fa3a62f",
+            "confidence": "high",
+            "multi_event": false,
+            "meaningful_change": false,
+            "current_stage": "火災の発生と消火活動中",
+            "summary": "札幌市で一軒家の火災が発生し、消防車など11台で消火活動が行われています。近隣の建物への延焼の可能性が示されています。",
+            "latest": "札幌市で一軒家の火災が発生し、消防車など11台で消火活動が行われています。",
+            "next_watch": "消火完了の有無、延焼被害の確認、けが人や出火原因の続報",
+            "completed": false,
+            "completion_quote": "",
+            "evidence_urls": [
+              "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1kaUlRY1hoQ3g0c0xsYUxOLXFrZDhTQmRSNHhGZnhEZVdHOHhaYlZUTlNpSzdMcjR3M2JydzdwaGlqU21iMG5FQzYyWTBPY29mSGgzYzFYNA?oc=5"
+            ],
+            "identity_matches": [
+              {
+                "incoming_url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1kaUlRY1hoQ3g0c0xsYUxOLXFrZDhTQmRSNHhGZnhEZVdHOHhaYlZUTlNpSzdMcjR3M2JydzdwaGlqU21iMG5FQzYyWTBPY29mSGgzYzFYNA?oc=5",
+                "existing_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1CalRPZUFONW9zelI0U19pcDBCS1FKNjdsNlZaeGM1bnRHVV94VFBxOXNHRDFtSTRYbnlnX3l2Q254Sk9mTEk0dnQ1MjNFUQ?oc=5",
+                "anchors": [
+                  {
+                    "kind": "case",
+                    "value": "一軒家が燃えている",
+                    "existing_quote": "【速報】「一軒家が燃えている」3連休最終日の札幌で火事…近隣に建物に延焼か_消防車など11台で消火活動中〈北海道札幌市〉",
+                    "incoming_quote": "【速報】「一軒家が燃えている」3連休最終日の札幌で火事…近隣に建物に延焼か_消防車など11台で消火活動中〈北海道札幌市〉"
+                  },
+                  {
+                    "kind": "detail",
+                    "value": "消防車など11台で消火活動中",
+                    "existing_quote": "【速報】「一軒家が燃えている」3連休最終日の札幌で火事…近隣に建物に延焼か_消防車など11台で消火活動中〈北海道札幌市〉",
+                    "incoming_quote": "【速報】「一軒家が燃えている」3連休最終日の札幌で火事…近隣に建物に延焼か_消防車など11台で消火活動中〈北海道札幌市〉"
+                  }
+                ]
+              }
+            ],
+            "event_identity": {},
+            "progress_evidence": [],
+            "schedules": []
+          },
+          "raw_ai_response": null,
+          "http_status": null,
+          "api_error_code": null,
+          "triage_status": "needs_evidence",
+          "decision_attempts": 1
+        },
+        "first_seen_at": "2026-12-01T02:17:09.760099+00:00",
+        "last_seen_at": "2026-12-01T02:17:09.760099+00:00",
+        "observation_count": 1,
+        "legacy_history_present": false
+      }
+    ],
     "first_seen_at": "2026-12-01T02:17:09.760099+00:00",
-    "last_seen_at": "2026-12-01T02:17:09.760099+00:00",
-    "observation_count": 1,
+    "last_seen_at": "2026-12-05T19:19:31.356927+00:00",
+    "observation_count": 2,
     "legacy_history_present": false
   },
   {
@@ -599081,7 +599187,7 @@
     },
     "review_id": "8021cd9810118f6fae1a81a0",
     "schema_version": 2,
-    "observed_at": "2026-12-02T16:13:58.456828+00:00",
+    "observed_at": "2026-12-05T19:19:31.356927+00:00",
     "diagnostics": {
       "target_event_id": "",
       "target_event_name": null,
@@ -599090,14 +599196,14 @@
         "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5nSnpzckwzTGhGQTRxV3JSM2VLbWJFbHNaWkFCTC03bGZHSlhKaFNVWVROVnVETWEtOXk5VHpRTkYzaHlNYjRIZW9zYUJsVE0?oc=5"
       ],
       "ai_report": {
-        "relation": "new_event",
+        "relation": "uncertain",
         "event_id": "",
-        "confidence": "medium",
+        "confidence": "low",
         "multi_event": false,
         "meaningful_change": false,
         "current_stage": "",
-        "summary": "札幌市の財政悪化と財政破綻懸念を報じた記事で、保存済みの札幌MICE計画や市議会での負担懸念とは同一案件と確認できない。",
-        "latest": "日本の北海道札幌市が大規模都市再開発と施設新築事業などで負債が急増し、今後20年内に財政破綻に至る恐れがあるという警告が出たと朝日新聞が12日報道した。新聞によれば札幌市が最近発表した「今後の財政運営..",
+        "summary": "",
+        "latest": "",
         "next_watch": "",
         "completed": false,
         "completion_quote": "",
@@ -599105,11 +599211,7 @@
           "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5nSnpzckwzTGhGQTRxV3JSM2VLbWJFbHNaWkFCTC03bGZHSlhKaFNVWVROVnVETWEtOXk5VHpRTkYzaHlNYjRIZW9zYUJsVE0?oc=5"
         ],
         "identity_matches": [],
-        "event_identity": {
-          "value": "札幌市の財政破綻懸念",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5nSnpzckwzTGhGQTRxV3JSM2VLbWJFbHNaWkFCTC03bGZHSlhKaFNVWVROVnVETWEtOXk5VHpRTkYzaHlNYjRIZW9zYUJsVE0?oc=5",
-          "quote": "日本の北海道札幌市が大規模都市再開発と施設新築事業などで負債が急増し、今後20年内に財政破綻に至る恐れがあるという警告が出たと朝日新聞が12日報道した。"
-        },
+        "event_identity": {},
         "progress_evidence": [],
         "schedules": []
       },
@@ -599117,11 +599219,87 @@
       "http_status": null,
       "api_error_code": null,
       "triage_status": "needs_evidence",
-      "decision_attempts": 1
+      "decision_attempts": 2
     },
+    "observation_history": [
+      {
+        "stage": "event_attachment",
+        "reason": "uncertain_or_invalid_evidence",
+        "payload": {
+          "group": {
+            "event_name": "日本の北海道札幌市が大規模都市再開発と施設新築事業などで負債が急増し、今後20年内に財政破綻に至る恐れがあるという警告が出たと朝日新聞が12日報道した。新聞によれば札幌市が最近発表した「今後の財政運営.. - 매일경제",
+            "article_count": 1,
+            "source_article_count": 1,
+            "category": "地域・インフラ",
+            "tracking_value": "high",
+            "current_stage": "札幌市の財政運営見通しに関する警告が報じられた段階",
+            "summary": "朝日新聞の報道として、札幌市が大規模な都市再開発や施設新築事業などで負債が急増し、今後20年以内に財政破綻に至る恐れがあるという警告が出たとされています。",
+            "latest": "2026年10月12日付で、札幌市の財政見通しに関する報道が出ています。",
+            "next_watch": "現時点で明確な次の動きは確認できません。市の財政運営見通しの追加発表や、再開発・施設整備計画の見直しが報じられるかが注目点です。",
+            "articles": [
+              {
+                "title": "日本の北海道札幌市が大規模都市再開発と施設新築事業などで負債が急増し、今後20年内に財政破綻に至る恐れがあるという警告が出たと朝日新聞が12日報道した。新聞によれば札幌市が最近発表した「今後の財政運営.. - 매일경제",
+                "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5nSnpzckwzTGhGQTRxV3JSM2VLbWJFbHNaWkFCTC03bGZHSlhKaFNVWVROVnVETWEtOXk5VHpRTkYzaHlNYjRIZW9zYUJsVE0?oc=5",
+                "published": "Mon, 12 Oct 2026 08:06:57 GMT",
+                "description": "<a href=\"https://news.google.com/rss/articles/CBMiT0FVX3lxTE5nSnpzckwzTGhGQTRxV3JSM2VLbWJFbHNaWkFCTC03bGZHSlhKaFNVWVROVnVETWEtOXk5VHpRTkYzaHlNYjRIZW9zYUJsVE0?oc=5\" target=\"_blank\">日本の北海道札幌市が大規模都市再開発と施設新築事業などで負債が急増し、今後20年内に財政破綻に至る恐れがあるという警告が出たと朝日新聞が12日報道した。新聞によれば札幌市が最近発表した「今後の財政運営..</a>  <font color=\"#6f6f6f\">매일경제</font>",
+                "rss_source": {
+                  "name": "매일경제",
+                  "url": "https://www.mk.co.kr"
+                },
+                "collection_role": "primary"
+              }
+            ]
+          }
+        },
+        "review_id": "8021cd9810118f6fae1a81a0",
+        "schema_version": 2,
+        "observed_at": "2026-12-02T16:13:58.456828+00:00",
+        "diagnostics": {
+          "target_event_id": "",
+          "target_event_name": null,
+          "target_source_urls": [],
+          "input_urls": [
+            "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5nSnpzckwzTGhGQTRxV3JSM2VLbWJFbHNaWkFCTC03bGZHSlhKaFNVWVROVnVETWEtOXk5VHpRTkYzaHlNYjRIZW9zYUJsVE0?oc=5"
+          ],
+          "ai_report": {
+            "relation": "new_event",
+            "event_id": "",
+            "confidence": "medium",
+            "multi_event": false,
+            "meaningful_change": false,
+            "current_stage": "",
+            "summary": "札幌市の財政悪化と財政破綻懸念を報じた記事で、保存済みの札幌MICE計画や市議会での負担懸念とは同一案件と確認できない。",
+            "latest": "日本の北海道札幌市が大規模都市再開発と施設新築事業などで負債が急増し、今後20年内に財政破綻に至る恐れがあるという警告が出たと朝日新聞が12日報道した。新聞によれば札幌市が最近発表した「今後の財政運営..",
+            "next_watch": "",
+            "completed": false,
+            "completion_quote": "",
+            "evidence_urls": [
+              "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5nSnpzckwzTGhGQTRxV3JSM2VLbWJFbHNaWkFCTC03bGZHSlhKaFNVWVROVnVETWEtOXk5VHpRTkYzaHlNYjRIZW9zYUJsVE0?oc=5"
+            ],
+            "identity_matches": [],
+            "event_identity": {
+              "value": "札幌市の財政破綻懸念",
+              "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5nSnpzckwzTGhGQTRxV3JSM2VLbWJFbHNaWkFCTC03bGZHSlhKaFNVWVROVnVETWEtOXk5VHpRTkYzaHlNYjRIZW9zYUJsVE0?oc=5",
+              "quote": "日本の北海道札幌市が大規模都市再開発と施設新築事業などで負債が急増し、今後20年内に財政破綻に至る恐れがあるという警告が出たと朝日新聞が12日報道した。"
+            },
+            "progress_evidence": [],
+            "schedules": []
+          },
+          "raw_ai_response": null,
+          "http_status": null,
+          "api_error_code": null,
+          "triage_status": "needs_evidence",
+          "decision_attempts": 1
+        },
+        "first_seen_at": "2026-12-02T16:13:58.456828+00:00",
+        "last_seen_at": "2026-12-02T16:13:58.456828+00:00",
+        "observation_count": 1,
+        "legacy_history_present": false
+      }
+    ],
     "first_seen_at": "2026-12-02T16:13:58.456828+00:00",
-    "last_seen_at": "2026-12-02T16:13:58.456828+00:00",
-    "observation_count": 1,
+    "last_seen_at": "2026-12-05T19:19:31.356927+00:00",
+    "observation_count": 2,
     "legacy_history_present": false
   },
   {
@@ -616796,6 +616974,1640 @@
     "observed_at": "2026-12-05T10:48:27.366755+00:00",
     "first_seen_at": "2026-12-05T10:48:27.366755+00:00",
     "last_seen_at": "2026-12-05T10:48:27.366755+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「見知らぬ男に身体を触られた」地下鉄駅のエスカレーターで10代女性の\"ふくらはぎ\"を触った疑いで18歳男を逮捕『スカートの中にスマホを差し入れた時に手が当たったんだと思う』余罪など捜査〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBLYlpTYXdqWjZ4WlFVYnpQcmt3WXB6TVRxQlJwd2J0T21mZ0hSZWRDUDhxM2hoNldNMUE5MXhRMllUVkEyaHFDMjZWWTQ0WGo0aFd3anpRSlpFSjA3akRlVWUxVzJJeXZwSTJqbDNzdDJBMC1KR3B3eW1sWVJXeHM?oc=5",
+        "published": "Fri, 04 Dec 2026 20:50:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBLYlpTYXdqWjZ4WlFVYnpQcmt3WXB6TVRxQlJwd2J0T21mZ0hSZWRDUDhxM2hoNldNMUE5MXhRMllUVkEyaHFDMjZWWTQ0WGo0aFd3anpRSlpFSjA3akRlVWUxVzJJeXZwSTJqbDNzdDJBMC1KR3B3eW1sWVJXeHM?oc=5\" target=\"_blank\">「見知らぬ男に身体を触られた」地下鉄駅のエスカレーターで10代女性の\"ふくらはぎ\"を触った疑いで18歳男を逮捕『スカートの中にスマホを差し入れた時に手が当たったんだと思う』余罪など捜査〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "【2026年10月】電気代は札幌市など北海道の3市が月1万7112円で最も高く、大阪市など近畿の12市とは5823円の差（LIMO） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9fdzdpWmtnTFFQUkdPWC11RktLNGdJamJuTjBna3pyb21SMzQ4WmZTNzQ3TWJGMjAxNUhvNkl2YVdoaTJodGNNR0xtcVU3cWZVaU9OVjBtSjREX3R5ZDFYQzZVSUxHUGhseURXTnIxbnc2dXhMUzhJVFhPWUdJYVk?oc=5",
+        "published": "Sat, 05 Dec 2026 05:03:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9fdzdpWmtnTFFQUkdPWC11RktLNGdJamJuTjBna3pyb21SMzQ4WmZTNzQ3TWJGMjAxNUhvNkl2YVdoaTJodGNNR0xtcVU3cWZVaU9OVjBtSjREX3R5ZDFYQzZVSUxHUGhseURXTnIxbnc2dXhMUzhJVFhPWUdJYVk?oc=5\" target=\"_blank\">【2026年10月】電気代は札幌市など北海道の3市が月1万7112円で最も高く、大阪市など近畿の12市とは5823円の差（LIMO）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "640565179f46b756315053c3",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.822308+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.822308+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.822308+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "歩道で交際相手の女性の髪の毛をつかむ暴行 33歳の男を逮捕 札幌市（2026年12月4日掲載） - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4yMC03X0dlcFFSU2sybHV6MUw0RGh6V0NYUDhhQk9pUGQtQU9rSnUzemIxa3dIX0FGUk1OU3pISjdCbXZFQmpPbFBDNTBvWWNmby1RUnFsamdKcU0wT1AzS3NKX0kxRVRvOFB3V0J6ZkhVRUhiS3lQRUYzQnA3UWc?oc=5",
+        "published": "Sat, 05 Dec 2026 01:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE4yMC03X0dlcFFSU2sybHV6MUw0RGh6V0NYUDhhQk9pUGQtQU9rSnUzemIxa3dIX0FGUk1OU3pISjdCbXZFQmpPbFBDNTBvWWNmby1RUnFsamdKcU0wT1AzS3NKX0kxRVRvOFB3V0J6ZkhVRUhiS3lQRUYzQnA3UWc?oc=5\" target=\"_blank\">歩道で交際相手の女性の髪の毛をつかむ暴行 33歳の男を逮捕 札幌市（2026年12月4日掲載）</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+        "rss_source": {
+          "name": "日テレNEWS NNN",
+          "url": "https://news.ntv.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【2026年10月】電気代は札幌市など北海道の3市が月1万7112円で最も高く、大阪市など近畿の12市とは5823円の差（LIMO） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9fdzdpWmtnTFFQUkdPWC11RktLNGdJamJuTjBna3pyb21SMzQ4WmZTNzQ3TWJGMjAxNUhvNkl2YVdoaTJodGNNR0xtcVU3cWZVaU9OVjBtSjREX3R5ZDFYQzZVSUxHUGhseURXTnIxbnc2dXhMUzhJVFhPWUdJYVk?oc=5",
+        "published": "Sat, 05 Dec 2026 05:03:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9fdzdpWmtnTFFQUkdPWC11RktLNGdJamJuTjBna3pyb21SMzQ4WmZTNzQ3TWJGMjAxNUhvNkl2YVdoaTJodGNNR0xtcVU3cWZVaU9OVjBtSjREX3R5ZDFYQzZVSUxHUGhseURXTnIxbnc2dXhMUzhJVFhPWUdJYVk?oc=5\" target=\"_blank\">【2026年10月】電気代は札幌市など北海道の3市が月1万7112円で最も高く、大阪市など近畿の12市とは5823円の差（LIMO）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "a0d60906ed0d74ffcbfa0d58",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.822364+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.822364+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.822364+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「見知らぬ男に身体を触られた」地下鉄駅のエスカレーターで10代女性の\"ふくらはぎ\"を触った疑いで18歳男を逮捕『スカートの中にスマホを差し入れた時に手が当たったんだと思う』余罪など捜査〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBLYlpTYXdqWjZ4WlFVYnpQcmt3WXB6TVRxQlJwd2J0T21mZ0hSZWRDUDhxM2hoNldNMUE5MXhRMllUVkEyaHFDMjZWWTQ0WGo0aFd3anpRSlpFSjA3akRlVWUxVzJJeXZwSTJqbDNzdDJBMC1KR3B3eW1sWVJXeHM?oc=5",
+        "published": "Fri, 04 Dec 2026 20:50:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBLYlpTYXdqWjZ4WlFVYnpQcmt3WXB6TVRxQlJwd2J0T21mZ0hSZWRDUDhxM2hoNldNMUE5MXhRMllUVkEyaHFDMjZWWTQ0WGo0aFd3anpRSlpFSjA3akRlVWUxVzJJeXZwSTJqbDNzdDJBMC1KR3B3eW1sWVJXeHM?oc=5\" target=\"_blank\">「見知らぬ男に身体を触られた」地下鉄駅のエスカレーターで10代女性の\"ふくらはぎ\"を触った疑いで18歳男を逮捕『スカートの中にスマホを差し入れた時に手が当たったんだと思う』余罪など捜査〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "札幌FWキングロード・サフォが家庭の事情で一時帰国（ゲキサカ） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9mVTB4NUNVWkVYUE81MU1rLXdrbGtLTEdQdWlDaF8zRHdXenpxV2pqZG85aVhGV0Vza21iWFppT2FobWdyVUJ0elZnc2hhY0MtVmdVRy1OR2FZZFNidGRSeEp1RThYTl8ySlp2a0o0Q09qM01JVDhCRWx6eXVOb2c?oc=5",
+        "published": "Sat, 05 Dec 2026 12:04:02 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9mVTB4NUNVWkVYUE81MU1rLXdrbGtLTEdQdWlDaF8zRHdXenpxV2pqZG85aVhGV0Vza21iWFppT2FobWdyVUJ0elZnc2hhY0MtVmdVRy1OR2FZZFNidGRSeEp1RThYTl8ySlp2a0o0Q09qM01JVDhCRWx6eXVOb2c?oc=5\" target=\"_blank\">札幌FWキングロード・サフォが家庭の事情で一時帰国（ゲキサカ）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "8ab58d5d3f69187c0da6664b",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.822402+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.822402+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.822402+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【中継】気温は氷点下…夕方の路面は 歩道の端を慎重に歩く人々 スリップしながら走行の車も 北海道札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE12QlFia3Vudl9jdFVSQnJCb0tYWDU5Mm9HdDk0UXQtcWVHeHg2aHRxVm1BTWlTWDIyZThHeWFGSi13MWJjQkYzMVZrd05WVG1sbUZ5c3BSTXd5UDJDUUVMREtMNXdrazZ4TnVsSk5YbHJJV1hmT3VZRzBma0Fxd0U?oc=5",
+        "published": "Fri, 04 Dec 2026 09:38:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE12QlFia3Vudl9jdFVSQnJCb0tYWDU5Mm9HdDk0UXQtcWVHeHg2aHRxVm1BTWlTWDIyZThHeWFGSi13MWJjQkYzMVZrd05WVG1sbUZ5c3BSTXd5UDJDUUVMREtMNXdrazZ4TnVsSk5YbHJJV1hmT3VZRzBma0Fxd0U?oc=5\" target=\"_blank\">【中継】気温は氷点下…夕方の路面は 歩道の端を慎重に歩く人々 スリップしながら走行の車も 北海道札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "つどーむ隣に新たな氷上スポーツ拠点が誕生！最大320人観覧のスケートリンクと200人収容のカーリングホール整備＿総事業費約102億円―2030年11月完成目指す〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBXek1DWjU4YW9TaHFvWmdtcHdDN1lTS2VlZmJ5MmJuVFFKa09Cam9CRjE1dGtIYm1IckpDdmNBQXAzaFQyUzNqQzhISkQwSjRwd1lwS0R0U2JRVFlRdVlRM1FKaC03U3BybjRWVXFvaU1DTVQ2ZkxkamhjNlh4OHM?oc=5",
+        "published": "Thu, 03 Dec 2026 20:00:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBXek1DWjU4YW9TaHFvWmdtcHdDN1lTS2VlZmJ5MmJuVFFKa09Cam9CRjE1dGtIYm1IckpDdmNBQXAzaFQyUzNqQzhISkQwSjRwd1lwS0R0U2JRVFlRdVlRM1FKaC03U3BybjRWVXFvaU1DTVQ2ZkxkamhjNlh4OHM?oc=5\" target=\"_blank\">つどーむ隣に新たな氷上スポーツ拠点が誕生！最大320人観覧のスケートリンクと200人収容のカーリングホール整備＿総事業費約102億円―2030年11月完成目指す〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "7abf097cc9d32a19654f07d0",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.822438+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.822438+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.822438+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「見知らぬ男に身体を触られた」地下鉄駅のエスカレーターで10代女性の\"ふくらはぎ\"を触った疑いで18歳男を逮捕『スカートの中にスマホを差し入れた時に手が当たったんだと思う』余罪など捜査〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBLYlpTYXdqWjZ4WlFVYnpQcmt3WXB6TVRxQlJwd2J0T21mZ0hSZWRDUDhxM2hoNldNMUE5MXhRMllUVkEyaHFDMjZWWTQ0WGo0aFd3anpRSlpFSjA3akRlVWUxVzJJeXZwSTJqbDNzdDJBMC1KR3B3eW1sWVJXeHM?oc=5",
+        "published": "Fri, 04 Dec 2026 20:50:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBLYlpTYXdqWjZ4WlFVYnpQcmt3WXB6TVRxQlJwd2J0T21mZ0hSZWRDUDhxM2hoNldNMUE5MXhRMllUVkEyaHFDMjZWWTQ0WGo0aFd3anpRSlpFSjA3akRlVWUxVzJJeXZwSTJqbDNzdDJBMC1KR3B3eW1sWVJXeHM?oc=5\" target=\"_blank\">「見知らぬ男に身体を触られた」地下鉄駅のエスカレーターで10代女性の\"ふくらはぎ\"を触った疑いで18歳男を逮捕『スカートの中にスマホを差し入れた時に手が当たったんだと思う』余罪など捜査〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "札幌市街を一望するスキージャンプ場に広がる直径130メートルの花火の大輪 2000人が歓声（産経新聞） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9FSm9ZU1AzNEdjTHI2LVNDS21SR3ZNN0N5blk5NEQzREtnSWhhWVVvQ25keDU2WnRiblA3eGMyV2xvajh6akhfOGdkNFBSbUxLZVByMXhpalM0LXpmZ1VkbUNyMy0wMVgwbk56YXBzbFpjX1VpZmdWREdNYU9ibk0?oc=5",
+        "published": "Sat, 05 Dec 2026 12:02:05 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9FSm9ZU1AzNEdjTHI2LVNDS21SR3ZNN0N5blk5NEQzREtnSWhhWVVvQ25keDU2WnRiblA3eGMyV2xvajh6akhfOGdkNFBSbUxLZVByMXhpalM0LXpmZ1VkbUNyMy0wMVgwbk56YXBzbFpjX1VpZmdWREdNYU9ibk0?oc=5\" target=\"_blank\">札幌市街を一望するスキージャンプ場に広がる直径130メートルの花火の大輪 2000人が歓声（産経新聞）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "5a411111f421dab4f4306c78",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.822470+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.822470+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.822470+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "歩道で交際相手の女性の髪の毛をつかむ暴行 33歳の男を逮捕 札幌市（2026年12月4日掲載） - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4yMC03X0dlcFFSU2sybHV6MUw0RGh6V0NYUDhhQk9pUGQtQU9rSnUzemIxa3dIX0FGUk1OU3pISjdCbXZFQmpPbFBDNTBvWWNmby1RUnFsamdKcU0wT1AzS3NKX0kxRVRvOFB3V0J6ZkhVRUhiS3lQRUYzQnA3UWc?oc=5",
+        "published": "Sat, 05 Dec 2026 01:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE4yMC03X0dlcFFSU2sybHV6MUw0RGh6V0NYUDhhQk9pUGQtQU9rSnUzemIxa3dIX0FGUk1OU3pISjdCbXZFQmpPbFBDNTBvWWNmby1RUnFsamdKcU0wT1AzS3NKX0kxRVRvOFB3V0J6ZkhVRUhiS3lQRUYzQnA3UWc?oc=5\" target=\"_blank\">歩道で交際相手の女性の髪の毛をつかむ暴行 33歳の男を逮捕 札幌市（2026年12月4日掲載）</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+        "rss_source": {
+          "name": "日テレNEWS NNN",
+          "url": "https://news.ntv.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "🍀 新出発！札幌清田総支部大会2026 - 選挙ドットコム",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFB0TGpnN2I1ZEhJNDZNc1lNdFFnTmw0YTgtOHRxcW1LaVh1UWJKZFVrZVA5WWlIMXFabGM3ZG9NQlY2cnpwZ1d4LWEwdnBxWW9oVUREWWQxaTgta0JvYWtr?oc=5",
+        "published": "Fri, 04 Dec 2026 16:03:26 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiX0FVX3lxTFB0TGpnN2I1ZEhJNDZNc1lNdFFnTmw0YTgtOHRxcW1LaVh1UWJKZFVrZVA5WWlIMXFabGM3ZG9NQlY2cnpwZ1d4LWEwdnBxWW9oVUREWWQxaTgta0JvYWtr?oc=5\" target=\"_blank\">🍀 新出発！札幌清田総支部大会2026</a>  <font color=\"#6f6f6f\">選挙ドットコム</font>",
+        "rss_source": {
+          "name": "選挙ドットコム",
+          "url": "https://go2senkyo.com"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "8d0ca623826e4bfd8890e043",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.822498+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.822498+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.822498+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "歩道で交際相手の女性の髪の毛をつかむ暴行 33歳の男を逮捕 札幌市（2026年12月4日掲載） - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4yMC03X0dlcFFSU2sybHV6MUw0RGh6V0NYUDhhQk9pUGQtQU9rSnUzemIxa3dIX0FGUk1OU3pISjdCbXZFQmpPbFBDNTBvWWNmby1RUnFsamdKcU0wT1AzS3NKX0kxRVRvOFB3V0J6ZkhVRUhiS3lQRUYzQnA3UWc?oc=5",
+        "published": "Sat, 05 Dec 2026 01:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE4yMC03X0dlcFFSU2sybHV6MUw0RGh6V0NYUDhhQk9pUGQtQU9rSnUzemIxa3dIX0FGUk1OU3pISjdCbXZFQmpPbFBDNTBvWWNmby1RUnFsamdKcU0wT1AzS3NKX0kxRVRvOFB3V0J6ZkhVRUhiS3lQRUYzQnA3UWc?oc=5\" target=\"_blank\">歩道で交際相手の女性の髪の毛をつかむ暴行 33歳の男を逮捕 札幌市（2026年12月4日掲載）</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+        "rss_source": {
+          "name": "日テレNEWS NNN",
+          "url": "https://news.ntv.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "「見知らぬ男に身体を触られた」地下鉄駅のエスカレーターで10代女性の\"ふくらはぎ\"を触った疑いで18歳男を逮捕『スカートの中にスマホを差し入れた時に手が当たったんだと思う』余罪など捜査〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBLYlpTYXdqWjZ4WlFVYnpQcmt3WXB6TVRxQlJwd2J0T21mZ0hSZWRDUDhxM2hoNldNMUE5MXhRMllUVkEyaHFDMjZWWTQ0WGo0aFd3anpRSlpFSjA3akRlVWUxVzJJeXZwSTJqbDNzdDJBMC1KR3B3eW1sWVJXeHM?oc=5",
+        "published": "Fri, 04 Dec 2026 20:50:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBLYlpTYXdqWjZ4WlFVYnpQcmt3WXB6TVRxQlJwd2J0T21mZ0hSZWRDUDhxM2hoNldNMUE5MXhRMllUVkEyaHFDMjZWWTQ0WGo0aFd3anpRSlpFSjA3akRlVWUxVzJJeXZwSTJqbDNzdDJBMC1KR3B3eW1sWVJXeHM?oc=5\" target=\"_blank\">「見知らぬ男に身体を触られた」地下鉄駅のエスカレーターで10代女性の\"ふくらはぎ\"を触った疑いで18歳男を逮捕『スカートの中にスマホを差し入れた時に手が当たったんだと思う』余罪など捜査〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "dde00621702afe65284a9587",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.822563+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.822563+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.822563+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "配達灯油を1リットル10円値下げ 12月10日配達分から札幌地区は149円に、補助金の縮小の影響しだいで再値上げの可能性も 灯油販売大手・エネコープ - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4xbkFmYkVsODBTaC1ibjB5bDdxU0RPYVhaUmxvUWdCU1RXeHQ2eExQblgyR2MxYkdIdEk5WnVDUEhwSWx0SnZIeWZqSmt0M2s3dllPU1MyTXozMXdJTDVkenpMdngta0VGODRGREJIUVl0R2ZQbmR3ZGJkZUdQN0k?oc=5",
+        "published": "Fri, 04 Dec 2026 08:19:13 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE4xbkFmYkVsODBTaC1ibjB5bDdxU0RPYVhaUmxvUWdCU1RXeHQ2eExQblgyR2MxYkdIdEk5WnVDUEhwSWx0SnZIeWZqSmt0M2s3dllPU1MyTXozMXdJTDVkenpMdngta0VGODRGREJIUVl0R2ZQbmR3ZGJkZUdQN0k?oc=5\" target=\"_blank\">配達灯油を1リットル10円値下げ 12月10日配達分から札幌地区は149円に、補助金の縮小の影響しだいで再値上げの可能性も 灯油販売大手・エネコープ</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "【2026年10月】電気代は札幌市など北海道の3市が月1万7112円で最も高く、大阪市など近畿の12市とは5823円の差（LIMO） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9fdzdpWmtnTFFQUkdPWC11RktLNGdJamJuTjBna3pyb21SMzQ4WmZTNzQ3TWJGMjAxNUhvNkl2YVdoaTJodGNNR0xtcVU3cWZVaU9OVjBtSjREX3R5ZDFYQzZVSUxHUGhseURXTnIxbnc2dXhMUzhJVFhPWUdJYVk?oc=5",
+        "published": "Sat, 05 Dec 2026 05:03:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9fdzdpWmtnTFFQUkdPWC11RktLNGdJamJuTjBna3pyb21SMzQ4WmZTNzQ3TWJGMjAxNUhvNkl2YVdoaTJodGNNR0xtcVU3cWZVaU9OVjBtSjREX3R5ZDFYQzZVSUxHUGhseURXTnIxbnc2dXhMUzhJVFhPWUdJYVk?oc=5\" target=\"_blank\">【2026年10月】電気代は札幌市など北海道の3市が月1万7112円で最も高く、大阪市など近畿の12市とは5823円の差（LIMO）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "c4cfd41e6e066298cab0263f",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.822604+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.822604+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.822604+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "歩道で交際相手の女性の髪の毛をつかむ暴行 33歳の男を逮捕 札幌市（2026年12月4日掲載） - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4yMC03X0dlcFFSU2sybHV6MUw0RGh6V0NYUDhhQk9pUGQtQU9rSnUzemIxa3dIX0FGUk1OU3pISjdCbXZFQmpPbFBDNTBvWWNmby1RUnFsamdKcU0wT1AzS3NKX0kxRVRvOFB3V0J6ZkhVRUhiS3lQRUYzQnA3UWc?oc=5",
+        "published": "Sat, 05 Dec 2026 01:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE4yMC03X0dlcFFSU2sybHV6MUw0RGh6V0NYUDhhQk9pUGQtQU9rSnUzemIxa3dIX0FGUk1OU3pISjdCbXZFQmpPbFBDNTBvWWNmby1RUnFsamdKcU0wT1AzS3NKX0kxRVRvOFB3V0J6ZkhVRUhiS3lQRUYzQnA3UWc?oc=5\" target=\"_blank\">歩道で交際相手の女性の髪の毛をつかむ暴行 33歳の男を逮捕 札幌市（2026年12月4日掲載）</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+        "rss_source": {
+          "name": "日テレNEWS NNN",
+          "url": "https://news.ntv.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "臨時小児ドライブスルー発熱外来 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9UYllscHhiRjFaaXNGQkNieFRTSFVleUpSc0p4ekdJYk5uV3hrWTFzTURKNG1vTUs4eEhrV0NEcUtPaFRsUFZlSVVZTVFUU1ZGdEhkejZGdw?oc=5",
+        "published": "Thu, 03 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE9UYllscHhiRjFaaXNGQkNieFRTSFVleUpSc0p4ekdJYk5uV3hrWTFzTURKNG1vTUs4eEhrV0NEcUtPaFRsUFZlSVVZTVFUU1ZGdEhkejZGdw?oc=5\" target=\"_blank\">臨時小児ドライブスルー発熱外来</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "9cb098316eac18aec6dcac59",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.822631+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.822631+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.822631+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「見知らぬ男に身体を触られた」地下鉄駅のエスカレーターで10代女性の\"ふくらはぎ\"を触った疑いで18歳男を逮捕『スカートの中にスマホを差し入れた時に手が当たったんだと思う』余罪など捜査〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBLYlpTYXdqWjZ4WlFVYnpQcmt3WXB6TVRxQlJwd2J0T21mZ0hSZWRDUDhxM2hoNldNMUE5MXhRMllUVkEyaHFDMjZWWTQ0WGo0aFd3anpRSlpFSjA3akRlVWUxVzJJeXZwSTJqbDNzdDJBMC1KR3B3eW1sWVJXeHM?oc=5",
+        "published": "Fri, 04 Dec 2026 20:50:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBLYlpTYXdqWjZ4WlFVYnpQcmt3WXB6TVRxQlJwd2J0T21mZ0hSZWRDUDhxM2hoNldNMUE5MXhRMllUVkEyaHFDMjZWWTQ0WGo0aFd3anpRSlpFSjA3akRlVWUxVzJJeXZwSTJqbDNzdDJBMC1KR3B3eW1sWVJXeHM?oc=5\" target=\"_blank\">「見知らぬ男に身体を触られた」地下鉄駅のエスカレーターで10代女性の\"ふくらはぎ\"を触った疑いで18歳男を逮捕『スカートの中にスマホを差し入れた時に手が当たったんだと思う』余罪など捜査〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "札幌市街を一望するスキージャンプ場に広がる直径130メートルの花火の大輪 2000人が歓声 - 産経ニュース",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1Fb2s1Mnc3cmxqZW14R1BnQTY1RUVta25BZ2NNR1RsdDEtdWVpUUlJQTh1TXVpdkp2bnZfWmg0M1pJeGdyZU94VmNCVUtwdFBCT3JTbnVITXFCX0prZk9ldEtHZ0pKUEV2R1hwenNBNzU4aDR5akE?oc=5",
+        "published": "Sat, 05 Dec 2026 11:59:33 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMidkFVX3lxTE1Fb2s1Mnc3cmxqZW14R1BnQTY1RUVta25BZ2NNR1RsdDEtdWVpUUlJQTh1TXVpdkp2bnZfWmg0M1pJeGdyZU94VmNCVUtwdFBCT3JTbnVITXFCX0prZk9ldEtHZ0pKUEV2R1hwenNBNzU4aDR5akE?oc=5\" target=\"_blank\">札幌市街を一望するスキージャンプ場に広がる直径130メートルの花火の大輪 2000人が歓声</a>  <font color=\"#6f6f6f\">産経ニュース</font>",
+        "rss_source": {
+          "name": "産経ニュース",
+          "url": "https://www.sankei.com"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "2b0f3e277e542e605f78dab2",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.822658+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.822658+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.822658+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「見知らぬ男に身体を触られた」地下鉄駅のエスカレーターで10代女性の\"ふくらはぎ\"を触った疑いで18歳男を逮捕『スカートの中にスマホを差し入れた時に手が当たったんだと思う』余罪など捜査〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBLYlpTYXdqWjZ4WlFVYnpQcmt3WXB6TVRxQlJwd2J0T21mZ0hSZWRDUDhxM2hoNldNMUE5MXhRMllUVkEyaHFDMjZWWTQ0WGo0aFd3anpRSlpFSjA3akRlVWUxVzJJeXZwSTJqbDNzdDJBMC1KR3B3eW1sWVJXeHM?oc=5",
+        "published": "Fri, 04 Dec 2026 20:50:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBLYlpTYXdqWjZ4WlFVYnpQcmt3WXB6TVRxQlJwd2J0T21mZ0hSZWRDUDhxM2hoNldNMUE5MXhRMllUVkEyaHFDMjZWWTQ0WGo0aFd3anpRSlpFSjA3akRlVWUxVzJJeXZwSTJqbDNzdDJBMC1KR3B3eW1sWVJXeHM?oc=5\" target=\"_blank\">「見知らぬ男に身体を触られた」地下鉄駅のエスカレーターで10代女性の\"ふくらはぎ\"を触った疑いで18歳男を逮捕『スカートの中にスマホを差し入れた時に手が当たったんだと思う』余罪など捜査〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "科学の魅力知った アリオ札幌で北大の「サイエンスフェスタ」 - 47NEWS",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1mNTdjZXVFa0F3WEdYdmloSFZZcG1WZmJlY2l4Yk5ZRnRsYVlVTHR2Nzh0VlFnRXhlRmZHalRIOVFtbHJUcENxV3VqQQ?oc=5",
+        "published": "Sat, 05 Dec 2026 10:06:28 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiS0FVX3lxTE1mNTdjZXVFa0F3WEdYdmloSFZZcG1WZmJlY2l4Yk5ZRnRsYVlVTHR2Nzh0VlFnRXhlRmZHalRIOVFtbHJUcENxV3VqQQ?oc=5\" target=\"_blank\">科学の魅力知った アリオ札幌で北大の「サイエンスフェスタ」</a>  <font color=\"#6f6f6f\">47NEWS</font>",
+        "rss_source": {
+          "name": "47NEWS",
+          "url": "https://www.47news.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "15bd7db85366d849b5c90094",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.822688+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.822688+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.822688+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "多文化共生、「顔の見える関係が鍵」　札幌で講演会 - ｄメニューニュース",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBEelRXSHE1Q2tuV2hNWlRQQzh5VGpaMVo3S0p0YjlhNUFFdVRQcHFUZkFYMVRFcnhwdGhKdEp6MktaNEh4dUhaeHBTNzlNNFNWVHJ3ZVkxZVhNQUxHX3FSampaenVycXdvQ19CYnNuUmVBN2d0VTdCbXBTMXHSAYIBQVVfeXFMT3BwanZXTnppUGVId1RqWHp6al9xR0VET0g5Mzh2d3VxazZQdnVMeTBzNjA3X0FhWmV1MDRscEtlbVBRUGtxZzBZSWJELXU5RU9CMVpRUHJaMTU1eXVvOF9pNmIxTU1jbkw1WDRfeWljMWhzZWdIZ3ZZbVB5YVg2NUZSQQ?oc=5",
+        "published": "Sat, 05 Dec 2026 11:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMifEFVX3lxTFBEelRXSHE1Q2tuV2hNWlRQQzh5VGpaMVo3S0p0YjlhNUFFdVRQcHFUZkFYMVRFcnhwdGhKdEp6MktaNEh4dUhaeHBTNzlNNFNWVHJ3ZVkxZVhNQUxHX3FSampaenVycXdvQ19CYnNuUmVBN2d0VTdCbXBTMXHSAYIBQVVfeXFMT3BwanZXTnppUGVId1RqWHp6al9xR0VET0g5Mzh2d3VxazZQdnVMeTBzNjA3X0FhWmV1MDRscEtlbVBRUGtxZzBZSWJELXU5RU9CMVpRUHJaMTU1eXVvOF9pNmIxTU1jbkw1WDRfeWljMWhzZWdIZ3ZZbVB5YVg2NUZSQQ?oc=5\" target=\"_blank\">多文化共生、「顔の見える関係が鍵」　札幌で講演会</a>  <font color=\"#6f6f6f\">ｄメニューニュース</font>",
+        "rss_source": {
+          "name": "ｄメニューニュース",
+          "url": "https://topics.smt.docomo.ne.jp"
+        },
+        "collection_role": "source_unconfirmed"
+      },
+      "article_b": {
+        "title": "多文化共生、「顔の見える関係が鍵」 札幌で講演会 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9JWXZLaDQ5VWVSMDBNOF9qZS1FYkpRREhjSVVCb0VlaFJjZjBTYkFqUXlVa2wzc2FCdVEtWU82d2FFVzZwdkJOSFo5elFKNjlNci01aHZSb085UQ?oc=5",
+        "published": "Sat, 05 Dec 2026 11:45:54 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9JWXZLaDQ5VWVSMDBNOF9qZS1FYkpRREhjSVVCb0VlaFJjZjBTYkFqUXlVa2wzc2FCdVEtWU82d2FFVzZwdkJOSFo5elFKNjlNci01aHZSb085UQ?oc=5\" target=\"_blank\">多文化共生、「顔の見える関係が鍵」 札幌で講演会</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "6576d207a775c17ff5d663b8",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.822716+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.822716+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.822716+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「見知らぬ男に身体を触られた」地下鉄駅のエスカレーターで10代女性の\"ふくらはぎ\"を触った疑いで18歳男を逮捕『スカートの中にスマホを差し入れた時に手が当たったんだと思う』余罪など捜査〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBLYlpTYXdqWjZ4WlFVYnpQcmt3WXB6TVRxQlJwd2J0T21mZ0hSZWRDUDhxM2hoNldNMUE5MXhRMllUVkEyaHFDMjZWWTQ0WGo0aFd3anpRSlpFSjA3akRlVWUxVzJJeXZwSTJqbDNzdDJBMC1KR3B3eW1sWVJXeHM?oc=5",
+        "published": "Fri, 04 Dec 2026 20:50:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBLYlpTYXdqWjZ4WlFVYnpQcmt3WXB6TVRxQlJwd2J0T21mZ0hSZWRDUDhxM2hoNldNMUE5MXhRMllUVkEyaHFDMjZWWTQ0WGo0aFd3anpRSlpFSjA3akRlVWUxVzJJeXZwSTJqbDNzdDJBMC1KR3B3eW1sWVJXeHM?oc=5\" target=\"_blank\">「見知らぬ男に身体を触られた」地下鉄駅のエスカレーターで10代女性の\"ふくらはぎ\"を触った疑いで18歳男を逮捕『スカートの中にスマホを差し入れた時に手が当たったんだと思う』余罪など捜査〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "多文化共生、「顔の見える関係が鍵」　札幌で講演会 - ｄメニューニュース",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBEelRXSHE1Q2tuV2hNWlRQQzh5VGpaMVo3S0p0YjlhNUFFdVRQcHFUZkFYMVRFcnhwdGhKdEp6MktaNEh4dUhaeHBTNzlNNFNWVHJ3ZVkxZVhNQUxHX3FSampaenVycXdvQ19CYnNuUmVBN2d0VTdCbXBTMXHSAYIBQVVfeXFMT3BwanZXTnppUGVId1RqWHp6al9xR0VET0g5Mzh2d3VxazZQdnVMeTBzNjA3X0FhWmV1MDRscEtlbVBRUGtxZzBZSWJELXU5RU9CMVpRUHJaMTU1eXVvOF9pNmIxTU1jbkw1WDRfeWljMWhzZWdIZ3ZZbVB5YVg2NUZSQQ?oc=5",
+        "published": "Sat, 05 Dec 2026 11:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMifEFVX3lxTFBEelRXSHE1Q2tuV2hNWlRQQzh5VGpaMVo3S0p0YjlhNUFFdVRQcHFUZkFYMVRFcnhwdGhKdEp6MktaNEh4dUhaeHBTNzlNNFNWVHJ3ZVkxZVhNQUxHX3FSampaenVycXdvQ19CYnNuUmVBN2d0VTdCbXBTMXHSAYIBQVVfeXFMT3BwanZXTnppUGVId1RqWHp6al9xR0VET0g5Mzh2d3VxazZQdnVMeTBzNjA3X0FhWmV1MDRscEtlbVBRUGtxZzBZSWJELXU5RU9CMVpRUHJaMTU1eXVvOF9pNmIxTU1jbkw1WDRfeWljMWhzZWdIZ3ZZbVB5YVg2NUZSQQ?oc=5\" target=\"_blank\">多文化共生、「顔の見える関係が鍵」　札幌で講演会</a>  <font color=\"#6f6f6f\">ｄメニューニュース</font>",
+        "rss_source": {
+          "name": "ｄメニューニュース",
+          "url": "https://topics.smt.docomo.ne.jp"
+        },
+        "collection_role": "source_unconfirmed"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "0677cf9330d5d92e2b931153",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.822746+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.822746+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.822746+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌FWキングロード・サフォが家庭の事情で一時帰国（ゲキサカ） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9mVTB4NUNVWkVYUE81MU1rLXdrbGtLTEdQdWlDaF8zRHdXenpxV2pqZG85aVhGV0Vza21iWFppT2FobWdyVUJ0elZnc2hhY0MtVmdVRy1OR2FZZFNidGRSeEp1RThYTl8ySlp2a0o0Q09qM01JVDhCRWx6eXVOb2c?oc=5",
+        "published": "Sat, 05 Dec 2026 12:04:02 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9mVTB4NUNVWkVYUE81MU1rLXdrbGtLTEdQdWlDaF8zRHdXenpxV2pqZG85aVhGV0Vza21iWFppT2FobWdyVUJ0elZnc2hhY0MtVmdVRy1OR2FZZFNidGRSeEp1RThYTl8ySlp2a0o0Q09qM01JVDhCRWx6eXVOb2c?oc=5\" target=\"_blank\">札幌FWキングロード・サフォが家庭の事情で一時帰国（ゲキサカ）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "キングロード サフォ選手 一時帰国のお知らせ - 北海道コンサドーレ札幌オフィシャルサイト",
+        "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBIRDl3RlZYcnRRdzZwS1UtUlI0dEU4bU43NkYxeEU1dHBCZTdwaFFRMkpkdU9TLVV5Vk5aTHZrS1lIQ2JoXzRzb2dPWnFVOVRQUGJuRzFFVVZoZ3hxSFlmYmwzOA?oc=5",
+        "published": "Sat, 05 Dec 2026 11:01:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiY0FVX3lxTFBIRDl3RlZYcnRRdzZwS1UtUlI0dEU4bU43NkYxeEU1dHBCZTdwaFFRMkpkdU9TLVV5Vk5aTHZrS1lIQ2JoXzRzb2dPWnFVOVRQUGJuRzFFVVZoZ3hxSFlmYmwzOA?oc=5\" target=\"_blank\">キングロード サフォ選手 一時帰国のお知らせ</a>  <font color=\"#6f6f6f\">北海道コンサドーレ札幌オフィシャルサイト</font>",
+        "rss_source": {
+          "name": "北海道コンサドーレ札幌オフィシャルサイト",
+          "url": "https://www.consadole-sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "3623ccb9dd71fc51401b665d",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.822771+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.822771+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.822771+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "星空見上げ 「ポラリス」見つけた！ 札幌「プラネタリウムまつり」 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE53QjZPZ0d3alFlUkoxTmVuT1l0SXlmamVDQUluajk0WjFmQ3pNZmtSeWs1WmV3c2tqbXZPVkhDSkxoVEI4ZG1saHlTY2dZc0Nram53TGFncHg?oc=5",
+        "published": "Sat, 05 Dec 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWEFVX3lxTE53QjZPZ0d3alFlUkoxTmVuT1l0SXlmamVDQUluajk0WjFmQ3pNZmtSeWs1WmV3c2tqbXZPVkhDSkxoVEI4ZG1saHlTY2dZc0Nram53TGFncHg?oc=5\" target=\"_blank\">星空見上げ 「ポラリス」見つけた！ 札幌「プラネタリウムまつり」</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌（１２月６日付）おくやみ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1lcnZlUHZoTkptWlQzVWZ0bndVYnJDVU9Jb2Z5ajUwRjgwbGVJb0JDSWlCS05uOGZranBOVlNibHRPc0VFcU1iR21mR0puQ29MS2drSm9xNmYyZw?oc=5",
+        "published": "Sat, 05 Dec 2026 11:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE1lcnZlUHZoTkptWlQzVWZ0bndVYnJDVU9Jb2Z5ajUwRjgwbGVJb0JDSWlCS05uOGZranBOVlNibHRPc0VFcU1iR21mR0puQ29MS2drSm9xNmYyZw?oc=5\" target=\"_blank\">札幌（１２月６日付）おくやみ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "74b5e09d482c702ee5580b3e",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.822795+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.822795+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.822795+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "星空見上げ 「ポラリス」見つけた！ 札幌「プラネタリウムまつり」 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE53QjZPZ0d3alFlUkoxTmVuT1l0SXlmamVDQUluajk0WjFmQ3pNZmtSeWs1WmV3c2tqbXZPVkhDSkxoVEI4ZG1saHlTY2dZc0Nram53TGFncHg?oc=5",
+        "published": "Sat, 05 Dec 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWEFVX3lxTE53QjZPZ0d3alFlUkoxTmVuT1l0SXlmamVDQUluajk0WjFmQ3pNZmtSeWs1WmV3c2tqbXZPVkhDSkxoVEI4ZG1saHlTY2dZc0Nram53TGFncHg?oc=5\" target=\"_blank\">星空見上げ 「ポラリス」見つけた！ 札幌「プラネタリウムまつり」</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "多文化共生、「顔の見える関係が鍵」 札幌で講演会 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9JWXZLaDQ5VWVSMDBNOF9qZS1FYkpRREhjSVVCb0VlaFJjZjBTYkFqUXlVa2wzc2FCdVEtWU82d2FFVzZwdkJOSFo5elFKNjlNci01aHZSb085UQ?oc=5",
+        "published": "Sat, 05 Dec 2026 11:45:54 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9JWXZLaDQ5VWVSMDBNOF9qZS1FYkpRREhjSVVCb0VlaFJjZjBTYkFqUXlVa2wzc2FCdVEtWU82d2FFVzZwdkJOSFo5elFKNjlNci01aHZSb085UQ?oc=5\" target=\"_blank\">多文化共生、「顔の見える関係が鍵」 札幌で講演会</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "7016b9a50e02054ff79f9f57",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.822817+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.822817+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.822817+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "星空見上げ 「ポラリス」見つけた！ 札幌「プラネタリウムまつり」 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE53QjZPZ0d3alFlUkoxTmVuT1l0SXlmamVDQUluajk0WjFmQ3pNZmtSeWs1WmV3c2tqbXZPVkhDSkxoVEI4ZG1saHlTY2dZc0Nram53TGFncHg?oc=5",
+        "published": "Sat, 05 Dec 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWEFVX3lxTE53QjZPZ0d3alFlUkoxTmVuT1l0SXlmamVDQUluajk0WjFmQ3pNZmtSeWs1WmV3c2tqbXZPVkhDSkxoVEI4ZG1saHlTY2dZc0Nram53TGFncHg?oc=5\" target=\"_blank\">星空見上げ 「ポラリス」見つけた！ 札幌「プラネタリウムまつり」</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌市中央卸売市場4年ぶり赤字、駐車場有料開放など経営改善を検討 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5SS2d1MF9iS1R1UXhGaHRpRC03bUt2Rl9ZYVVET0J5Q3hCT2R2aXBDQTVjdm02OTU5X1pOZGxramx0UXBFbk81V0taR2Nwd00zeUNmejNTU1hyUQ?oc=5",
+        "published": "Sat, 05 Dec 2026 12:44:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5SS2d1MF9iS1R1UXhGaHRpRC03bUt2Rl9ZYVVET0J5Q3hCT2R2aXBDQTVjdm02OTU5X1pOZGxramx0UXBFbk81V0taR2Nwd00zeUNmejNTU1hyUQ?oc=5\" target=\"_blank\">札幌市中央卸売市場4年ぶり赤字、駐車場有料開放など経営改善を検討</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "8f31e543baa1c1c12f97c11c",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.822840+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.822840+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.822840+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌（１２月６日付）おくやみ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1lcnZlUHZoTkptWlQzVWZ0bndVYnJDVU9Jb2Z5ajUwRjgwbGVJb0JDSWlCS05uOGZranBOVlNibHRPc0VFcU1iR21mR0puQ29MS2drSm9xNmYyZw?oc=5",
+        "published": "Sat, 05 Dec 2026 11:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE1lcnZlUHZoTkptWlQzVWZ0bndVYnJDVU9Jb2Z5ajUwRjgwbGVJb0JDSWlCS05uOGZranBOVlNibHRPc0VFcU1iR21mR0puQ29MS2drSm9xNmYyZw?oc=5\" target=\"_blank\">札幌（１２月６日付）おくやみ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "多文化共生、「顔の見える関係が鍵」 札幌で講演会 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9JWXZLaDQ5VWVSMDBNOF9qZS1FYkpRREhjSVVCb0VlaFJjZjBTYkFqUXlVa2wzc2FCdVEtWU82d2FFVzZwdkJOSFo5elFKNjlNci01aHZSb085UQ?oc=5",
+        "published": "Sat, 05 Dec 2026 11:45:54 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9JWXZLaDQ5VWVSMDBNOF9qZS1FYkpRREhjSVVCb0VlaFJjZjBTYkFqUXlVa2wzc2FCdVEtWU82d2FFVzZwdkJOSFo5elFKNjlNci01aHZSb085UQ?oc=5\" target=\"_blank\">多文化共生、「顔の見える関係が鍵」 札幌で講演会</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "9c924cf0aa140feafe267d71",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.822863+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.822863+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.822863+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌（１２月６日付）おくやみ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1lcnZlUHZoTkptWlQzVWZ0bndVYnJDVU9Jb2Z5ajUwRjgwbGVJb0JDSWlCS05uOGZranBOVlNibHRPc0VFcU1iR21mR0puQ29MS2drSm9xNmYyZw?oc=5",
+        "published": "Sat, 05 Dec 2026 11:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE1lcnZlUHZoTkptWlQzVWZ0bndVYnJDVU9Jb2Z5ajUwRjgwbGVJb0JDSWlCS05uOGZranBOVlNibHRPc0VFcU1iR21mR0puQ29MS2drSm9xNmYyZw?oc=5\" target=\"_blank\">札幌（１２月６日付）おくやみ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌市中央卸売市場4年ぶり赤字、駐車場有料開放など経営改善を検討 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5SS2d1MF9iS1R1UXhGaHRpRC03bUt2Rl9ZYVVET0J5Q3hCT2R2aXBDQTVjdm02OTU5X1pOZGxramx0UXBFbk81V0taR2Nwd00zeUNmejNTU1hyUQ?oc=5",
+        "published": "Sat, 05 Dec 2026 12:44:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5SS2d1MF9iS1R1UXhGaHRpRC03bUt2Rl9ZYVVET0J5Q3hCT2R2aXBDQTVjdm02OTU5X1pOZGxramx0UXBFbk81V0taR2Nwd00zeUNmejNTU1hyUQ?oc=5\" target=\"_blank\">札幌市中央卸売市場4年ぶり赤字、駐車場有料開放など経営改善を検討</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "a4e3d713b182603a9b949e6a",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.822885+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.822885+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.822885+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "多文化共生、「顔の見える関係が鍵」 札幌で講演会 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9JWXZLaDQ5VWVSMDBNOF9qZS1FYkpRREhjSVVCb0VlaFJjZjBTYkFqUXlVa2wzc2FCdVEtWU82d2FFVzZwdkJOSFo5elFKNjlNci01aHZSb085UQ?oc=5",
+        "published": "Sat, 05 Dec 2026 11:45:54 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9JWXZLaDQ5VWVSMDBNOF9qZS1FYkpRREhjSVVCb0VlaFJjZjBTYkFqUXlVa2wzc2FCdVEtWU82d2FFVzZwdkJOSFo5elFKNjlNci01aHZSb085UQ?oc=5\" target=\"_blank\">多文化共生、「顔の見える関係が鍵」 札幌で講演会</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌市中央卸売市場4年ぶり赤字、駐車場有料開放など経営改善を検討 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5SS2d1MF9iS1R1UXhGaHRpRC03bUt2Rl9ZYVVET0J5Q3hCT2R2aXBDQTVjdm02OTU5X1pOZGxramx0UXBFbk81V0taR2Nwd00zeUNmejNTU1hyUQ?oc=5",
+        "published": "Sat, 05 Dec 2026 12:44:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5SS2d1MF9iS1R1UXhGaHRpRC03bUt2Rl9ZYVVET0J5Q3hCT2R2aXBDQTVjdm02OTU5X1pOZGxramx0UXBFbk81V0taR2Nwd00zeUNmejNTU1hyUQ?oc=5\" target=\"_blank\">札幌市中央卸売市場4年ぶり赤字、駐車場有料開放など経営改善を検討</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "58983e21e5079ef5fad1bb65",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.822906+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.822906+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.822906+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌FWキングロード・サフォが家庭の事情で一時帰国（ゲキサカ） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9mVTB4NUNVWkVYUE81MU1rLXdrbGtLTEdQdWlDaF8zRHdXenpxV2pqZG85aVhGV0Vza21iWFppT2FobWdyVUJ0elZnc2hhY0MtVmdVRy1OR2FZZFNidGRSeEp1RThYTl8ySlp2a0o0Q09qM01JVDhCRWx6eXVOb2c?oc=5",
+        "published": "Sat, 05 Dec 2026 12:04:02 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9mVTB4NUNVWkVYUE81MU1rLXdrbGtLTEdQdWlDaF8zRHdXenpxV2pqZG85aVhGV0Vza21iWFppT2FobWdyVUJ0elZnc2hhY0MtVmdVRy1OR2FZZFNidGRSeEp1RThYTl8ySlp2a0o0Q09qM01JVDhCRWx6eXVOb2c?oc=5\" target=\"_blank\">札幌FWキングロード・サフォが家庭の事情で一時帰国（ゲキサカ）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "【中継】気温は氷点下…夕方の路面は 歩道の端を慎重に歩く人々 スリップしながら走行の車も 北海道札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE12QlFia3Vudl9jdFVSQnJCb0tYWDU5Mm9HdDk0UXQtcWVHeHg2aHRxVm1BTWlTWDIyZThHeWFGSi13MWJjQkYzMVZrd05WVG1sbUZ5c3BSTXd5UDJDUUVMREtMNXdrazZ4TnVsSk5YbHJJV1hmT3VZRzBma0Fxd0U?oc=5",
+        "published": "Fri, 04 Dec 2026 09:38:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE12QlFia3Vudl9jdFVSQnJCb0tYWDU5Mm9HdDk0UXQtcWVHeHg2aHRxVm1BTWlTWDIyZThHeWFGSi13MWJjQkYzMVZrd05WVG1sbUZ5c3BSTXd5UDJDUUVMREtMNXdrazZ4TnVsSk5YbHJJV1hmT3VZRzBma0Fxd0U?oc=5\" target=\"_blank\">【中継】気温は氷点下…夕方の路面は 歩道の端を慎重に歩く人々 スリップしながら走行の車も 北海道札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "c5c750f789e2445a594dd20b",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.822931+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.822931+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.822931+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌FWキングロード・サフォが家庭の事情で一時帰国（ゲキサカ） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9mVTB4NUNVWkVYUE81MU1rLXdrbGtLTEdQdWlDaF8zRHdXenpxV2pqZG85aVhGV0Vza21iWFppT2FobWdyVUJ0elZnc2hhY0MtVmdVRy1OR2FZZFNidGRSeEp1RThYTl8ySlp2a0o0Q09qM01JVDhCRWx6eXVOb2c?oc=5",
+        "published": "Sat, 05 Dec 2026 12:04:02 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9mVTB4NUNVWkVYUE81MU1rLXdrbGtLTEdQdWlDaF8zRHdXenpxV2pqZG85aVhGV0Vza21iWFppT2FobWdyVUJ0elZnc2hhY0MtVmdVRy1OR2FZZFNidGRSeEp1RThYTl8ySlp2a0o0Q09qM01JVDhCRWx6eXVOb2c?oc=5\" target=\"_blank\">札幌FWキングロード・サフォが家庭の事情で一時帰国（ゲキサカ）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "配達灯油を1リットル10円値下げ 12月10日配達分から札幌地区は149円に、補助金の縮小の影響しだいで再値上げの可能性も 灯油販売大手・エネコープ - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4xbkFmYkVsODBTaC1ibjB5bDdxU0RPYVhaUmxvUWdCU1RXeHQ2eExQblgyR2MxYkdIdEk5WnVDUEhwSWx0SnZIeWZqSmt0M2s3dllPU1MyTXozMXdJTDVkenpMdngta0VGODRGREJIUVl0R2ZQbmR3ZGJkZUdQN0k?oc=5",
+        "published": "Fri, 04 Dec 2026 08:19:13 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE4xbkFmYkVsODBTaC1ibjB5bDdxU0RPYVhaUmxvUWdCU1RXeHQ2eExQblgyR2MxYkdIdEk5WnVDUEhwSWx0SnZIeWZqSmt0M2s3dllPU1MyTXozMXdJTDVkenpMdngta0VGODRGREJIUVl0R2ZQbmR3ZGJkZUdQN0k?oc=5\" target=\"_blank\">配達灯油を1リットル10円値下げ 12月10日配達分から札幌地区は149円に、補助金の縮小の影響しだいで再値上げの可能性も 灯油販売大手・エネコープ</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "3afc7a406f7604d2f8743844",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.822958+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.822958+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.822958+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌FWキングロード・サフォが家庭の事情で一時帰国（ゲキサカ） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9mVTB4NUNVWkVYUE81MU1rLXdrbGtLTEdQdWlDaF8zRHdXenpxV2pqZG85aVhGV0Vza21iWFppT2FobWdyVUJ0elZnc2hhY0MtVmdVRy1OR2FZZFNidGRSeEp1RThYTl8ySlp2a0o0Q09qM01JVDhCRWx6eXVOb2c?oc=5",
+        "published": "Sat, 05 Dec 2026 12:04:02 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9mVTB4NUNVWkVYUE81MU1rLXdrbGtLTEdQdWlDaF8zRHdXenpxV2pqZG85aVhGV0Vza21iWFppT2FobWdyVUJ0elZnc2hhY0MtVmdVRy1OR2FZZFNidGRSeEp1RThYTl8ySlp2a0o0Q09qM01JVDhCRWx6eXVOb2c?oc=5\" target=\"_blank\">札幌FWキングロード・サフォが家庭の事情で一時帰国（ゲキサカ）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "つどーむ隣に新たな氷上スポーツ拠点が誕生！最大320人観覧のスケートリンクと200人収容のカーリングホール整備＿総事業費約102億円―2030年11月完成目指す〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBXek1DWjU4YW9TaHFvWmdtcHdDN1lTS2VlZmJ5MmJuVFFKa09Cam9CRjE1dGtIYm1IckpDdmNBQXAzaFQyUzNqQzhISkQwSjRwd1lwS0R0U2JRVFlRdVlRM1FKaC03U3BybjRWVXFvaU1DTVQ2ZkxkamhjNlh4OHM?oc=5",
+        "published": "Thu, 03 Dec 2026 20:00:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBXek1DWjU4YW9TaHFvWmdtcHdDN1lTS2VlZmJ5MmJuVFFKa09Cam9CRjE1dGtIYm1IckpDdmNBQXAzaFQyUzNqQzhISkQwSjRwd1lwS0R0U2JRVFlRdVlRM1FKaC03U3BybjRWVXFvaU1DTVQ2ZkxkamhjNlh4OHM?oc=5\" target=\"_blank\">つどーむ隣に新たな氷上スポーツ拠点が誕生！最大320人観覧のスケートリンクと200人収容のカーリングホール整備＿総事業費約102億円―2030年11月完成目指す〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "ee83f6ccaaee9f4cdd964bf8",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.822982+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.822982+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.822982+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌FWキングロード・サフォが家庭の事情で一時帰国（ゲキサカ） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9mVTB4NUNVWkVYUE81MU1rLXdrbGtLTEdQdWlDaF8zRHdXenpxV2pqZG85aVhGV0Vza21iWFppT2FobWdyVUJ0elZnc2hhY0MtVmdVRy1OR2FZZFNidGRSeEp1RThYTl8ySlp2a0o0Q09qM01JVDhCRWx6eXVOb2c?oc=5",
+        "published": "Sat, 05 Dec 2026 12:04:02 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9mVTB4NUNVWkVYUE81MU1rLXdrbGtLTEdQdWlDaF8zRHdXenpxV2pqZG85aVhGV0Vza21iWFppT2FobWdyVUJ0elZnc2hhY0MtVmdVRy1OR2FZZFNidGRSeEp1RThYTl8ySlp2a0o0Q09qM01JVDhCRWx6eXVOb2c?oc=5\" target=\"_blank\">札幌FWキングロード・サフォが家庭の事情で一時帰国（ゲキサカ）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "札幌市街を一望するスキージャンプ場に広がる直径130メートルの花火の大輪 2000人が歓声（産経新聞） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9FSm9ZU1AzNEdjTHI2LVNDS21SR3ZNN0N5blk5NEQzREtnSWhhWVVvQ25keDU2WnRiblA3eGMyV2xvajh6akhfOGdkNFBSbUxLZVByMXhpalM0LXpmZ1VkbUNyMy0wMVgwbk56YXBzbFpjX1VpZmdWREdNYU9ibk0?oc=5",
+        "published": "Sat, 05 Dec 2026 12:02:05 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9FSm9ZU1AzNEdjTHI2LVNDS21SR3ZNN0N5blk5NEQzREtnSWhhWVVvQ25keDU2WnRiblA3eGMyV2xvajh6akhfOGdkNFBSbUxLZVByMXhpalM0LXpmZ1VkbUNyMy0wMVgwbk56YXBzbFpjX1VpZmdWREdNYU9ibk0?oc=5\" target=\"_blank\">札幌市街を一望するスキージャンプ場に広がる直径130メートルの花火の大輪 2000人が歓声（産経新聞）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "9671125385c517d3aae4cb5c",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.823009+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.823009+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.823009+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "🍀 新出発！札幌清田総支部大会2026 - 選挙ドットコム",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFB0TGpnN2I1ZEhJNDZNc1lNdFFnTmw0YTgtOHRxcW1LaVh1UWJKZFVrZVA5WWlIMXFabGM3ZG9NQlY2cnpwZ1d4LWEwdnBxWW9oVUREWWQxaTgta0JvYWtr?oc=5",
+        "published": "Fri, 04 Dec 2026 16:03:26 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiX0FVX3lxTFB0TGpnN2I1ZEhJNDZNc1lNdFFnTmw0YTgtOHRxcW1LaVh1UWJKZFVrZVA5WWlIMXFabGM3ZG9NQlY2cnpwZ1d4LWEwdnBxWW9oVUREWWQxaTgta0JvYWtr?oc=5\" target=\"_blank\">🍀 新出発！札幌清田総支部大会2026</a>  <font color=\"#6f6f6f\">選挙ドットコム</font>",
+        "rss_source": {
+          "name": "選挙ドットコム",
+          "url": "https://go2senkyo.com"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【2026年10月】電気代は札幌市など北海道の3市が月1万7112円で最も高く、大阪市など近畿の12市とは5823円の差（LIMO） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9fdzdpWmtnTFFQUkdPWC11RktLNGdJamJuTjBna3pyb21SMzQ4WmZTNzQ3TWJGMjAxNUhvNkl2YVdoaTJodGNNR0xtcVU3cWZVaU9OVjBtSjREX3R5ZDFYQzZVSUxHUGhseURXTnIxbnc2dXhMUzhJVFhPWUdJYVk?oc=5",
+        "published": "Sat, 05 Dec 2026 05:03:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9fdzdpWmtnTFFQUkdPWC11RktLNGdJamJuTjBna3pyb21SMzQ4WmZTNzQ3TWJGMjAxNUhvNkl2YVdoaTJodGNNR0xtcVU3cWZVaU9OVjBtSjREX3R5ZDFYQzZVSUxHUGhseURXTnIxbnc2dXhMUzhJVFhPWUdJYVk?oc=5\" target=\"_blank\">【2026年10月】電気代は札幌市など北海道の3市が月1万7112円で最も高く、大阪市など近畿の12市とは5823円の差（LIMO）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "fe55f87a0f0ef2ac5ab782d5",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.823036+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.823036+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.823036+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "［アルビレックス新潟］今季初の4連勝！札幌に1－0、ＭＦシマブクカズヨシが決勝点 首位をキープ【記事更新しました】 Ｊ２リーグ - 新潟日報",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1sZEUyYnRYbUR6SWtCMEVXbFphNV9VYThfVnVFN3Y4enBtWTJSWWlKbnMwYUlDZmdqaHhpc1h3Q25CSjJUN0o3MTRrdEQzaTNYSGFTOHFMMElzaGx4NHc?oc=5",
+        "published": "Sat, 05 Dec 2026 12:40:38 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiXkFVX3lxTE1sZEUyYnRYbUR6SWtCMEVXbFphNV9VYThfVnVFN3Y4enBtWTJSWWlKbnMwYUlDZmdqaHhpc1h3Q25CSjJUN0o3MTRrdEQzaTNYSGFTOHFMMElzaGx4NHc?oc=5\" target=\"_blank\">［アルビレックス新潟］今季初の4連勝！札幌に1－0、ＭＦシマブクカズヨシが決勝点 首位をキープ【記事更新しました】 Ｊ２リーグ</a>  <font color=\"#6f6f6f\">新潟日報</font>",
+        "rss_source": {
+          "name": "新潟日報",
+          "url": "https://www.niigata-nippo.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "「砲弾のようなものを発見しました」と通報 車庫の棚に置いてあったのは照明弾 札幌・西区 - au Webポータル",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5ieVpIcktXVVpTTnhLcC0wM3lVUXowM1NIVVRoWGN0NVpiU1dWWklWMkkwX1FJLXVEbmJ0QUNLQXpqV1JXZ0JkQlFnLVRPWkdVaWlvQk9fUXJ0QUhGaWdraTNCb1BaN2p0VXUyM2hR?oc=5",
+        "published": "Sat, 05 Dec 2026 14:41:42 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMibkFVX3lxTE5ieVpIcktXVVpTTnhLcC0wM3lVUXowM1NIVVRoWGN0NVpiU1dWWklWMkkwX1FJLXVEbmJ0QUNLQXpqV1JXZ0JkQlFnLVRPWkdVaWlvQk9fUXJ0QUhGaWdraTNCb1BaN2p0VXUyM2hR?oc=5\" target=\"_blank\">「砲弾のようなものを発見しました」と通報 車庫の棚に置いてあったのは照明弾 札幌・西区</a>  <font color=\"#6f6f6f\">au Webポータル</font>",
+        "rss_source": {
+          "name": "au Webポータル",
+          "url": "https://article.auone.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "b650ffd6b0377ec1d3b74e0f",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.823062+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.823062+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.823062+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "［アルビレックス新潟］今季初の4連勝！札幌に1－0、ＭＦシマブクカズヨシが決勝点 首位をキープ【記事更新しました】 Ｊ２リーグ - 新潟日報",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1sZEUyYnRYbUR6SWtCMEVXbFphNV9VYThfVnVFN3Y4enBtWTJSWWlKbnMwYUlDZmdqaHhpc1h3Q25CSjJUN0o3MTRrdEQzaTNYSGFTOHFMMElzaGx4NHc?oc=5",
+        "published": "Sat, 05 Dec 2026 12:40:38 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiXkFVX3lxTE1sZEUyYnRYbUR6SWtCMEVXbFphNV9VYThfVnVFN3Y4enBtWTJSWWlKbnMwYUlDZmdqaHhpc1h3Q25CSjJUN0o3MTRrdEQzaTNYSGFTOHFMMElzaGx4NHc?oc=5\" target=\"_blank\">［アルビレックス新潟］今季初の4連勝！札幌に1－0、ＭＦシマブクカズヨシが決勝点 首位をキープ【記事更新しました】 Ｊ２リーグ</a>  <font color=\"#6f6f6f\">新潟日報</font>",
+        "rss_source": {
+          "name": "新潟日報",
+          "url": "https://www.niigata-nippo.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【記事全文】J2首位の新潟 5日にアウェーで札幌戦 故障から復帰のGKバウマン 「いい形でプレーできている」 - スポニチ Sponichi Annex",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcTRweEQtUUZ5bUVGbWFwUjljZUp3RDNwMklaa2M4WEhydk12czNzbDZMeXRNMDMtOERZWE5UTEV6ZkEtTllkYVZ6NGFzWm9QNkRHek4za0p2OFc0RGlEXzh3c1BtaGtFY3c2VGoyREVsM21ZRXZkWmwyYUFqdUhhQkRBMFhpNHBGbXVZVHVUV2R2QQ?oc=5",
+        "published": "Fri, 04 Dec 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMikgFBVV95cUxNcTRweEQtUUZ5bUVGbWFwUjljZUp3RDNwMklaa2M4WEhydk12czNzbDZMeXRNMDMtOERZWE5UTEV6ZkEtTllkYVZ6NGFzWm9QNkRHek4za0p2OFc0RGlEXzh3c1BtaGtFY3c2VGoyREVsM21ZRXZkWmwyYUFqdUhhQkRBMFhpNHBGbXVZVHVUV2R2QQ?oc=5\" target=\"_blank\">【記事全文】J2首位の新潟 5日にアウェーで札幌戦 故障から復帰のGKバウマン 「いい形でプレーできている」</a>  <font color=\"#6f6f6f\">スポニチ Sponichi Annex</font>",
+        "rss_source": {
+          "name": "スポニチ Sponichi Annex",
+          "url": "https://www.sponichi.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "49e482ffa1b1d33c24aaa5e6",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.823087+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.823087+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.823087+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "臨時小児ドライブスルー発熱外来 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9UYllscHhiRjFaaXNGQkNieFRTSFVleUpSc0p4ekdJYk5uV3hrWTFzTURKNG1vTUs4eEhrV0NEcUtPaFRsUFZlSVVZTVFUU1ZGdEhkejZGdw?oc=5",
+        "published": "Thu, 03 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE9UYllscHhiRjFaaXNGQkNieFRTSFVleUpSc0p4ekdJYk5uV3hrWTFzTURKNG1vTUs4eEhrV0NEcUtPaFRsUFZlSVVZTVFUU1ZGdEhkejZGdw?oc=5\" target=\"_blank\">臨時小児ドライブスルー発熱外来</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【2026年10月】電気代は札幌市など北海道の3市が月1万7112円で最も高く、大阪市など近畿の12市とは5823円の差（LIMO） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9fdzdpWmtnTFFQUkdPWC11RktLNGdJamJuTjBna3pyb21SMzQ4WmZTNzQ3TWJGMjAxNUhvNkl2YVdoaTJodGNNR0xtcVU3cWZVaU9OVjBtSjREX3R5ZDFYQzZVSUxHUGhseURXTnIxbnc2dXhMUzhJVFhPWUdJYVk?oc=5",
+        "published": "Sat, 05 Dec 2026 05:03:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9fdzdpWmtnTFFQUkdPWC11RktLNGdJamJuTjBna3pyb21SMzQ4WmZTNzQ3TWJGMjAxNUhvNkl2YVdoaTJodGNNR0xtcVU3cWZVaU9OVjBtSjREX3R5ZDFYQzZVSUxHUGhseURXTnIxbnc2dXhMUzhJVFhPWUdJYVk?oc=5\" target=\"_blank\">【2026年10月】電気代は札幌市など北海道の3市が月1万7112円で最も高く、大阪市など近畿の12市とは5823円の差（LIMO）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "49d0c514ac99df264092def3",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.823110+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.823110+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.823110+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌FWキングロード・サフォが家庭の事情で一時帰国（ゲキサカ） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9mVTB4NUNVWkVYUE81MU1rLXdrbGtLTEdQdWlDaF8zRHdXenpxV2pqZG85aVhGV0Vza21iWFppT2FobWdyVUJ0elZnc2hhY0MtVmdVRy1OR2FZZFNidGRSeEp1RThYTl8ySlp2a0o0Q09qM01JVDhCRWx6eXVOb2c?oc=5",
+        "published": "Sat, 05 Dec 2026 12:04:02 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9mVTB4NUNVWkVYUE81MU1rLXdrbGtLTEdQdWlDaF8zRHdXenpxV2pqZG85aVhGV0Vza21iWFppT2FobWdyVUJ0elZnc2hhY0MtVmdVRy1OR2FZZFNidGRSeEp1RThYTl8ySlp2a0o0Q09qM01JVDhCRWx6eXVOb2c?oc=5\" target=\"_blank\">札幌FWキングロード・サフォが家庭の事情で一時帰国（ゲキサカ）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "札幌市街を一望するスキージャンプ場に広がる直径130メートルの花火の大輪 2000人が歓声 - 産経ニュース",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1Fb2s1Mnc3cmxqZW14R1BnQTY1RUVta25BZ2NNR1RsdDEtdWVpUUlJQTh1TXVpdkp2bnZfWmg0M1pJeGdyZU94VmNCVUtwdFBCT3JTbnVITXFCX0prZk9ldEtHZ0pKUEV2R1hwenNBNzU4aDR5akE?oc=5",
+        "published": "Sat, 05 Dec 2026 11:59:33 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMidkFVX3lxTE1Fb2s1Mnc3cmxqZW14R1BnQTY1RUVta25BZ2NNR1RsdDEtdWVpUUlJQTh1TXVpdkp2bnZfWmg0M1pJeGdyZU94VmNCVUtwdFBCT3JTbnVITXFCX0prZk9ldEtHZ0pKUEV2R1hwenNBNzU4aDR5akE?oc=5\" target=\"_blank\">札幌市街を一望するスキージャンプ場に広がる直径130メートルの花火の大輪 2000人が歓声</a>  <font color=\"#6f6f6f\">産経ニュース</font>",
+        "rss_source": {
+          "name": "産経ニュース",
+          "url": "https://www.sankei.com"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "be6363f46a5832796da5bb36",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.823134+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.823134+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.823134+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌FWキングロード・サフォが家庭の事情で一時帰国（ゲキサカ） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9mVTB4NUNVWkVYUE81MU1rLXdrbGtLTEdQdWlDaF8zRHdXenpxV2pqZG85aVhGV0Vza21iWFppT2FobWdyVUJ0elZnc2hhY0MtVmdVRy1OR2FZZFNidGRSeEp1RThYTl8ySlp2a0o0Q09qM01JVDhCRWx6eXVOb2c?oc=5",
+        "published": "Sat, 05 Dec 2026 12:04:02 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9mVTB4NUNVWkVYUE81MU1rLXdrbGtLTEdQdWlDaF8zRHdXenpxV2pqZG85aVhGV0Vza21iWFppT2FobWdyVUJ0elZnc2hhY0MtVmdVRy1OR2FZZFNidGRSeEp1RThYTl8ySlp2a0o0Q09qM01JVDhCRWx6eXVOb2c?oc=5\" target=\"_blank\">札幌FWキングロード・サフォが家庭の事情で一時帰国（ゲキサカ）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "多文化共生、「顔の見える関係が鍵」　札幌で講演会 - ｄメニューニュース",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBEelRXSHE1Q2tuV2hNWlRQQzh5VGpaMVo3S0p0YjlhNUFFdVRQcHFUZkFYMVRFcnhwdGhKdEp6MktaNEh4dUhaeHBTNzlNNFNWVHJ3ZVkxZVhNQUxHX3FSampaenVycXdvQ19CYnNuUmVBN2d0VTdCbXBTMXHSAYIBQVVfeXFMT3BwanZXTnppUGVId1RqWHp6al9xR0VET0g5Mzh2d3VxazZQdnVMeTBzNjA3X0FhWmV1MDRscEtlbVBRUGtxZzBZSWJELXU5RU9CMVpRUHJaMTU1eXVvOF9pNmIxTU1jbkw1WDRfeWljMWhzZWdIZ3ZZbVB5YVg2NUZSQQ?oc=5",
+        "published": "Sat, 05 Dec 2026 11:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMifEFVX3lxTFBEelRXSHE1Q2tuV2hNWlRQQzh5VGpaMVo3S0p0YjlhNUFFdVRQcHFUZkFYMVRFcnhwdGhKdEp6MktaNEh4dUhaeHBTNzlNNFNWVHJ3ZVkxZVhNQUxHX3FSampaenVycXdvQ19CYnNuUmVBN2d0VTdCbXBTMXHSAYIBQVVfeXFMT3BwanZXTnppUGVId1RqWHp6al9xR0VET0g5Mzh2d3VxazZQdnVMeTBzNjA3X0FhWmV1MDRscEtlbVBRUGtxZzBZSWJELXU5RU9CMVpRUHJaMTU1eXVvOF9pNmIxTU1jbkw1WDRfeWljMWhzZWdIZ3ZZbVB5YVg2NUZSQQ?oc=5\" target=\"_blank\">多文化共生、「顔の見える関係が鍵」　札幌で講演会</a>  <font color=\"#6f6f6f\">ｄメニューニュース</font>",
+        "rss_source": {
+          "name": "ｄメニューニュース",
+          "url": "https://topics.smt.docomo.ne.jp"
+        },
+        "collection_role": "source_unconfirmed"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "29ce43417a291d59755f059b",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.823159+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.823159+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.823159+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌 vs 新潟 : 第21節 をライブ 中継 | DAZN JP - DAZN",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOcEFRTC1lZUUtNktTaUJ0Sjl3T29aWHgwSzhMX2p0TnptaWQxM0FZQWlQN2FqWmRDallpdENOZlpTM3ZORkxfUWpOdTdGV1JEM0NrZXMtb29MbkZlN1gxQk9WVzREcEk1RGJHMDBqY3RoQmtTVWJ6UzZCVXd3QkFSYlo3bE9Nc29ETGptTw?oc=5",
+        "published": "Sat, 05 Dec 2026 18:04:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMijAFBVV95cUxOcEFRTC1lZUUtNktTaUJ0Sjl3T29aWHgwSzhMX2p0TnptaWQxM0FZQWlQN2FqWmRDallpdENOZlpTM3ZORkxfUWpOdTdGV1JEM0NrZXMtb29MbkZlN1gxQk9WVzREcEk1RGJHMDBqY3RoQmtTVWJ6UzZCVXd3QkFSYlo3bE9Nc29ETGptTw?oc=5\" target=\"_blank\">札幌 vs 新潟 : 第21節 をライブ 中継 | DAZN JP</a>  <font color=\"#6f6f6f\">DAZN</font>",
+        "rss_source": {
+          "name": "DAZN",
+          "url": "https://www.dazn.com"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "［アルビレックス新潟］今季初の4連勝！札幌に1－0、ＭＦシマブクカズヨシが決勝点 首位をキープ【記事更新しました】 Ｊ２リーグ - 新潟日報",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1sZEUyYnRYbUR6SWtCMEVXbFphNV9VYThfVnVFN3Y4enBtWTJSWWlKbnMwYUlDZmdqaHhpc1h3Q25CSjJUN0o3MTRrdEQzaTNYSGFTOHFMMElzaGx4NHc?oc=5",
+        "published": "Sat, 05 Dec 2026 12:40:38 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiXkFVX3lxTE1sZEUyYnRYbUR6SWtCMEVXbFphNV9VYThfVnVFN3Y4enBtWTJSWWlKbnMwYUlDZmdqaHhpc1h3Q25CSjJUN0o3MTRrdEQzaTNYSGFTOHFMMElzaGx4NHc?oc=5\" target=\"_blank\">［アルビレックス新潟］今季初の4連勝！札幌に1－0、ＭＦシマブクカズヨシが決勝点 首位をキープ【記事更新しました】 Ｊ２リーグ</a>  <font color=\"#6f6f6f\">新潟日報</font>",
+        "rss_source": {
+          "name": "新潟日報",
+          "url": "https://www.niigata-nippo.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "713caf08e3291ba1c3799525",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.823187+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.823187+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.823187+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌 vs 新潟 : 第21節 をライブ 中継 | DAZN JP - DAZN",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOcEFRTC1lZUUtNktTaUJ0Sjl3T29aWHgwSzhMX2p0TnptaWQxM0FZQWlQN2FqWmRDallpdENOZlpTM3ZORkxfUWpOdTdGV1JEM0NrZXMtb29MbkZlN1gxQk9WVzREcEk1RGJHMDBqY3RoQmtTVWJ6UzZCVXd3QkFSYlo3bE9Nc29ETGptTw?oc=5",
+        "published": "Sat, 05 Dec 2026 18:04:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMijAFBVV95cUxOcEFRTC1lZUUtNktTaUJ0Sjl3T29aWHgwSzhMX2p0TnptaWQxM0FZQWlQN2FqWmRDallpdENOZlpTM3ZORkxfUWpOdTdGV1JEM0NrZXMtb29MbkZlN1gxQk9WVzREcEk1RGJHMDBqY3RoQmtTVWJ6UzZCVXd3QkFSYlo3bE9Nc29ETGptTw?oc=5\" target=\"_blank\">札幌 vs 新潟 : 第21節 をライブ 中継 | DAZN JP</a>  <font color=\"#6f6f6f\">DAZN</font>",
+        "rss_source": {
+          "name": "DAZN",
+          "url": "https://www.dazn.com"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【記事全文】J2首位の新潟 5日にアウェーで札幌戦 故障から復帰のGKバウマン 「いい形でプレーできている」 - スポニチ Sponichi Annex",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcTRweEQtUUZ5bUVGbWFwUjljZUp3RDNwMklaa2M4WEhydk12czNzbDZMeXRNMDMtOERZWE5UTEV6ZkEtTllkYVZ6NGFzWm9QNkRHek4za0p2OFc0RGlEXzh3c1BtaGtFY3c2VGoyREVsM21ZRXZkWmwyYUFqdUhhQkRBMFhpNHBGbXVZVHVUV2R2QQ?oc=5",
+        "published": "Fri, 04 Dec 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMikgFBVV95cUxNcTRweEQtUUZ5bUVGbWFwUjljZUp3RDNwMklaa2M4WEhydk12czNzbDZMeXRNMDMtOERZWE5UTEV6ZkEtTllkYVZ6NGFzWm9QNkRHek4za0p2OFc0RGlEXzh3c1BtaGtFY3c2VGoyREVsM21ZRXZkWmwyYUFqdUhhQkRBMFhpNHBGbXVZVHVUV2R2QQ?oc=5\" target=\"_blank\">【記事全文】J2首位の新潟 5日にアウェーで札幌戦 故障から復帰のGKバウマン 「いい形でプレーできている」</a>  <font color=\"#6f6f6f\">スポニチ Sponichi Annex</font>",
+        "rss_source": {
+          "name": "スポニチ Sponichi Annex",
+          "url": "https://www.sponichi.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "7dc63f0a0108ac6ad7c1cabb",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.823211+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.823211+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.823211+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌 vs 新潟 : 第21節 をライブ 中継 | DAZN JP - DAZN",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOcEFRTC1lZUUtNktTaUJ0Sjl3T29aWHgwSzhMX2p0TnptaWQxM0FZQWlQN2FqWmRDallpdENOZlpTM3ZORkxfUWpOdTdGV1JEM0NrZXMtb29MbkZlN1gxQk9WVzREcEk1RGJHMDBqY3RoQmtTVWJ6UzZCVXd3QkFSYlo3bE9Nc29ETGptTw?oc=5",
+        "published": "Sat, 05 Dec 2026 18:04:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMijAFBVV95cUxOcEFRTC1lZUUtNktTaUJ0Sjl3T29aWHgwSzhMX2p0TnptaWQxM0FZQWlQN2FqWmRDallpdENOZlpTM3ZORkxfUWpOdTdGV1JEM0NrZXMtb29MbkZlN1gxQk9WVzREcEk1RGJHMDBqY3RoQmtTVWJ6UzZCVXd3QkFSYlo3bE9Nc29ETGptTw?oc=5\" target=\"_blank\">札幌 vs 新潟 : 第21節 をライブ 中継 | DAZN JP</a>  <font color=\"#6f6f6f\">DAZN</font>",
+        "rss_source": {
+          "name": "DAZN",
+          "url": "https://www.dazn.com"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【中継】気温は氷点下…夕方の路面は 歩道の端を慎重に歩く人々 スリップしながら走行の車も 北海道札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE12QlFia3Vudl9jdFVSQnJCb0tYWDU5Mm9HdDk0UXQtcWVHeHg2aHRxVm1BTWlTWDIyZThHeWFGSi13MWJjQkYzMVZrd05WVG1sbUZ5c3BSTXd5UDJDUUVMREtMNXdrazZ4TnVsSk5YbHJJV1hmT3VZRzBma0Fxd0U?oc=5",
+        "published": "Fri, 04 Dec 2026 09:38:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE12QlFia3Vudl9jdFVSQnJCb0tYWDU5Mm9HdDk0UXQtcWVHeHg2aHRxVm1BTWlTWDIyZThHeWFGSi13MWJjQkYzMVZrd05WVG1sbUZ5c3BSTXd5UDJDUUVMREtMNXdrazZ4TnVsSk5YbHJJV1hmT3VZRzBma0Fxd0U?oc=5\" target=\"_blank\">【中継】気温は氷点下…夕方の路面は 歩道の端を慎重に歩く人々 スリップしながら走行の車も 北海道札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "ba579cdde2bdc824f38b4820",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.823235+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.823235+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.823235+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【記事全文】J2首位の新潟 5日にアウェーで札幌戦 故障から復帰のGKバウマン 「いい形でプレーできている」 - スポニチ Sponichi Annex",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcTRweEQtUUZ5bUVGbWFwUjljZUp3RDNwMklaa2M4WEhydk12czNzbDZMeXRNMDMtOERZWE5UTEV6ZkEtTllkYVZ6NGFzWm9QNkRHek4za0p2OFc0RGlEXzh3c1BtaGtFY3c2VGoyREVsM21ZRXZkWmwyYUFqdUhhQkRBMFhpNHBGbXVZVHVUV2R2QQ?oc=5",
+        "published": "Fri, 04 Dec 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMikgFBVV95cUxNcTRweEQtUUZ5bUVGbWFwUjljZUp3RDNwMklaa2M4WEhydk12czNzbDZMeXRNMDMtOERZWE5UTEV6ZkEtTllkYVZ6NGFzWm9QNkRHek4za0p2OFc0RGlEXzh3c1BtaGtFY3c2VGoyREVsM21ZRXZkWmwyYUFqdUhhQkRBMFhpNHBGbXVZVHVUV2R2QQ?oc=5\" target=\"_blank\">【記事全文】J2首位の新潟 5日にアウェーで札幌戦 故障から復帰のGKバウマン 「いい形でプレーできている」</a>  <font color=\"#6f6f6f\">スポニチ Sponichi Annex</font>",
+        "rss_source": {
+          "name": "スポニチ Sponichi Annex",
+          "url": "https://www.sponichi.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "配達灯油を1リットル10円値下げ 12月10日配達分から札幌地区は149円に、補助金の縮小の影響しだいで再値上げの可能性も 灯油販売大手・エネコープ - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4xbkFmYkVsODBTaC1ibjB5bDdxU0RPYVhaUmxvUWdCU1RXeHQ2eExQblgyR2MxYkdIdEk5WnVDUEhwSWx0SnZIeWZqSmt0M2s3dllPU1MyTXozMXdJTDVkenpMdngta0VGODRGREJIUVl0R2ZQbmR3ZGJkZUdQN0k?oc=5",
+        "published": "Fri, 04 Dec 2026 08:19:13 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE4xbkFmYkVsODBTaC1ibjB5bDdxU0RPYVhaUmxvUWdCU1RXeHQ2eExQblgyR2MxYkdIdEk5WnVDUEhwSWx0SnZIeWZqSmt0M2s3dllPU1MyTXozMXdJTDVkenpMdngta0VGODRGREJIUVl0R2ZQbmR3ZGJkZUdQN0k?oc=5\" target=\"_blank\">配達灯油を1リットル10円値下げ 12月10日配達分から札幌地区は149円に、補助金の縮小の影響しだいで再値上げの可能性も 灯油販売大手・エネコープ</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "7d8ac513503d14def33666ed",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:01.823260+00:00",
+    "first_seen_at": "2026-12-05T19:19:01.823260+00:00",
+    "last_seen_at": "2026-12-05T19:19:01.823260+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "group_merge",
+    "reason": "explicit_pair_conflict",
+    "payload": {
+      "groups": [
+        {
+          "event_name": "「見知らぬ男に身体を触られた」地下鉄駅のエスカレーターで10代女性の\"ふくらはぎ\"を触った疑いで18歳男を逮捕『スカートの中にスマホを差し入れた時に手が当たったんだと思う』余罪など捜査〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+          "articles": [
+            {
+              "title": "「見知らぬ男に身体を触られた」地下鉄駅のエスカレーターで10代女性の\"ふくらはぎ\"を触った疑いで18歳男を逮捕『スカートの中にスマホを差し入れた時に手が当たったんだと思う』余罪など捜査〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBLYlpTYXdqWjZ4WlFVYnpQcmt3WXB6TVRxQlJwd2J0T21mZ0hSZWRDUDhxM2hoNldNMUE5MXhRMllUVkEyaHFDMjZWWTQ0WGo0aFd3anpRSlpFSjA3akRlVWUxVzJJeXZwSTJqbDNzdDJBMC1KR3B3eW1sWVJXeHM?oc=5",
+              "published": "Fri, 04 Dec 2026 20:50:01 GMT",
+              "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBLYlpTYXdqWjZ4WlFVYnpQcmt3WXB6TVRxQlJwd2J0T21mZ0hSZWRDUDhxM2hoNldNMUE5MXhRMllUVkEyaHFDMjZWWTQ0WGo0aFd3anpRSlpFSjA3akRlVWUxVzJJeXZwSTJqbDNzdDJBMC1KR3B3eW1sWVJXeHM?oc=5\" target=\"_blank\">「見知らぬ男に身体を触られた」地下鉄駅のエスカレーターで10代女性の\"ふくらはぎ\"を触った疑いで18歳男を逮捕『スカートの中にスマホを差し入れた時に手が当たったんだと思う』余罪など捜査〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+              "rss_source": {
+                "name": "Yahoo!ニュース",
+                "url": "https://news.yahoo.co.jp"
+              },
+              "collection_role": "supplementary",
+              "collection_reason": "original_unconfirmed_or_unavailable"
+            }
+          ],
+          "article_count": 1
+        },
+        {
+          "event_name": "つどーむ隣に新たな氷上スポーツ拠点が誕生！最大320人観覧のスケートリンクと200人収容のカーリングホール整備＿総事業費約102億円―2030年11月完成目指す〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+          "articles": [
+            {
+              "title": "つどーむ隣に新たな氷上スポーツ拠点が誕生！最大320人観覧のスケートリンクと200人収容のカーリングホール整備＿総事業費約102億円―2030年11月完成目指す〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBXek1DWjU4YW9TaHFvWmdtcHdDN1lTS2VlZmJ5MmJuVFFKa09Cam9CRjE1dGtIYm1IckpDdmNBQXAzaFQyUzNqQzhISkQwSjRwd1lwS0R0U2JRVFlRdVlRM1FKaC03U3BybjRWVXFvaU1DTVQ2ZkxkamhjNlh4OHM?oc=5",
+              "published": "Thu, 03 Dec 2026 20:00:01 GMT",
+              "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBXek1DWjU4YW9TaHFvWmdtcHdDN1lTS2VlZmJ5MmJuVFFKa09Cam9CRjE1dGtIYm1IckpDdmNBQXAzaFQyUzNqQzhISkQwSjRwd1lwS0R0U2JRVFlRdVlRM1FKaC03U3BybjRWVXFvaU1DTVQ2ZkxkamhjNlh4OHM?oc=5\" target=\"_blank\">つどーむ隣に新たな氷上スポーツ拠点が誕生！最大320人観覧のスケートリンクと200人収容のカーリングホール整備＿総事業費約102億円―2030年11月完成目指す〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+              "rss_source": {
+                "name": "Yahoo!ニュース",
+                "url": "https://news.yahoo.co.jp"
+              },
+              "collection_role": "supplementary",
+              "collection_reason": "original_unconfirmed_or_unavailable"
+            }
+          ],
+          "article_count": 1
+        }
+      ]
+    },
+    "review_id": "cf606efa2c7ae8859b80ec0e",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:03.312554+00:00",
+    "first_seen_at": "2026-12-05T19:19:03.312554+00:00",
+    "last_seen_at": "2026-12-05T19:19:03.312554+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "group_merge",
+    "reason": "explicit_pair_conflict",
+    "payload": {
+      "groups": [
+        {
+          "event_name": "「見知らぬ男に身体を触られた」地下鉄駅のエスカレーターで10代女性の\"ふくらはぎ\"を触った疑いで18歳男を逮捕『スカートの中にスマホを差し入れた時に手が当たったんだと思う』余罪など捜査〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+          "articles": [
+            {
+              "title": "「見知らぬ男に身体を触られた」地下鉄駅のエスカレーターで10代女性の\"ふくらはぎ\"を触った疑いで18歳男を逮捕『スカートの中にスマホを差し入れた時に手が当たったんだと思う』余罪など捜査〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBLYlpTYXdqWjZ4WlFVYnpQcmt3WXB6TVRxQlJwd2J0T21mZ0hSZWRDUDhxM2hoNldNMUE5MXhRMllUVkEyaHFDMjZWWTQ0WGo0aFd3anpRSlpFSjA3akRlVWUxVzJJeXZwSTJqbDNzdDJBMC1KR3B3eW1sWVJXeHM?oc=5",
+              "published": "Fri, 04 Dec 2026 20:50:01 GMT",
+              "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBLYlpTYXdqWjZ4WlFVYnpQcmt3WXB6TVRxQlJwd2J0T21mZ0hSZWRDUDhxM2hoNldNMUE5MXhRMllUVkEyaHFDMjZWWTQ0WGo0aFd3anpRSlpFSjA3akRlVWUxVzJJeXZwSTJqbDNzdDJBMC1KR3B3eW1sWVJXeHM?oc=5\" target=\"_blank\">「見知らぬ男に身体を触られた」地下鉄駅のエスカレーターで10代女性の\"ふくらはぎ\"を触った疑いで18歳男を逮捕『スカートの中にスマホを差し入れた時に手が当たったんだと思う』余罪など捜査〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+              "rss_source": {
+                "name": "Yahoo!ニュース",
+                "url": "https://news.yahoo.co.jp"
+              },
+              "collection_role": "supplementary",
+              "collection_reason": "original_unconfirmed_or_unavailable"
+            }
+          ],
+          "article_count": 1
+        },
+        {
+          "event_name": "【中継】気温は氷点下…夕方の路面は 歩道の端を慎重に歩く人々 スリップしながら走行の車も 北海道札幌市 - Yahoo!ニュース",
+          "articles": [
+            {
+              "title": "【中継】気温は氷点下…夕方の路面は 歩道の端を慎重に歩く人々 スリップしながら走行の車も 北海道札幌市 - Yahoo!ニュース",
+              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE12QlFia3Vudl9jdFVSQnJCb0tYWDU5Mm9HdDk0UXQtcWVHeHg2aHRxVm1BTWlTWDIyZThHeWFGSi13MWJjQkYzMVZrd05WVG1sbUZ5c3BSTXd5UDJDUUVMREtMNXdrazZ4TnVsSk5YbHJJV1hmT3VZRzBma0Fxd0U?oc=5",
+              "published": "Fri, 04 Dec 2026 09:38:00 GMT",
+              "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE12QlFia3Vudl9jdFVSQnJCb0tYWDU5Mm9HdDk0UXQtcWVHeHg2aHRxVm1BTWlTWDIyZThHeWFGSi13MWJjQkYzMVZrd05WVG1sbUZ5c3BSTXd5UDJDUUVMREtMNXdrazZ4TnVsSk5YbHJJV1hmT3VZRzBma0Fxd0U?oc=5\" target=\"_blank\">【中継】気温は氷点下…夕方の路面は 歩道の端を慎重に歩く人々 スリップしながら走行の車も 北海道札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+              "rss_source": {
+                "name": "Yahoo!ニュース",
+                "url": "https://news.yahoo.co.jp"
+              },
+              "collection_role": "supplementary",
+              "collection_reason": "original_unconfirmed_or_unavailable"
+            }
+          ],
+          "article_count": 1
+        }
+      ]
+    },
+    "review_id": "ded7daa743452e000211264c",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:03.312621+00:00",
+    "first_seen_at": "2026-12-05T19:19:03.312621+00:00",
+    "last_seen_at": "2026-12-05T19:19:03.312621+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "group_merge",
+    "reason": "explicit_pair_conflict",
+    "payload": {
+      "groups": [
+        {
+          "event_name": "「見知らぬ男に身体を触られた」地下鉄駅のエスカレーターで10代女性の\"ふくらはぎ\"を触った疑いで18歳男を逮捕『スカートの中にスマホを差し入れた時に手が当たったんだと思う』余罪など捜査〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+          "articles": [
+            {
+              "title": "「見知らぬ男に身体を触られた」地下鉄駅のエスカレーターで10代女性の\"ふくらはぎ\"を触った疑いで18歳男を逮捕『スカートの中にスマホを差し入れた時に手が当たったんだと思う』余罪など捜査〈北海道札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBLYlpTYXdqWjZ4WlFVYnpQcmt3WXB6TVRxQlJwd2J0T21mZ0hSZWRDUDhxM2hoNldNMUE5MXhRMllUVkEyaHFDMjZWWTQ0WGo0aFd3anpRSlpFSjA3akRlVWUxVzJJeXZwSTJqbDNzdDJBMC1KR3B3eW1sWVJXeHM?oc=5",
+              "published": "Fri, 04 Dec 2026 20:50:01 GMT",
+              "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBLYlpTYXdqWjZ4WlFVYnpQcmt3WXB6TVRxQlJwd2J0T21mZ0hSZWRDUDhxM2hoNldNMUE5MXhRMllUVkEyaHFDMjZWWTQ0WGo0aFd3anpRSlpFSjA3akRlVWUxVzJJeXZwSTJqbDNzdDJBMC1KR3B3eW1sWVJXeHM?oc=5\" target=\"_blank\">「見知らぬ男に身体を触られた」地下鉄駅のエスカレーターで10代女性の\"ふくらはぎ\"を触った疑いで18歳男を逮捕『スカートの中にスマホを差し入れた時に手が当たったんだと思う』余罪など捜査〈北海道札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+              "rss_source": {
+                "name": "Yahoo!ニュース",
+                "url": "https://news.yahoo.co.jp"
+              },
+              "collection_role": "supplementary",
+              "collection_reason": "original_unconfirmed_or_unavailable"
+            }
+          ],
+          "article_count": 1
+        },
+        {
+          "event_name": "配達灯油を1リットル10円値下げ 12月10日配達分から札幌地区は149円に、補助金の縮小の影響しだいで再値上げの可能性も 灯油販売大手・エネコープ - Yahoo!ニュース",
+          "articles": [
+            {
+              "title": "配達灯油を1リットル10円値下げ 12月10日配達分から札幌地区は149円に、補助金の縮小の影響しだいで再値上げの可能性も 灯油販売大手・エネコープ - Yahoo!ニュース",
+              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4xbkFmYkVsODBTaC1ibjB5bDdxU0RPYVhaUmxvUWdCU1RXeHQ2eExQblgyR2MxYkdIdEk5WnVDUEhwSWx0SnZIeWZqSmt0M2s3dllPU1MyTXozMXdJTDVkenpMdngta0VGODRGREJIUVl0R2ZQbmR3ZGJkZUdQN0k?oc=5",
+              "published": "Fri, 04 Dec 2026 08:19:13 GMT",
+              "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE4xbkFmYkVsODBTaC1ibjB5bDdxU0RPYVhaUmxvUWdCU1RXeHQ2eExQblgyR2MxYkdIdEk5WnVDUEhwSWx0SnZIeWZqSmt0M2s3dllPU1MyTXozMXdJTDVkenpMdngta0VGODRGREJIUVl0R2ZQbmR3ZGJkZUdQN0k?oc=5\" target=\"_blank\">配達灯油を1リットル10円値下げ 12月10日配達分から札幌地区は149円に、補助金の縮小の影響しだいで再値上げの可能性も 灯油販売大手・エネコープ</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+              "rss_source": {
+                "name": "Yahoo!ニュース",
+                "url": "https://news.yahoo.co.jp"
+              },
+              "collection_role": "supplementary",
+              "collection_reason": "original_unconfirmed_or_unavailable"
+            }
+          ],
+          "article_count": 1
+        }
+      ]
+    },
+    "review_id": "623a6d9cac778b522427380c",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:03.312662+00:00",
+    "first_seen_at": "2026-12-05T19:19:03.312662+00:00",
+    "last_seen_at": "2026-12-05T19:19:03.312662+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "event_attachment",
+    "reason": "event_name_unproved",
+    "payload": {
+      "group": {
+        "event_name": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市 ｜ ニュース - ＳＴＶ札幌テレビ 放送",
+        "article_count": 1,
+        "source_article_count": 1,
+        "category": "事件・事故",
+        "tracking_value": "medium",
+        "current_stage": "札幌市南区の住宅火災が発生し、隣接建物へ延焼中",
+        "summary": "「一軒家が燃えている」と通報があり、北海道札幌市南区の住宅で火事が起きています。記事公開時点では隣の建物に延焼中で、負傷者なしとされています。",
+        "latest": "火災は延焼中で、負傷者はいないと報じられています。",
+        "next_watch": "現時点で明確な次の動きは確認できません。鎮火の有無、延焼の拡大、出火原因の判明が注目点です。",
+        "articles": [
+          {
+            "title": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市 ｜ ニュース - ＳＴＶ札幌テレビ 放送",
+            "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNV1BxT0psNzUxS1MyTXVvRFJtUXJ5Wk1GVXl2aTBCNG5adnAxd3pPSE95U3lwMUU1c1FHZngwUUtfMEYtN191b1otdElUU1hZY1EzNlFhUGw4cUlybmMyOTlRRV9LSzZFWnRjV0ZuR2xWMldEb3NLcF9lVml2YVZ3eDh3?oc=5",
+            "published": "Mon, 12 Oct 2026 02:40:00 GMT",
+            "description": "<a href=\"https://news.google.com/rss/articles/CBMiggFBVV95cUxNV1BxT0psNzUxS1MyTXVvRFJtUXJ5Wk1GVXl2aTBCNG5adnAxd3pPSE95U3lwMUU1c1FHZngwUUtfMEYtN191b1otdElUU1hZY1EzNlFhUGw4cUlybmMyOTlRRV9LSzZFWnRjV0ZuR2xWMldEb3NLcF9lVml2YVZ3eDh3?oc=5\" target=\"_blank\">【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市 ｜ ニュース</a>  <font color=\"#6f6f6f\">ＳＴＶ札幌テレビ 放送</font>",
+            "rss_source": {
+              "name": "ＳＴＶ札幌テレビ 放送",
+              "url": "https://www.stv.jp"
+            },
+            "collection_role": "primary"
+          }
+        ]
+      }
+    },
+    "review_id": "17f0a876239681241381fc59",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:31.356927+00:00",
+    "diagnostics": {
+      "target_event_id": "",
+      "target_event_name": null,
+      "target_source_urls": [],
+      "input_urls": [
+        "https://news.google.com/rss/articles/CBMiggFBVV95cUxNV1BxT0psNzUxS1MyTXVvRFJtUXJ5Wk1GVXl2aTBCNG5adnAxd3pPSE95U3lwMUU1c1FHZngwUUtfMEYtN191b1otdElUU1hZY1EzNlFhUGw4cUlybmMyOTlRRV9LSzZFWnRjV0ZuR2xWMldEb3NLcF9lVml2YVZ3eDh3?oc=5"
+      ],
+      "ai_report": {
+        "relation": "new_event",
+        "event_id": "",
+        "confidence": "high",
+        "multi_event": false,
+        "meaningful_change": false,
+        "current_stage": "火災の発生と延焼中",
+        "summary": "札幌市南区の住宅で火事が発生し、隣の建物に延焼中と報じられています。負傷者はなしとされています。",
+        "latest": "「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市",
+        "next_watch": "消火完了、延焼の有無、けが人・被害の確認",
+        "completed": false,
+        "completion_quote": "",
+        "evidence_urls": [
+          "https://news.google.com/rss/articles/CBMiggFBVV95cUxNV1BxT0psNzUxS1MyTXVvRFJtUXJ5Wk1GVXl2aTBCNG5adnAxd3pPSE95U3lwMUU1c1FHZngwUUtfMEYtN191b1otdElUU1hZY1EzNlFhUGw4cUlybmMyOTlRRV9LSzZFWnRjV0ZuR2xWMldEb3NLcF9lVml2YVZ3eDh3?oc=5"
+        ],
+        "identity_matches": [],
+        "event_identity": {
+          "value": "札幌市南区の住宅で火事",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNV1BxT0psNzUxS1MyTXVvRFJtUXJ5Wk1GVXl2aTBCNG5adnAxd3pPSE95U3lwMUU1c1FHZngwUUtfMEYtN191b1otdElUU1hZY1EzNlFhUGw4cUlybmMyOTlRRV9LSzZFWnRjV0ZuR2xWMldEb3NLcF9lVml2YVZ3eDh3?oc=5",
+          "quote": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市"
+        },
+        "progress_evidence": [],
+        "schedules": []
+      },
+      "raw_ai_response": null,
+      "http_status": null,
+      "api_error_code": null,
+      "triage_status": "needs_evidence",
+      "decision_attempts": 2
+    },
+    "first_seen_at": "2026-12-05T19:19:31.356927+00:00",
+    "last_seen_at": "2026-12-05T19:19:31.356927+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "event_attachment",
+    "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMihwFBVV95cUxNeGxkc21IS2swZTZibjhJUjNKS0pfTHJmdnh3OWlFRTRwLW1BQlBDN3VaZ0VVNTRpRk9jU0lOd2w5bnRseWJLNlpSQ19idU4zdG1yYUZEZTlOU0lYU2k5aTBzQzE5N0Eyck5RdndnYkZaQ0xpZlZ3Z2R1OUhhN2JxS1ZLZy1xV28?oc=5",
+    "payload": {
+      "group": {
+        "event_name": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市 - 日テレNEWS NNN",
+        "article_count": 1,
+        "source_article_count": 1,
+        "category": "事件・事故",
+        "tracking_value": "medium",
+        "current_stage": "火災発生・延焼中",
+        "summary": "札幌市南区の住宅で火事が発生し、隣の建物に延焼中と報じられています。記事時点では負傷者なしとされています。",
+        "latest": "「一軒家が燃えている」と通報があり、住宅火災が隣の建物へ延焼中と伝えられています。",
+        "next_watch": "延焼が止まるか、被害範囲がどう広がるか、負傷者や出火原因が判明するかが注目点です。",
+        "articles": [
+          {
+            "title": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市 - 日テレNEWS NNN",
+            "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNeGxkc21IS2swZTZibjhJUjNKS0pfTHJmdnh3OWlFRTRwLW1BQlBDN3VaZ0VVNTRpRk9jU0lOd2w5bnRseWJLNlpSQ19idU4zdG1yYUZEZTlOU0lYU2k5aTBzQzE5N0Eyck5RdndnYkZaQ0xpZlZ3Z2R1OUhhN2JxS1ZLZy1xV28?oc=5",
+            "published": "Mon, 12 Oct 2026 03:05:01 GMT",
+            "description": "<a href=\"https://news.google.com/rss/articles/CBMihwFBVV95cUxNeGxkc21IS2swZTZibjhJUjNKS0pfTHJmdnh3OWlFRTRwLW1BQlBDN3VaZ0VVNTRpRk9jU0lOd2w5bnRseWJLNlpSQ19idU4zdG1yYUZEZTlOU0lYU2k5aTBzQzE5N0Eyck5RdndnYkZaQ0xpZlZ3Z2R1OUhhN2JxS1ZLZy1xV28?oc=5\" target=\"_blank\">【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+            "rss_source": {
+              "name": "日テレNEWS NNN",
+              "url": "https://news.ntv.co.jp"
+            },
+            "collection_role": "primary"
+          }
+        ]
+      }
+    },
+    "review_id": "bb72390f24f698dd95b42551",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:31.356927+00:00",
+    "diagnostics": {
+      "target_event_id": "0b21a274-d26e-44f3-b8f6-d78f5a018c03",
+      "target_event_name": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市（2026年10月11日掲載） - 日テレNEWS NNN",
+      "target_source_urls": [
+        "https://news.google.com/rss/articles/CBMif0FVX3lxTE1KLW1SUW11X19yZnFoaUZPamdHdHJSN3lQTzd5TjFPY3Nrb2oyZTQwaW9YZFllLTZHNFZiVVdiLTNyZjlMRnNuZmdXcDcyNW9kQURjZTJnNEMwR1d4U2premg3SWo3TllJWEozSndWVGdDZ2VkdnFvOTgtekRBM1E?oc=5"
+      ],
+      "input_urls": [
+        "https://news.google.com/rss/articles/CBMihwFBVV95cUxNeGxkc21IS2swZTZibjhJUjNKS0pfTHJmdnh3OWlFRTRwLW1BQlBDN3VaZ0VVNTRpRk9jU0lOd2w5bnRseWJLNlpSQ19idU4zdG1yYUZEZTlOU0lYU2k5aTBzQzE5N0Eyck5RdndnYkZaQ0xpZlZ3Z2R1OUhhN2JxS1ZLZy1xV28?oc=5"
+      ],
+      "ai_report": {
+        "relation": "same_event",
+        "event_id": "0b21a274-d26e-44f3-b8f6-d78f5a018c03",
+        "confidence": "high",
+        "multi_event": false,
+        "meaningful_change": false,
+        "current_stage": "火災発生と延焼中",
+        "summary": "札幌市南区の住宅で火事が発生し、隣の建物に延焼中と報じられている。負傷者なしとされている。",
+        "latest": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市",
+        "next_watch": "鎮火の有無、延焼範囲、けが人の有無",
+        "completed": false,
+        "completion_quote": "",
+        "evidence_urls": [
+          "https://news.google.com/rss/articles/CBMihwFBVV95cUxNeGxkc21IS2swZTZibjhJUjNKS0pfTHJmdnh3OWlFRTRwLW1BQlBDN3VaZ0VVNTRpRk9jU0lOd2w5bnRseWJLNlpSQ19idU4zdG1yYUZEZTlOU0lYU2k5aTBzQzE5N0Eyck5RdndnYkZaQ0xpZlZ3Z2R1OUhhN2JxS1ZLZy1xV28?oc=5"
+        ],
+        "identity_matches": [
+          {
+            "incoming_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNeGxkc21IS2swZTZibjhJUjNKS0pfTHJmdnh3OWlFRTRwLW1BQlBDN3VaZ0VVNTRpRk9jU0lOd2w5bnRseWJLNlpSQ19idU4zdG1yYUZEZTlOU0lYU2k5aTBzQzE5N0Eyck5RdndnYkZaQ0xpZlZ3Z2R1OUhhN2JxS1ZLZy1xV28?oc=5",
+            "existing_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1KLW1SUW11X19yZnFoaUZPamdHdHJSN3lQTzd5TjFPY3Nrb2oyZTQwaW9YZFllLTZHNFZiVVdiLTNyZjlMRnNuZmdXcDcyNW9kQURjZTJnNEMwR1d4U2premg3SWo3TllJWEozSndWVGdDZ2VkdnFvOTgtekRBM1E?oc=5",
+            "anchors": [
+              {
+                "kind": "case",
+                "value": "南区の住宅で火事",
+                "existing_quote": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市（2026年10月11日掲載）",
+                "incoming_quote": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市"
+              }
+            ]
+          }
+        ],
+        "event_identity": {},
+        "progress_evidence": [],
+        "schedules": []
+      },
+      "raw_ai_response": null,
+      "http_status": null,
+      "api_error_code": null,
+      "triage_status": "manual_review",
+      "decision_attempts": 3
+    },
+    "first_seen_at": "2026-12-05T19:19:31.356927+00:00",
+    "last_seen_at": "2026-12-05T19:19:31.356927+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "backfill",
+    "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMiV0FVX3lxTFBEZWY1U1hrQlBnSnZLTV9nN2lUYllsOEJFd3NzVkNRUzA2YW16em9tTzgzcXZVRlFIc2trX0ZWZjNyd3hpRGpBSDMtTUgtOEotS1NROXhraw?oc=5",
+    "payload": {
+      "event_id": "0b21a274-d26e-44f3-b8f6-d78f5a018c03",
+      "articles": [
+        {
+          "title": "「窓から大量の煙」札幌市厚別区で住宅火災 1階から年齢不明の女性の遺体…約5時間後に消火されるも“住宅は全焼”…隣のアパートにも燃え移る＜北海道＞ - UHB 北海道文化放送",
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBEZWY1U1hrQlBnSnZLTV9nN2lUYllsOEJFd3NzVkNRUzA2YW16em9tTzgzcXZVRlFIc2trX0ZWZjNyd3hpRGpBSDMtTUgtOEotS1NROXhraw?oc=5",
+          "published": "Wed, 07 Oct 2026 07:00:00 GMT",
+          "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTFBEZWY1U1hrQlBnSnZLTV9nN2lUYllsOEJFd3NzVkNRUzA2YW16em9tTzgzcXZVRlFIc2trX0ZWZjNyd3hpRGpBSDMtTUgtOEotS1NROXhraw?oc=5\" target=\"_blank\">「窓から大量の煙」札幌市厚別区で住宅火災 1階から年齢不明の女性の遺体…約5時間後に消火されるも“住宅は全焼”…隣のアパートにも燃え移る＜北海道＞</a>  <font color=\"#6f6f6f\">UHB 北海道文化放送</font>",
+          "rss_source": {
+            "name": "UHB 北海道文化放送",
+            "url": "https://www.uhb.jp"
+          },
+          "collection_role": "primary"
+        }
+      ]
+    },
+    "review_id": "b83a8a36287ac5761bd7ec91",
+    "schema_version": 2,
+    "observed_at": "2026-12-05T19:19:31.356927+00:00",
+    "diagnostics": {
+      "target_event_id": "0b21a274-d26e-44f3-b8f6-d78f5a018c03",
+      "target_event_name": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市（2026年10月11日掲載） - 日テレNEWS NNN",
+      "ai_report": {
+        "confidence": "high",
+        "matches": [
+          {
+            "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBEZWY1U1hrQlBnSnZLTV9nN2lUYllsOEJFd3NzVkNRUzA2YW16em9tTzgzcXZVRlFIc2trX0ZWZjNyd3hpRGpBSDMtTUgtOEotS1NROXhraw?oc=5",
+            "confidence": "high"
+          }
+        ],
+        "evidence_urls": [
+          "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBEZWY1U1hrQlBnSnZLTV9nN2lUYllsOEJFd3NzVkNRUzA2YW16em9tTzgzcXZVRlFIc2trX0ZWZjNyd3hpRGpBSDMtTUgtOEotS1NROXhraw?oc=5"
+        ],
+        "identity_matches": [
+          {
+            "incoming_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1KLW1SUW11X19yZnFoaUZPamdHdHJSN3lQTzd5TjFPY3Nrb2oyZTQwaW9YZFllLTZHNFZiVVdiLTNyZjlMRnNuZmdXcDcyNW9kQURjZTJnNEMwR1d4U2premg3SWo3TllJWEozSndWVGdDZ2VkdnFvOTgtekRBM1E?oc=5",
+            "existing_url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBEZWY1U1hrQlBnSnZLTV9nN2lUYllsOEJFd3NzVkNRUzA2YW16em9tTzgzcXZVRlFIc2trX0ZWZjNyd3hpRGpBSDMtTUgtOEotS1NROXhraw?oc=5",
+            "anchors": [
+              {
+                "kind": "case",
+                "value": "札幌市南区の住宅で火事",
+                "existing_quote": "「窓から大量の煙」札幌市厚別区で住宅火災 1階から年齢不明の女性の遺体…約5時間後に消火されるも“住宅は全焼”…隣のアパートにも燃え移る＜北海道＞",
+                "incoming_quote": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市（2026年10月11日掲載）"
+              },
+              {
+                "kind": "entity",
+                "value": "住宅",
+                "existing_quote": "「窓から大量の煙」札幌市厚別区で住宅火災 1階から年齢不明の女性の遺体…約5時間後に消火されるも“住宅は全焼”…隣のアパートにも燃え移る＜北海道＞",
+                "incoming_quote": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市（2026年10月11日掲載）"
+              }
+            ]
+          }
+        ],
+        "meaningful_change": false,
+        "relation": "same_event",
+        "event_id": "0b21a274-d26e-44f3-b8f6-d78f5a018c03"
+      },
+      "raw_ai_response": null,
+      "http_status": null
+    },
+    "first_seen_at": "2026-12-05T19:19:31.356927+00:00",
+    "last_seen_at": "2026-12-05T19:19:31.356927+00:00",
     "observation_count": 1,
     "legacy_history_present": false
   }
