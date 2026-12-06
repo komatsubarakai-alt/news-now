@@ -1,4 +1,219 @@
 {
   "schema_version": 1,
-  "items": []
+  "items": [
+    {
+      "review_id": "b540df254e0cc240470a634e",
+      "stage": "event_attachment",
+      "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMiV0FVX3lxTE1kaUlRY1hoQ3g0c0xsYUxOLXFrZDhTQmRSNHhGZnhEZVdHOHhaYlZUTlNpSzdMcjR3M2JydzdwaGlqU21iMG5FQzYyWTBPY29mSGgzYzFYNA?oc=5",
+      "observed_at": "2026-12-06T19:20:08.976266+00:00",
+      "diagnostics": {
+        "target_event_id": "0ea25e05-4ddd-4f71-88f9-4bd28fa3a62f",
+        "target_event_name": "【速報】「一軒家が燃えている」3連休最終日の札幌で火事…近隣に建物に延焼か_消防車など11台で消火活動中〈北海道札幌市〉 - FNNプライムオンライン",
+        "target_source_urls": [
+          "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5CalRPZUFONW9zelI0U19pcDBCS1FKNjdsNlZaeGM1bnRHVV94VFBxOXNHRDFtSTRYbnlnX3l2Q254Sk9mTEk0dnQ1MjNFUQ?oc=5"
+        ],
+        "input_urls": [
+          "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1kaUlRY1hoQ3g0c0xsYUxOLXFrZDhTQmRSNHhGZnhEZVdHOHhaYlZUTlNpSzdMcjR3M2JydzdwaGlqU21iMG5FQzYyWTBPY29mSGgzYzFYNA?oc=5"
+        ],
+        "ai_report": {
+          "relation": "same_event",
+          "event_id": "0ea25e05-4ddd-4f71-88f9-4bd28fa3a62f",
+          "confidence": "high",
+          "multi_event": false,
+          "meaningful_change": false,
+          "current_stage": "火災の発生と消火活動中",
+          "summary": "札幌市で一軒家の火災が発生し、消防車など11台で消火活動が行われています。近隣の建物への延焼の可能性が示されています。",
+          "latest": "Mon, 12 Oct 2026 03:09:25 GMT",
+          "next_watch": "",
+          "completed": false,
+          "completion_quote": "",
+          "evidence_urls": [
+            "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1kaUlRY1hoQ3g0c0xsYUxOLXFrZDhTQmRSNHhGZnhEZVdHOHhaYlZUTlNpSzdMcjR3M2JydzdwaGlqU21iMG5FQzYyWTBPY29mSGgzYzFYNA?oc=5"
+          ],
+          "identity_matches": [
+            {
+              "incoming_url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1kaUlRY1hoQ3g0c0xsYUxOLXFrZDhTQmRSNHhGZnhEZVdHOHhaYlZUTlNpSzdMcjR3M2JydzdwaGlqU21iMG5FQzYyWTBPY29mSGgzYzFYNA?oc=5",
+              "existing_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1CalRPZUFONW9zelI0U19pcDBCS1FKNjdsNlZaeGM1bnRHVV94VFBxOXNHRDFtSTRYbnlnX3l2Q254Sk9mTEk0dnQ1MjNFUQ?oc=5",
+              "anchors": [
+                {
+                  "kind": "case",
+                  "value": "「一軒家が燃えている」",
+                  "existing_quote": "【速報】「一軒家が燃えている」3連休最終日の札幌で火事…近隣に建物に延焼か_消防車など11台で消火活動中〈北海道札幌市〉",
+                  "incoming_quote": "【速報】「一軒家が燃えている」3連休最終日の札幌で火事…近隣に建物に延焼か_消防車など11台で消火活動中〈北海道札幌市〉"
+                },
+                {
+                  "kind": "detail",
+                  "value": "消防車など11台",
+                  "existing_quote": "【速報】「一軒家が燃えている」3連休最終日の札幌で火事…近隣に建物に延焼か_消防車など11台で消火活動中〈北海道札幌市〉",
+                  "incoming_quote": "【速報】「一軒家が燃えている」3連休最終日の札幌で火事…近隣に建物に延焼か_消防車など11台で消火活動中〈北海道札幌市〉"
+                }
+              ]
+            }
+          ],
+          "event_identity": {},
+          "progress_evidence": [],
+          "schedules": []
+        },
+        "raw_ai_response": null,
+        "http_status": null,
+        "api_error_code": null,
+        "triage_status": "manual_review",
+        "decision_attempts": 3
+      },
+      "event_id": null,
+      "event_name": "【速報】「一軒家が燃えている」3連休最終日の札幌で火事…近隣に建物に延焼か_消防車など11台で消火活動中〈北海道札幌市〉 - UHB 北海道文化放送",
+      "article_urls": [
+        "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1kaUlRY1hoQ3g0c0xsYUxOLXFrZDhTQmRSNHhGZnhEZVdHOHhaYlZUTlNpSzdMcjR3M2JydzdwaGlqU21iMG5FQzYyWTBPY29mSGgzYzFYNA?oc=5"
+      ]
+    },
+    {
+      "review_id": "0a46f474e8d428bb2aff381b",
+      "stage": "event_attachment",
+      "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMiggFBVV95cUxNV1BxT0psNzUxS1MyTXVvRFJtUXJ5Wk1GVXl2aTBCNG5adnAxd3pPSE95U3lwMUU1c1FHZngwUUtfMEYtN191b1otdElUU1hZY1EzNlFhUGw4cUlybmMyOTlRRV9LSzZFWnRjV0ZuR2xWMldEb3NLcF9lVml2YVZ3eDh3?oc=5",
+      "observed_at": "2026-12-06T19:20:08.976266+00:00",
+      "diagnostics": {
+        "target_event_id": "0ea25e05-4ddd-4f71-88f9-4bd28fa3a62f",
+        "target_event_name": "【速報】「一軒家が燃えている」3連休最終日の札幌で火事…近隣に建物に延焼か_消防車など11台で消火活動中〈北海道札幌市〉 - FNNプライムオンライン",
+        "target_source_urls": [
+          "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5CalRPZUFONW9zelI0U19pcDBCS1FKNjdsNlZaeGM1bnRHVV94VFBxOXNHRDFtSTRYbnlnX3l2Q254Sk9mTEk0dnQ1MjNFUQ?oc=5"
+        ],
+        "input_urls": [
+          "https://news.google.com/rss/articles/CBMiggFBVV95cUxNV1BxT0psNzUxS1MyTXVvRFJtUXJ5Wk1GVXl2aTBCNG5adnAxd3pPSE95U3lwMUU1c1FHZngwUUtfMEYtN191b1otdElUU1hZY1EzNlFhUGw4cUlybmMyOTlRRV9LSzZFWnRjV0ZuR2xWMldEb3NLcF9lVml2YVZ3eDh3?oc=5"
+        ],
+        "ai_report": {
+          "relation": "same_event",
+          "event_id": "0ea25e05-4ddd-4f71-88f9-4bd28fa3a62f",
+          "confidence": "high",
+          "multi_event": false,
+          "meaningful_change": false,
+          "current_stage": "火災発生と延焼中",
+          "summary": "札幌市南区の住宅で火事が発生し、隣の建物に延焼中と報じられている。負傷者なしとされている。",
+          "latest": "札幌市南区の住宅で火事が発生し、隣の建物に延焼中と報じられている。",
+          "next_watch": "鎮火したか、延焼の状況や被害の追加報道があるか。",
+          "completed": false,
+          "completion_quote": "",
+          "evidence_urls": [
+            "https://news.google.com/rss/articles/CBMiggFBVV95cUxNV1BxT0psNzUxS1MyTXVvRFJtUXJ5Wk1GVXl2aTBCNG5adnAxd3pPSE95U3lwMUU1c1FHZngwUUtfMEYtN191b1otdElUU1hZY1EzNlFhUGw4cUlybmMyOTlRRV9LSzZFWnRjV0ZuR2xWMldEb3NLcF9lVml2YVZ3eDh3?oc=5"
+          ],
+          "identity_matches": [
+            {
+              "incoming_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNV1BxT0psNzUxS1MyTXVvRFJtUXJ5Wk1GVXl2aTBCNG5adnAxd3pPSE95U3lwMUU1c1FHZngwUUtfMEYtN191b1otdElUU1hZY1EzNlFhUGw4cUlybmMyOTlRRV9LSzZFWnRjV0ZuR2xWMldEb3NLcF9lVml2YVZ3eDh3?oc=5",
+              "existing_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1KLW1SUW11X19yZnFoaUZPamdHdHJSN3lQTzd5TjFPY3Nrb2oyZTQwaW9YZFllLTZHNFZiVVdiLTNyZjlMRnNuZmdXcDcyNW9kQURjZTJnNEMwR1d4U2premg3SWo3TllJWEozSndWVGdDZ2VkdnFvOTgtekRBM1E?oc=5",
+              "anchors": [
+                {
+                  "kind": "case",
+                  "value": "札幌市南区の住宅で火事",
+                  "existing_quote": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市（2026年10月11日掲載）",
+                  "incoming_quote": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市"
+                },
+                {
+                  "kind": "detail",
+                  "value": "隣の建物に延焼中",
+                  "existing_quote": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市（2026年10月11日掲載）",
+                  "incoming_quote": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市"
+                }
+              ]
+            }
+          ],
+          "event_identity": {},
+          "progress_evidence": [],
+          "schedules": []
+        },
+        "raw_ai_response": null,
+        "http_status": null,
+        "api_error_code": null,
+        "triage_status": "manual_review",
+        "decision_attempts": 3
+      },
+      "event_id": null,
+      "event_name": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市 ｜ ニュース - ＳＴＶ札幌テレビ 放送",
+      "article_urls": [
+        "https://news.google.com/rss/articles/CBMiggFBVV95cUxNV1BxT0psNzUxS1MyTXVvRFJtUXJ5Wk1GVXl2aTBCNG5adnAxd3pPSE95U3lwMUU1c1FHZngwUUtfMEYtN191b1otdElUU1hZY1EzNlFhUGw4cUlybmMyOTlRRV9LSzZFWnRjV0ZuR2xWMldEb3NLcF9lVml2YVZ3eDh3?oc=5"
+      ]
+    },
+    {
+      "review_id": "361f8e18b30afeee4b2af65e",
+      "stage": "event_attachment",
+      "reason": "uncertain_or_invalid_evidence",
+      "observed_at": "2026-12-06T19:20:08.976266+00:00",
+      "diagnostics": {
+        "target_event_id": "0b21a274-d26e-44f3-b8f6-d78f5a018c03",
+        "target_event_name": null,
+        "target_source_urls": [],
+        "input_urls": [
+          "https://news.google.com/rss/articles/CBMif0FVX3lxTE5XbXNZejhVTWsxZjZMZ3ZsQjBNbGlXTVhOUG95a3pIVW0wa2Zhd1NZTnRvN2JKVGlSUHRQZkJwRGJUUUREU1ZZNTR4Z1Y1RUM2TTNTZUVnNU9MVFJIbXN3ZF8xOTRzMndvbURLQTV3bzg4M3VEeVpwcGRRV29yZzg?oc=5"
+        ],
+        "ai_report": {
+          "relation": "same_event",
+          "event_id": "0b21a274-d26e-44f3-b8f6-d78f5a018c03",
+          "confidence": "high",
+          "multi_event": false,
+          "meaningful_change": false,
+          "current_stage": "火災発生と延焼中",
+          "summary": "札幌市南区の住宅火災について、通行人の119番通報で木造2階建て住宅が焼損し、住人は外出していて無事とされる段階です。",
+          "latest": "「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区",
+          "next_watch": "出火原因、延焼の有無、けが人の確認、鎮火の報道",
+          "completed": false,
+          "completion_quote": "",
+          "evidence_urls": [
+            "https://news.google.com/rss/articles/CBMif0FVX3lxYXBXbXZsQjBNbGlXTVhOUG95a3pIVW0wa2Zhd1NZTnRvN2JKVGlSUHRQZkJwRGJUUUREU1ZZNTR4Z1Y1RUM2TTNTZUVnNU9MVFJIbXN3ZF8xOTRzMndvbURLQTV3bzg4M3VEeVpwcGRRV29yZzg?oc=5"
+          ],
+          "identity_matches": [
+            {
+              "incoming_url": "https://news.google.com/rss/articles/CBMif0FVX3lxYXBXbXZsQjBNbGlXTVhOUG95a3pIVW0wa2Zhd1NZTnRvN2JKVGlSUHRQZkJwRGJUUUREU1ZZNTR4Z1Y1RUM2TTNTZUVnNU9MVFJIbXN3ZF8xOTRzMndvbURLQTV3bzg4M3VEeVpwcGRRV29yZzg?oc=5",
+              "existing_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1KLW1SUW11X19yZnFoaUZPamdHdHJSN3lQTzd5TjFPY3Nrb2oyZTQwaW9YZFllLTZHNFZiVVdiLTNyZjlMRnNuZmdXcDcyNW9kQURjZTJnNEMwR1d4U2premg3SWo3TllJWEozSndWVGdDZ2VkdnFvOTgtekRBM1E?oc=5",
+              "anchors": [
+                {
+                  "kind": "case",
+                  "value": "一軒家が燃えている",
+                  "existing_quote": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市（2026年10月11日掲載）",
+                  "incoming_quote": "「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区"
+                },
+                {
+                  "kind": "entity",
+                  "value": "札幌市南区",
+                  "existing_quote": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市（2026年10月11日掲載）",
+                  "incoming_quote": "「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区"
+                }
+              ]
+            }
+          ],
+          "event_identity": {},
+          "progress_evidence": [],
+          "schedules": []
+        },
+        "raw_ai_response": null,
+        "http_status": null,
+        "api_error_code": null,
+        "triage_status": "needs_evidence",
+        "decision_attempts": 2
+      },
+      "event_id": null,
+      "event_name": "「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区 - Yahoo!ニュース",
+      "article_urls": [
+        "https://news.google.com/rss/articles/CBMif0FVX3lxTE5XbXNZejhVTWsxZjZMZ3ZsQjBNbGlXTVhOUG95a3pIVW0wa2Zhd1NZTnRvN2JKVGlSUHRQZkJwRGJUUUREU1ZZNTR4Z1Y1RUM2TTNTZUVnNU9MVFJIbXN3ZF8xOTRzMndvbURLQTV3bzg4M3VEeVpwcGRRV29yZzg?oc=5"
+      ]
+    },
+    {
+      "review_id": "34489d0c847ad234f71fa7b2",
+      "stage": "backfill",
+      "reason": "search_identity_uncertain",
+      "observed_at": "2026-12-06T19:20:08.976266+00:00",
+      "diagnostics": {
+        "target_event_id": "0b21a274-d26e-44f3-b8f6-d78f5a018c03",
+        "target_event_name": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市（2026年10月11日掲載） - 日テレNEWS NNN",
+        "ai_report": {
+          "confidence": "low",
+          "matches": [],
+          "evidence_urls": [],
+          "identity_matches": []
+        },
+        "raw_ai_response": null,
+        "http_status": null
+      },
+      "event_id": "0b21a274-d26e-44f3-b8f6-d78f5a018c03",
+      "event_name": null,
+      "article_urls": []
+    }
+  ]
 }
