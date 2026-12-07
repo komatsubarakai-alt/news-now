@@ -115507,9 +115507,9 @@
         "collection_role": "primary"
       },
       "source_fingerprint": "201e3295f620deb6b940d53709eb68d257550a43487bf8bbedf61618596c19c3",
-      "status": "queued",
-      "reason": "needs_classification",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "status": "downstream_waiting",
+      "reason": "unchanged_downstream_source",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_history": [
         {
           "source_fingerprint": "8fc2e6a6bfb64cc384fbdb28c12c39b241915c5e577ae03d438fe60e9286bbad",
@@ -115520,6 +115520,13 @@
               "source_fingerprint": "ab1b9e1f7f9ba28788d9f8105c31cce3064fce850d0181186fc4d49a4c7eb044"
             }
           ]
+        }
+      ],
+      "downstream_waiting": [
+        {
+          "stage": "status_generation",
+          "group_key": "3abd83787201238711b43d56",
+          "source_fingerprint": "178092b38a73e5bbad936df7bf1f84a938c67d81d9c4018d4c6ca5340d3af428"
         }
       ]
     },
@@ -115566,7 +115573,7 @@
       "source_fingerprint": "8356472e2adf567d1c7e8292d265c3543ff0aa98034a6d712c259ac1148636a5",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -117478,7 +117485,7 @@
       "source_fingerprint": "d0d5aa30b2a2ef02a889656e408783435fd3b9bd8144f70f675882f408f73051",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -117990,7 +117997,7 @@
       "source_fingerprint": "bff7573c5df7a3c3c65d72fb4dc1a00fe6cfd67cc5d6c13da243fd1c7045b71a",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_history": [
         {
           "source_fingerprint": "25aae9f43841440bd963f459a256c79f094c4e1cd211775467affac4152c4e14",
@@ -118435,7 +118442,7 @@
       "source_fingerprint": "07293c60893f1d4742e50f00607c02441cdc5aa704e80e4ce1e30131717de43c",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -118461,7 +118468,7 @@
       "source_fingerprint": "f142026fe6004aed5ec4133972635b2cce7672e9ab20b7f9beb376c88c085b62",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -118487,7 +118494,7 @@
       "source_fingerprint": "845c0cc031b01717631747300a6947caef61f3603e6e4765c1c457f5b36686c5",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -119754,7 +119761,7 @@
       "source_fingerprint": "5def6589b51136a5dc14c7d9a85020c47778e6a0dc0bf0c610f540a6681d0227",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -119764,7 +119771,7 @@
       ]
     },
     "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBhcHlGM2Y3Wm1DNGJjZk9sYnpTeDUwd2trbFJjRVl2OUxKeGJyTjF4UlJPUnRnUi1Mekp1blZZaGdUTmlFbG5JTVdDNlcyaWZ2dWpTMA?oc=5": {
-      "first_seen_at": "2026-11-30T11:41:49.686900+00:00",
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "source_history": [
         {
           "article": {
@@ -119788,12 +119795,35 @@
               "source_fingerprint": "20aa7a79414e2e6ec2b3ecbfa780d7dcae30f3270d7ecd8a48e7c1efeefd5661"
             }
           ]
+        },
+        {
+          "article": {
+            "title": "インフルエンザ（定点あたり報告数、各区別報告数） - 札幌市",
+            "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBhcHlGM2Y3Wm1DNGJjZk9sYnpTeDUwd2trbFJjRVl2OUxKeGJyTjF4UlJPUnRnUi1Mekp1blZZaGdUTmlFbG5JTVdDNlcyaWZ2dWpTMA?oc=5",
+            "published": "Fri, 27 Nov 2026 08:00:00 GMT",
+            "description": "<a href=\"https://news.google.com/rss/articles/CBMiVEFVX3lxTFBhcHlGM2Y3Wm1DNGJjZk9sYnpTeDUwd2trbFJjRVl2OUxKeGJyTjF4UlJPUnRnUi1Mekp1blZZaGdUTmlFbG5JTVdDNlcyaWZ2dWpTMA?oc=5\" target=\"_blank\">インフルエンザ（定点あたり報告数、各区別報告数）</a>  <font color=\"#6f6f6f\">札幌市</font>",
+            "rss_source": {
+              "name": "札幌市",
+              "url": "https://www.city.sapporo.jp"
+            },
+            "collection_role": "primary"
+          },
+          "status": "downstream_waiting",
+          "reason": "unchanged_downstream_source",
+          "last_seen_at": "2026-12-02T16:13:00.952385+00:00",
+          "downstream_waiting": [
+            {
+              "stage": "status_generation",
+              "group_key": "7da692ba03cb311f484c1a6f",
+              "source_fingerprint": "2dcf86c62b793525172badb46b0b5a7b80acd2c262947ed778bbfb59b072f90d"
+            }
+          ]
         }
       ],
       "article": {
         "title": "インフルエンザ（定点あたり報告数、各区別報告数） - 札幌市",
         "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBhcHlGM2Y3Wm1DNGJjZk9sYnpTeDUwd2trbFJjRVl2OUxKeGJyTjF4UlJPUnRnUi1Mekp1blZZaGdUTmlFbG5JTVdDNlcyaWZ2dWpTMA?oc=5",
-        "published": "Fri, 27 Nov 2026 08:00:00 GMT",
+        "published": "Fri, 04 Dec 2026 08:00:00 GMT",
         "description": "<a href=\"https://news.google.com/rss/articles/CBMiVEFVX3lxTFBhcHlGM2Y3Wm1DNGJjZk9sYnpTeDUwd2trbFJjRVl2OUxKeGJyTjF4UlJPUnRnUi1Mekp1blZZaGdUTmlFbG5JTVdDNlcyaWZ2dWpTMA?oc=5\" target=\"_blank\">インフルエンザ（定点あたり報告数、各区別報告数）</a>  <font color=\"#6f6f6f\">札幌市</font>",
         "rss_source": {
           "name": "札幌市",
@@ -119801,10 +119831,10 @@
         },
         "collection_role": "primary"
       },
-      "source_fingerprint": "f4c404f15f3a433265946d7c3f4d2c53ef000d8521d3e36e3f299fbde2a73528",
-      "status": "downstream_waiting",
-      "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-02T16:13:00.952385+00:00",
+      "source_fingerprint": "84b2268f7e71aab691f21a78fa69bac9735b19f97267078d9987f56520d57f84",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_history": [
         {
           "source_fingerprint": "73021cc6c3806e9eeb84a22bd99309226c8922cfc5c31b2264ba696c5c5589cf",
@@ -119815,13 +119845,16 @@
               "source_fingerprint": "20aa7a79414e2e6ec2b3ecbfa780d7dcae30f3270d7ecd8a48e7c1efeefd5661"
             }
           ]
-        }
-      ],
-      "downstream_waiting": [
+        },
         {
-          "stage": "status_generation",
-          "group_key": "7da692ba03cb311f484c1a6f",
-          "source_fingerprint": "2dcf86c62b793525172badb46b0b5a7b80acd2c262947ed778bbfb59b072f90d"
+          "source_fingerprint": "f4c404f15f3a433265946d7c3f4d2c53ef000d8521d3e36e3f299fbde2a73528",
+          "references": [
+            {
+              "stage": "status_generation",
+              "group_key": "7da692ba03cb311f484c1a6f",
+              "source_fingerprint": "2dcf86c62b793525172badb46b0b5a7b80acd2c262947ed778bbfb59b072f90d"
+            }
+          ]
         }
       ]
     },
@@ -123228,7 +123261,7 @@
       "source_fingerprint": "616cad99d990bc320858f824a2d5247375baef432297c5fa2158ac648b786709",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -123496,7 +123529,7 @@
       "source_fingerprint": "c20579b87515fd376c8ec7e6853ebdce2bc004d0cc5f4e055ca9bcb921e85fef",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_history": [
         {
           "source_fingerprint": "6fd42fc6d26fc0e02d6b8ef12a9a544b6b2489a134e51e5e6a15bddbaf1288ba",
@@ -135478,7 +135511,7 @@
       "source_fingerprint": "51d4528eb658c7d2f31fb5d7bebf3df7ad086c82cae5882213db12dd6268f270",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -137348,7 +137381,7 @@
       "source_fingerprint": "0d7de2f72fe730fe667b2ea3932e241c563077b2fe30ab411fc710628b66c0a6",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -137523,7 +137556,7 @@
       "source_fingerprint": "d82c323fa6b0263a932cc250e6adb5dcfa94e7459741461768b35957eb0de9a7",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-06T10:27:38.483357+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -138102,7 +138135,7 @@
       "source_fingerprint": "c25edde1280f745752e41cbc98c02a19b4f315ba35a57ca9dc4517e79dbaa837",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -138154,7 +138187,7 @@
       "source_fingerprint": "1b1cd2e5b6f3449a110a562e719747a6c850e49d149a4a3c623e0ad5804888cb",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -138274,7 +138307,7 @@
       "last_seen_at": "2026-12-05T10:47:47.532709+00:00"
     },
     "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1CcFhaYU9VRkp0TzdjamJKRXV0ai1Da3dTeEkyODUxUUdXY1NhSTBoc1publFJM1BxWWt6bHJqd1BWVF9qNG1lb1dYNDVYYUpSRFVMS28tWlNSUmNReUNlZ3M2YkVDQQ?oc=5": {
-      "first_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "source_history": [
         {
           "article": {
@@ -138338,23 +138371,40 @@
           "reason": "needs_classification",
           "last_seen_at": "2026-12-06T19:19:10.232365+00:00",
           "downstream_waiting": []
+        },
+        {
+          "article": {
+            "title": "12月11日(金)より札幌にて1週間限定 SCREENX 上映決定！ - https://www.cho-kaguyahime.com/",
+            "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1CcFhaYU9VRkp0TzdjamJKRXV0ai1Da3dTeEkyODUxUUdXY1NhSTBoc1publFJM1BxWWt6bHJqd1BWVF9qNG1lb1dYNDVYYUpSRFVMS28tWlNSUmNReUNlZ3M2YkVDQQ?oc=5",
+            "published": "Fri, 04 Dec 2026 04:55:16 GMT",
+            "description": "<a href=\"https://news.google.com/rss/articles/CBMiZkFVX3lxTE1CcFhaYU9VRkp0TzdjamJKRXV0ai1Da3dTeEkyODUxUUdXY1NhSTBoc1publFJM1BxWWt6bHJqd1BWVF9qNG1lb1dYNDVYYUpSRFVMS28tWlNSUmNReUNlZ3M2YkVDQQ?oc=5\" target=\"_blank\">12月11日(金)より札幌にて1週間限定 SCREENX 上映決定！</a>  <font color=\"#6f6f6f\">https://www.cho-kaguyahime.com/</font>",
+            "rss_source": {
+              "name": "https://www.cho-kaguyahime.com/",
+              "url": "https://www.cho-kaguyahime.com"
+            },
+            "collection_role": "primary"
+          },
+          "status": "queued",
+          "reason": "needs_classification",
+          "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+          "downstream_waiting": []
         }
       ],
       "article": {
-        "title": "12月11日(金)より札幌にて1週間限定 SCREENX 上映決定！ - https://www.cho-kaguyahime.com/",
+        "title": "Netflix映画『超かぐや姫！』公式サイト - https://www.cho-kaguyahime.com/",
         "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1CcFhaYU9VRkp0TzdjamJKRXV0ai1Da3dTeEkyODUxUUdXY1NhSTBoc1publFJM1BxWWt6bHJqd1BWVF9qNG1lb1dYNDVYYUpSRFVMS28tWlNSUmNReUNlZ3M2YkVDQQ?oc=5",
         "published": "Fri, 04 Dec 2026 04:55:16 GMT",
-        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZkFVX3lxTE1CcFhaYU9VRkp0TzdjamJKRXV0ai1Da3dTeEkyODUxUUdXY1NhSTBoc1publFJM1BxWWt6bHJqd1BWVF9qNG1lb1dYNDVYYUpSRFVMS28tWlNSUmNReUNlZ3M2YkVDQQ?oc=5\" target=\"_blank\">12月11日(金)より札幌にて1週間限定 SCREENX 上映決定！</a>  <font color=\"#6f6f6f\">https://www.cho-kaguyahime.com/</font>",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZkFVX3lxTE1CcFhaYU9VRkp0TzdjamJKRXV0ai1Da3dTeEkyODUxUUdXY1NhSTBoc1publFJM1BxWWt6bHJqd1BWVF9qNG1lb1dYNDVYYUpSRFVMS28tWlNSUmNReUNlZ3M2YkVDQQ?oc=5\" target=\"_blank\">Netflix映画『超かぐや姫！』公式サイト</a>  <font color=\"#6f6f6f\">https://www.cho-kaguyahime.com/</font>",
         "rss_source": {
           "name": "https://www.cho-kaguyahime.com/",
           "url": "https://www.cho-kaguyahime.com"
         },
         "collection_role": "primary"
       },
-      "source_fingerprint": "bb6c49423994067813076d274e875f680e57527a62d6ff3946b395dbf59a8739",
+      "source_fingerprint": "a79bf045ffb435d3d0680d2efac659034bb0bbdf4e9103958e5983177a01f3be",
       "status": "queued",
       "reason": "needs_classification",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_history": [
         {
           "source_fingerprint": "d7d6faedc9764ee9019cdc1daff91a1fb91d46c86cc30bd94aa83dd7f6ec27b1",
@@ -138504,7 +138554,7 @@
       "source_fingerprint": "96331b2b1bc3789e65493860966be92684ce5d9c41029cf71e9d3deb87fc5c19",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -138531,7 +138581,7 @@
       "source_fingerprint": "b046d650b544a2d69cb3664c463c309b6e907bb1f00a872cc548410e832be397",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -138871,7 +138921,7 @@
       "source_fingerprint": "fab6e174ad0dcfa7a94667884343850706d602a78965bd5107395acecd370a78",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -138995,7 +139045,7 @@
       "source_fingerprint": "c78546d8dd0f77429ccd0973d692a40790db9759e153ec176d170f7e0614ab80",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -139032,11 +139082,15 @@
         "rss_source": {
           "name": "Yahoo!ニュース",
           "url": "https://news.yahoo.co.jp"
-        }
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
       },
-      "status": "duplicate_source",
-      "reason": "exact_headline_original_available",
-      "representative_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4tRWQ3V3FuUG5meW1yRmFNZEdqZnAwcjJUVTZpVWdKMzVXN2RtQ09JbGYwNngySkt4aTdVc01DNkltcVFtSEVURm5jUXdUa0N2Tk5zd1lZM3VOZm1VdVhBOHBZQ1NJQXE4QWNJWTZR?oc=5"
+      "status": "queued",
+      "reason": "needs_classification",
+      "representative_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4tRWQ3V3FuUG5meW1yRmFNZEdqZnAwcjJUVTZpVWdKMzVXN2RtQ09JbGYwNngySkt4aTdVc01DNkltcVFtSEVURm5jUXdUa0N2Tk5zd1lZM3VOZm1VdVhBOHBZQ1NJQXE4QWNJWTZR?oc=5",
+      "source_fingerprint": "ac0b70844db7e3fb476b3658c965f56986b399b0ea1025a21bbc010e6346f36c",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
     },
     "https://news.google.com/rss/articles/CBMijgFBVV95cUxQa1VmV0NZOVl2U0ZNWG5iMl9WLUR4aFpCOF84czhQdExnTGM1TEtFZHBTTEJ6TkktUE94R0EtVi1vTDJVeUNWSThiVm12VEVjenVqQ2RkNHpxaGpFVXV3WU1DM3dsMnJJQ0d0ZzZGeXRsUE9EWGkwWml3SlNZVEZvU0tPSzVFTHBnN3BpVWNn?oc=5": {
       "article": {
@@ -139131,7 +139185,7 @@
       "source_fingerprint": "35ac408f146e3b00bbe1e12030efa7312dead61a31b4987362f901c4a9ac5aa3",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -139352,7 +139406,7 @@
       "source_fingerprint": "d4ebf011f3b948a02cfca192ffa29b210cf1b52c2a635f1944358dd54aa68587",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -139452,7 +139506,7 @@
       "source_fingerprint": "edd744049535f1abc4f753cd7779f322a3c94d3121ca96011cd4be5d2f10d8db",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -139883,9 +139937,16 @@
         "collection_role": "primary"
       },
       "source_fingerprint": "635ced6e101438f0a2442fda0f3c21cfcb3481ce2411debdf67aa788275cd63f",
-      "status": "queued",
-      "reason": "needs_classification",
-      "last_seen_at": "2026-12-06T01:43:39.465616+00:00"
+      "status": "downstream_waiting",
+      "reason": "unchanged_downstream_source",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "downstream_waiting": [
+        {
+          "stage": "status_generation",
+          "group_key": "b74ca45d828e01f5829d0697",
+          "source_fingerprint": "175e2525878a0dff04e595776f63d64c89328ace1307e21b628869ce3130e72a"
+        }
+      ]
     },
     "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9fNWxqV3Vwemx1NDhRSnlTakUtdERTRlZ5bDU0anNyU0x1eUh1VnlZMGxQREM5T3B3b1V3NG4xclBVLXBiN09sWlpRY2wzYkdhZ3pzcTVjMA?oc=5": {
       "first_seen_at": "2026-12-06T01:43:39.465616+00:00",
@@ -139904,7 +139965,7 @@
       "source_fingerprint": "3315238f4309b99211d2a74288721fdf4c4b21120d99f6c853ae98f9fe618322",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -139975,7 +140036,7 @@
       "reason": "unchanged_downstream_source",
       "representative_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1kTElXb2ZjM2dxUnJiOGNlOEpaSFRLb20xNDdBRk1pYjBIbkdpLUZRMzY2dmVHejdsU3M0aEh5NTFJUEsxVF80dG5CWF9KZmp2NVNqWEViT0JPMGVGdFZiN3BfQVBvWXFm?oc=5",
       "source_fingerprint": "e141b790f8edc605f9984931afb87a96d47c492014f1e1e099c7c5c8168e5449",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -140027,7 +140088,7 @@
       "source_fingerprint": "0a8bfc7e43bad7c1d11f4dc7028fc265faf25b4739a9ea48f590a29f6d765dcd",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -140053,7 +140114,7 @@
       "source_fingerprint": "c21bddd78f680f1202a0539f645c35296d32175be35f4072fcdfb7bf38c368b4",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -140331,7 +140392,7 @@
       "source_fingerprint": "94c127ea13793740adef3554b0a3bc42e31837f9571770ab90e583ebd038eb92",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -140349,11 +140410,21 @@
         "rss_source": {
           "name": "TBS NEWS DIG",
           "url": "https://newsdig.tbs.co.jp"
-        }
+        },
+        "collection_role": "primary"
       },
-      "status": "duplicate_source",
-      "reason": "same_endpoint_exact_headline",
-      "representative_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE84RnlpcGtkQlBKVVZYTGsxeVllUjlGclZPZ2VFZTNQd0Z6cnFhdXFUYm5PWV9JaTZTN3JoSTBIN0cyRkZTM2pyeTA5ZUFKUTZLYk9JRlMwWnRMcy1rc1FoYW5Mc1I?oc=5"
+      "status": "downstream_waiting",
+      "reason": "unchanged_downstream_source",
+      "representative_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE84RnlpcGtkQlBKVVZYTGsxeVllUjlGclZPZ2VFZTNQd0Z6cnFhdXFUYm5PWV9JaTZTN3JoSTBIN0cyRkZTM2pyeTA5ZUFKUTZLYk9JRlMwWnRMcy1rc1FoYW5Mc1I?oc=5",
+      "downstream_waiting": [
+        {
+          "stage": "status_generation",
+          "group_key": "32aba824024d449080e1574f",
+          "source_fingerprint": "c5993d776b05f1495390a5027a911dbd270d0fc6987e3d5a82f42c0b256519e7"
+        }
+      ],
+      "source_fingerprint": "7732f9b8acdddd4a70ec86616eb88dffcf5f8ae9fb6e2f4d71399c67b424ce22",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
     },
     "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9kS1laZm4wQ2M0NU9tZ3Btc00waE1kWUNBaEExclVJMUZUMjRKSGJHQVFjcUFIRjl1bEM4OTU3VEI2VE5mQmtQQTZMcGFfdWNvRG16UWhwaGRMenJmUC1ORVlTTmM?oc=5": {
       "first_seen_at": "2026-12-06T10:27:38.483357+00:00",
@@ -140398,7 +140469,7 @@
       "source_fingerprint": "3b5726d15272731624489cb460da416cbd7722221be44d97aadb54a2afdcddf2",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -140424,7 +140495,7 @@
       "source_fingerprint": "9e2810a822dd156afc303cba1223b141e996c8cae9654a92d95462e33e5d51ee",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -140450,7 +140521,7 @@
       "source_fingerprint": "d52bd2fb3a949feb011b8df81b1227d0ac469a75ed666f399ab114ad5b458ea1",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-06T19:19:10.232365+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -140522,7 +140593,7 @@
       "source_fingerprint": "439a9e23deba6af7643f62995099ece49846300abc682838f6bb352fca31d0e8",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -140735,7 +140806,7 @@
       "source_fingerprint": "b7a7f59b69fc0296078fb951c9104077eb1744073b6cd1bed9edf22b3402260e",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -140778,15 +140849,11 @@
         "rss_source": {
           "name": "Yahoo!ニュース",
           "url": "https://news.yahoo.co.jp"
-        },
-        "collection_role": "supplementary",
-        "collection_reason": "original_unconfirmed_or_unavailable"
+        }
       },
-      "status": "queued",
-      "reason": "needs_classification",
-      "representative_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBCNWQySmZhVFo0N1AyZ0FtQkJTeWJJY2I0TFpieHQ5Qk1UYUxDdWVkcGtkQ0pnclN0czBfQWd2N2d6TF9xaWRuTHgxLVczR3RfbmxxWnIwZVNpUQ?oc=5",
-      "source_fingerprint": "a5655d6ac9674e03ed35ce09a198092b534ddf6a1c7c69e38ef5a45a6f630540",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00"
+      "status": "duplicate_source",
+      "reason": "exact_headline_original_available",
+      "representative_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBCNWQySmZhVFo0N1AyZ0FtQkJTeWJJY2I0TFpieHQ5Qk1UYUxDdWVkcGtkQ0pnclN0czBfQWd2N2d6TF9xaWRuTHgxLVczR3RfbmxxWnIwZVNpUQ?oc=5"
     },
     "https://news.google.com/rss/articles/CBMif0FVX3lxTFBxWjdYdENKYk03NEJsTFhDc1pzQmpyd3RDZGppbnhTeW5TUXdDX2hWS2QxNU10UWlIenkwWldDYVBQWTlvdVlhaGxmWlZsNWdrNlprU3BlNzFCUE9MOHltbTJacUZ6SnJIM18yTjRkb0xscGZrU0xKS29Na1VXazQ?oc=5": {
       "article": {
@@ -140805,7 +140872,7 @@
       "reason": "unchanged_downstream_source",
       "representative_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9OU1RpRUNjc3lmellMTFdwLUtJYlQ4MFlaLVFYUUo3cno2TFZNdTNnNE03dGE1am54eFNqbk9XRndBYmM0UjNLTmg1d1BieWdXcUpIdHV2UlgtWEhubmMzUjZERlpmdG9QRnJZbTZB?oc=5",
       "source_fingerprint": "d3067274ae37db06d753b84e4e4a8451eb95658d23ab38d0be2ff76f87944544",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -140823,11 +140890,15 @@
         "rss_source": {
           "name": "Yahoo!ニュース",
           "url": "https://news.yahoo.co.jp"
-        }
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
       },
-      "status": "duplicate_source",
-      "reason": "exact_headline_original_available",
-      "representative_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9uLWRlZHR6S3hQLXlsM2tXNWRkb1NfQ2FiejFaVDNKcldQNHB6YlRlQ3pFRlNKSUozRVgwSlBTdExEX21HelRod1pHVm1YZw?oc=5"
+      "status": "queued",
+      "reason": "needs_classification",
+      "representative_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9uLWRlZHR6S3hQLXlsM2tXNWRkb1NfQ2FiejFaVDNKcldQNHB6YlRlQ3pFRlNKSUozRVgwSlBTdExEX21HelRod1pHVm1YZw?oc=5",
+      "source_fingerprint": "25b3a7bc066f5544e59998aa33439f5471cee9a154b612fa31a8eef22ca3c60b",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
     },
     "https://news.google.com/rss/articles/CBMif0FVX3lxTFAxQXo3cDhVLW1lLUlteU9MellNcGc4aE1IbFFLTEZrdU4wOE1UZnNlX0lWek1Zck8tUlZoODg5a2RKdjk4WnNNRmZhMzg5Nmp6TlJHalRJNV9yN0hCN015NWFfRjBTOWlBazlnZTdrbm1rOVJQNVVsdnFiYk1NVXM?oc=5": {
       "article": {
@@ -140842,7 +140913,7 @@
       },
       "status": "duplicate_source",
       "reason": "exact_headline_original_available",
-      "representative_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE84RnlpcGtkQlBKVVZYTGsxeVllUjlGclZPZ2VFZTNQd0Z6cnFhdXFUYm5PWV9JaTZTN3JoSTBIN0cyRkZTM2pyeTA5ZUFKUTZLYk9JRlMwWnRMcy1rc1FoYW5Mc1I?oc=5"
+      "representative_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1qYXhROU0yRVRxaGFWX2d1MnFkNDZESGZWV3VKV3l6djR5ZzlrRlZkdVNxSmtzdDB6a3BSZmR4dEsyV29yNDlQZ0ZfU2JNQjB5N2FOa1BpMndHNXI1allDc0ZPV0hRTlE?oc=5"
     },
     "https://news.google.com/rss/articles/CBMif0FVX3lxTE96WVhvNDV0U2huM21wRzVUenBVSG1zMlhWTjVYc09UNWZOT1FaWnRSdkJtcHhrRmVXVHZCU1pJZEktQzdoY08wQnpMcHF3YVhkOXduWkhKVnp5ZFE3c0NJOHNON2t0YXNKSDNlbERRc0dteUhoSkhKbTdfbjJ3NTQ?oc=5": {
       "article": {
@@ -140872,25 +140943,32 @@
         "collection_role": "supplementary",
         "collection_reason": "original_unconfirmed_or_unavailable"
       },
-      "status": "queued",
-      "reason": "needs_classification",
+      "status": "downstream_waiting",
+      "reason": "unchanged_downstream_source",
       "representative_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBwSHdOUWt1MGh1b0Ffbms5azh3ajhLWlVCVWVxMHhkbjY2YTZCOE9aaXlkVzBvaE1JY0JZNi1Xdl9aeXB4NGNxaDdoamVGc2hFU2hmdnFxakFLNUliZzJUMm93UXFSMGlDSXVSTlpR?oc=5",
       "source_fingerprint": "75129904f9af6ed87ff9fbec1924e8ca37316c11f8313d2339be55e4897eee14",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00"
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "downstream_waiting": [
+        {
+          "stage": "status_generation",
+          "group_key": "86eefbf23a147ea60450c8e7",
+          "source_fingerprint": "39847305d133fbaa0d5cf833f1c33a4d93cb81ff9d44cc08827d0411ee78fb8b"
+        }
+      ]
     },
     "https://news.google.com/rss/articles/CBMif0FVX3lxTE9oN3lXdTRoWlZjajVUNVRVNGJEV29aUV80am5XaEJmLTJXZXRnbGNOYVRXVnpoWEdxRDRkbGY3WmNWaVNkMzdEVndmZG5zc0RrdWhzRDk0OEZXNnR3dXFVSlFvajBnd0phakxSV0tUWTUwTi01RTM3U0ZQZEt2RjA?oc=5": {
       "article": {
-        "title": "札幌市北区で住宅火災 消火活動続くも隣接の建物にも延焼 住人の男性を病院搬送 - Yahoo!ニュース",
+        "title": "札幌市北区で住宅火災 消火活動続くも隣接の建物にも延焼 住人の男性を病院搬送（HTB北海道ニュース） - Yahoo!ニュース",
         "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9oN3lXdTRoWlZjajVUNVRVNGJEV29aUV80am5XaEJmLTJXZXRnbGNOYVRXVnpoWEdxRDRkbGY3WmNWaVNkMzdEVndmZG5zc0RrdWhzRDk0OEZXNnR3dXFVSlFvajBnd0phakxSV0tUWTUwTi01RTM3U0ZQZEt2RjA?oc=5",
         "published": "Sun, 06 Dec 2026 05:02:24 GMT",
-        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9oN3lXdTRoWlZjajVUNVRVNGJEV29aUV80am5XaEJmLTJXZXRnbGNOYVRXVnpoWEdxRDRkbGY3WmNWaVNkMzdEVndmZG5zc0RrdWhzRDk0OEZXNnR3dXFVSlFvajBnd0phakxSV0tUWTUwTi01RTM3U0ZQZEt2RjA?oc=5\" target=\"_blank\">札幌市北区で住宅火災 消火活動続くも隣接の建物にも延焼 住人の男性を病院搬送</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9oN3lXdTRoWlZjajVUNVRVNGJEV29aUV80am5XaEJmLTJXZXRnbGNOYVRXVnpoWEdxRDRkbGY3WmNWaVNkMzdEVndmZG5zc0RrdWhzRDk0OEZXNnR3dXFVSlFvajBnd0phakxSV0tUWTUwTi01RTM3U0ZQZEt2RjA?oc=5\" target=\"_blank\">札幌市北区で住宅火災 消火活動続くも隣接の建物にも延焼 住人の男性を病院搬送（HTB北海道ニュース）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
         "rss_source": {
           "name": "Yahoo!ニュース",
           "url": "https://news.yahoo.co.jp"
         }
       },
       "status": "duplicate_source",
-      "reason": "exact_headline_original_available",
+      "reason": "credited_reprint_original_available",
       "representative_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9kUXYzNHBDTmNPdTRnZXFCdzZKc3lqR0hHSnZ2ZTA3dXh6d01FcVhCd0p5di05LUxnalFCQV9qemI0YV9jRHdXQjFGaUZJdU9PUWVFVXpQT3RTQQ?oc=5"
     },
     "https://news.google.com/rss/articles/CBMif0FVX3lxTE5NVC1yNHh0b3RxNUhsWDMtaDBLSHRDT0NXVVlUcDc0WHFka2lwNVAtTkRxb0FnV2FfTy1BcXZfSDRYZk9YRnRoaGdrZUVja1NUN2Z2YWhXaHpxZFZ3dUZidDVVUVRvQ2h1MFdRSlFOakdvV1o5NVdFVzhiM1Boamc?oc=5": {
@@ -140902,11 +140980,15 @@
         "rss_source": {
           "name": "Yahoo!ニュース",
           "url": "https://news.yahoo.co.jp"
-        }
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
       },
-      "status": "duplicate_source",
-      "reason": "exact_headline_original_available",
-      "representative_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9fNERrWHk5RWFuenhsUUk4MHk0a2JWZTR3RVVXVjJvNW9GUlJ1S1BvdllpR0NqVG1rZ2FtbDFRbzV5VXNkc3lHRDd6OWJJZw?oc=5"
+      "status": "queued",
+      "reason": "needs_classification",
+      "representative_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9fNERrWHk5RWFuenhsUUk4MHk0a2JWZTR3RVVXVjJvNW9GUlJ1S1BvdllpR0NqVG1rZ2FtbDFRbzV5VXNkc3lHRDd6OWJJZw?oc=5",
+      "source_fingerprint": "6b3a1fef9b5d42bf6b2a6cdea37acc96e330b75555c978735bd300d7a036535e",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
     },
     "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5YSnptbzF6Wk5RQnJmeTVZeTdmdDFWbHhqTWs0UFljcUE5WU1DT0t3OWl2UUtQdlhjZmVxNnpmVFpPWlBzX0M5RDY0N3I2am5NSHMxZUszX1JNUQ?oc=5": {
       "first_seen_at": "2026-12-06T19:19:10.232365+00:00",
@@ -140925,7 +141007,7 @@
       "source_fingerprint": "d8ad05bea5bcf76e876ba8e88655bdb8330dff8245c90826921f4d221a0336bd",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -140952,7 +141034,7 @@
       "source_fingerprint": "31e0d2f032e1f9b9c38a0ec27520c632364beb8ef745b3434ec58c826fb0c22c",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -141121,7 +141203,7 @@
       "source_fingerprint": "d6472cb98f65eacdf71381ae399b14bf65405ff2e007aaf73171bde0e170c1ba",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -141147,7 +141229,7 @@
       "source_fingerprint": "48f8fb5ef5332660086158fb9184495e95dbe1443347c7aa6bcb97bb34516cbd",
       "status": "downstream_waiting",
       "reason": "unchanged_downstream_source",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
       "downstream_waiting": [
         {
           "stage": "status_generation",
@@ -141322,11 +141404,18 @@
         "collection_role": "supplementary",
         "collection_reason": "original_unconfirmed_or_unavailable"
       },
-      "status": "queued",
-      "reason": "needs_classification",
+      "status": "downstream_waiting",
+      "reason": "unchanged_downstream_source",
       "representative_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5JQ3VpTDZjd0pCSUtwQTJqSldxS1NhZ0VMSUc3NldlTHYwSDFBNmpJdWF2dDROQjljbW5OU2pNVlVTb2Fja3Z0ZHF0eW9ZWXZ1ci1GRldiNVc4b3dPSk1ZYUZtb2ZPNXZtMGN5d053?oc=5",
       "source_fingerprint": "c44797303608e8e003167590c02ad4a47218511efdf6420b91243088cb1de6ce",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00"
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "downstream_waiting": [
+        {
+          "stage": "status_generation",
+          "group_key": "666dca6915bdd08684a42a65",
+          "source_fingerprint": "00158481671bf5bd9a6df64d6f98fa36e6025ad6d76fb3c4f366e5e1add13dd1"
+        }
+      ]
     },
     "https://news.google.com/rss/articles/CBMif0FVX3lxTE90UzkyYTRoeFRXajFoZGV0dnlfcFRIQVptc2NqcEMySkdNcEdocTZTazBfYTNjSzdZdndjMkhFU3V2cmE4aTd4Q3ROVmlqYWwyOFFWUllCdUR2TVVKaHpTeDNBbGtFaFNBRlRtVlNlT0VpcXBVTkowX3hWTEVNdms?oc=5": {
       "article": {
@@ -141374,9 +141463,16 @@
         "collection_reason": "original_unconfirmed_or_unavailable"
       },
       "source_fingerprint": "a25ea83bbd29bd18523a52184856b29a51cd2d5565b90edd1b9eb7ee5b2ebaeb",
-      "status": "queued",
-      "reason": "needs_classification",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00"
+      "status": "downstream_waiting",
+      "reason": "unchanged_downstream_source",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "downstream_waiting": [
+        {
+          "stage": "status_generation",
+          "group_key": "874a8fe02d5db0d74664e8b4",
+          "source_fingerprint": "3986de6fdf2db3781f20371116637b55cb205545058d5241c1877d9442eacd6f"
+        }
+      ]
     },
     "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBBYTJIa2hfcE9OOV94N0djZWZ3U3QzbnFPQWlyb3ZTdENueUQ2U2xTMmRiaFZTT0hkdk9QdnRodlBfYzI5OHNLanNxZEcwV3kxVUFmWkF5YmJGbS1yLTNoZnBoaw?oc=5": {
       "first_seen_at": "2026-12-07T01:53:45.900705+00:00",
@@ -141393,9 +141489,16 @@
         "collection_role": "primary"
       },
       "source_fingerprint": "8fa914fc34b0dd1cbfd74ba07d735441a4c07123b4ccb83afa54e726604ba658",
-      "status": "queued",
-      "reason": "needs_classification",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00"
+      "status": "downstream_waiting",
+      "reason": "unchanged_downstream_source",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "downstream_waiting": [
+        {
+          "stage": "status_generation",
+          "group_key": "a82e8090aba975dc8c65c755",
+          "source_fingerprint": "8bdc9d6128a0821e878dfa4c2ee2e6ee162b422181649f7e8dfed81d387d6024"
+        }
+      ]
     },
     "https://news.google.com/rss/articles/CBMif0FVX3lxTE9iZWRtQmJkc290UTFoOGYyU0JrbUdMQVNTLVg4c0x2Y3ZlUFdzUFJXYlZaSGpXOUZZZzBVbHFNRjVaVEZHRkIyRTdHMTJRdVMyTmVMTTloR0Vrd3hpZFFyTlh3WmpQT3JJSUZQdkMwUWFEX1lac2FZLTBQUE5GbmM?oc=5": {
       "first_seen_at": "2026-12-07T01:53:45.900705+00:00",
@@ -141413,9 +141516,16 @@
         "collection_reason": "original_unconfirmed_or_unavailable"
       },
       "source_fingerprint": "88e899eb0a68e981e7924a0d1460326b1e212bd0f34d7437d8e743fd936e1331",
-      "status": "queued",
-      "reason": "needs_classification",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00"
+      "status": "downstream_waiting",
+      "reason": "unchanged_downstream_source",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "downstream_waiting": [
+        {
+          "stage": "status_generation",
+          "group_key": "ddbfd41369e70dbce2374035",
+          "source_fingerprint": "7c7485e81f4a649b6f3fc614b6d07f4c5373ed38166f6a14c3df901c8013b37b"
+        }
+      ]
     },
     "https://news.google.com/rss/articles/CBMibEFVX3lxTE5sR0VtdmlhNHJqcllDbkFTODF6c2pKWEtNM0xENFpOQ3pzXzdWQ0pncnpISE85c3huM0cxZFFYRzlPeWttamRrUXlpZFNQWHBWZ21NZmp0dUkxR25VUjVLY0RTa1NPRXZVMVY1WQ?oc=5": {
       "first_seen_at": "2026-12-07T01:53:45.900705+00:00",
@@ -141451,9 +141561,16 @@
         "collection_role": "primary"
       },
       "source_fingerprint": "091810076a81d0bc1b8a4547104659526a0d43b9e649747364b568cd83de9a71",
-      "status": "queued",
-      "reason": "needs_classification",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00"
+      "status": "downstream_waiting",
+      "reason": "unchanged_downstream_source",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "downstream_waiting": [
+        {
+          "stage": "status_generation",
+          "group_key": "c5a5439daf415c21545abe1f",
+          "source_fingerprint": "341acae3ba44b4882feb74f166ce4a6e27d8f943e36ed8131f7e7ba27f2a237d"
+        }
+      ]
     },
     "https://news.google.com/rss/articles/CBMidEFVX3lxTE5Pa094NXZPRkxqYmoxc3RMWk55ejdlamh3V0w1TkxQUlBnUlRiZ0NPcjRxMVYxOGFNSWgyTmhyWHAyTE5xZU1UbVg4LTNpbHFscHFhS2ZxbngxNzF3el81akJPaHlkYklUOHUyVXY1WjZnWjcy?oc=5": {
       "first_seen_at": "2026-12-07T01:53:45.900705+00:00",
@@ -141509,9 +141626,16 @@
         "collection_reason": "original_unconfirmed_or_unavailable"
       },
       "source_fingerprint": "5462ba03e8a469825e76b862507f0a5acf5abd54494a11c124179b66fcb078c8",
-      "status": "queued",
-      "reason": "needs_classification",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00"
+      "status": "downstream_waiting",
+      "reason": "unchanged_downstream_source",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "downstream_waiting": [
+        {
+          "stage": "status_generation",
+          "group_key": "f1a013962930173723d80398",
+          "source_fingerprint": "39b2c1330c61254fb026c1583276db31b6df3e3be3fb1852144c8b34f2deafd9"
+        }
+      ]
     },
     "https://news.google.com/rss/articles/CBMiY0FVX3lxTE13MDFheUhxN1BJNERoVmNDRVZzcWRraFNZYzFEX29ReVNWUVUtem9RZlJPeVpYeGhibVFpUTRVUjc5NTU5S0htNnV2Tlh4WGwyMjdBLTllNXBKRHowa24yaVp6dw?oc=5": {
       "first_seen_at": "2026-12-07T01:53:45.900705+00:00",
@@ -141528,9 +141652,16 @@
         "collection_role": "primary"
       },
       "source_fingerprint": "4c0458ba71cf8ed36710cb28c883fd36c7d4ea740a1945b9fd09951e823ddf97",
-      "status": "queued",
-      "reason": "needs_classification",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00"
+      "status": "downstream_waiting",
+      "reason": "unchanged_downstream_source",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "downstream_waiting": [
+        {
+          "stage": "status_generation",
+          "group_key": "5a09cb4e869801b0cbc6a381",
+          "source_fingerprint": "db21511973f4898d845cec1dfc06664b5f0d59085df8531c5e583b526498d258"
+        }
+      ]
     },
     "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBCQkladWJiQ1NPb00wc3pTeERnVUZIdEsyQndYR0RqbFpNbmVqYUJmZmFfTVczbmtCTUJhZFBqNTU3azZ3MTNhbEgyMU1RX1VrRU1aR1Atdw?oc=5": {
       "first_seen_at": "2026-12-07T01:53:45.900705+00:00",
@@ -141547,9 +141678,16 @@
         "collection_role": "primary"
       },
       "source_fingerprint": "e8f4864f595597efbaa9d3ddcc4ac1c2b588f7b09cd48aa9aeaf49e809e5efea",
-      "status": "queued",
-      "reason": "needs_classification",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00"
+      "status": "downstream_waiting",
+      "reason": "unchanged_downstream_source",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "downstream_waiting": [
+        {
+          "stage": "status_generation",
+          "group_key": "8b2ecdea186f30fc902e97b4",
+          "source_fingerprint": "d17ff05d709773675320878b140c4d0ff245fb81654c329fe151678e8f950096"
+        }
+      ]
     },
     "https://news.google.com/rss/articles/CBMif0FVX3lxTE9BclhsRlZhdXcxby1XMXJKLUYyRWZMSW1TT085d3Zrby1pY1k5elo1aU1QQkFuSU16TkdyT0QtRU1hS0o5cmhoU0ExVGpfbzZycEZBUTdUUEJFb0paQkIxTTRKR1k0QlA4SWxIM2MwUW9vUml2NlZLZ2hac1p2aVU?oc=5": {
       "first_seen_at": "2026-12-07T01:53:45.900705+00:00",
@@ -141567,9 +141705,16 @@
         "collection_reason": "original_unconfirmed_or_unavailable"
       },
       "source_fingerprint": "0b7ed0b723c29876bb096e62b0ea554e8b5041167aa120096582d25bafe879e1",
-      "status": "queued",
-      "reason": "needs_classification",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00"
+      "status": "downstream_waiting",
+      "reason": "unchanged_downstream_source",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "downstream_waiting": [
+        {
+          "stage": "status_generation",
+          "group_key": "b92fdcb2e19a1985812455de",
+          "source_fingerprint": "331b170686147b62c78b31b8c708e10f03fd6bccf0245bc90c1f98bd87e66eb7"
+        }
+      ]
     },
     "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5zUmFTLWd5am92NFBFVWVPdVVubU42Sk42ODhKdHBMZ3ZDTlp6TFlZdjVacjltajNBSVEwaEFaSXoyS0VlRUlmT1p0YXNBLXpTT3A0QVNMSEVIdw?oc=5": {
       "first_seen_at": "2026-12-07T01:53:45.900705+00:00",
@@ -141586,9 +141731,16 @@
         "collection_role": "primary"
       },
       "source_fingerprint": "b89002f2e4cf0902894a7144032372ac2831bc19266e07cd98e5186c2fba3221",
-      "status": "queued",
-      "reason": "needs_classification",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00"
+      "status": "downstream_waiting",
+      "reason": "unchanged_downstream_source",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "downstream_waiting": [
+        {
+          "stage": "status_generation",
+          "group_key": "abf16fb22d458c9225f431ef",
+          "source_fingerprint": "ab61b499038484a5b6800b05d33c8dd83f6e4c698bf9e3823dd45bfa92d1146f"
+        }
+      ]
     },
     "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBIa21mR0tfUlkwaUx6aWNTc3YtQ2FTdHVDSmM4UUk2MlpkaGJOaEdLdGUxTTA5Y3g5cEM2Y01lZVo4QmIyNGo4TFNlRUZHM1IyOFRkZ3VlMkd1UQ?oc=5": {
       "first_seen_at": "2026-12-07T01:53:45.900705+00:00",
@@ -141605,9 +141757,16 @@
         "collection_role": "primary"
       },
       "source_fingerprint": "da539cfddd17a7a7ea00178fba44a9bfa2430d22fd8be352803757b3bbc4c7a4",
-      "status": "queued",
-      "reason": "needs_classification",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00"
+      "status": "downstream_waiting",
+      "reason": "unchanged_downstream_source",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "downstream_waiting": [
+        {
+          "stage": "status_generation",
+          "group_key": "c28dfc42bbf29044e9823ef6",
+          "source_fingerprint": "25b1a095234c7494c5953cf7975a1d684a1111a3942d80f242cad110afa1e601"
+        }
+      ]
     },
     "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB5WFdfQ0hia195OFdLT2VCbVl0U2loeUVCMUJIc01IRkZVYjRibE9ndHFwOE1JZTZjbEJWV2VLbkNPSTBOLWtaMzIxSVp6eWxGSFpfVmVpUHRHQQ?oc=5": {
       "first_seen_at": "2026-12-07T01:53:45.900705+00:00",
@@ -141662,9 +141821,16 @@
         "collection_role": "primary"
       },
       "source_fingerprint": "f78ca96350128439f113118d390402c601e9e09038fd1ae00fafd18f4c7ce429",
-      "status": "queued",
-      "reason": "needs_classification",
-      "last_seen_at": "2026-12-07T01:53:45.900705+00:00"
+      "status": "downstream_waiting",
+      "reason": "unchanged_downstream_source",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "downstream_waiting": [
+        {
+          "stage": "status_generation",
+          "group_key": "8b5e93da22028bc3fbbf57a8",
+          "source_fingerprint": "3733b10bd3caa9cdc064f1497933a35adc4d93d28cb43d6b86f4d666d87d4b5c"
+        }
+      ]
     },
     "https://news.google.com/rss/articles/CBMizAFBVV95cUxObm4zWlFnT09iMWc2UWxEZWVjSXRIWkZ2elZkLTh1RTZkTHNqVWI0MHBEMXNDb2FJcG9qNXZqek9OQ2JQcGE5ZnduX1hKdTRDeFpPNU9sbDBxUDlqU0tyZkZDWUZ6MmdLbjJHdGh3R2ZYTEJ0aXhoY2p6QS1MbWxDaDQ4NWJwaV9ZOUJnT0Yza042RzYxc0tWMVVzR0JVazlYSk1iTmNqcmRieXJFRk5GOS1KWEV4YkFlOVB6dkFTRUJOaTU3RzlzTzVLdFI?oc=5": {
       "article": {
@@ -141680,6 +141846,870 @@
       "status": "duplicate_source",
       "reason": "exact_headline_original_available",
       "representative_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5aemY5Rkx1Z2JNQ2oyeW8xRzc4aktRZzh5aHdQRWt3QldmWTZPOHhiYTBiYldMU1h6SlNNUGN4WlFkaDEyTnRDcGszWXduYnQ0ejhic3JDMHRrMmtzQkRhVlRldXdoZDg?oc=5"
+    },
+    "https://news.google.com/rss/articles/CBMiakFVX3lxTE1BZFhIUW9tVnp3RDl5LUYwbEp4THhXQnBsOUZyRXl4QzRZS25qNTl6U19yT05iYlNwVkJFWTJvREs3MkFLNVBHNGgzSng0SmtaRGxTOEQyaTRLeUtjaG81c3E1Um5VaW1QbHc?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "札幌・すすきのに、蟹をテーマにした7階建て複合飲食施設「札幌かに横丁」が12月14日（月）グランドオープン！ - PR TIMES",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1BZFhIUW9tVnp3RDl5LUYwbEp4THhXQnBsOUZyRXl4QzRZS25qNTl6U19yT05iYlNwVkJFWTJvREs3MkFLNVBHNGgzSng0SmtaRGxTOEQyaTRLeUtjaG81c3E1Um5VaW1QbHc?oc=5",
+        "published": "Mon, 07 Dec 2026 02:00:02 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiakFVX3lxTE1BZFhIUW9tVnp3RDl5LUYwbEp4THhXQnBsOUZyRXl4QzRZS25qNTl6U19yT05iYlNwVkJFWTJvREs3MkFLNVBHNGgzSng0SmtaRGxTOEQyaTRLeUtjaG81c3E1Um5VaW1QbHc?oc=5\" target=\"_blank\">札幌・すすきのに、蟹をテーマにした7階建て複合飲食施設「札幌かに横丁」が12月14日（月）グランドオープン！</a>  <font color=\"#6f6f6f\">PR TIMES</font>",
+        "rss_source": {
+          "name": "PR TIMES",
+          "url": "https://prtimes.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "b34fbf12285cbb17ef1515ebd31deef1b91f7fac31139a6a60e8a48742d78dab",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMibkFVX3lxTFBjaGJVTjQ1MnZkanVLZEs2cU9ZNXZkaElHRUJnSEFoeW0xaHo5RGNVZWVVdm9lTlRPYjVwcnBUUzVWN1JkZjRoTU5ZcWRDcG1YRlBTMXhjblVHS19Gcl9iX2tjeXhxM0ZvN1RMRGtn?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "ビルまるごとカニづくし「札幌かに横丁」14日オープン―ラーメン・天ぷら・食べ放題も…リーズナブルなベニズワイから豪華なタラバまで手ごろな価格で「地元の人にこそカニを楽しんでもらいたい」 - au Webポータル",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBjaGJVTjQ1MnZkanVLZEs2cU9ZNXZkaElHRUJnSEFoeW0xaHo5RGNVZWVVdm9lTlRPYjVwcnBUUzVWN1JkZjRoTU5ZcWRDcG1YRlBTMXhjblVHS19Gcl9iX2tjeXhxM0ZvN1RMRGtn?oc=5",
+        "published": "Mon, 07 Dec 2026 11:26:43 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMibkFVX3lxTFBjaGJVTjQ1MnZkanVLZEs2cU9ZNXZkaElHRUJnSEFoeW0xaHo5RGNVZWVVdm9lTlRPYjVwcnBUUzVWN1JkZjRoTU5ZcWRDcG1YRlBTMXhjblVHS19Gcl9iX2tjeXhxM0ZvN1RMRGtn?oc=5\" target=\"_blank\">ビルまるごとカニづくし「札幌かに横丁」14日オープン―ラーメン・天ぷら・食べ放題も…リーズナブルなベニズワイから豪華なタラバまで手ごろな価格で「地元の人にこそカニを楽しんでもらいたい」</a>  <font color=\"#6f6f6f\">au Webポータル</font>",
+        "rss_source": {
+          "name": "au Webポータル",
+          "url": "https://article.auone.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "6c677605d61cdd63af319bc2b4bd9640e66840861e79476affe725fcf49e9379",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5BSWxXeEV1MlNYS2lKTEJ3MExHU0oyNlFlVEVuVkJnTG1jdTlwM21oeEhENGQzeEpqNVN3T2tib3o5QkM1clN5Ykhydw?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "「久しぶりに食べました」 サケ・イクラ楽しむイベント 記録的不漁…改めて“魅力”を感じて 札幌市 - TVer",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5BSWxXeEV1MlNYS2lKTEJ3MExHU0oyNlFlVEVuVkJnTG1jdTlwM21oeEhENGQzeEpqNVN3T2tib3o5QkM1clN5Ykhydw?oc=5",
+        "published": "Mon, 07 Dec 2026 07:31:22 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiS0FVX3lxTE5BSWxXeEV1MlNYS2lKTEJ3MExHU0oyNlFlVEVuVkJnTG1jdTlwM21oeEhENGQzeEpqNVN3T2tib3o5QkM1clN5Ykhydw?oc=5\" target=\"_blank\">「久しぶりに食べました」 サケ・イクラ楽しむイベント 記録的不漁…改めて“魅力”を感じて 札幌市</a>  <font color=\"#6f6f6f\">TVer</font>",
+        "rss_source": {
+          "name": "TVer",
+          "url": "https://tver.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "0b9a4e120f8ae5c46666f68f9458a2b809614377bd64b8dbf5bdae7d17812f2e",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBMWW5SQTF1bndLMllvWFA5eUhPM3B5MTZ6VWdLTzhYVHpRcWtScmRrMjVmX0czZmY3cnltM3dSdzBrM25hT3M4bVpicGtpRlpCc3R0bkZsM0diZw?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "不漁に負けるな！知床の漁師が札幌で直売イベント 名物「鮭いくら丼」振る舞う - HTB 北海道テレビ",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBMWW5SQTF1bndLMllvWFA5eUhPM3B5MTZ6VWdLTzhYVHpRcWtScmRrMjVmX0czZmY3cnltM3dSdzBrM25hT3M4bVpicGtpRlpCc3R0bkZsM0diZw?oc=5",
+        "published": "Mon, 07 Dec 2026 07:02:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTFBMWW5SQTF1bndLMllvWFA5eUhPM3B5MTZ6VWdLTzhYVHpRcWtScmRrMjVmX0czZmY3cnltM3dSdzBrM25hT3M4bVpicGtpRlpCc3R0bkZsM0diZw?oc=5\" target=\"_blank\">不漁に負けるな！知床の漁師が札幌で直売イベント 名物「鮭いくら丼」振る舞う</a>  <font color=\"#6f6f6f\">HTB 北海道テレビ</font>",
+        "rss_source": {
+          "name": "HTB 北海道テレビ",
+          "url": "https://www.htb.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "73806d999594766f16ad8d9ffaac9d7ac3e853547064107222653d2a6648acc1",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMif0FVX3lxTE4yWFg4TXZvYmYxRkFGRmVDVDlUMDd4NlRaMmZ6Ujd0Y3RNTGxEQ2NmV0RJeVZROGZJMXJfcEJHcVI4RFJ5Rms0c29kbVNrd3FULVJ2eEFEeWtFZHF5WVl4OWZ6LVIxd0NnWFRPLWFZbG10VmhrX0NhaHh2R05sdkU?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "【2人死傷の住宅火災】焼け跡から70代男性が遺体で見つかる…この家の住人とみて警察が身元確認や火元の特定急ぐ〈札幌市北区〉 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4yWFg4TXZvYmYxRkFGRmVDVDlUMDd4NlRaMmZ6Ujd0Y3RNTGxEQ2NmV0RJeVZROGZJMXJfcEJHcVI4RFJ5Rms0c29kbVNrd3FULVJ2eEFEeWtFZHF5WVl4OWZ6LVIxd0NnWFRPLWFZbG10VmhrX0NhaHh2R05sdkU?oc=5",
+        "published": "Mon, 07 Dec 2026 10:17:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE4yWFg4TXZvYmYxRkFGRmVDVDlUMDd4NlRaMmZ6Ujd0Y3RNTGxEQ2NmV0RJeVZROGZJMXJfcEJHcVI4RFJ5Rms0c29kbVNrd3FULVJ2eEFEeWtFZHF5WVl4OWZ6LVIxd0NnWFRPLWFZbG10VmhrX0NhaHh2R05sdkU?oc=5\" target=\"_blank\">【2人死傷の住宅火災】焼け跡から70代男性が遺体で見つかる…この家の住人とみて警察が身元確認や火元の特定急ぐ〈札幌市北区〉</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "source_fingerprint": "f9b9d819c3517d3e57c98a3f563c2c3354b8910569a99686223ab1db87fc1887",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMiWkFVX3lxTE15R2R4cEpZQnBneGdwcC1KajcxOXB3d1lDRWFaOWoxYXZrbTFZNzlKc1VoN2MyTUpIYnVLazdlT1NGRkhFWmM0MGhPNV9TTENSeW1IOGtEWUpnQQ?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "冬道での転倒事故防止に…札幌市内の路面状況をウェブで確認「つるつるウォッチ」スタート - HTB 北海道テレビ",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE15R2R4cEpZQnBneGdwcC1KajcxOXB3d1lDRWFaOWoxYXZrbTFZNzlKc1VoN2MyTUpIYnVLazdlT1NGRkhFWmM0MGhPNV9TTENSeW1IOGtEWUpnQQ?oc=5",
+        "published": "Mon, 07 Dec 2026 07:06:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE15R2R4cEpZQnBneGdwcC1KajcxOXB3d1lDRWFaOWoxYXZrbTFZNzlKc1VoN2MyTUpIYnVLazdlT1NGRkhFWmM0MGhPNV9TTENSeW1IOGtEWUpnQQ?oc=5\" target=\"_blank\">冬道での転倒事故防止に…札幌市内の路面状況をウェブで確認「つるつるウォッチ」スタート</a>  <font color=\"#6f6f6f\">HTB 北海道テレビ</font>",
+        "rss_source": {
+          "name": "HTB 北海道テレビ",
+          "url": "https://www.htb.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "1843620c31d55907eab5f0bcec9291bfcf5c56b0f665a3bbf7b8f553688c9b57",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMif0FVX3lxTE9zLTM5YzlNUW9fNlExaWtjc3BqR21ybWxkb3NnSXlPNGNJTzd1NzlSbzBfN2VKY3ZTeUc2WjF5Z0lMN2dPbjhwcEdzdWZNczZiUWVON0k3NnNTcEhvckhlbklrSTRMOUc3ay1oLXpIak84QnFuMk9xOWoyalJXUlE?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "凍結路面で転倒のけがを防ぐ 道路のつるつる度がスマホに表示 危険度を3段階で表示「つるつるウォッチ」運用スタート 札幌市などが開発 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9zLTM5YzlNUW9fNlExaWtjc3BqR21ybWxkb3NnSXlPNGNJTzd1NzlSbzBfN2VKY3ZTeUc2WjF5Z0lMN2dPbjhwcEdzdWZNczZiUWVON0k3NnNTcEhvckhlbklrSTRMOUc3ay1oLXpIak84QnFuMk9xOWoyalJXUlE?oc=5",
+        "published": "Mon, 07 Dec 2026 03:42:17 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9zLTM5YzlNUW9fNlExaWtjc3BqR21ybWxkb3NnSXlPNGNJTzd1NzlSbzBfN2VKY3ZTeUc2WjF5Z0lMN2dPbjhwcEdzdWZNczZiUWVON0k3NnNTcEhvckhlbklrSTRMOUc3ay1oLXpIak84QnFuMk9xOWoyalJXUlE?oc=5\" target=\"_blank\">凍結路面で転倒のけがを防ぐ 道路のつるつる度がスマホに表示 危険度を3段階で表示「つるつるウォッチ」運用スタート 札幌市などが開発</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "source_fingerprint": "bcb81f04ea0b552f119a3b0a924a8930c83b7078085199a554b7e2fb8ced48fa",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMidkFVX3lxTE5feDRoc01KQ0M3amtqSTJWdjZWcjdUZE1rdXI3TmF4N3o4S2k4MzA4N3NUc2J1Qm1ORGFKRlNnVnk5MXA2SGZYSGpQbDlNZkpSVzJEMFNhRjdKRU5kZFp4X1dtMUJldExmM2hqV2d5VWJ0OTlPN0HSAXtBVV95cUxOdzhVWjRJVGZ4bzRGbWZ6bVBXeGhraEw5OURUaUN5QXoyLUNOdkRkYTFQU3lqRVNZelVNeVBQWXRTUmttUUpDUzd3WUIyM3FWQWRseVR6eUFkcXNVWXNxOE5ZcGVjY2ZBYlRoeTZkZDBmX3YxdFgtQ2lyaFk?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "札幌の「滑りやすさ」スマホで確認　つるつるウォッチ運用始まる - Infoseek",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5feDRoc01KQ0M3amtqSTJWdjZWcjdUZE1rdXI3TmF4N3o4S2k4MzA4N3NUc2J1Qm1ORGFKRlNnVnk5MXA2SGZYSGpQbDlNZkpSVzJEMFNhRjdKRU5kZFp4X1dtMUJldExmM2hqV2d5VWJ0OTlPN0HSAXtBVV95cUxOdzhVWjRJVGZ4bzRGbWZ6bVBXeGhraEw5OURUaUN5QXoyLUNOdkRkYTFQU3lqRVNZelVNeVBQWXRTUmttUUpDUzd3WUIyM3FWQWRseVR6eUFkcXNVWXNxOE5ZcGVjY2ZBYlRoeTZkZDBmX3YxdFgtQ2lyaFk?oc=5",
+        "published": "Mon, 07 Dec 2026 07:24:18 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMidkFVX3lxTE5feDRoc01KQ0M3amtqSTJWdjZWcjdUZE1rdXI3TmF4N3o4S2k4MzA4N3NUc2J1Qm1ORGFKRlNnVnk5MXA2SGZYSGpQbDlNZkpSVzJEMFNhRjdKRU5kZFp4X1dtMUJldExmM2hqV2d5VWJ0OTlPN0HSAXtBVV95cUxOdzhVWjRJVGZ4bzRGbWZ6bVBXeGhraEw5OURUaUN5QXoyLUNOdkRkYTFQU3lqRVNZelVNeVBQWXRTUmttUUpDUzd3WUIyM3FWQWRseVR6eUFkcXNVWXNxOE5ZcGVjY2ZBYlRoeTZkZDBmX3YxdFgtQ2lyaFk?oc=5\" target=\"_blank\">札幌の「滑りやすさ」スマホで確認　つるつるウォッチ運用始まる</a>  <font color=\"#6f6f6f\">Infoseek</font>",
+        "rss_source": {
+          "name": "Infoseek",
+          "url": "https://news.infoseek.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "8d933caa0b3ea3c475d714b56bd96c9d6e98bd7df282695fb500ce8f4301d8d2",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMibkFVX3lxTE15ZU1GRlk3aEhoS0tBV3ZzUWZRUHlrcUZXUEV0OXE1MnlkWWl0bGtnd2VfQzdTUmpGNVBDbWdHR00yVE1taFVvdTNQekdvd0pVbUNabm9DemJzRC1yYTFCd0Rwam1PVTNXQkRQNjdR?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "【セブンイレブン】麵も、スープも増量...!「大盛り札幌ラーメン」に醤油味が登場 - 北海道限定 - au Webポータル",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE15ZU1GRlk3aEhoS0tBV3ZzUWZRUHlrcUZXUEV0OXE1MnlkWWl0bGtnd2VfQzdTUmpGNVBDbWdHR00yVE1taFVvdTNQekdvd0pVbUNabm9DemJzRC1yYTFCd0Rwam1PVTNXQkRQNjdR?oc=5",
+        "published": "Mon, 07 Dec 2026 02:00:44 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMibkFVX3lxTE15ZU1GRlk3aEhoS0tBV3ZzUWZRUHlrcUZXUEV0OXE1MnlkWWl0bGtnd2VfQzdTUmpGNVBDbWdHR00yVE1taFVvdTNQekdvd0pVbUNabm9DemJzRC1yYTFCd0Rwam1PVTNXQkRQNjdR?oc=5\" target=\"_blank\">【セブンイレブン】麵も、スープも増量...!「大盛り札幌ラーメン」に醤油味が登場 - 北海道限定</a>  <font color=\"#6f6f6f\">au Webポータル</font>",
+        "rss_source": {
+          "name": "au Webポータル",
+          "url": "https://article.auone.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "39ab3b8a646970a076ed3b7c826b23ee0edf6c0c818592e219378a34ee955114",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4zamJDTENaSDVKd3h2M0RYeGE0dFlvRXpRV3d1YlFWekd5dWRmeFlQZVRrMTdSU3RmeUZfWkFjWGNXZDJBbXBScTFVcDN5YTktRzRHQm9uUHY?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "「タクシー運転手100名に聞いた 本当は教えたくないウマい店in札幌 らーめん四代目いちまる監修 しょうが味噌ラーメン」 (12月21日発売) - 日清食品グループ",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4zamJDTENaSDVKd3h2M0RYeGE0dFlvRXpRV3d1YlFWekd5dWRmeFlQZVRrMTdSU3RmeUZfWkFjWGNXZDJBbXBScTFVcDN5YTktRzRHQm9uUHY?oc=5",
+        "published": "Mon, 07 Dec 2026 10:57:12 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWEFVX3lxTE4zamJDTENaSDVKd3h2M0RYeGE0dFlvRXpRV3d1YlFWekd5dWRmeFlQZVRrMTdSU3RmeUZfWkFjWGNXZDJBbXBScTFVcDN5YTktRzRHQm9uUHY?oc=5\" target=\"_blank\">「タクシー運転手100名に聞いた 本当は教えたくないウマい店in札幌 らーめん四代目いちまる監修 しょうが味噌ラーメン」 (12月21日発売)</a>  <font color=\"#6f6f6f\">日清食品グループ</font>",
+        "rss_source": {
+          "name": "日清食品グループ",
+          "url": "https://www.nissin.com"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "bca08ca7d6e94b0f3c8e5e61c0130d62254744e3c1c7e79732250f9c9f5b5beb",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMif0FVX3lxTE9VVF9EWjJyWkVUdEpRN1NvZ2g5SDJSd0FWT3dURU9Vd1UwR29BWFV1Wl8xU3lwTGI4ZVJxREpNOWpqRk14ZDV3T3NPdWR2d3MyXzA5Q21wTlpMbXZJVC16enRYMHl5N09SZlh6SVB0dmJnSEpteWtGbjZndGdwUUU?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "「母の交際相手が暴れている」 交際相手の息子のリュックを切りつけたか 26歳の男を逮捕 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9VVF9EWjJyWkVUdEpRN1NvZ2g5SDJSd0FWT3dURU9Vd1UwR29BWFV1Wl8xU3lwTGI4ZVJxREpNOWpqRk14ZDV3T3NPdWR2d3MyXzA5Q21wTlpMbXZJVC16enRYMHl5N09SZlh6SVB0dmJnSEpteWtGbjZndGdwUUU?oc=5",
+        "published": "Mon, 07 Dec 2026 07:51:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9VVF9EWjJyWkVUdEpRN1NvZ2g5SDJSd0FWT3dURU9Vd1UwR29BWFV1Wl8xU3lwTGI4ZVJxREpNOWpqRk14ZDV3T3NPdWR2d3MyXzA5Q21wTlpMbXZJVC16enRYMHl5N09SZlh6SVB0dmJnSEpteWtGbjZndGdwUUU?oc=5\" target=\"_blank\">「母の交際相手が暴れている」 交際相手の息子のリュックを切りつけたか 26歳の男を逮捕 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "source_fingerprint": "10a05516d78a338d770e72a0f52f85db226026f2aa892b75c2c42250b442ed20",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMiS0FVX3lxTE04MjZpcUlwODI0OW54TzR4T01jVlpRLXY4ZUJNMC1hS3RWR1FBYks2YUQ1TWhFQ1Nka0JHcDIwaDhLd0xIaGhtVldhOA?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "札幌で出会える極上の和牛を食べ尽くす！ - TVer",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE04MjZpcUlwODI0OW54TzR4T01jVlpRLXY4ZUJNMC1hS3RWR1FBYks2YUQ1TWhFQ1Nka0JHcDIwaDhLd0xIaGhtVldhOA?oc=5",
+        "published": "Mon, 07 Dec 2026 03:20:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiS0FVX3lxTE04MjZpcUlwODI0OW54TzR4T01jVlpRLXY4ZUJNMC1hS3RWR1FBYks2YUQ1TWhFQ1Nka0JHcDIwaDhLd0xIaGhtVldhOA?oc=5\" target=\"_blank\">札幌で出会える極上の和牛を食べ尽くす！</a>  <font color=\"#6f6f6f\">TVer</font>",
+        "rss_source": {
+          "name": "TVer",
+          "url": "https://tver.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "30fd48a31ac15d5f331169784f0cd0e0e7c4bdabf55b1941b67595d4a5aad53c",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMif0FVX3lxTE9UZFB4UW1ObkZhV3ZjdWFXTkpIWk5rZy1jb3FTc29qcVJLWHFfbUEtSDNqcHl6dGk5V1NsQjljdW1KVEI4ZU9DWnZiaXRBVFpVMTlhYURDZXJENElRa1V1UEZuQjBUWXdQTWJKRGZqaDh6UXJ6MF9faWpndUVrR2c?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "北欧とハワイの異なる雰囲気「クリスマス展」開催 手作りのリースや飾りなど１００点以上 札幌市（2026年12月6日掲載） - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9UZFB4UW1ObkZhV3ZjdWFXTkpIWk5rZy1jb3FTc29qcVJLWHFfbUEtSDNqcHl6dGk5V1NsQjljdW1KVEI4ZU9DWnZiaXRBVFpVMTlhYURDZXJENElRa1V1UEZuQjBUWXdQTWJKRGZqaDh6UXJ6MF9faWpndUVrR2c?oc=5",
+        "published": "Mon, 07 Dec 2026 02:18:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9UZFB4UW1ObkZhV3ZjdWFXTkpIWk5rZy1jb3FTc29qcVJLWHFfbUEtSDNqcHl6dGk5V1NsQjljdW1KVEI4ZU9DWnZiaXRBVFpVMTlhYURDZXJENElRa1V1UEZuQjBUWXdQTWJKRGZqaDh6UXJ6MF9faWpndUVrR2c?oc=5\" target=\"_blank\">北欧とハワイの異なる雰囲気「クリスマス展」開催 手作りのリースや飾りなど１００点以上 札幌市（2026年12月6日掲載）</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+        "rss_source": {
+          "name": "日テレNEWS NNN",
+          "url": "https://news.ntv.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "2124f4c87cbbe1190b10d965f2dfcfe8176339f203743ef513f69faf0f9a33d2",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMib0FVX3lxTE05VXR1akkxU3ZnRUJraDlZR2VFaG1PNldOZ1RSVTlMV0t6cTRfVUFNa1R5YzZnRG5kTnY2dm1NWnE0MjFwLU9RZ2xWZm9UblFFZ0RHNExDLUlrS1hpZU9qS1JKMm8tS1R5cENCaFAwdw?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "鮭節醤油のみたらし餅やいくら雑煮が登場、北海道の味覚を楽しむ年末年始イベントを開催【グランドメルキュール札幌大通公園】 - 大分合同新聞",
+        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE05VXR1akkxU3ZnRUJraDlZR2VFaG1PNldOZ1RSVTlMV0t6cTRfVUFNa1R5YzZnRG5kTnY2dm1NWnE0MjFwLU9RZ2xWZm9UblFFZ0RHNExDLUlrS1hpZU9qS1JKMm8tS1R5cENCaFAwdw?oc=5",
+        "published": "Mon, 07 Dec 2026 00:40:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMib0FVX3lxTE05VXR1akkxU3ZnRUJraDlZR2VFaG1PNldOZ1RSVTlMV0t6cTRfVUFNa1R5YzZnRG5kTnY2dm1NWnE0MjFwLU9RZ2xWZm9UblFFZ0RHNExDLUlrS1hpZU9qS1JKMm8tS1R5cENCaFAwdw?oc=5\" target=\"_blank\">鮭節醤油のみたらし餅やいくら雑煮が登場、北海道の味覚を楽しむ年末年始イベントを開催【グランドメルキュール札幌大通公園】</a>  <font color=\"#6f6f6f\">大分合同新聞</font>",
+        "rss_source": {
+          "name": "大分合同新聞",
+          "url": "https://www.oita-press.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "6551e5e2c8e09a481f656ac1ecbb403f5f9bee6f6fba8988579549577e7e0397",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBhdXhqeE1oWU1oTENYVzhNd19qZEpMTjZ5VnB3bDFuckh2UE5uUFczbXJFalB5bEJDTWZ5S0F0bFFQSkE3UDZMalk4eVZ3dw?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "【札幌市北区の住宅火災】焼け跡から70代男性が遺体で見つかる…この家の住人か～警察が身元確認や火元の特定急ぐ〈北海道札幌市〉 - FNNプライムオンライン",
+        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBhdXhqeE1oWU1oTENYVzhNd19qZEpMTjZ5VnB3bDFuckh2UE5uUFczbXJFalB5bEJDTWZ5S0F0bFFQSkE3UDZMalk4eVZ3dw?oc=5",
+        "published": "Mon, 07 Dec 2026 02:55:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiTkFVX3lxTFBhdXhqeE1oWU1oTENYVzhNd19qZEpMTjZ5VnB3bDFuckh2UE5uUFczbXJFalB5bEJDTWZ5S0F0bFFQSkE3UDZMalk4eVZ3dw?oc=5\" target=\"_blank\">【札幌市北区の住宅火災】焼け跡から70代男性が遺体で見つかる…この家の住人か～警察が身元確認や火元の特定急ぐ〈北海道札幌市〉</a>  <font color=\"#6f6f6f\">FNNプライムオンライン</font>",
+        "rss_source": {
+          "name": "FNNプライムオンライン",
+          "url": "https://www.fnn.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "747fdf1e186a59a5e47d3126e3f7e3574f6bfd3a36d8694347ade8b9357b4bec",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMibEFVX3lxTFBmQ1U0eHNJQWkwQjZSbTRENW1EVzdSYUFBRTlrN1RhZWZ0bnpXOEp1R3V1dkw1T29vOVdvc0pqNnFzVXJvNkhwZVV6T1Y5TzY3aS1UZndyM2VfckZQS0ptNDFPZjRjNFdZY2RwNQ?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "すすきのに新たな注目スポット「札幌かに横丁」様々なカニ料理を堪能することができる7店舗が集結 - Infoseek",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBmQ1U0eHNJQWkwQjZSbTRENW1EVzdSYUFBRTlrN1RhZWZ0bnpXOEp1R3V1dkw1T29vOVdvc0pqNnFzVXJvNkhwZVV6T1Y5TzY3aS1UZndyM2VfckZQS0ptNDFPZjRjNFdZY2RwNQ?oc=5",
+        "published": "Mon, 07 Dec 2026 08:56:37 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMibEFVX3lxTFBmQ1U0eHNJQWkwQjZSbTRENW1EVzdSYUFBRTlrN1RhZWZ0bnpXOEp1R3V1dkw1T29vOVdvc0pqNnFzVXJvNkhwZVV6T1Y5TzY3aS1UZndyM2VfckZQS0ptNDFPZjRjNFdZY2RwNQ?oc=5\" target=\"_blank\">すすきのに新たな注目スポット「札幌かに横丁」様々なカニ料理を堪能することができる7店舗が集結</a>  <font color=\"#6f6f6f\">Infoseek</font>",
+        "rss_source": {
+          "name": "Infoseek",
+          "url": "https://news.infoseek.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "6e892813e126d28c89797d5b48e5b6c89ed58cf81a9211277fc2483097e7263b",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMiakFVX3lxTE1QQlN0ZHRfLXZFd2xmanpyWWcxVWlrdnFiQXgyWndEN3JHOFJ0czF1d201MEFDVm1WZ3c5MWthLS1tYTlfd3B5cXpVaVBHekQ1ZlBnbEVkeUlWVkZhY0drX3FMVFlMb2JVbGc?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "セブン-イレブン、温かい麺の大盛りシリーズ第2弾「大盛り！香ばし野菜の札幌醤油ラーメン」発売 - グルメ Watch",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1QQlN0ZHRfLXZFd2xmanpyWWcxVWlrdnFiQXgyWndEN3JHOFJ0czF1d201MEFDVm1WZ3c5MWthLS1tYTlfd3B5cXpVaVBHekQ1ZlBnbEVkeUlWVkZhY0drX3FMVFlMb2JVbGc?oc=5",
+        "published": "Mon, 07 Dec 2026 02:52:24 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiakFVX3lxTE1QQlN0ZHRfLXZFd2xmanpyWWcxVWlrdnFiQXgyWndEN3JHOFJ0czF1d201MEFDVm1WZ3c5MWthLS1tYTlfd3B5cXpVaVBHekQ1ZlBnbEVkeUlWVkZhY0drX3FMVFlMb2JVbGc?oc=5\" target=\"_blank\">セブン-イレブン、温かい麺の大盛りシリーズ第2弾「大盛り！香ばし野菜の札幌醤油ラーメン」発売</a>  <font color=\"#6f6f6f\">グルメ Watch</font>",
+        "rss_source": {
+          "name": "グルメ Watch",
+          "url": "https://gourmet.watch.impress.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "683ac2dae7616e6c16b161bc1e6ac7410bef29a7f58583e3c5e2bb32005d4e0f",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMib0FVX3lxTE02eGpiY09TUGFYaVg3YUZkUUs5ZGlEUEp2OHpUOWV3V2lGX01uT0EtRWsxRnl0SEJVeTZZYTlrZlBhNkFwXy1xelVITkJLajUxYzEyTnUwV2tUOU5PR3VsQm5kcjhLU2lUN2kzNzlRRQ?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "1,400km先の手術ロボットを遠隔操作。福岡→札幌、電波は宇宙を経由します - Gizmodo",
+        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE02eGpiY09TUGFYaVg3YUZkUUs5ZGlEUEp2OHpUOWV3V2lGX01uT0EtRWsxRnl0SEJVeTZZYTlrZlBhNkFwXy1xelVITkJLajUxYzEyTnUwV2tUOU5PR3VsQm5kcjhLU2lUN2kzNzlRRQ?oc=5",
+        "published": "Mon, 07 Dec 2026 01:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMib0FVX3lxTE02eGpiY09TUGFYaVg3YUZkUUs5ZGlEUEp2OHpUOWV3V2lGX01uT0EtRWsxRnl0SEJVeTZZYTlrZlBhNkFwXy1xelVITkJLajUxYzEyTnUwV2tUOU5PR3VsQm5kcjhLU2lUN2kzNzlRRQ?oc=5\" target=\"_blank\">1,400km先の手術ロボットを遠隔操作。福岡→札幌、電波は宇宙を経由します</a>  <font color=\"#6f6f6f\">Gizmodo</font>",
+        "rss_source": {
+          "name": "Gizmodo",
+          "url": "https://www.gizmodo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "7877779f05fe4744e0f631684c16a7166945c07c1bee152f22ad7d05a4917e28",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMijwFBVV95cUxPUFhLdElEYllOZHdUNUtWTHUzX0JEb2RxSXh5OXNsajJNSXpMVXhzc2RTOU04QzJnWlJ4SWhBN1NVejMzdWVEWjcybVd6cmZ6VU5HWmRkUkx4anRNS3IxcXJaMnUwalh0TXdaYUNfRWdHbWJhM1lzcXhIRDNZclo2S1lXM0U1UjY5S1YyNlctNNIBggFBVV95cUxPUXdlcExYaWlUY0xIb05UcmtIN1NYR0w3TmxnR19EMFp0UTJYSFFYTHUwNHg0eGlEUkw0eEkxRkViQXNiZHRTaThoa1pJX25iWlFycUlicktfNEdQc2tieDdyWEdLRnhJNUdWNE5xT1F3SThtTVVRbDhrX3dhbl90N3dR?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "自民本部、伴氏の体制を懸念し推薦留保　札幌市長選、札連は早期決定求める - ｄメニューニュース",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPUFhLdElEYllOZHdUNUtWTHUzX0JEb2RxSXh5OXNsajJNSXpMVXhzc2RTOU04QzJnWlJ4SWhBN1NVejMzdWVEWjcybVd6cmZ6VU5HWmRkUkx4anRNS3IxcXJaMnUwalh0TXdaYUNfRWdHbWJhM1lzcXhIRDNZclo2S1lXM0U1UjY5S1YyNlctNNIBggFBVV95cUxPUXdlcExYaWlUY0xIb05UcmtIN1NYR0w3TmxnR19EMFp0UTJYSFFYTHUwNHg0eGlEUkw0eEkxRkViQXNiZHRTaThoa1pJX25iWlFycUlicktfNEdQc2tieDdyWEdLRnhJNUdWNE5xT1F3SThtTVVRbDhrX3dhbl90N3dR?oc=5",
+        "published": "Mon, 07 Dec 2026 11:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMijwFBVV95cUxPUFhLdElEYllOZHdUNUtWTHUzX0JEb2RxSXh5OXNsajJNSXpMVXhzc2RTOU04QzJnWlJ4SWhBN1NVejMzdWVEWjcybVd6cmZ6VU5HWmRkUkx4anRNS3IxcXJaMnUwalh0TXdaYUNfRWdHbWJhM1lzcXhIRDNZclo2S1lXM0U1UjY5S1YyNlctNNIBggFBVV95cUxPUXdlcExYaWlUY0xIb05UcmtIN1NYR0w3TmxnR19EMFp0UTJYSFFYTHUwNHg0eGlEUkw0eEkxRkViQXNiZHRTaThoa1pJX25iWlFycUlicktfNEdQc2tieDdyWEdLRnhJNUdWNE5xT1F3SThtTVVRbDhrX3dhbl90N3dR?oc=5\" target=\"_blank\">自民本部、伴氏の体制を懸念し推薦留保　札幌市長選、札連は早期決定求める</a>  <font color=\"#6f6f6f\">ｄメニューニュース</font>",
+        "rss_source": {
+          "name": "ｄメニューニュース",
+          "url": "https://topics.smt.docomo.ne.jp"
+        },
+        "collection_role": "source_unconfirmed"
+      },
+      "source_fingerprint": "0e08f3db64f70c49e1e3074278001166a90a1b70fbe6af3524e650035a1ffec5",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMiWkFVX3lxTE84Z1BKeG96M25JVmFKb1Rkc09fUWlkdWpaeFdVVU1JY2FFX2ZWd2wzdmRMTWZERkc5S2tHQ0hfMTNuM0ZwZnJ2UkhTNGhFWkR1MGFDaGhicFFJZw?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "乗車券のご案内 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE84Z1BKeG96M25JVmFKb1Rkc09fUWlkdWpaeFdVVU1JY2FFX2ZWd2wzdmRMTWZERkc5S2tHQ0hfMTNuM0ZwZnJ2UkhTNGhFWkR1MGFDaGhicFFJZw?oc=5",
+        "published": "Thu, 29 Oct 2026 07:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE84Z1BKeG96M25JVmFKb1Rkc09fUWlkdWpaeFdVVU1JY2FFX2ZWd2wzdmRMTWZERkc5S2tHQ0hfMTNuM0ZwZnJ2UkhTNGhFWkR1MGFDaGhicFFJZw?oc=5\" target=\"_blank\">乗車券のご案内</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "ed97fe5c215e786705d563a6bd668d5ef54c442336b33f12a3c16c72d3b00ec1",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMif0FVX3lxTFBCX2xoREl6WW0zanVyRWJyS3ZCXzVwM2VrMkJJbDNGbUhkR2Yxb1Vxb20waVl0NC1kWnRVOThSNkZhTFExWm0xMkt6clFrT0twNkRLS1VSSmZ0WG8taWdMV3Job1V2RHpIRGpxNzRTMmNWckNmTWxUNWlLa1VmTjg?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "ターゲットは地元客 ススキノに「札幌かに横丁」１４日全面開業（テレビ北海道） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBCX2xoREl6WW0zanVyRWJyS3ZCXzVwM2VrMkJJbDNGbUhkR2Yxb1Vxb20waVl0NC1kWnRVOThSNkZhTFExWm0xMkt6clFrT0twNkRLS1VSSmZ0WG8taWdMV3Job1V2RHpIRGpxNzRTMmNWckNmTWxUNWlLa1VmTjg?oc=5",
+        "published": "Mon, 07 Dec 2026 08:52:24 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBCX2xoREl6WW0zanVyRWJyS3ZCXzVwM2VrMkJJbDNGbUhkR2Yxb1Vxb20waVl0NC1kWnRVOThSNkZhTFExWm0xMkt6clFrT0twNkRLS1VSSmZ0WG8taWdMV3Job1V2RHpIRGpxNzRTMmNWckNmTWxUNWlLa1VmTjg?oc=5\" target=\"_blank\">ターゲットは地元客 ススキノに「札幌かに横丁」１４日全面開業（テレビ北海道）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "source_fingerprint": "2e0f1293a1ac1abb4b0f592fc8b21e0e49846555ce445228fd196c43924919c2",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMif0FVX3lxTE85eTNISWNKbjlkMExlbVhpRGhrRzRFbGFwTGNnVlFxR1JubXBWSTVYYjBLdFdWNlY5UC1PdjBfNmlqTWZvS1BOdGRMUUU2OV9yUlRqNC1UV3BRclV4TGdPel9OZEhOUGxVMUhrZVVoQlZDUWEySFgzWGptdnRyd1E?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "インフルエンザが全国で猛威 感染者数は6週連続で増加 学年・学級閉鎖相次ぐ札幌市 北海道は21保健所管内で警報レベル 感染者数は全国2番目に - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE85eTNISWNKbjlkMExlbVhpRGhrRzRFbGFwTGNnVlFxR1JubXBWSTVYYjBLdFdWNlY5UC1PdjBfNmlqTWZvS1BOdGRMUUU2OV9yUlRqNC1UV3BRclV4TGdPel9OZEhOUGxVMUhrZVVoQlZDUWEySFgzWGptdnRyd1E?oc=5",
+        "published": "Mon, 07 Dec 2026 06:54:18 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE85eTNISWNKbjlkMExlbVhpRGhrRzRFbGFwTGNnVlFxR1JubXBWSTVYYjBLdFdWNlY5UC1PdjBfNmlqTWZvS1BOdGRMUUU2OV9yUlRqNC1UV3BRclV4TGdPel9OZEhOUGxVMUhrZVVoQlZDUWEySFgzWGptdnRyd1E?oc=5\" target=\"_blank\">インフルエンザが全国で猛威 感染者数は6週連続で増加 学年・学級閉鎖相次ぐ札幌市 北海道は21保健所管内で警報レベル 感染者数は全国2番目に</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "source_fingerprint": "2bcd69818ff87f5639f16eb3c4630451b93a23c149d4b8d151e047f315b7dc02",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMif0FVX3lxTE9iQ0NDMElXaV9CaHRJeGpxYVA0LXNULVNydXNqQjV4czV5NzRfQlpfUHlVbmUwWVNJWU1VWVpoSFV1OWtVRGFnVWg2d2Z1NzRFaDZGQUY4eHVJMW9lWVdETlFENmliYmx1RE9yTnNaaV9DNnZpOVBvSGtVaEdrVm8?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "秋サケ記録的不漁の中 斜里町の漁師が札幌で販売イベント（テレビ北海道） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9iQ0NDMElXaV9CaHRJeGpxYVA0LXNULVNydXNqQjV4czV5NzRfQlpfUHlVbmUwWVNJWU1VWVpoSFV1OWtVRGFnVWg2d2Z1NzRFaDZGQUY4eHVJMW9lWVdETlFENmliYmx1RE9yTnNaaV9DNnZpOVBvSGtVaEdrVm8?oc=5",
+        "published": "Mon, 07 Dec 2026 08:52:26 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9iQ0NDMElXaV9CaHRJeGpxYVA0LXNULVNydXNqQjV4czV5NzRfQlpfUHlVbmUwWVNJWU1VWVpoSFV1OWtVRGFnVWg2d2Z1NzRFaDZGQUY4eHVJMW9lWVdETlFENmliYmx1RE9yTnNaaV9DNnZpOVBvSGtVaEdrVm8?oc=5\" target=\"_blank\">秋サケ記録的不漁の中 斜里町の漁師が札幌で販売イベント（テレビ北海道）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "source_fingerprint": "5c14bb05dfdb020b4b2fd50f8839391552d0a2dc7bf06a1fbf746e2add97d6b0",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMif0FVX3lxTE9QZU9SeUNKSnNNWTZmWENXVFIwU1hVaUtfS0ViZV8xdGdaVS1OVVRjdG5PeGxVZ2FkVENTdGNhNEdfWkg2RjZycFFGdTMzbUpFVGx4UkhsRnB3S2Zvc0NVckwxa2x6Yk5Fcno1Qkx5TllXdGU3N2x5b196akt1MFE?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "セブン-イレブン、温かい麺の大盛りシリーズ第2弾「大盛り！香ばし野菜の札幌醤油ラーメン」発売（グルメ Watch） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9QZU9SeUNKSnNNWTZmWENXVFIwU1hVaUtfS0ViZV8xdGdaVS1OVVRjdG5PeGxVZ2FkVENTdGNhNEdfWkg2RjZycFFGdTMzbUpFVGx4UkhsRnB3S2Zvc0NVckwxa2x6Yk5Fcno1Qkx5TllXdGU3N2x5b196akt1MFE?oc=5",
+        "published": "Mon, 07 Dec 2026 02:52:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9QZU9SeUNKSnNNWTZmWENXVFIwU1hVaUtfS0ViZV8xdGdaVS1OVVRjdG5PeGxVZ2FkVENTdGNhNEdfWkg2RjZycFFGdTMzbUpFVGx4UkhsRnB3S2Zvc0NVckwxa2x6Yk5Fcno1Qkx5TllXdGU3N2x5b196akt1MFE?oc=5\" target=\"_blank\">セブン-イレブン、温かい麺の大盛りシリーズ第2弾「大盛り！香ばし野菜の札幌醤油ラーメン」発売（グルメ Watch）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "source_fingerprint": "b69d19d3a45eb3974944fcbb72e6a847a608c0dd68f1e59eec73d2ca4f3b259c",
+      "status": "out_of_scope",
+      "reason": "entertainment_or_food_announcement",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMif0FVX3lxTE05cjRoZ2x2dFotalBOM0ZoZ01TWUQwZWQ3S3lUWnZ0MnA4YVBXRV9IZnk0T0JkcjJYbjNXbXhuRzQ2NUk1dWN4QzhmVGNWWVc4RDg5UEtaZXBwSnNSZ2loYXNOTEl5eUdqcDZDNkVwRnVoV0VKWkVOcVFiQURIdmc?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "夫に対し包丁振り回し脅迫 介護士の女（29）逮捕 容疑を一部否認 口論の際に包丁持ち出す 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE05cjRoZ2x2dFotalBOM0ZoZ01TWUQwZWQ3S3lUWnZ0MnA4YVBXRV9IZnk0T0JkcjJYbjNXbXhuRzQ2NUk1dWN4QzhmVGNWWVc4RDg5UEtaZXBwSnNSZ2loYXNOTEl5eUdqcDZDNkVwRnVoV0VKWkVOcVFiQURIdmc?oc=5",
+        "published": "Sun, 06 Dec 2026 19:36:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE05cjRoZ2x2dFotalBOM0ZoZ01TWUQwZWQ3S3lUWnZ0MnA4YVBXRV9IZnk0T0JkcjJYbjNXbXhuRzQ2NUk1dWN4QzhmVGNWWVc4RDg5UEtaZXBwSnNSZ2loYXNOTEl5eUdqcDZDNkVwRnVoV0VKWkVOcVFiQURIdmc?oc=5\" target=\"_blank\">夫に対し包丁振り回し脅迫 介護士の女（29）逮捕 容疑を一部否認 口論の際に包丁持ち出す 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "source_fingerprint": "4bdf04ffa1ea1e3618f5b6838f786940aa406f2d1b3fc2021ce5d93c163f9471",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMif0FVX3lxTFA3SHhxM1I5cFVHbGc0RzRCYUhpVC1EZ0ZKamJEa2dsb3hJbnZVcGlaVlVIcjY5WnBJY0xzWG1hSGhLa0lLUVAxeVRCNi1LMkpVX2dUOU5ORkpQS1EyMGVhNHE3SDBiWndVWGZVVGxFUk4xTGN2ckxtaE96dHl5Q1E?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "「切りつけたのは事実」カッターナイフで同居する交際相手の10代息子のリュックを切りつけて壊した疑い_26歳男を逮捕〈札幌市〉 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFA3SHhxM1I5cFVHbGc0RzRCYUhpVC1EZ0ZKamJEa2dsb3hJbnZVcGlaVlVIcjY5WnBJY0xzWG1hSGhLa0lLUVAxeVRCNi1LMkpVX2dUOU5ORkpQS1EyMGVhNHE3SDBiWndVWGZVVGxFUk4xTGN2ckxtaE96dHl5Q1E?oc=5",
+        "published": "Mon, 07 Dec 2026 10:30:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFA3SHhxM1I5cFVHbGc0RzRCYUhpVC1EZ0ZKamJEa2dsb3hJbnZVcGlaVlVIcjY5WnBJY0xzWG1hSGhLa0lLUVAxeVRCNi1LMkpVX2dUOU5ORkpQS1EyMGVhNHE3SDBiWndVWGZVVGxFUk4xTGN2ckxtaE96dHl5Q1E?oc=5\" target=\"_blank\">「切りつけたのは事実」カッターナイフで同居する交際相手の10代息子のリュックを切りつけて壊した疑い_26歳男を逮捕〈札幌市〉</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "source_fingerprint": "c4063e5130b239018470c6759ad5915f491a40c5ed4e76fb66dda00062c356ed",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQOFZmRnpSS0owMk85c0dsN3dIamx1QlRzYkR1Y2lmb2o0alVPSEVRYlNMMVRZWXJYbHJsX00wdThBZEw3bUdnS0pmYTVHcFoycWhkUVBxVXR6azVGQUxfaGc5Vm85M2xDeXVCWWpKSE5aRXBlWGVNRVRtWTFpZWtEdUsxQ2ljbWRj?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "札幌・北区で住宅内部を全焼 男性1人死亡 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQOFZmRnpSS0owMk85c0dsN3dIamx1QlRzYkR1Y2lmb2o0alVPSEVRYlNMMVRZWXJYbHJsX00wdThBZEw3bUdnS0pmYTVHcFoycWhkUVBxVXR6azVGQUxfaGc5Vm85M2xDeXVCWWpKSE5aRXBlWGVNRVRtWTFpZWtEdUsxQ2ljbWRj?oc=5",
+        "published": "Sun, 06 Dec 2026 11:21:15 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiiAFBVV95cUxQOFZmRnpSS0owMk85c0dsN3dIamx1QlRzYkR1Y2lmb2o0alVPSEVRYlNMMVRZWXJYbHJsX00wdThBZEw3bUdnS0pmYTVHcFoycWhkUVBxVXR6azVGQUxfaGc5Vm85M2xDeXVCWWpKSE5aRXBlWGVNRVRtWTFpZWtEdUsxQ2ljbWRj?oc=5\" target=\"_blank\">札幌・北区で住宅内部を全焼 男性1人死亡</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "20ed87ae1cb6481b64ffe26ab8b5b5574a9b5ce2012b46cd37ddf1f6564ef87a",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBuSVZzWG5sQmw4dXUwX05GYy1nb2FGVDZBQm5FZ3dRN1BYNzI2aHQ0S3ZRNWNfZGFJcHF4Ty1oSVgyTnozeHJvVDFDZmdyaUlNVVhCcEtpWXAyUQ?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "自民本部、伴氏の体制を懸念し推薦留保 札幌市長選、札連は早期決定求める - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBuSVZzWG5sQmw4dXUwX05GYy1nb2FGVDZBQm5FZ3dRN1BYNzI2aHQ0S3ZRNWNfZGFJcHF4Ty1oSVgyTnozeHJvVDFDZmdyaUlNVVhCcEtpWXAyUQ?oc=5",
+        "published": "Mon, 07 Dec 2026 11:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTFBuSVZzWG5sQmw4dXUwX05GYy1nb2FGVDZBQm5FZ3dRN1BYNzI2aHQ0S3ZRNWNfZGFJcHF4Ty1oSVgyTnozeHJvVDFDZmdyaUlNVVhCcEtpWXAyUQ?oc=5\" target=\"_blank\">自民本部、伴氏の体制を懸念し推薦留保 札幌市長選、札連は早期決定求める</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "b324404aa6a9d18665c52f449260f710ef2b13ec546114bbafd086c2e1f3d7e8",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMiakFVX3lxTE93MVFWMHd6RUpZM2JvUU1mbmdrZC1PZ3NvSWhtZmJsb1dxZzhrTlFmQTZ4dWxQcmszcEZPREhEOXljeGpYNE9JRVVxQjROR0lrRmVYcUE5RWd2NzVvSTdNeHhEWU1ZR2NlQUE?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "【お得なプランが新登場】日常を抜け出して白銀の札幌へ！『グッドトリップエクスプレス（グットリ）』から、往復航空券＋ホテルがなんと17,400円〜♪胸が高鳴る冬旅へ今すぐ出発しよう！ - PR TIMES",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE93MVFWMHd6RUpZM2JvUU1mbmdrZC1PZ3NvSWhtZmJsb1dxZzhrTlFmQTZ4dWxQcmszcEZPREhEOXljeGpYNE9JRVVxQjROR0lrRmVYcUE5RWd2NzVvSTdNeHhEWU1ZR2NlQUE?oc=5",
+        "published": "Mon, 07 Dec 2026 09:00:23 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiakFVX3lxTE93MVFWMHd6RUpZM2JvUU1mbmdrZC1PZ3NvSWhtZmJsb1dxZzhrTlFmQTZ4dWxQcmszcEZPREhEOXljeGpYNE9JRVVxQjROR0lrRmVYcUE5RWd2NzVvSTdNeHhEWU1ZR2NlQUE?oc=5\" target=\"_blank\">【お得なプランが新登場】日常を抜け出して白銀の札幌へ！『グッドトリップエクスプレス（グットリ）』から、往復航空券＋ホテルがなんと17,400円〜♪胸が高鳴る冬旅へ今すぐ出発しよう！</a>  <font color=\"#6f6f6f\">PR TIMES</font>",
+        "rss_source": {
+          "name": "PR TIMES",
+          "url": "https://prtimes.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "c70ff84ceab0ea862ba9e81ce55ee6dbcce49591686b630616a01b9be0c97a1c",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9MUmt4bWE0OXVtZXlKT0pWYVhmLUJCdzlrSFdMNGZOYmMtNHpwTS04RENQYVBNTUhBZ3hCdDYwX20wNnp4N3h5TzRHU3ZkNzBrVThldkE5c0MyQnJWUGdVTE9PWnlRYVAz?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "【動画解説】後援会長が決まらない...札幌市長選を巡る問題（動画） - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9MUmt4bWE0OXVtZXlKT0pWYVhmLUJCdzlrSFdMNGZOYmMtNHpwTS04RENQYVBNTUhBZ3hCdDYwX20wNnp4N3h5TzRHU3ZkNzBrVThldkE5c0MyQnJWUGdVTE9PWnlRYVAz?oc=5",
+        "published": "Mon, 07 Dec 2026 04:18:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiaEFVX3lxTE9MUmt4bWE0OXVtZXlKT0pWYVhmLUJCdzlrSFdMNGZOYmMtNHpwTS04RENQYVBNTUhBZ3hCdDYwX20wNnp4N3h5TzRHU3ZkNzBrVThldkE5c0MyQnJWUGdVTE9PWnlRYVAz?oc=5\" target=\"_blank\">【動画解説】後援会長が決まらない...札幌市長選を巡る問題（動画）</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "a964c08fa6b44a589958f96c0042f30386db1e6bea66eef263e3b8f6672c4ca6",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMibkFVX3lxTE0yU3RxVjZ5TFZxRVlwd0R1UHVYMVlYRmV6M0tVekJDSEFDdmJxMHF4Y3lDR3dYMVdLelRSNjVtU1VpV21wRFZMcEUxejdTU0x0amFYQnVxbkFOZEkwUTVEQXpJWmp5TTllN0FpU2dn?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "不漁に負けるな！知床の漁師が札幌で直売イベント 名物「鮭いくら丼」振る舞う - au Webポータル",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE0yU3RxVjZ5TFZxRVlwd0R1UHVYMVlYRmV6M0tVekJDSEFDdmJxMHF4Y3lDR3dYMVdLelRSNjVtU1VpV21wRFZMcEUxejdTU0x0amFYQnVxbkFOZEkwUTVEQXpJWmp5TTllN0FpU2dn?oc=5",
+        "published": "Mon, 07 Dec 2026 07:11:39 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMibkFVX3lxTE0yU3RxVjZ5TFZxRVlwd0R1UHVYMVlYRmV6M0tVekJDSEFDdmJxMHF4Y3lDR3dYMVdLelRSNjVtU1VpV21wRFZMcEUxejdTU0x0amFYQnVxbkFOZEkwUTVEQXpJWmp5TTllN0FpU2dn?oc=5\" target=\"_blank\">不漁に負けるな！知床の漁師が札幌で直売イベント 名物「鮭いくら丼」振る舞う</a>  <font color=\"#6f6f6f\">au Webポータル</font>",
+        "rss_source": {
+          "name": "au Webポータル",
+          "url": "https://article.auone.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "9fdd289ce90f621d7cadaed43922f80f13fd73d83b844fb523fcff97428ee1fe",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMiWkFVX3lxTE83Mm5IS0lTZEdRY2tWVThvS0hQR3RlZFBGZlc3Ny1jUW96SG1VYWtkcmpKa1YtZTB1Yk96R3VZOEI2UzFLdS1qTEFXNV9BVnFxbUx2UldWZjVidw?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "すすきのに新たな注目スポット「札幌かに横丁」様々なカニ料理を堪能することができる７店舗が集結 - HTB 北海道テレビ",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE83Mm5IS0lTZEdRY2tWVThvS0hQR3RlZFBGZlc3Ny1jUW96SG1VYWtkcmpKa1YtZTB1Yk96R3VZOEI2UzFLdS1qTEFXNV9BVnFxbUx2UldWZjVidw?oc=5",
+        "published": "Mon, 07 Dec 2026 08:49:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE83Mm5IS0lTZEdRY2tWVThvS0hQR3RlZFBGZlc3Ny1jUW96SG1VYWtkcmpKa1YtZTB1Yk96R3VZOEI2UzFLdS1qTEFXNV9BVnFxbUx2UldWZjVidw?oc=5\" target=\"_blank\">すすきのに新たな注目スポット「札幌かに横丁」様々なカニ料理を堪能することができる７店舗が集結</a>  <font color=\"#6f6f6f\">HTB 北海道テレビ</font>",
+        "rss_source": {
+          "name": "HTB 北海道テレビ",
+          "url": "https://www.htb.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "290ebc50321a7da041bb74b63032a2d0d892fcfdcebc27a468a892eeaf6bc927",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9DUjlwdjFVNldPS002WFkzbjlybUFRY0k3eGtPX3M4RXB2b3JYQy13cHgyYlhJZjBjLVRzUzFBOTJMTVk5RG1SM3puVGc3aVRvYzdUcnlrQQ?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "さっぽろエコメンバー登録事業所 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9DUjlwdjFVNldPS002WFkzbjlybUFRY0k3eGtPX3M4RXB2b3JYQy13cHgyYlhJZjBjLVRzUzFBOTJMTVk5RG1SM3puVGc3aVRvYzdUcnlrQQ?oc=5",
+        "published": "Wed, 02 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE9DUjlwdjFVNldPS002WFkzbjlybUFRY0k3eGtPX3M4RXB2b3JYQy13cHgyYlhJZjBjLVRzUzFBOTJMTVk5RG1SM3puVGc3aVRvYzdUcnlrQQ?oc=5\" target=\"_blank\">さっぽろエコメンバー登録事業所</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "929c195e0676928239b6357d57b9f5b5a79e5b7899288f343ff17d879fdfcb53",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMiYkFVX3lxTE11MGZYdmJuV3QxNGdjT0tJQ21QbWE4V1Z6Tlh2LTRGUzJxYWt1Vzk0RE1Jdng0Q00yVU1VZDRlSWRMUEJCQ255SzZqcnFKYi1QaFdiWGlOYUFTMll5cHM0cWtB?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "札幌Ｕ－１８の徳差優利主将 トップ昇格かなわずも１２年ぶりプレミア昇格を置き土産に次のステージへ - 道新スポーツ",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE11MGZYdmJuV3QxNGdjT0tJQ21QbWE4V1Z6Tlh2LTRGUzJxYWt1Vzk0RE1Jdng0Q00yVU1VZDRlSWRMUEJCQ255SzZqcnFKYi1QaFdiWGlOYUFTMll5cHM0cWtB?oc=5",
+        "published": "Mon, 07 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiYkFVX3lxTE11MGZYdmJuV3QxNGdjT0tJQ21QbWE4V1Z6Tlh2LTRGUzJxYWt1Vzk0RE1Jdng0Q00yVU1VZDRlSWRMUEJCQ255SzZqcnFKYi1QaFdiWGlOYUFTMll5cHM0cWtB?oc=5\" target=\"_blank\">札幌Ｕ－１８の徳差優利主将 トップ昇格かなわずも１２年ぶりプレミア昇格を置き土産に次のステージへ</a>  <font color=\"#6f6f6f\">道新スポーツ</font>",
+        "rss_source": {
+          "name": "道新スポーツ",
+          "url": "https://www.doshinsports.com"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "5adf4fc5d13def20a64949003483f387d461d9196ea7b2492836c0d0a3642b55",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5UTHpGSWI4V01VdUcxVTNTZ1pyQ2VNZVkzbDZFaG5oU2pJNUtaTzFLOURHdk0xeUQwU2tOdTEyalJZNDU0b041Um9TcDFfVXV5SkE?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "蟹食べ放題から300円コロッケまで！7階建てグルメ施設「札幌かに横丁」12月14日開業 - いこーよニュース",
+        "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5UTHpGSWI4V01VdUcxVTNTZ1pyQ2VNZVkzbDZFaG5oU2pJNUtaTzFLOURHdk0xeUQwU2tOdTEyalJZNDU0b041Um9TcDFfVXV5SkE?oc=5",
+        "published": "Mon, 07 Dec 2026 06:50:49 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiUkFVX3lxTE5UTHpGSWI4V01VdUcxVTNTZ1pyQ2VNZVkzbDZFaG5oU2pJNUtaTzFLOURHdk0xeUQwU2tOdTEyalJZNDU0b041Um9TcDFfVXV5SkE?oc=5\" target=\"_blank\">蟹食べ放題から300円コロッケまで！7階建てグルメ施設「札幌かに横丁」12月14日開業</a>  <font color=\"#6f6f6f\">いこーよニュース</font>",
+        "rss_source": {
+          "name": "いこーよニュース",
+          "url": "https://report.iko-yo.net"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "a6a68efc8ede457bc6a6e879f20c03feb33c082ed1ebf61276e18d2d0632532c",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9RWEFMMmN6NzBiaGlZM3k3X0NtRkw3R1Qyc2l6UDBOeHRKZTc5LU9ZYzB6aUNSSzJaSVFtN2tRUVMtdXVHV1QtN2hidV9UblJtMVQ3c1cyTFhYUQ?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "機械金属業の人手不足対策考える 札幌で15日「生産性向上の方策」セミナー - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9RWEFMMmN6NzBiaGlZM3k3X0NtRkw3R1Qyc2l6UDBOeHRKZTc5LU9ZYzB6aUNSSzJaSVFtN2tRUVMtdXVHV1QtN2hidV9UblJtMVQ3c1cyTFhYUQ?oc=5",
+        "published": "Mon, 07 Dec 2026 09:25:34 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9RWEFMMmN6NzBiaGlZM3k3X0NtRkw3R1Qyc2l6UDBOeHRKZTc5LU9ZYzB6aUNSSzJaSVFtN2tRUVMtdXVHV1QtN2hidV9UblJtMVQ3c1cyTFhYUQ?oc=5\" target=\"_blank\">機械金属業の人手不足対策考える 札幌で15日「生産性向上の方策」セミナー</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "77792dae9310f3579b83a61f2dda270b351652f431b65e5d80c6a287f64876ea",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5yVE12aWQ2M2NHY1dHeGlXYnV4MEJSa2F5OFlmMHFDT2dVOXNsNHVJVDg3dDJ2ZDdwdHFtVkN2ZWdyOUNuZ0VXS01XbWJDRmVHa2RVWS1NZw?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "映画・コンテンツと金融の新たな関係～資金調達の多様化と投資の可能性～ - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5yVE12aWQ2M2NHY1dHeGlXYnV4MEJSa2F5OFlmMHFDT2dVOXNsNHVJVDg3dDJ2ZDdwdHFtVkN2ZWdyOUNuZ0VXS01XbWJDRmVHa2RVWS1NZw?oc=5",
+        "published": "Mon, 07 Dec 2026 05:59:22 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE5yVE12aWQ2M2NHY1dHeGlXYnV4MEJSa2F5OFlmMHFDT2dVOXNsNHVJVDg3dDJ2ZDdwdHFtVkN2ZWdyOUNuZ0VXS01XbWJDRmVHa2RVWS1NZw?oc=5\" target=\"_blank\">映画・コンテンツと金融の新たな関係～資金調達の多様化と投資の可能性～</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "e9a2050c26ff6f20681690e7564acbb525eb35f65b175bb244a9b4b1821bb15c",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9jckRKWEdpTW1mblRTa01rUkdURFRBZTBaVE0wNWtJRG8wVWFQZUFWMWRIVWUxVVNjaXlkQ1V0cFh5aWVnd2tXOUhIS2FaNEdNa2RGV1VlOA?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "学生向けオープン講座(第6回)「金融ビジネスを理解する」 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9jckRKWEdpTW1mblRTa01rUkdURFRBZTBaVE0wNWtJRG8wVWFQZUFWMWRIVWUxVVNjaXlkQ1V0cFh5aWVnd2tXOUhIS2FaNEdNa2RGV1VlOA?oc=5",
+        "published": "Mon, 07 Dec 2026 05:59:23 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE9jckRKWEdpTW1mblRTa01rUkdURFRBZTBaVE0wNWtJRG8wVWFQZUFWMWRIVWUxVVNjaXlkQ1V0cFh5aWVnd2tXOUhIS2FaNEdNa2RGV1VlOA?oc=5\" target=\"_blank\">学生向けオープン講座(第6回)「金融ビジネスを理解する」</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "94a50a3da456fb1a9d720b8301beb463b4b8e905f3567318b8faec6c4dcd8e32",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMiakFVX3lxTE03RE85VXpjT2I0dVpndlRwNWp3Vk9GdmplZ0ZKMXA5T3owcTMyY3U2R1RxbmtXcGlOUzhiZ2VVeE8yWHZjNHNsWGlSQ0t4U1FBdVRMLUFBNzF6TC1WX2NlWlJxcVBaNUNnTkE?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "市立札幌みなみの杜高等支援学校の生徒が南区役所の装飾をリニューアル(2026年冬)／札幌市南区 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE03RE85VXpjT2I0dVpndlRwNWp3Vk9GdmplZ0ZKMXA5T3owcTMyY3U2R1RxbmtXcGlOUzhiZ2VVeE8yWHZjNHNsWGlSQ0t4U1FBdVRMLUFBNzF6TC1WX2NlWlJxcVBaNUNnTkE?oc=5",
+        "published": "Mon, 07 Dec 2026 08:41:47 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiakFVX3lxTE03RE85VXpjT2I0dVpndlRwNWp3Vk9GdmplZ0ZKMXA5T3owcTMyY3U2R1RxbmtXcGlOUzhiZ2VVeE8yWHZjNHNsWGlSQ0t4U1FBdVRMLUFBNzF6TC1WX2NlWlJxcVBaNUNnTkE?oc=5\" target=\"_blank\">市立札幌みなみの杜高等支援学校の生徒が南区役所の装飾をリニューアル(2026年冬)／札幌市南区</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "fa29a373ae5d7795841149fe11cdacb5d0869c39a2c5094c597b19c97b170c78",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMif0FVX3lxTFBINFczZmJhTjJ6V2g5VkRZYnRpbWtHeEpkclJkNDFtbk1BOG9ldm1YT0NBVjFrOV8tLUZFSnp0LVBBWFZ5NFFMVk9PQlZublZaYzFyZ1BtckVKZGNtMVZPLUlfV0xQUVRnNGZiV2ZOOEt1RE9aLXZvU2phZUxZem8?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "【J2試合結果まとめ｜第21節】新潟が札幌を破って4連勝！仙台は湘南に3-1で快勝して2位に浮上｜Jリーグ（DAZN News） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBINFczZmJhTjJ6V2g5VkRZYnRpbWtHeEpkclJkNDFtbk1BOG9ldm1YT0NBVjFrOV8tLUZFSnp0LVBBWFZ5NFFMVk9PQlZublZaYzFyZ1BtckVKZGNtMVZPLUlfV0xQUVRnNGZiV2ZOOEt1RE9aLXZvU2phZUxZem8?oc=5",
+        "published": "Mon, 07 Dec 2026 05:30:33 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBINFczZmJhTjJ6V2g5VkRZYnRpbWtHeEpkclJkNDFtbk1BOG9ldm1YT0NBVjFrOV8tLUZFSnp0LVBBWFZ5NFFMVk9PQlZublZaYzFyZ1BtckVKZGNtMVZPLUlfV0xQUVRnNGZiV2ZOOEt1RE9aLXZvU2phZUxZem8?oc=5\" target=\"_blank\">【J2試合結果まとめ｜第21節】新潟が札幌を破って4連勝！仙台は湘南に3-1で快勝して2位に浮上｜Jリーグ（DAZN News）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "source_fingerprint": "40040d8bac88beae46d67e92e3ca98890aa48e9cfbe2da7c992663726a9b9a41",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5OTW9NWmlXSkFlQm1kWjdJV1YtLWRlQ1BVYWxxVmlNcVJic2psY2JTaVBZSEhRcno3Mnd3NEJYZkJiNWx4RjZORTJiWTRGMVVGWXdWbjdHSQ?oc=5": {
+      "first_seen_at": "2026-12-07T11:39:06.211835+00:00",
+      "source_history": [],
+      "article": {
+        "title": "【札幌市北区の住宅火災】焼け跡から70代男性が遺体で見つかる…この家の住人か～警察が身元確認や火元の特定急ぐ〈北海道札幌市〉 - UHB 北海道文化放送",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5OTW9NWmlXSkFlQm1kWjdJV1YtLWRlQ1BVYWxxVmlNcVJic2psY2JTaVBZSEhRcno3Mnd3NEJYZkJiNWx4RjZORTJiWTRGMVVGWXdWbjdHSQ?oc=5",
+        "published": "Mon, 07 Dec 2026 04:02:06 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE5OTW9NWmlXSkFlQm1kWjdJV1YtLWRlQ1BVYWxxVmlNcVJic2psY2JTaVBZSEhRcno3Mnd3NEJYZkJiNWx4RjZORTJiWTRGMVVGWXdWbjdHSQ?oc=5\" target=\"_blank\">【札幌市北区の住宅火災】焼け跡から70代男性が遺体で見つかる…この家の住人か～警察が身元確認や火元の特定急ぐ〈北海道札幌市〉</a>  <font color=\"#6f6f6f\">UHB 北海道文化放送</font>",
+        "rss_source": {
+          "name": "UHB 北海道文化放送",
+          "url": "https://www.uhb.jp"
+        },
+        "collection_role": "primary"
+      },
+      "source_fingerprint": "bdf783a1134a99bb2ae7a0efb3cf21bea7c17a06827fed4cb49af6b2468de992",
+      "status": "queued",
+      "reason": "needs_classification",
+      "last_seen_at": "2026-12-07T11:39:06.211835+00:00"
+    },
+    "https://news.google.com/rss/articles/CBMif0FVX3lxTE9tZDJRU3RjQThLSF9Xd2pRUjlZUXl2ZWZIc1lvWWE3WDU1WnctX3JZZVVGa08yS1lhVTdLZ1l2Yml4Nkk1dHpVNTZSTVVjU2x0aVE2TlhrWl9CYnRDSHB4N1o2MWNDalFyRGxrYjM3bjZtX1pqM0FRQTRhd0lCMTQ?oc=5": {
+      "article": {
+        "title": "すすきのに新たな注目スポット「札幌かに横丁」様々なカニ料理を堪能することができる７店舗が集結 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9tZDJRU3RjQThLSF9Xd2pRUjlZUXl2ZWZIc1lvWWE3WDU1WnctX3JZZVVGa08yS1lhVTdLZ1l2Yml4Nkk1dHpVNTZSTVVjU2x0aVE2TlhrWl9CYnRDSHB4N1o2MWNDalFyRGxrYjM3bjZtX1pqM0FRQTRhd0lCMTQ?oc=5",
+        "published": "Mon, 07 Dec 2026 08:49:39 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9tZDJRU3RjQThLSF9Xd2pRUjlZUXl2ZWZIc1lvWWE3WDU1WnctX3JZZVVGa08yS1lhVTdLZ1l2Yml4Nkk1dHpVNTZSTVVjU2x0aVE2TlhrWl9CYnRDSHB4N1o2MWNDalFyRGxrYjM3bjZtX1pqM0FRQTRhd0lCMTQ?oc=5\" target=\"_blank\">すすきのに新たな注目スポット「札幌かに横丁」様々なカニ料理を堪能することができる７店舗が集結</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        }
+      },
+      "status": "duplicate_source",
+      "reason": "exact_headline_original_available",
+      "representative_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBmQ1U0eHNJQWkwQjZSbTRENW1EVzdSYUFBRTlrN1RhZWZ0bnpXOEp1R3V1dkw1T29vOVdvc0pqNnFzVXJvNkhwZVV6T1Y5TzY3aS1UZndyM2VfckZQS0ptNDFPZjRjNFdZY2RwNQ?oc=5"
+    },
+    "https://news.google.com/rss/articles/CBMif0FVX3lxTE8wcFNwbWJoN2RkMmtyYXpoc2pUMjNjNjVxOFNtbm9EalZjOUZnQ1V5Z0s3eV9xTUhmOTU5VjdhNkFPbi1uVlIxTHZNQ2xnQWtnZHhIVVVGci13YzNkRGZUY1lCRGdQUGwzckhia3hqLVA4OXBRYi1FQXRRNVQzbzg?oc=5": {
+      "article": {
+        "title": "不漁に負けるな！知床の漁師が札幌で直売イベント 名物「鮭いくら丼」振る舞う（HTB北海道ニュース） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8wcFNwbWJoN2RkMmtyYXpoc2pUMjNjNjVxOFNtbm9EalZjOUZnQ1V5Z0s3eV9xTUhmOTU5VjdhNkFPbi1uVlIxTHZNQ2xnQWtnZHhIVVVGci13YzNkRGZUY1lCRGdQUGwzckhia3hqLVA4OXBRYi1FQXRRNVQzbzg?oc=5",
+        "published": "Mon, 07 Dec 2026 07:02:11 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8wcFNwbWJoN2RkMmtyYXpoc2pUMjNjNjVxOFNtbm9EalZjOUZnQ1V5Z0s3eV9xTUhmOTU5VjdhNkFPbi1uVlIxTHZNQ2xnQWtnZHhIVVVGci13YzNkRGZUY1lCRGdQUGwzckhia3hqLVA4OXBRYi1FQXRRNVQzbzg?oc=5\" target=\"_blank\">不漁に負けるな！知床の漁師が札幌で直売イベント 名物「鮭いくら丼」振る舞う（HTB北海道ニュース）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        }
+      },
+      "status": "duplicate_source",
+      "reason": "credited_reprint_original_available",
+      "representative_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBMWW5SQTF1bndLMllvWFA5eUhPM3B5MTZ6VWdLTzhYVHpRcWtScmRrMjVmX0czZmY3cnltM3dSdzBrM25hT3M4bVpicGtpRlpCc3R0bkZsM0diZw?oc=5"
+    },
+    "https://news.google.com/rss/articles/CBMif0FVX3lxTFB5eFBaRTNKNlhoWWlJNDQ0LXlYeWZOYm9ueTE4NEJ1a1JoeTRvcFlJRmUzcGpaYm92cFZNOHp2b1dEcXNGS2N1WkJDV1A1SFRGa0RQaVpJd3dBT2k4X2JXRmdySVkya3owcXhRQlU3OU9KdHRRQzcxbHNGenRQM1U?oc=5": {
+      "article": {
+        "title": "ビルまるごとカニづくし「札幌かに横丁」14日オープン―ラーメン・天ぷら・食べ放題も…リーズナブルなベニズワイから豪華なタラバまで手ごろな価格で「地元の人にこそカニを楽しんでもらいたい」 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB5eFBaRTNKNlhoWWlJNDQ0LXlYeWZOYm9ueTE4NEJ1a1JoeTRvcFlJRmUzcGpaYm92cFZNOHp2b1dEcXNGS2N1WkJDV1A1SFRGa0RQaVpJd3dBT2k4X2JXRmdySVkya3owcXhRQlU3OU9KdHRRQzcxbHNGenRQM1U?oc=5",
+        "published": "Mon, 07 Dec 2026 11:00:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFB5eFBaRTNKNlhoWWlJNDQ0LXlYeWZOYm9ueTE4NEJ1a1JoeTRvcFlJRmUzcGpaYm92cFZNOHp2b1dEcXNGS2N1WkJDV1A1SFRGa0RQaVpJd3dBT2k4X2JXRmdySVkya3owcXhRQlU3OU9KdHRRQzcxbHNGenRQM1U?oc=5\" target=\"_blank\">ビルまるごとカニづくし「札幌かに横丁」14日オープン―ラーメン・天ぷら・食べ放題も…リーズナブルなベニズワイから豪華なタラバまで手ごろな価格で「地元の人にこそカニを楽しんでもらいたい」</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        }
+      },
+      "status": "duplicate_source",
+      "reason": "exact_headline_original_available",
+      "representative_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBjaGJVTjQ1MnZkanVLZEs2cU9ZNXZkaElHRUJnSEFoeW0xaHo5RGNVZWVVdm9lTlRPYjVwcnBUUzVWN1JkZjRoTU5ZcWRDcG1YRlBTMXhjblVHS19Gcl9iX2tjeXhxM0ZvN1RMRGtn?oc=5"
+    },
+    "https://news.google.com/rss/articles/CBMijgFBVV95cUxNRnVJd01vNGY0Z19QOHBKeERycnNOMFJhQU9OMzVKcTF6MnZtakgtVE92TktxcVQ5QkRiSkJULTRfSVd6aTBXMEJsUGl4WWVXVWs4SVFqM2pZOXZONGhtendxU19KeHE0QlZ4WjRST09UdGNSNXdnNk9OUnI4LUJLWHAwQThBN0ZxQ1ZBMWFn?oc=5": {
+      "article": {
+        "title": "【逃げ遅れた？男性1人死亡】札幌市北区篠路町の2階建て住宅で火事－70代男性の死亡を現場で確認…40代男性は喉の痛み訴え病院搬送＿警察と消防が原因調査〈北海道札幌市〉 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNRnVJd01vNGY0Z19QOHBKeERycnNOMFJhQU9OMzVKcTF6MnZtakgtVE92TktxcVQ5QkRiSkJULTRfSVd6aTBXMEJsUGl4WWVXVWs4SVFqM2pZOXZONGhtendxU19KeHE0QlZ4WjRST09UdGNSNXdnNk9OUnI4LUJLWHAwQThBN0ZxQ1ZBMWFn?oc=5",
+        "published": "Sun, 06 Dec 2026 09:45:02 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMijgFBVV95cUxNRnVJd01vNGY0Z19QOHBKeERycnNOMFJhQU9OMzVKcTF6MnZtakgtVE92TktxcVQ5QkRiSkJULTRfSVd6aTBXMEJsUGl4WWVXVWs4SVFqM2pZOXZONGhtendxU19KeHE0QlZ4WjRST09UdGNSNXdnNk9OUnI4LUJLWHAwQThBN0ZxQ1ZBMWFn?oc=5\" target=\"_blank\">【逃げ遅れた？男性1人死亡】札幌市北区篠路町の2階建て住宅で火事－70代男性の死亡を現場で確認…40代男性は喉の痛み訴え病院搬送＿警察と消防が原因調査〈北海道札幌市〉</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        }
+      },
+      "status": "duplicate_source",
+      "reason": "same_endpoint_exact_headline",
+      "representative_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9ZWkFoWlpIZF9nUUd5cVlwN19tZlVjUl9LODJ3cEx5Y0NQTDY0UU5oNnlzcU51aUJ0Q0VvbXNUek0yU0hmR1EyY01wcXZnVDVMR1V6bkZQR2MybjQ0QlRaMFNDaWo0VExCU1ExazJfSnBJSG1mSUdsZGU3WWpXNmc?oc=5"
+    },
+    "https://news.google.com/rss/articles/CBMif0FVX3lxTE9fQlVpVnFnc21xRGVCZTRZWVNUUkhLUEtkY05kOVh3X01yR0RBbTFtS2k0Q19zNWhhWE1ZSm1EUHc4R1MxZTd5M1JldXpQMzBURmJQbFQ0RDBFZFVsa0NwOGI4Y2dGc256OXJYUkl5ZmNybzUzUDJtNEdZc1c3NU0?oc=5": {
+      "article": {
+        "title": "冬道での転倒事故防止に…札幌市内の路面状況をウェブで確認「つるつるウォッチ」スタート - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9fQlVpVnFnc21xRGVCZTRZWVNUUkhLUEtkY05kOVh3X01yR0RBbTFtS2k0Q19zNWhhWE1ZSm1EUHc4R1MxZTd5M1JldXpQMzBURmJQbFQ0RDBFZFVsa0NwOGI4Y2dGc256OXJYUkl5ZmNybzUzUDJtNEdZc1c3NU0?oc=5",
+        "published": "Mon, 07 Dec 2026 07:06:50 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9fQlVpVnFnc21xRGVCZTRZWVNUUkhLUEtkY05kOVh3X01yR0RBbTFtS2k0Q19zNWhhWE1ZSm1EUHc4R1MxZTd5M1JldXpQMzBURmJQbFQ0RDBFZFVsa0NwOGI4Y2dGc256OXJYUkl5ZmNybzUzUDJtNEdZc1c3NU0?oc=5\" target=\"_blank\">冬道での転倒事故防止に…札幌市内の路面状況をウェブで確認「つるつるウォッチ」スタート</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        }
+      },
+      "status": "duplicate_source",
+      "reason": "exact_headline_original_available",
+      "representative_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE15R2R4cEpZQnBneGdwcC1KajcxOXB3d1lDRWFaOWoxYXZrbTFZNzlKc1VoN2MyTUpIYnVLazdlT1NGRkhFWmM0MGhPNV9TTENSeW1IOGtEWUpnQQ?oc=5"
     }
   }
 }
