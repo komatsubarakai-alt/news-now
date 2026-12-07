@@ -1,0 +1,59 @@
+name: State App authentication check
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  auth-only:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'komatsubarakai-alt/news-now'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: news-now-state-storage
+    steps:
+      - name: Request metadata-only token
+        id: app
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1
+        with:
+          app-id: '6102928'
+          private-key: ${{ secrets.NEWS_NOW_STATE_APP_PRIVATE_KEY }}
+          owner: komatsubarakai-alt
+          permission-metadata: read
+          skip-token-revoke: false
+      - name: Confirm one scoped private repository
+        env:
+          PROBE_TOKEN: ${{ steps.app.outputs.token }}
+        shell: bash
+        run: |
+          python - <<'VERIFY'
+          import hashlib, json, os, sys, urllib.error, urllib.request
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          def check():
+              token = os.environ.pop("PROBE_TOKEN", "")
+              if not token:
+                  return False
+              req = urllib.request.Request(
+                  "https://api.github.com/installation/repositories?per_page=2",
+                  headers={"Authorization": "Bearer " + token,
+                           "Accept": "application/vnd.github+json"},
+                  method="GET",
+              )
+              with urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect()).open(req, timeout=10) as response:
+                  body = response.read(65537)
+                  if response.status != 200 or len(body) > 65536:
+                      return False
+              data = json.loads(body)
+              if data["total_count"] != 1 or len(data["repositories"]) != 1:
+                  return False
+              repo = data["repositories"][0]
+              return repo["private"] is True and hashlib.sha256(repo["full_name"].encode()).hexdigest() == "0f3112b9580f2ae5a9297a3f72935f6188cc7172ba9211fd0b389be9116f2d3a"
+
+          try:
+              result = check()
+          except Exception:
+              result = False
+          print("Authentication scope confirmed." if result else "Authentication scope not confirmed.")
+          sys.exit(0 if result else 1)
+          VERIFY
