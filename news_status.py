@@ -28,7 +28,23 @@ for group in previous + groups:
         by_urls[key] = group
 stage_state = read('status_triage.json', {'items': {}})
 now = datetime.now(timezone.utc)
-groups = prioritize_groups(list(by_urls.values()), stage_state['items'], now)
+merged_input = list(by_urls.values())
+if os.environ.get('NEWS_NOW_REPRESENTATIVE_PREVIEW') == '1':
+    from publication_safety import excluded, load_corrections
+    from status_representatives import preview_representatives
+    registry = load_corrections()
+
+    def eligible(group):
+        prior = stage_state['items'].get(group_key(group), {})
+        return (prior.get('status') in (None, 'queued')
+                and prior.get('reason') in (None, 'budget_deferred')
+                and not prior.get('rejected_responses')
+                and not pause_reason(group, stage_state['items'])
+                and not any(excluded(a, registry) for a in group['articles']))
+
+    preview = preview_representatives(merged_input, eligible)
+    print(f'代表記事プレビュー: {len(preview)}組（入力・公開とも変更しない）')
+groups = prioritize_groups(merged_input, stage_state['items'], now)
 pending, deferred, reviews = [], [], []
 def fingerprint(group):
     value = {'event_name': group.get('event_name'), 'articles': group.get('articles', [])}
@@ -185,7 +201,11 @@ low = 単発ニュースで終わる可能性が高い
             continue
         attempted += 1
         claimed = True
-        ai_status = json_answer(response(prompt))
+        pilot = globals().get('status_pilot')
+        if pilot is not None:
+            ai_status = json_answer(response(prompt, pilot=pilot, group_id=source_fingerprint(group)))
+        else:
+            ai_status = json_answer(response(prompt))
         if ai_status.get('category') not in VALID_CATEGORIES or ai_status.get('tracking_value') not in {'high', 'medium', 'low'}:
             raise ValueError('invalid_category_or_tracking_value')
 

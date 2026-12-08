@@ -54,13 +54,14 @@ def load(path, default):
     return json.loads(Path(path).read_text(encoding='utf-8')) if Path(path).exists() else default
 
 
-def merge_incoming(events, groups, ai, now, reviews=None, triage=None):
+def merge_incoming(events, groups, ai, now, reviews=None, triage=None, *, status_pilot=None):
     from pending_triage import preflight, observe, failure_status, group_key, source_saved
     from pending_triage import fingerprint
     from operator_review import active_selection
     reviews = reviews if reviews is not None else []
     triage = triage if triage is not None else {}
     pending, deferred, attempted = [], [], 0
+    group_limit = 100 if status_pilot is not None else 16
     registry = load_corrections()
     for group in groups:
         known = {a['url']: a for e in events for a in e.get('articles', [])}
@@ -71,7 +72,7 @@ def merge_incoming(events, groups, ai, now, reviews=None, triage=None):
             continue
         # Only groups needing an AI judgment consume the 16-group allowance.
         prior = triage.get(group_key(group), {})
-        if attempted >= 16 and not prior.get('rejected_responses'):
+        if attempted >= group_limit and not prior.get('rejected_responses'):
             observe(triage, group, 'queued', 'budget_deferred', now)
             deferred.append(group)
             continue
@@ -108,13 +109,17 @@ def merge_incoming(events, groups, ai, now, reviews=None, triage=None):
                     pending.append(group)
                     print('続報判定を据え置き: 同じ不成立キャッシュ・根拠・検証条件')
                     continue
-            if attempted >= 16:
+            if attempted >= group_limit:
                 observe(triage, group, 'queued', 'budget_deferred', now)
                 deferred.append(group)
                 continue
             attempted += 1
             claimed = True
-            report = ai.ask(prompt)
+            if status_pilot is not None:
+                from ai_cost_control import response, json_answer
+                report = json_answer(response(prompt, pilot=status_pilot, group_id=fingerprint(group)))
+            else:
+                report = ai.ask(prompt)
             if selection and (report.get('relation') != selection['action'] or
                               (selection['action'] == 'same_event' and report.get('event_id') != selection['event_id'])):
                 raise UpdateHeld('operator_selection_not_supported')
@@ -146,7 +151,7 @@ def merge_incoming(events, groups, ai, now, reviews=None, triage=None):
             break
         except Exception as exc:
             if not claimed:
-                if attempted >= 16:
+                if attempted >= group_limit:
                     observe(triage, group, 'queued', 'budget_deferred', now)
                     deferred.append(group)
                     continue

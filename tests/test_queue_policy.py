@@ -63,6 +63,30 @@ class QueuePolicyTests(unittest.TestCase):
         self.assertEqual(ordered[3], ordinary)
         self.assertCountEqual([group_key(g) for g in ordered], [group_key(g) for g in [ordinary] + urgent])
 
+    def test_priority_wait_computed_once_per_input_position_with_stable_fairness(self):
+        ordinary = group(article('地域の発表', 'https://example.test/old'))
+        urgent = [group(article('容疑者を起訴', 'https://example.test/' + str(i))) for i in range(5)]
+        groups = [ordinary] + urgent + [urgent[0]]
+        def waits(entry, a):
+            return [NOW - timedelta(hours=12)] if a is ordinary['articles'][0] else [NOW]
+        with patch('queue_policy.revision_wait_times', side_effect=waits) as calls:
+            ordered = prioritize_groups(groups, {}, NOW)
+        self.assertEqual(calls.call_count, len(groups))
+        self.assertEqual([call.args[1] for call in calls.call_args_list], [g['articles'][0] for g in groups])
+        expected = urgent[:3] + [ordinary] + urgent[3:] + [urgent[0]]
+        self.assertEqual([id(g) for g in ordered], [id(g) for g in expected])
+
+    def test_priority_same_key_positions_keep_distinct_revision_waits(self):
+        recent = group(article('地域の発表', 'https://example.test/same'))
+        old = copy.deepcopy(recent)
+        old['articles'][0]['description'] = 'previous revision'
+        self.assertEqual(group_key(recent), group_key(old))
+        with patch('queue_policy.revision_wait_times', side_effect=[[NOW], [NOW - timedelta(hours=60)]]) as calls:
+            ordered = prioritize_groups([recent, old], {}, NOW)
+        self.assertEqual(calls.call_count, 2)
+        self.assertIs(ordered[0], old)
+        self.assertIs(ordered[1], recent)
+
     def test_new_sources_rank_above_same_evidence_retry(self):
         old = group(article('地域の発表', 'https://example.test/old'))
         new = group(article('地域の発表', 'https://example.test/new'))
@@ -149,3 +173,86 @@ class QueueIntegrationTests(unittest.TestCase):
             self.put('news_inbox.json', [article(url='https://example.test/' + str(j)) for j in range(i+1)])
             health = build_health(NOW + timedelta(hours=i))
         self.assertIn('waiting_increased_three_observations', health['alerts'])
+
+
+class RevisionClockTests(unittest.TestCase):
+    def test_exact_revision_legacy_and_missing_times(self):
+        from queue_policy import revision_wait_times
+        from pending_triage import observe
+        a = article(); g = group(a); state = {}; old = NOW-timedelta(hours=60)
+        observe(state, g, 'needs_evidence', 'uncertain', old, decision=True)
+        observe(state, g, 'needs_evidence', 'uncertain', NOW)
+        self.assertEqual(state[group_key(g)]['first_seen_at'], old.isoformat())
+        changed = copy.deepcopy(g); changed['articles'][0]['description'] = 'new evidence'
+        observe(state, changed, 'needs_evidence', 'uncertain', NOW, decision=True)
+        item = state[group_key(g)]
+        self.assertEqual(item['first_seen_at'], NOW.isoformat())
+        self.assertEqual(item['source_history'][0]['first_seen_at'], old.isoformat())
+        self.assertEqual(item['decision_attempts'], 1)
+        self.assertEqual(revision_wait_times(item, changed['articles'][0]), [NOW])
+        self.assertEqual(revision_wait_times({'article':a,'first_seen_at':old.isoformat()},changed['articles'][0]), [])
+        self.assertEqual(revision_wait_times({'first_seen_at':old.isoformat()},a), [old])
+        self.assertEqual(revision_wait_times({'article':a},a), [])
+        del item['first_seen_at']
+        newer = copy.deepcopy(changed); newer['articles'][0]['description'] = 'newest'
+        observe(state, newer, 'needs_evidence', 'uncertain', NOW)
+        self.assertNotIn('first_seen_at', item['source_history'][-1])
+
+    def test_partial_group_keeps_unchanged_article_age(self):
+        from pending_triage import observe
+        from queue_policy import revision_wait_times
+        a=article(url='https://example.test/a'); b=article(url='https://example.test/b')
+        g=group(a);g['articles'].append(b);state={};old=NOW-timedelta(hours=60)
+        observe(state,g,'needs_evidence','uncertain',old)
+        changed=copy.deepcopy(g);changed['articles'][1]['description']='updated'
+        observe(state,changed,'needs_evidence','uncertain',NOW)
+        self.assertEqual(min(revision_wait_times(state[group_key(g)],a)),old)
+        self.assertEqual(revision_wait_times(state[group_key(g)],changed['articles'][1]),[NOW])
+
+    def test_cross_stage_revision_age_dedup_and_fairness(self):
+        from pending_triage import observe
+        a=article(url='https://example.test/revised'); new=dict(a,description='new')
+        g=group(new); oldg=group(article(url='https://example.test/old')); state={}
+        observe(state,group(a),'needs_evidence','uncertain',NOW-timedelta(hours=60))
+        observe(state,g,'needs_evidence','uncertain',NOW)
+        observe(state,oldg,'needs_evidence','uncertain',NOW-timedelta(hours=60))
+        self.assertEqual(prioritize_groups([g,oldg],state,NOW)[0],oldg)
+        before=os.getcwd()
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                os.chdir(tmp)
+                put=lambda n,v:Path(n).write_text(json.dumps(v))
+                put('tracking_triage.json',{'items':state})
+                put('tracking_pending.json',[g])
+                put('collection_triage.json',{'items':{a['url']:{'article':a,'source_fingerprint':article_fingerprint(a),'first_seen_at':(NOW-timedelta(hours=60)).isoformat(),'status':'downstream_waiting'}}})
+                h=build_health(NOW);self.assertEqual(h['oldest_wait_hours'],0)
+                put('status_pending.json',[g]);put('status_triage.json',{'items':{group_key(g):{'group':g,'source_fingerprint':fingerprint(g),'first_seen_at':NOW.isoformat()}}})
+                h=build_health(NOW);self.assertEqual(h['waiting_article_count'],1)
+                put('tracking_pending.json',[g,oldg])
+                h=build_health(NOW);self.assertEqual(h['waiting_article_count'],2)
+                self.assertEqual(h['oldest_wait_hours'],60)
+                self.assertIn('oldest_wait_at_least_48_hours',h['alerts'])
+            finally:os.chdir(before)
+
+    def test_updated_group_history_preserves_old_clock(self):
+        from queue_policy import revision_wait_times
+        a=article();g=group(a);state={};old=NOW-timedelta(hours=60)
+        retain_group(state,g,'queued','waiting',old)
+        revised=group(dict(a,description='changed'))
+        retain_group(state,revised,'queued','waiting',NOW)
+        self.assertEqual(state[group_key(g)]['source_history'][0]['first_seen_at'],old.isoformat())
+        self.assertEqual(revision_wait_times(state[group_key(g)],a),[old])
+
+    def test_rejection_keeps_public_progress_and_budget(self):
+        from event_tracker import merge_incoming
+        from publication_safety import public_events
+        from test_tracking import event,FakeAI
+        e=event();before=copy.deepcopy(e);published=public_events([e]);state={}
+        g=group(article(url='https://example.test/rejected'))
+        with patch('event_tracker.load_corrections',return_value={}):
+            merge_incoming([e],[g],FakeAI({'confidence':'low'}),NOW-timedelta(hours=60),triage=state)
+            revised=copy.deepcopy(g);revised['articles'][0]['description']='unproved'
+            pending=merge_incoming([e],[revised],FakeAI({'confidence':'low'}),NOW,triage=state)
+        self.assertEqual(pending,[revised]);self.assertEqual(e,before)
+        self.assertEqual(public_events([e]),published)
+        self.assertEqual(e['progress_count'],before['progress_count'])

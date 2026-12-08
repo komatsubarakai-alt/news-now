@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 from collections import Counter
 from datetime import datetime, timezone
-from queue_policy import read, article_fingerprint, pause_reason, already_saved_group
+from queue_policy import read, article_fingerprint, pause_reason, already_saved_group, revision_wait_times
 from pending_triage import group_key, preflight, fingerprint
 from publication_safety import load_corrections
 from tracking_v1 import atomic_save, date_time
@@ -36,11 +36,12 @@ def build_health(now):
             entry = status_state.get(mark, {}) if name == 'status_generation' else tracking.get(mark, {}) if name == 'tracking' else {}
             for article in group.get('articles', []):
                 key = article_fingerprint(article)
-                firsts = [date_time(seen.get(key)), date_time(entry.get('first_seen_at')),
-                          date_time(collection.get(article.get('url'), {}).get('first_seen_at'))]
+                firsts = [date_time(seen.get(key)),
+                          *revision_wait_times(entry, article),
+                          *revision_wait_times(collection.get(article.get('url'), {}), article)]
                 first = min([d for d in firsts if d] or [now])
                 seen[key] = first.isoformat()
-                stamps[key] = first
+                stamps[key] = min(stamps.get(key, first), first)
                 sources[key] = article
                 all_sources[key] = article
         details[name] = {'group_count': len(groups), 'article_count': len(sources),

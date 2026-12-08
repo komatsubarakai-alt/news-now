@@ -151,18 +151,31 @@ def cached(prompt, model=MODEL):
     return key in read('ai_response_cache.json', {})
 
 
-def response(prompt, model=MODEL, allow_network=True):
+def response(prompt, model=MODEL, allow_network=True, *, pilot=None, group_id=None):
     output_limit = int(os.environ.get('AI_MAX_OUTPUT_TOKENS', '1200'))
     if not 1 <= output_limit <= 3500:
         raise BudgetExceeded('invalid_output_limit')
+    required = os.environ.get('NEWS_NOW_PILOT_REQUIRED') == '1'
+    if required != (pilot is not None):
+        raise BudgetExceeded('pilot_binding_required')
+    if pilot is not None:
+        if model != MODEL or output_limit > 1200:
+            raise BudgetExceeded('unpriced_pilot_request')
+        pilot.check_group(group_id)
     body = {'model': model, 'input': prompt, 'max_output_tokens': output_limit}
+    if pilot is not None:
+        body.update(store=False, service_tier='default')
     key = hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     cache = read('ai_response_cache.json', {})
     if key in cache:
         return copy.deepcopy(cache[key])
     if not allow_network:
         raise BudgetExceeded('stage_budget_deferred')
-    reservation = reserve(prompt, model, output_limit)
+    if pilot is not None:
+        upper = (len(prompt.encode('utf-8')) + 2048) * INPUT_RATE + output_limit * OUTPUT_RATE
+        reservation = pilot.reserve(group_id, int(upper.to_integral_value(rounding='ROUND_CEILING')))
+    else:
+        reservation = reserve(prompt, model, output_limit)
     request = urllib.request.Request('https://api.openai.com/v1/responses',
         data=json.dumps(body).encode(), headers={'Content-Type': 'application/json',
         'Authorization': 'Bearer ' + os.environ['OPENAI_API_KEY']}, method='POST')
@@ -176,6 +189,10 @@ def response(prompt, model=MODEL, allow_network=True):
             error = {}
         code = str(error.get('code') or error.get('type') or 'http_' + str(exc.code))
         exc.api_error_code = code
+        if pilot is not None:
+            # Retain the full reserve, close on unknown accounting, and do not
+            # modify the normal billing ledger in the pilot path.
+            pilot.reconcile(reservation, None)
         if code in {'insufficient_quota', 'credit_balance_exhausted', 'organization_spend_limit_exceeded',
                     'project_spend_limit_exceeded', 'organization_usage_limit_exceeded'}:
             with ledger() as state:
@@ -185,7 +202,19 @@ def response(prompt, model=MODEL, allow_network=True):
                 state['run']['rate_blocked'] = True
         print('API request failed:', exc.code, code)
         raise
-    settle(reservation, payload)
+    except (OSError, ValueError):
+        if pilot is not None:
+            pilot.reconcile(reservation, None)
+        raise
+    if pilot is not None:
+        usage = payload.get('usage') if isinstance(payload, dict) else None
+        usage = usage if isinstance(usage, dict) else {}
+        inp, out = usage.get('input_tokens'), usage.get('output_tokens')
+        measured = (int((inp * INPUT_RATE + out * OUTPUT_RATE).to_integral_value(rounding='ROUND_CEILING'))
+                    if type(inp) is int and type(out) is int and min(inp, out) >= 0 else None)
+        pilot.reconcile(reservation, measured)
+    else:
+        settle(reservation, payload)
     if payload.get('status') == 'incomplete':
         raise ValueError('incomplete_response')
     json_answer(payload)  # cache only complete, valid JSON objects

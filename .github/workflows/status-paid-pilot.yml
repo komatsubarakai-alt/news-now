@@ -1,0 +1,35 @@
+name: News Now one-time paid status measurement
+"on":
+  workflow_dispatch:
+    inputs:
+      confirm_100_groups_max_3_usd:
+        description: Run the approved 100-group measurement once, maximum USD 3
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sapporo-news-collector
+  cancel-in-progress: false
+
+jobs:
+  bounded-pilot:
+    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && github.actor == 'komatsubarakai-alt' && inputs.confirm_100_groups_max_3_usd
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out the approved invocation commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Check runtime before the paid step
+        run: python3.12 -V
+      - name: Measure the fixed sample and print totals only
+        env:
+          PILOT_CONFIRM: ${{ inputs.confirm_100_groups_max_3_usd }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python3.12 -B status_pilot_entry.py
