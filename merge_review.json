@@ -556739,10 +556739,30 @@
     },
     "review_id": "6153d7b6e3ca4319ea4793c3",
     "schema_version": 2,
-    "observed_at": "2026-11-27T02:53:35.289780+00:00",
+    "observed_at": "2026-12-08T02:07:44.251120+00:00",
+    "observation_history": [
+      {
+        "stage": "group_merge",
+        "reason": "budget_deferred",
+        "payload": {
+          "remaining_from": [
+            0,
+            4
+          ],
+          "group_count": 32
+        },
+        "review_id": "6153d7b6e3ca4319ea4793c3",
+        "schema_version": 2,
+        "observed_at": "2026-11-27T02:53:35.289780+00:00",
+        "first_seen_at": "2026-11-27T02:53:35.289780+00:00",
+        "last_seen_at": "2026-11-27T02:53:35.289780+00:00",
+        "observation_count": 1,
+        "legacy_history_present": false
+      }
+    ],
     "first_seen_at": "2026-11-27T02:53:35.289780+00:00",
-    "last_seen_at": "2026-11-27T02:53:35.289780+00:00",
-    "observation_count": 1,
+    "last_seen_at": "2026-12-08T02:07:44.251120+00:00",
+    "observation_count": 2,
     "legacy_history_present": false
   },
   {
@@ -594384,7 +594404,7 @@
     },
     "review_id": "cf84d49eb8d426f104707120",
     "schema_version": 2,
-    "observed_at": "2026-12-01T19:34:36.620766+00:00",
+    "observed_at": "2026-12-08T02:08:16.594288+00:00",
     "diagnostics": {
       "target_event_id": "",
       "target_event_name": null,
@@ -594399,9 +594419,9 @@
         "multi_event": false,
         "meaningful_change": false,
         "current_stage": "",
-        "summary": "札幌市の財政危機と再開発による借金増大が報じられている。",
+        "summary": "札幌市の財政危機と再開発による借金増加を論じる記事で、保存済みの個別案件とは直接つながらない。",
         "latest": "札幌市が直面する財政危機 再開発で膨らむ借金、「破綻」シナリオも [北海道]",
-        "next_watch": "市の財政見通しや再開発事業の具体的な影響、借金増加への対応が続報で示されるか。",
+        "next_watch": "札幌市の財政危機や借金増加に関する具体策、予算措置、再開発計画の見直しの有無",
         "completed": false,
         "completion_quote": "",
         "evidence_urls": [
@@ -594409,9 +594429,9 @@
         ],
         "identity_matches": [],
         "event_identity": {
-          "value": "札幌市が直面する財政危機",
+          "value": "札幌市の財政危機",
           "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE43WkdnYVo1RHh3U1FxT2lOcWRBak8ybnI5Qk0yVV9TMFJ1cDRjRG1mVC1zVFVQSmlpMkVzS3BldGxpRFdmUHQtNDlpNUMxMFcyVVhnT0Q2UVY5NkxhMUNLM3R4LVF3YlE?oc=5",
-          "quote": "札幌市が直面する財政危機"
+          "quote": "札幌市が直面する財政危機 再開発で膨らむ借金、「破綻」シナリオも [北海道]"
         },
         "progress_evidence": [],
         "schedules": []
@@ -594420,11 +594440,87 @@
       "http_status": null,
       "api_error_code": null,
       "triage_status": "needs_evidence",
-      "decision_attempts": 1
+      "decision_attempts": 2
     },
+    "observation_history": [
+      {
+        "stage": "event_attachment",
+        "reason": "uncertain_or_invalid_evidence",
+        "payload": {
+          "group": {
+            "event_name": "札幌市が直面する財政危機 再開発で膨らむ借金、「破綻」シナリオも [北海道] - 朝日新聞",
+            "article_count": 1,
+            "source_article_count": 1,
+            "category": "地域・インフラ",
+            "tracking_value": "high",
+            "current_stage": "札幌市の財政危機が報じられた段階",
+            "summary": "記事タイトルと公開日時からは、札幌市が再開発に伴って借金を膨らませており、財政危機や「破綻」シナリオまで指摘されていることが分かります。詳細な対応や結論はタイトルだけでは確認できません。",
+            "latest": "2026年10月12日公開の記事で、札幌市の財政危機が報じられました。",
+            "next_watch": "現時点で明確な次の動きは確認できません。今後は、札幌市や関係機関から財政再建策、再開発計画の見直し、追加説明が出るかが注目点です。",
+            "articles": [
+              {
+                "title": "札幌市が直面する財政危機 再開発で膨らむ借金、「破綻」シナリオも [北海道] - 朝日新聞",
+                "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE43WkdnYVo1RHh3U1FxT2lOcWRBak8ybnI5Qk0yVV9TMFJ1cDRjRG1mVC1zVFVQSmlpMkVzS3BldGxpRFdmUHQtNDlpNUMxMFcyVVhnT0Q2UVY5NkxhMUNLM3R4LVF3YlE?oc=5",
+                "published": "Mon, 12 Oct 2026 03:00:00 GMT",
+                "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE43WkdnYVo1RHh3U1FxT2lOcWRBak8ybnI5Qk0yVV9TMFJ1cDRjRG1mVC1zVFVQSmlpMkVzS3BldGxpRFdmUHQtNDlpNUMxMFcyVVhnT0Q2UVY5NkxhMUNLM3R4LVF3YlE?oc=5\" target=\"_blank\">札幌市が直面する財政危機 再開発で膨らむ借金、「破綻」シナリオも [北海道]</a>  <font color=\"#6f6f6f\">朝日新聞</font>",
+                "rss_source": {
+                  "name": "朝日新聞",
+                  "url": "https://www.asahi.com"
+                },
+                "collection_role": "primary"
+              }
+            ]
+          }
+        },
+        "review_id": "cf84d49eb8d426f104707120",
+        "schema_version": 2,
+        "observed_at": "2026-12-01T19:34:36.620766+00:00",
+        "diagnostics": {
+          "target_event_id": "",
+          "target_event_name": null,
+          "target_source_urls": [],
+          "input_urls": [
+            "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE43WkdnYVo1RHh3U1FxT2lOcWRBak8ybnI5Qk0yVV9TMFJ1cDRjRG1mVC1zVFVQSmlpMkVzS3BldGxpRFdmUHQtNDlpNUMxMFcyVVhnT0Q2UVY5NkxhMUNLM3R4LVF3YlE?oc=5"
+          ],
+          "ai_report": {
+            "relation": "new_event",
+            "event_id": "",
+            "confidence": "medium",
+            "multi_event": false,
+            "meaningful_change": false,
+            "current_stage": "",
+            "summary": "札幌市の財政危機と再開発による借金増大が報じられている。",
+            "latest": "札幌市が直面する財政危機 再開発で膨らむ借金、「破綻」シナリオも [北海道]",
+            "next_watch": "市の財政見通しや再開発事業の具体的な影響、借金増加への対応が続報で示されるか。",
+            "completed": false,
+            "completion_quote": "",
+            "evidence_urls": [
+              "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE43WkdnYVo1RHh3U1FxT2lOcWRBak8ybnI5Qk0yVV9TMFJ1cDRjRG1mVC1zVFVQSmlpMkVzS3BldGxpRFdmUHQtNDlpNUMxMFcyVVhnT0Q2UVY5NkxhMUNLM3R4LVF3YlE?oc=5"
+            ],
+            "identity_matches": [],
+            "event_identity": {
+              "value": "札幌市が直面する財政危機",
+              "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE43WkdnYVo1RHh3U1FxT2lOcWRBak8ybnI5Qk0yVV9TMFJ1cDRjRG1mVC1zVFVQSmlpMkVzS3BldGxpRFdmUHQtNDlpNUMxMFcyVVhnT0Q2UVY5NkxhMUNLM3R4LVF3YlE?oc=5",
+              "quote": "札幌市が直面する財政危機"
+            },
+            "progress_evidence": [],
+            "schedules": []
+          },
+          "raw_ai_response": null,
+          "http_status": null,
+          "api_error_code": null,
+          "triage_status": "needs_evidence",
+          "decision_attempts": 1
+        },
+        "first_seen_at": "2026-12-01T19:34:36.620766+00:00",
+        "last_seen_at": "2026-12-01T19:34:36.620766+00:00",
+        "observation_count": 1,
+        "legacy_history_present": false
+      }
+    ],
     "first_seen_at": "2026-12-01T19:34:36.620766+00:00",
-    "last_seen_at": "2026-12-01T19:34:36.620766+00:00",
-    "observation_count": 1,
+    "last_seen_at": "2026-12-08T02:08:16.594288+00:00",
+    "observation_count": 2,
     "legacy_history_present": false
   },
   {
@@ -599273,7 +599369,7 @@
     },
     "review_id": "cafe8edce2524cd2484797b3",
     "schema_version": 2,
-    "observed_at": "2026-12-02T16:13:58.456828+00:00",
+    "observed_at": "2026-12-08T02:08:16.594288+00:00",
     "diagnostics": {
       "target_event_id": "c14a0e3e-653c-4b41-8000-b4d0597275ae",
       "target_event_name": "札幌市厚別区の住宅火災",
@@ -599297,9 +599393,9 @@
         "multi_event": false,
         "meaningful_change": false,
         "current_stage": "住宅火災の発生・消火進行と被害確認の段階",
-        "summary": "札幌市厚別区大谷地西1丁目の住宅火災について、消防が消火活動中であることが報じられています。",
+        "summary": "札幌市の住宅火災について、消防が消火活動を続けている。",
         "latest": "札幌市で住宅火災 消防が消火活動中",
-        "next_watch": "",
+        "next_watch": "消火完了の確認、負傷者・被害の続報",
         "completed": false,
         "completion_quote": "",
         "evidence_urls": [
@@ -599312,7 +599408,7 @@
             "anchors": [
               {
                 "kind": "case",
-                "value": "札幌市厚別区大谷地で住宅火災",
+                "value": "札幌市で住宅火災",
                 "existing_quote": "【速報】大量の煙が噴出…札幌市厚別区大谷地で住宅火災_住人とみられる女性逃げ遅れか_消防車など21台で消火活動中〈北海道札幌市〉",
                 "incoming_quote": "札幌市で住宅火災 消防が消火活動中"
               },
@@ -599333,11 +599429,111 @@
       "http_status": null,
       "api_error_code": null,
       "triage_status": "needs_evidence",
-      "decision_attempts": 1
+      "decision_attempts": 2
     },
+    "observation_history": [
+      {
+        "stage": "event_attachment",
+        "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMickFVX3lxTE9Gd2czSVZyLV85bUtiT0xac3U2LUtqcEE0YVl5ZnpyQWF6T1Z0RUJiT1BNVlVqUV9zbHFYMGpIazd2eDFUZ1FfOUlKdld0WGd1aGkzVmVDWkFBcjJyZEJoRlNqYmt1OUZ3eFAxU1l6YnhEdw?oc=5",
+        "payload": {
+          "group": {
+            "event_name": "札幌市で住宅火災 消防が消火活動中 - テレ朝NEWS",
+            "article_count": 1,
+            "source_article_count": 1,
+            "category": "事件・事故",
+            "tracking_value": "medium",
+            "current_stage": "札幌市で住宅火災が発生し、消防が消火活動を続けている段階",
+            "summary": "札幌市で住宅火災が起き、消防が消火活動中であることが分かります。記事タイトルと公開日時以外の詳細は確認できません。",
+            "latest": "2026年10月12日 03:15 GMT時点で、消防が消火活動中です。",
+            "next_watch": "現時点で明確な次の動きは確認できません。鎮火の有無、けが人や被害の確認、出火原因の発表があるかが注目点です。",
+            "articles": [
+              {
+                "title": "札幌市で住宅火災 消防が消火活動中 - テレ朝NEWS",
+                "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9Gd2czSVZyLV85bUtiT0xac3U2LUtqcEE0YVl5ZnpyQWF6T1Z0RUJiT1BNVlVqUV9zbHFYMGpIazd2eDFUZ1FfOUlKdld0WGd1aGkzVmVDWkFBcjJyZEJoRlNqYmt1OUZ3eFAxU1l6YnhEdw?oc=5",
+                "published": "Mon, 12 Oct 2026 03:15:35 GMT",
+                "description": "<a href=\"https://news.google.com/rss/articles/CBMickFVX3lxTE9Gd2czSVZyLV85bUtiT0xac3U2LUtqcEE0YVl5ZnpyQWF6T1Z0RUJiT1BNVlVqUV9zbHFYMGpIazd2eDFUZ1FfOUlKdld0WGd1aGkzVmVDWkFBcjJyZEJoRlNqYmt1OUZ3eFAxU1l6YnhEdw?oc=5\" target=\"_blank\">札幌市で住宅火災 消防が消火活動中</a>  <font color=\"#6f6f6f\">テレ朝NEWS</font>",
+                "rss_source": {
+                  "name": "テレ朝NEWS",
+                  "url": "https://news.tv-asahi.co.jp"
+                },
+                "collection_role": "primary"
+              }
+            ]
+          }
+        },
+        "review_id": "cafe8edce2524cd2484797b3",
+        "schema_version": 2,
+        "observed_at": "2026-12-02T16:13:58.456828+00:00",
+        "diagnostics": {
+          "target_event_id": "c14a0e3e-653c-4b41-8000-b4d0597275ae",
+          "target_event_name": "札幌市厚別区の住宅火災",
+          "target_source_urls": [
+            "https://news.google.com/rss/articles/CBMif0FVX3lxTE5jcDMycTlHNXBmM2xSU2dWZVlYYjhxMjhYMDRBLTMzX0tUWWZhWVcySGdRSktmRVRlN0pXQWRSZVBYaXAzbjd6UzF4M1pJVWdQbDFVNHdCaGluMWJzV1dvZF82WENKbnAwa0xXMlNSanhZQ2c2UzltU01OVWZIY0U?oc=5",
+            "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1OejY4R1pULTNNY3Y5ckNaQjJVeElHMkJkRzJBc3lNWlQ2dmlMSGpPOWJtckptUngxZDg3ZERMVUFfRlc3T1dXcUg2RTdSYjEtM25QWlo5VQ?oc=5",
+            "https://news.google.com/rss/articles/CBMif0FVX3lxTE9KcTVXazU5S3I1cXdTN0RoWWY0M2htTDdjeGpRTjdVLXNwTDcweFI4Y2VPa2g3d210NnA5LWlQdkxVRmpkRjhHdXpvX2dRWmQ0TUpseXRJR2VIQ1JtS2xaQ2hiMmFxUldYMUkyMGs1aXMwQmRCMF9PNkRqVGE4NGc?oc=5",
+            "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBBZ0hKcUtDUWhIeHRhbnpOeVNnYzRLOGVPeWQtSHJ4YjZHc1UtTWc2Y0kyckx6TmRlUFZSSGhocDlURzk1R3h4bmwtYUw2Ym8wN3dKUlUtTQ?oc=5",
+            "https://news.google.com/rss/articles/CBMif0FVX3lxTE11TTJvd2VXc0pXR3d1SGVSSWRIQzJCU3NScjhBSnJadHRtS2hnT0txdV9NRlZZME1TVUQ1RWVLTHNwUTBDd0JsSWdJTEZNaHotZ1lXQTd4ckdBTm5pZWUzRDRrUjFPYV95YTAycm9IaDBUalNuNHZOakRIMWJxZkE?oc=5",
+            "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBEZWY1U1hrQlBnSnZLTV9nN2lUYllsOEJFd3NzVkNRUzA2YW16em9tTzgzcXZVRlFIc2trX0ZWZjNyd3hpRGpBSDMtTUgtOEotS1NROXhraw?oc=5",
+            "https://news.google.com/rss/articles/CBMiTkFVX3lxTE8ydjVaY1N4OVJVZ0JoOHpTa0tKOFNmOGdaVlgyVVJ4NEI4X0UtS3pPN2hBR2NQSTFfZ2lIVUpmTnZIdnhxTXgtX0xabFRTUQ?oc=5",
+            "https://news.google.com/rss/articles/CBMif0FVX3lxTE9Dc21maDJwNkpvbUwwNUEtcVVZa1hyTzdiZG51bVplWnNpYThIcGNuTzk2SUUxNFdJNk95MTItNVVyRC1TR3diY2s1eTlQeEJOSzZZUXJGZFAzdGtYZWhpRDJ3MVpjd1JGdWk2NVRqV3ZNWGhMblBwcHpoOXNfM0k?oc=5"
+          ],
+          "input_urls": [
+            "https://news.google.com/rss/articles/CBMickFVX3lxTE9Gd2czSVZyLV85bUtiT0xac3U2LUtqcEE0YVl5ZnpyQWF6T1Z0RUJiT1BNVlVqUV9zbHFYMGpIazd2eDFUZ1FfOUlKdld0WGd1aGkzVmVDWkFBcjJyZEJoRlNqYmt1OUZ3eFAxU1l6YnhEdw?oc=5"
+          ],
+          "ai_report": {
+            "relation": "same_event",
+            "event_id": "c14a0e3e-653c-4b41-8000-b4d0597275ae",
+            "confidence": "high",
+            "multi_event": false,
+            "meaningful_change": false,
+            "current_stage": "住宅火災の発生・消火進行と被害確認の段階",
+            "summary": "札幌市厚別区大谷地西1丁目の住宅火災について、消防が消火活動中であることが報じられています。",
+            "latest": "札幌市で住宅火災 消防が消火活動中",
+            "next_watch": "",
+            "completed": false,
+            "completion_quote": "",
+            "evidence_urls": [
+              "https://news.google.com/rss/articles/CBMickFVX3lxTE9Gd2czSVZyLV85bUtiT0xac3U2LUtqcEE0YVl5ZnpyQWF6T1Z0RUJiT1BNVlVqUV9zbHFYMGpIazd2eDFUZ1FfOUlKdld0WGd1aGkzVmVDWkFBcjJyZEJoRlNqYmt1OUZ3eFAxU1l6YnhEdw?oc=5"
+            ],
+            "identity_matches": [
+              {
+                "incoming_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9Gd2czSVZyLV85bUtiT0xac3U2LUtqcEE0YVl5ZnpyQWF6T1Z0RUJiT1BNVlVqUV9zbHFYMGpIazd2eDFUZ1FfOUlKdld0WGd1aGkzVmVDWkFBcjJyZEJoRlNqYmt1OUZ3eFAxU1l6YnhEdw?oc=5",
+                "existing_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5jcDMycTlHNXBmM2xSU2dWZVlYYjhxMjhYMDRBLTMzX0tUWWZhWVcySGdRSktmRVRlN0pXQWRSZVBYaXAzbjd6UzF4M1pJVWdQbDFVNHdCaGluMWJzV1dvZF82WENKbnAwa0xXMlNSanhZQ2c2UzltU01OVWZIY0U?oc=5",
+                "anchors": [
+                  {
+                    "kind": "case",
+                    "value": "札幌市厚別区大谷地で住宅火災",
+                    "existing_quote": "【速報】大量の煙が噴出…札幌市厚別区大谷地で住宅火災_住人とみられる女性逃げ遅れか_消防車など21台で消火活動中〈北海道札幌市〉",
+                    "incoming_quote": "札幌市で住宅火災 消防が消火活動中"
+                  },
+                  {
+                    "kind": "detail",
+                    "value": "消火活動中",
+                    "existing_quote": "【速報】大量の煙が噴出…札幌市厚別区大谷地で住宅火災_住人とみられる女性逃げ遅れか_消防車など21台で消火活動中〈北海道札幌市〉",
+                    "incoming_quote": "札幌市で住宅火災 消防が消火活動中"
+                  }
+                ]
+              }
+            ],
+            "event_identity": {},
+            "progress_evidence": [],
+            "schedules": []
+          },
+          "raw_ai_response": null,
+          "http_status": null,
+          "api_error_code": null,
+          "triage_status": "needs_evidence",
+          "decision_attempts": 1
+        },
+        "first_seen_at": "2026-12-02T16:13:58.456828+00:00",
+        "last_seen_at": "2026-12-02T16:13:58.456828+00:00",
+        "observation_count": 1,
+        "legacy_history_present": false
+      }
+    ],
     "first_seen_at": "2026-12-02T16:13:58.456828+00:00",
-    "last_seen_at": "2026-12-02T16:13:58.456828+00:00",
-    "observation_count": 1,
+    "last_seen_at": "2026-12-08T02:08:16.594288+00:00",
+    "observation_count": 2,
     "legacy_history_present": false
   },
   {
@@ -599371,7 +599567,7 @@
     },
     "review_id": "8021cd9810118f6fae1a81a0",
     "schema_version": 2,
-    "observed_at": "2026-12-05T19:19:31.356927+00:00",
+    "observed_at": "2026-12-08T02:08:16.594288+00:00",
     "diagnostics": {
       "target_event_id": "",
       "target_event_name": null,
@@ -599391,9 +599587,7 @@
         "next_watch": "",
         "completed": false,
         "completion_quote": "",
-        "evidence_urls": [
-          "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5nSnpzckwzTGhGQTRxV3JSM2VLbWJFbHNaWkFCTC03bGZHSlhKaFNVWVROVnVETWEtOXk5VHpRTkYzaHlNYjRIZW9zYUJsVE0?oc=5"
-        ],
+        "evidence_urls": [],
         "identity_matches": [],
         "event_identity": {},
         "progress_evidence": [],
@@ -599402,8 +599596,8 @@
       "raw_ai_response": null,
       "http_status": null,
       "api_error_code": null,
-      "triage_status": "needs_evidence",
-      "decision_attempts": 2
+      "triage_status": "manual_review",
+      "decision_attempts": 3
     },
     "observation_history": [
       {
@@ -599479,11 +599673,81 @@
         "last_seen_at": "2026-12-02T16:13:58.456828+00:00",
         "observation_count": 1,
         "legacy_history_present": false
+      },
+      {
+        "stage": "event_attachment",
+        "reason": "uncertain_or_invalid_evidence",
+        "payload": {
+          "group": {
+            "event_name": "日本の北海道札幌市が大規模都市再開発と施設新築事業などで負債が急増し、今後20年内に財政破綻に至る恐れがあるという警告が出たと朝日新聞が12日報道した。新聞によれば札幌市が最近発表した「今後の財政運営.. - 매일경제",
+            "article_count": 1,
+            "source_article_count": 1,
+            "category": "地域・インフラ",
+            "tracking_value": "high",
+            "current_stage": "札幌市の財政運営見通しに関する警告が報じられた段階",
+            "summary": "朝日新聞の報道として、札幌市が大規模な都市再開発や施設新築事業などで負債が急増し、今後20年以内に財政破綻に至る恐れがあるという警告が出たとされています。",
+            "latest": "2026年10月12日付で、札幌市の財政見通しに関する報道が出ています。",
+            "next_watch": "現時点で明確な次の動きは確認できません。市の財政運営見通しの追加発表や、再開発・施設整備計画の見直しが報じられるかが注目点です。",
+            "articles": [
+              {
+                "title": "日本の北海道札幌市が大規模都市再開発と施設新築事業などで負債が急増し、今後20年内に財政破綻に至る恐れがあるという警告が出たと朝日新聞が12日報道した。新聞によれば札幌市が最近発表した「今後の財政運営.. - 매일경제",
+                "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5nSnpzckwzTGhGQTRxV3JSM2VLbWJFbHNaWkFCTC03bGZHSlhKaFNVWVROVnVETWEtOXk5VHpRTkYzaHlNYjRIZW9zYUJsVE0?oc=5",
+                "published": "Mon, 12 Oct 2026 08:06:57 GMT",
+                "description": "<a href=\"https://news.google.com/rss/articles/CBMiT0FVX3lxTE5nSnpzckwzTGhGQTRxV3JSM2VLbWJFbHNaWkFCTC03bGZHSlhKaFNVWVROVnVETWEtOXk5VHpRTkYzaHlNYjRIZW9zYUJsVE0?oc=5\" target=\"_blank\">日本の北海道札幌市が大規模都市再開発と施設新築事業などで負債が急増し、今後20年内に財政破綻に至る恐れがあるという警告が出たと朝日新聞が12日報道した。新聞によれば札幌市が最近発表した「今後の財政運営..</a>  <font color=\"#6f6f6f\">매일경제</font>",
+                "rss_source": {
+                  "name": "매일경제",
+                  "url": "https://www.mk.co.kr"
+                },
+                "collection_role": "primary"
+              }
+            ]
+          }
+        },
+        "review_id": "8021cd9810118f6fae1a81a0",
+        "schema_version": 2,
+        "observed_at": "2026-12-05T19:19:31.356927+00:00",
+        "diagnostics": {
+          "target_event_id": "",
+          "target_event_name": null,
+          "target_source_urls": [],
+          "input_urls": [
+            "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5nSnpzckwzTGhGQTRxV3JSM2VLbWJFbHNaWkFCTC03bGZHSlhKaFNVWVROVnVETWEtOXk5VHpRTkYzaHlNYjRIZW9zYUJsVE0?oc=5"
+          ],
+          "ai_report": {
+            "relation": "uncertain",
+            "event_id": "",
+            "confidence": "low",
+            "multi_event": false,
+            "meaningful_change": false,
+            "current_stage": "",
+            "summary": "",
+            "latest": "",
+            "next_watch": "",
+            "completed": false,
+            "completion_quote": "",
+            "evidence_urls": [
+              "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5nSnpzckwzTGhGQTRxV3JSM2VLbWJFbHNaWkFCTC03bGZHSlhKaFNVWVROVnVETWEtOXk5VHpRTkYzaHlNYjRIZW9zYUJsVE0?oc=5"
+            ],
+            "identity_matches": [],
+            "event_identity": {},
+            "progress_evidence": [],
+            "schedules": []
+          },
+          "raw_ai_response": null,
+          "http_status": null,
+          "api_error_code": null,
+          "triage_status": "needs_evidence",
+          "decision_attempts": 2
+        },
+        "first_seen_at": "2026-12-02T16:13:58.456828+00:00",
+        "last_seen_at": "2026-12-05T19:19:31.356927+00:00",
+        "observation_count": 2,
+        "legacy_history_present": false
       }
     ],
     "first_seen_at": "2026-12-02T16:13:58.456828+00:00",
-    "last_seen_at": "2026-12-05T19:19:31.356927+00:00",
-    "observation_count": 2,
+    "last_seen_at": "2026-12-08T02:08:16.594288+00:00",
+    "observation_count": 3,
     "legacy_history_present": false
   },
   {
@@ -629713,6 +629977,2675 @@
     "observed_at": "2026-12-07T11:39:24.841025+00:00",
     "first_seen_at": "2026-12-07T11:39:24.841025+00:00",
     "last_seen_at": "2026-12-07T11:39:24.841025+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5",
+    "payload": {
+      "article_a": {
+        "title": "「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5",
+        "published": "Mon, 07 Dec 2026 22:39:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5\" target=\"_blank\">「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5",
+        "published": "Tue, 08 Dec 2026 02:03:17 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5\" target=\"_blank\">通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"same_event\", \"event_name\": \"整骨院からの不正請求が浮上している\", \"confidence\": \"high\", \"identity_matches\": [{\"incoming_url\": \"https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5\", \"existing_url\": \"https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5\", \"anchors\": [{\"kind\": \"case\", \"value\": \"整骨院からの不正請求が浮上している\", \"existing_quote\": \"「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB）\", \"incoming_quote\": \"通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市\"}, {\"kind\": \"detail\", \"value\": \"保険金33万円\", \"existing_quote\": \"「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB）\", \"incoming_quote\": \"通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市\"}, {\"kind\": \"entity\", \"value\": \"男3人\", \"existing_quote\": \"「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB）\", \"incoming_quote\": \"通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市\"}]}]}"
+    },
+    "review_id": "12f440e32242f8fc81a107ce",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.253377+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.253377+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.253377+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TdG5sMjBnMzNtSE1iVS0tcDNxZ2VEZXNISG5XNF9mN0VYb0tzQmpQeHlHRDBmR2Rma2tVdWRYU3IwQW9lZzEzVS1YUHNFeE5oenh4NWZKbFM0Zw?oc=5",
+    "payload": {
+      "article_a": {
+        "title": "アイヌ民族差別展示の防止策、指針素案まとめる 札幌市の専門部会 - 47NEWS",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE16bjFvTWhiRjEwNUc2TE9JZVR2RWtJeUJZQ2ttLXJkeGhYUTJnUm9waGRlOXZrNnV5V09JUldhMnJwVHd4UGVnLV9ibw?oc=5",
+        "published": "Mon, 07 Dec 2026 09:52:12 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiS0FVX3lxTE16bjFvTWhiRjEwNUc2TE9JZVR2RWtJeUJZQ2ttLXJkeGhYUTJnUm9waGRlOXZrNnV5V09JUldhMnJwVHd4UGVnLV9ibw?oc=5\" target=\"_blank\">アイヌ民族差別展示の防止策、指針素案まとめる 札幌市の専門部会</a>  <font color=\"#6f6f6f\">47NEWS</font>",
+        "rss_source": {
+          "name": "47NEWS",
+          "url": "https://www.47news.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "アイヌ民族差別展示の防止策、指針素案まとめる 札幌市の専門部会 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TdG5sMjBnMzNtSE1iVS0tcDNxZ2VEZXNISG5XNF9mN0VYb0tzQmpQeHlHRDBmR2Rma2tVdWRYU3IwQW9lZzEzVS1YUHNFeE5oenh4NWZKbFM0Zw?oc=5",
+        "published": "Mon, 07 Dec 2026 09:52:12 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TdG5sMjBnMzNtSE1iVS0tcDNxZ2VEZXNISG5XNF9mN0VYb0tzQmpQeHlHRDBmR2Rma2tVdWRYU3IwQW9lZzEzVS1YUHNFeE5oenh4NWZKbFM0Zw?oc=5\" target=\"_blank\">アイヌ民族差別展示の防止策、指針素案まとめる 札幌市の専門部会</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"same_event\", \"event_name\": \"アイヌ民族差別展示の防止策、指針素案まとめる 札幌市の専門部会\", \"confidence\": \"high\", \"identity_matches\": [{\"incoming_url\": \"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TdG5sMjBnMzNtSE1iVS0tcDNxZ2VEZXNISG5XNF9mN0VYb0tzQmpQeHlHRDBmR2Rma2tVdWRYU3IwQW9lZzEzVS1YUHNFeE5oenh4NWZKbFM0Zw?oc=5\", \"existing_url\": \"https://news.google.com/rss/articles/CBMiS0FVX3lxTE16bjFvTWhiRjEwNUc2TE9JZVR2RWtJeUJZQ2ttLXJkeGhYUTJnUm9waGRlOXZrNnV5V09JUldhMnJwVHd4UGVnLV9ibw?oc=5\", \"anchors\": [{\"kind\": \"case\", \"value\": \"アイヌ民族差別展示の防止策、指針素案まとめる 札幌市の専門部会\", \"existing_quote\": \"アイヌ民族差別展示の防止策、指針素案まとめる 札幌市の専門部会\", \"incoming_quote\": \"アイヌ民族差別展示の防止策、指針素案まとめる 札幌市の専門部会\"}]}]}"
+    },
+    "review_id": "9596b3ed5080263ab4e738fb",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.253568+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.253568+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.253568+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5",
+        "published": "Mon, 07 Dec 2026 22:39:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5\" target=\"_blank\">「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "【札幌市北区の住宅火災】焼け跡から70代男性が遺体で見つかる…この家の住人か～警察が身元確認や火元の特定急ぐ〈北海道札幌市〉 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5jbTZVWlZFaVFNallpV0poS0t4SWxUMXRRYXMwQ19NRmNlZGx2aThxODJVQ1duU24zTDd4bGlnS2hhQTZuUmJGMXF1cUdCZ2hERmNHYm91UDFvMThGRXJxRkhkQTdOaVZ6NFNGYXhuY2VncFdvLWJ3Zks3MVpjZ00?oc=5",
+        "published": "Mon, 07 Dec 2026 03:20:02 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5jbTZVWlZFaVFNallpV0poS0t4SWxUMXRRYXMwQ19NRmNlZGx2aThxODJVQ1duU24zTDd4bGlnS2hhQTZuUmJGMXF1cUdCZ2hERmNHYm91UDFvMThGRXJxRkhkQTdOaVZ6NFNGYXhuY2VncFdvLWJ3Zks3MVpjZ00?oc=5\" target=\"_blank\">【札幌市北区の住宅火災】焼け跡から70代男性が遺体で見つかる…この家の住人か～警察が身元確認や火元の特定急ぐ〈北海道札幌市〉</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "bc15ea1ab015386309d733c6",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.253622+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.253622+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.253622+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5",
+        "published": "Tue, 08 Dec 2026 02:03:17 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5\" target=\"_blank\">通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "施術期間や勤務実態ない者名義の明細を偽装 保険金計33万5630円だまし取る 男3人逮捕 札幌市 - ｄメニューニュース",
+        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFB3Ukx6MzlvS2lSUnB5b0ZlWE5HUDgwZHJlQ0dwN0RYcWZTN1NLLWU1eGplelJRSzY5d21CUkQ5cllmS2tmTFZiM1RsamVPOWhJOHVDUHl5Q3JnYUdnbG5JdU5ockg3ajk0T0lsa1FpcDRqOFQ2bU1sMmNjTdIBgAFBVV95cUxNeTVaa2NPZEtuSU91Q1F6WVo1LW9PNW9nTlBrNHU4bE10MkNNdVFVa1BCbmxlYnMxREp0OUhkUUs0WGJZdmpxUlhJZnJXTVd6UXdUZHV0SS1tdFl5ZDdEUVFaZ2ZtUnA4NDdhdnZxQjFBOTh6UXdtUGc2S21Na0JsTg?oc=5",
+        "published": "Mon, 07 Dec 2026 21:21:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMie0FVX3lxTFB3Ukx6MzlvS2lSUnB5b0ZlWE5HUDgwZHJlQ0dwN0RYcWZTN1NLLWU1eGplelJRSzY5d21CUkQ5cllmS2tmTFZiM1RsamVPOWhJOHVDUHl5Q3JnYUdnbG5JdU5ockg3ajk0T0lsa1FpcDRqOFQ2bU1sMmNjTdIBgAFBVV95cUxNeTVaa2NPZEtuSU91Q1F6WVo1LW9PNW9nTlBrNHU4bE10MkNNdVFVa1BCbmxlYnMxREp0OUhkUUs0WGJZdmpxUlhJZnJXTVd6UXdUZHV0SS1tdFl5ZDdEUVFaZ2ZtUnA4NDdhdnZxQjFBOTh6UXdtUGc2S21Na0JsTg?oc=5\" target=\"_blank\">施術期間や勤務実態ない者名義の明細を偽装 保険金計33万5630円だまし取る 男3人逮捕 札幌市</a>  <font color=\"#6f6f6f\">ｄメニューニュース</font>",
+        "rss_source": {
+          "name": "ｄメニューニュース",
+          "url": "https://topics.smt.docomo.ne.jp"
+        },
+        "collection_role": "source_unconfirmed"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "239fdb75ad23498eb7919f67",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.253660+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.253660+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.253660+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5",
+        "published": "Tue, 08 Dec 2026 02:03:17 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5\" target=\"_blank\">通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "酒に酔った状態で交際相手に暴行か 男を逮捕「押し倒すようなことはしていない」と否認 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9yUThwXzl2QnBzZE5Yd283NTlRc2hoSWNWZWRwOUt2ZG9pME1VejE0Y0hDUWdCSTVJRDlhZXRnMWdDOXM5Q1ZORF9BZFo0NEgyaEhNNEtRc0ZyckVFNEo4TlZCUlF4dmQxWFdBOENkMmNZSGxUMmk0b0tfWW9NRG8?oc=5",
+        "published": "Mon, 07 Dec 2026 08:32:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9yUThwXzl2QnBzZE5Yd283NTlRc2hoSWNWZWRwOUt2ZG9pME1VejE0Y0hDUWdCSTVJRDlhZXRnMWdDOXM5Q1ZORF9BZFo0NEgyaEhNNEtRc0ZyckVFNEo4TlZCUlF4dmQxWFdBOENkMmNZSGxUMmk0b0tfWW9NRG8?oc=5\" target=\"_blank\">酒に酔った状態で交際相手に暴行か 男を逮捕「押し倒すようなことはしていない」と否認 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "f3ea7ffe5fed36cc3c7935d7",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.253694+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.253694+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.253694+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "7階建て全部“蟹”のお店だらけの「札幌かに横丁」が札幌・すすきのにオープン。かにラーメンや蟹の爪が飛び出たおにぎりも - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBZc2p0NFppTmtscUZ4VUJjdjkyMFU5UjZGTW1BQ0hmSHFNWWhnaHNlbEZHcDJYdVdJR0lKeDNhMHJheWxPd3JtSU5sNkY2S3A2VjV5ckdId24xX2kxTE82SG1MMWNCa21oNEE2V3F5Ymt4MGtqcXBxYUVJS29HQlE?oc=5",
+        "published": "Mon, 07 Dec 2026 11:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBZc2p0NFppTmtscUZ4VUJjdjkyMFU5UjZGTW1BQ0hmSHFNWWhnaHNlbEZHcDJYdVdJR0lKeDNhMHJheWxPd3JtSU5sNkY2S3A2VjV5ckdId24xX2kxTE82SG1MMWNCa21oNEE2V3F5Ymt4MGtqcXBxYUVJS29HQlE?oc=5\" target=\"_blank\">7階建て全部“蟹”のお店だらけの「札幌かに横丁」が札幌・すすきのにオープン。かにラーメンや蟹の爪が飛び出たおにぎりも</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "ビルまるごとカニづくし「札幌かに横丁」14日オープン―ラーメン・天ぷら・食べ放題も…リーズナブルなベニズワイから豪華なタラバまで手ごろな価格で「地元の人にこそカニを楽しんでもらいたい」 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB5eFBaRTNKNlhoWWlJNDQ0LXlYeWZOYm9ueTE4NEJ1a1JoeTRvcFlJRmUzcGpaYm92cFZNOHp2b1dEcXNGS2N1WkJDV1A1SFRGa0RQaVpJd3dBT2k4X2JXRmdySVkya3owcXhRQlU3OU9KdHRRQzcxbHNGenRQM1U?oc=5",
+        "published": "Mon, 07 Dec 2026 11:00:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFB5eFBaRTNKNlhoWWlJNDQ0LXlYeWZOYm9ueTE4NEJ1a1JoeTRvcFlJRmUzcGpaYm92cFZNOHp2b1dEcXNGS2N1WkJDV1A1SFRGa0RQaVpJd3dBT2k4X2JXRmdySVkya3owcXhRQlU3OU9KdHRRQzcxbHNGenRQM1U?oc=5\" target=\"_blank\">ビルまるごとカニづくし「札幌かに横丁」14日オープン―ラーメン・天ぷら・食べ放題も…リーズナブルなベニズワイから豪華なタラバまで手ごろな価格で「地元の人にこそカニを楽しんでもらいたい」</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "0b6d8d6b320ce38484969c4b",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.253729+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.253729+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.253729+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【札幌市北区の住宅火災】焼け跡から70代男性が遺体で見つかる…この家の住人か～警察が身元確認や火元の特定急ぐ〈北海道札幌市〉 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5jbTZVWlZFaVFNallpV0poS0t4SWxUMXRRYXMwQ19NRmNlZGx2aThxODJVQ1duU24zTDd4bGlnS2hhQTZuUmJGMXF1cUdCZ2hERmNHYm91UDFvMThGRXJxRkhkQTdOaVZ6NFNGYXhuY2VncFdvLWJ3Zks3MVpjZ00?oc=5",
+        "published": "Mon, 07 Dec 2026 03:20:02 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5jbTZVWlZFaVFNallpV0poS0t4SWxUMXRRYXMwQ19NRmNlZGx2aThxODJVQ1duU24zTDd4bGlnS2hhQTZuUmJGMXF1cUdCZ2hERmNHYm91UDFvMThGRXJxRkhkQTdOaVZ6NFNGYXhuY2VncFdvLWJ3Zks3MVpjZ00?oc=5\" target=\"_blank\">【札幌市北区の住宅火災】焼け跡から70代男性が遺体で見つかる…この家の住人か～警察が身元確認や火元の特定急ぐ〈北海道札幌市〉</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "ビルまるごとカニづくし「札幌かに横丁」14日オープン―ラーメン・天ぷら・食べ放題も…リーズナブルなベニズワイから豪華なタラバまで手ごろな価格で「地元の人にこそカニを楽しんでもらいたい」 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB5eFBaRTNKNlhoWWlJNDQ0LXlYeWZOYm9ueTE4NEJ1a1JoeTRvcFlJRmUzcGpaYm92cFZNOHp2b1dEcXNGS2N1WkJDV1A1SFRGa0RQaVpJd3dBT2k4X2JXRmdySVkya3owcXhRQlU3OU9KdHRRQzcxbHNGenRQM1U?oc=5",
+        "published": "Mon, 07 Dec 2026 11:00:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFB5eFBaRTNKNlhoWWlJNDQ0LXlYeWZOYm9ueTE4NEJ1a1JoeTRvcFlJRmUzcGpaYm92cFZNOHp2b1dEcXNGS2N1WkJDV1A1SFRGa0RQaVpJd3dBT2k4X2JXRmdySVkya3owcXhRQlU3OU9KdHRRQzcxbHNGenRQM1U?oc=5\" target=\"_blank\">ビルまるごとカニづくし「札幌かに横丁」14日オープン―ラーメン・天ぷら・食べ放題も…リーズナブルなベニズワイから豪華なタラバまで手ごろな価格で「地元の人にこそカニを楽しんでもらいたい」</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "bc8c834b5fd8edc211c25a1b",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.253761+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.253761+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.253761+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "酒に酔った状態で交際相手に暴行か 男を逮捕「押し倒すようなことはしていない」と否認 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9yUThwXzl2QnBzZE5Yd283NTlRc2hoSWNWZWRwOUt2ZG9pME1VejE0Y0hDUWdCSTVJRDlhZXRnMWdDOXM5Q1ZORF9BZFo0NEgyaEhNNEtRc0ZyckVFNEo4TlZCUlF4dmQxWFdBOENkMmNZSGxUMmk0b0tfWW9NRG8?oc=5",
+        "published": "Mon, 07 Dec 2026 08:32:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9yUThwXzl2QnBzZE5Yd283NTlRc2hoSWNWZWRwOUt2ZG9pME1VejE0Y0hDUWdCSTVJRDlhZXRnMWdDOXM5Q1ZORF9BZFo0NEgyaEhNNEtRc0ZyckVFNEo4TlZCUlF4dmQxWFdBOENkMmNZSGxUMmk0b0tfWW9NRG8?oc=5\" target=\"_blank\">酒に酔った状態で交際相手に暴行か 男を逮捕「押し倒すようなことはしていない」と否認 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "サケとイクラが勢ぞろい オホーツクの漁師たちが鮭イベント 記録的不漁で進む「サケ離れ」食い止める 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBQREw5X19vdHBoS2xSazJzb0lHbm1OZHJiRGkxMTl4dUhIV2ZnOXhnaGw5eHFzcG5uaDNHQld0blVNTUYyY05uLU1LcTgwWl9TNUlXemFGeWttYV83VFVpam11bExqSWpPU1ZvVTduWE9NT09LVWxLTXBGQTVTWjA?oc=5",
+        "published": "Mon, 07 Dec 2026 03:20:28 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBQREw5X19vdHBoS2xSazJzb0lHbm1OZHJiRGkxMTl4dUhIV2ZnOXhnaGw5eHFzcG5uaDNHQld0blVNTUYyY05uLU1LcTgwWl9TNUlXemFGeWttYV83VFVpam11bExqSWpPU1ZvVTduWE9NT09LVWxLTXBGQTVTWjA?oc=5\" target=\"_blank\">サケとイクラが勢ぞろい オホーツクの漁師たちが鮭イベント 記録的不漁で進む「サケ離れ」食い止める 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "00c89a77a8db0e9f68f3a417",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.253792+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.253792+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.253792+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5",
+        "published": "Mon, 07 Dec 2026 22:39:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5\" target=\"_blank\">「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "ビルまるごとカニづくし「札幌かに横丁」14日オープン―ラーメン・天ぷら・食べ放題も…リーズナブルなベニズワイから豪華なタラバまで手ごろな価格で「地元の人にこそカニを楽しんでもらいたい」 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB5eFBaRTNKNlhoWWlJNDQ0LXlYeWZOYm9ueTE4NEJ1a1JoeTRvcFlJRmUzcGpaYm92cFZNOHp2b1dEcXNGS2N1WkJDV1A1SFRGa0RQaVpJd3dBT2k4X2JXRmdySVkya3owcXhRQlU3OU9KdHRRQzcxbHNGenRQM1U?oc=5",
+        "published": "Mon, 07 Dec 2026 11:00:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFB5eFBaRTNKNlhoWWlJNDQ0LXlYeWZOYm9ueTE4NEJ1a1JoeTRvcFlJRmUzcGpaYm92cFZNOHp2b1dEcXNGS2N1WkJDV1A1SFRGa0RQaVpJd3dBT2k4X2JXRmdySVkya3owcXhRQlU3OU9KdHRRQzcxbHNGenRQM1U?oc=5\" target=\"_blank\">ビルまるごとカニづくし「札幌かに横丁」14日オープン―ラーメン・天ぷら・食べ放題も…リーズナブルなベニズワイから豪華なタラバまで手ごろな価格で「地元の人にこそカニを楽しんでもらいたい」</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "65d4437157457f3609a67b8b",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.253823+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.253823+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.253823+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【動画解説】後援会長が決まらない...札幌市長選を巡る問題 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9IMGZvdnpMMDJCaTVkcmI2d1g0SjI3Tlk3em5CODdIdm9ZN2tvX2F5a0JNdGJETFNaY2E3dzBpbW9tZ2pwZXpCZVY3Zlk5UW1GWW05R3cxWWpxQQ?oc=5",
+        "published": "Mon, 07 Dec 2026 04:53:05 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9IMGZvdnpMMDJCaTVkcmI2d1g0SjI3Tlk3em5CODdIdm9ZN2tvX2F5a0JNdGJETFNaY2E3dzBpbW9tZ2pwZXpCZVY3Zlk5UW1GWW05R3cxWWpxQQ?oc=5\" target=\"_blank\">【動画解説】後援会長が決まらない...札幌市長選を巡る問題</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "自民本部、伴氏の推薦留保 札幌市長選 支援体制を不安視 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBvOFFmMFgzZjZ2a0FEQVlJRWl5RjFXX2IyNHkwMHByRVRpbWh1ZUdSenZYaTJzVW9QbS0wcXFPX0ttUXZfY3FMX3FfaEVXRDUzWXVHdkhhNXM?oc=5",
+        "published": "Mon, 07 Dec 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWEFVX3lxTFBvOFFmMFgzZjZ2a0FEQVlJRWl5RjFXX2IyNHkwMHByRVRpbWh1ZUdSenZYaTJzVW9QbS0wcXFPX0ttUXZfY3FMX3FfaEVXRDUzWXVHdkhhNXM?oc=5\" target=\"_blank\">自民本部、伴氏の推薦留保 札幌市長選 支援体制を不安視</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "4b24633d2b484454c53ac51f",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.253854+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.253854+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.253854+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5",
+        "published": "Mon, 07 Dec 2026 22:39:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5\" target=\"_blank\">「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "サケとイクラが勢ぞろい オホーツクの漁師たちが鮭イベント 記録的不漁で進む「サケ離れ」食い止める 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBQREw5X19vdHBoS2xSazJzb0lHbm1OZHJiRGkxMTl4dUhIV2ZnOXhnaGw5eHFzcG5uaDNHQld0blVNTUYyY05uLU1LcTgwWl9TNUlXemFGeWttYV83VFVpam11bExqSWpPU1ZvVTduWE9NT09LVWxLTXBGQTVTWjA?oc=5",
+        "published": "Mon, 07 Dec 2026 03:20:28 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBQREw5X19vdHBoS2xSazJzb0lHbm1OZHJiRGkxMTl4dUhIV2ZnOXhnaGw5eHFzcG5uaDNHQld0blVNTUYyY05uLU1LcTgwWl9TNUlXemFGeWttYV83VFVpam11bExqSWpPU1ZvVTduWE9NT09LVWxLTXBGQTVTWjA?oc=5\" target=\"_blank\">サケとイクラが勢ぞろい オホーツクの漁師たちが鮭イベント 記録的不漁で進む「サケ離れ」食い止める 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "5212fcb44a3d10beb27d1e77",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.253887+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.253887+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.253887+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5",
+        "published": "Tue, 08 Dec 2026 02:03:17 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5\" target=\"_blank\">通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "サケとイクラが勢ぞろい オホーツクの漁師たちが鮭イベント 記録的不漁で進む「サケ離れ」食い止める 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBQREw5X19vdHBoS2xSazJzb0lHbm1OZHJiRGkxMTl4dUhIV2ZnOXhnaGw5eHFzcG5uaDNHQld0blVNTUYyY05uLU1LcTgwWl9TNUlXemFGeWttYV83VFVpam11bExqSWpPU1ZvVTduWE9NT09LVWxLTXBGQTVTWjA?oc=5",
+        "published": "Mon, 07 Dec 2026 03:20:28 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBQREw5X19vdHBoS2xSazJzb0lHbm1OZHJiRGkxMTl4dUhIV2ZnOXhnaGw5eHFzcG5uaDNHQld0blVNTUYyY05uLU1LcTgwWl9TNUlXemFGeWttYV83VFVpam11bExqSWpPU1ZvVTduWE9NT09LVWxLTXBGQTVTWjA?oc=5\" target=\"_blank\">サケとイクラが勢ぞろい オホーツクの漁師たちが鮭イベント 記録的不漁で進む「サケ離れ」食い止める 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "4664dd8806e95bdc38d1ecf1",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.253917+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.253917+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.253917+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5",
+        "published": "Mon, 07 Dec 2026 22:39:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5\" target=\"_blank\">「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "北欧とハワイの異なる雰囲気「クリスマス展」開催 手作りのリースや飾りなど１００点以上 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9YbXBRZkNYd0VDODFDMEhEODlORmlKYmp5a3A5aXFoRHdqMGVOdGxlNm5sN1JuYlViN1RqOXk1bXZKVXBuV1MtMUwydWoyd3ZWUUxKSHlFc3VLREtaaDdJYjFtZmxXRHlBekxyR1pVZTBFYmNUTWtSR183WmxUQk0?oc=5",
+        "published": "Mon, 07 Dec 2026 02:18:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9YbXBRZkNYd0VDODFDMEhEODlORmlKYmp5a3A5aXFoRHdqMGVOdGxlNm5sN1JuYlViN1RqOXk1bXZKVXBuV1MtMUwydWoyd3ZWUUxKSHlFc3VLREtaaDdJYjFtZmxXRHlBekxyR1pVZTBFYmNUTWtSR183WmxUQk0?oc=5\" target=\"_blank\">北欧とハワイの異なる雰囲気「クリスマス展」開催 手作りのリースや飾りなど１００点以上 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "7aa1942a12decf599fdec489",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.253948+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.253948+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.253948+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【菅井さんの天気予報 7日(月)】日本列島で寒暖差が激しい！北海道和寒町は最高気温でも-6.3℃…最新の週間予報＆札幌の師走カレンダー - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB6dzkySTlCY2VFVGwwbV95X1pqYV8zYVdhd2NKcWM3UkdNX2hBWDhmcE5KMUVZRWJ1Z1Z3VEtLMDFVWnFpTk5uWTNRVHhPMVdFaGZ2SXQ0N2pBWTFyNlZjM3lybEJUNm9CbVJwUHRIQWxOMXZCQTBRYVBUXzNtaVk?oc=5",
+        "published": "Mon, 07 Dec 2026 09:07:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFB6dzkySTlCY2VFVGwwbV95X1pqYV8zYVdhd2NKcWM3UkdNX2hBWDhmcE5KMUVZRWJ1Z1Z3VEtLMDFVWnFpTk5uWTNRVHhPMVdFaGZ2SXQ0N2pBWTFyNlZjM3lybEJUNm9CbVJwUHRIQWxOMXZCQTBRYVBUXzNtaVk?oc=5\" target=\"_blank\">【菅井さんの天気予報 7日(月)】日本列島で寒暖差が激しい！北海道和寒町は最高気温でも-6.3℃…最新の週間予報＆札幌の師走カレンダー</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "＜北海道の天気予報＞足元注意！シャーベット路面 あす朝札幌で10センチの雪も 週後半は寒さ増す【増山予報士と竹井愛乃アナが伝えるきょうの天気】 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1ZaDU2ZTNtNi1wWUxCNXdVbVFXTDVVSV9iZ1lOQVl0aVhoTlQ5LUhUVlZvb1lIOEQ2aDNzcHhoRUF1U3pIRk9aOFY3dERiSW1uMGY4cFNZb2w4OTA5NmRwX0dfVUR5OTBVN25PMXRBczJKMDZhTEFrbXctZFlHMkU?oc=5",
+        "published": "Tue, 08 Dec 2026 01:31:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE1ZaDU2ZTNtNi1wWUxCNXdVbVFXTDVVSV9iZ1lOQVl0aVhoTlQ5LUhUVlZvb1lIOEQ2aDNzcHhoRUF1U3pIRk9aOFY3dERiSW1uMGY4cFNZb2w4OTA5NmRwX0dfVUR5OTBVN25PMXRBczJKMDZhTEFrbXctZFlHMkU?oc=5\" target=\"_blank\">＜北海道の天気予報＞足元注意！シャーベット路面 あす朝札幌で10センチの雪も 週後半は寒さ増す【増山予報士と竹井愛乃アナが伝えるきょうの天気】</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "035e9d0b1ab224ce76f56be5",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.253978+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.253978+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.253978+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5",
+        "published": "Tue, 08 Dec 2026 02:03:17 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5\" target=\"_blank\">通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "北欧とハワイの異なる雰囲気「クリスマス展」開催 手作りのリースや飾りなど１００点以上 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9YbXBRZkNYd0VDODFDMEhEODlORmlKYmp5a3A5aXFoRHdqMGVOdGxlNm5sN1JuYlViN1RqOXk1bXZKVXBuV1MtMUwydWoyd3ZWUUxKSHlFc3VLREtaaDdJYjFtZmxXRHlBekxyR1pVZTBFYmNUTWtSR183WmxUQk0?oc=5",
+        "published": "Mon, 07 Dec 2026 02:18:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9YbXBRZkNYd0VDODFDMEhEODlORmlKYmp5a3A5aXFoRHdqMGVOdGxlNm5sN1JuYlViN1RqOXk1bXZKVXBuV1MtMUwydWoyd3ZWUUxKSHlFc3VLREtaaDdJYjFtZmxXRHlBekxyR1pVZTBFYmNUTWtSR183WmxUQk0?oc=5\" target=\"_blank\">北欧とハワイの異なる雰囲気「クリスマス展」開催 手作りのリースや飾りなど１００点以上 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "7b277873dd5e3b647568a59d",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254008+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254008+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254008+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "酒に酔った状態で交際相手に暴行か 男を逮捕「押し倒すようなことはしていない」と否認 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9yUThwXzl2QnBzZE5Yd283NTlRc2hoSWNWZWRwOUt2ZG9pME1VejE0Y0hDUWdCSTVJRDlhZXRnMWdDOXM5Q1ZORF9BZFo0NEgyaEhNNEtRc0ZyckVFNEo4TlZCUlF4dmQxWFdBOENkMmNZSGxUMmk0b0tfWW9NRG8?oc=5",
+        "published": "Mon, 07 Dec 2026 08:32:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9yUThwXzl2QnBzZE5Yd283NTlRc2hoSWNWZWRwOUt2ZG9pME1VejE0Y0hDUWdCSTVJRDlhZXRnMWdDOXM5Q1ZORF9BZFo0NEgyaEhNNEtRc0ZyckVFNEo4TlZCUlF4dmQxWFdBOENkMmNZSGxUMmk0b0tfWW9NRG8?oc=5\" target=\"_blank\">酒に酔った状態で交際相手に暴行か 男を逮捕「押し倒すようなことはしていない」と否認 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "北欧とハワイの異なる雰囲気「クリスマス展」開催 手作りのリースや飾りなど１００点以上 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9YbXBRZkNYd0VDODFDMEhEODlORmlKYmp5a3A5aXFoRHdqMGVOdGxlNm5sN1JuYlViN1RqOXk1bXZKVXBuV1MtMUwydWoyd3ZWUUxKSHlFc3VLREtaaDdJYjFtZmxXRHlBekxyR1pVZTBFYmNUTWtSR183WmxUQk0?oc=5",
+        "published": "Mon, 07 Dec 2026 02:18:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9YbXBRZkNYd0VDODFDMEhEODlORmlKYmp5a3A5aXFoRHdqMGVOdGxlNm5sN1JuYlViN1RqOXk1bXZKVXBuV1MtMUwydWoyd3ZWUUxKSHlFc3VLREtaaDdJYjFtZmxXRHlBekxyR1pVZTBFYmNUTWtSR183WmxUQk0?oc=5\" target=\"_blank\">北欧とハワイの異なる雰囲気「クリスマス展」開催 手作りのリースや飾りなど１００点以上 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "e211b086df198dbaaf912482",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254040+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254040+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254040+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5",
+        "published": "Tue, 08 Dec 2026 02:03:17 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5\" target=\"_blank\">通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "【札幌市北区の住宅火災】焼け跡から70代男性が遺体で見つかる…この家の住人か～警察が身元確認や火元の特定急ぐ〈北海道札幌市〉 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5jbTZVWlZFaVFNallpV0poS0t4SWxUMXRRYXMwQ19NRmNlZGx2aThxODJVQ1duU24zTDd4bGlnS2hhQTZuUmJGMXF1cUdCZ2hERmNHYm91UDFvMThGRXJxRkhkQTdOaVZ6NFNGYXhuY2VncFdvLWJ3Zks3MVpjZ00?oc=5",
+        "published": "Mon, 07 Dec 2026 03:20:02 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5jbTZVWlZFaVFNallpV0poS0t4SWxUMXRRYXMwQ19NRmNlZGx2aThxODJVQ1duU24zTDd4bGlnS2hhQTZuUmJGMXF1cUdCZ2hERmNHYm91UDFvMThGRXJxRkhkQTdOaVZ6NFNGYXhuY2VncFdvLWJ3Zks3MVpjZ00?oc=5\" target=\"_blank\">【札幌市北区の住宅火災】焼け跡から70代男性が遺体で見つかる…この家の住人か～警察が身元確認や火元の特定急ぐ〈北海道札幌市〉</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "997e796dc7e64c20a7701e8b",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254069+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254069+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254069+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "繰り返されるアイヌ民族への差別的展示 公共施設利用ガイドライン最終報告案まとまる 使用制限基準明記の一方「表現の自由」配慮も 札幌市 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1mOFJKVV9rODN4TTJWNnRkOEgxSWRQekRJLUpXZ09kR0pSYTFma1dHbE1JY0VIbDJvY0pGekN1cElSck4zOFh1RXB5Q3BUeE9vQWdOVTNaTlN6djFNRDQ3REJCNzFnRTQ?oc=5",
+        "published": "Tue, 08 Dec 2026 00:11:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1mOFJKVV9rODN4TTJWNnRkOEgxSWRQekRJLUpXZ09kR0pSYTFma1dHbE1JY0VIbDJvY0pGekN1cElSck4zOFh1RXB5Q3BUeE9vQWdOVTNaTlN6djFNRDQ3REJCNzFnRTQ?oc=5\" target=\"_blank\">繰り返されるアイヌ民族への差別的展示 公共施設利用ガイドライン最終報告案まとまる 使用制限基準明記の一方「表現の自由」配慮も 札幌市</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "凍結路面で転倒のけがを防ぐ 道路のつるつる度がスマホに表示 危険度を３段階で表示「つるつるウォッチ」運用スタート 札幌市などが開発 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5ySmpLVm4wSllNZ0xIMVYtUFNQMDRBTlcxcDJvYVVDaVV3ZVJaYlR6U2xrcHU4NU1udWNncHAxMzYwbW5Bc3kxcWlMTjVsNTIyQkgyMHY0VFQwbEx2NlFKVnBLVTNxSms?oc=5",
+        "published": "Mon, 07 Dec 2026 03:20:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5ySmpLVm4wSllNZ0xIMVYtUFNQMDRBTlcxcDJvYVVDaVV3ZVJaYlR6U2xrcHU4NU1udWNncHAxMzYwbW5Bc3kxcWlMTjVsNTIyQkgyMHY0VFQwbEx2NlFKVnBLVTNxSms?oc=5\" target=\"_blank\">凍結路面で転倒のけがを防ぐ 道路のつるつる度がスマホに表示 危険度を３段階で表示「つるつるウォッチ」運用スタート 札幌市などが開発</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "bbc5cd2cd94788096b711f62",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254100+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254100+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254100+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "酒に酔った状態で交際相手に暴行か 男を逮捕「押し倒すようなことはしていない」と否認 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9yUThwXzl2QnBzZE5Yd283NTlRc2hoSWNWZWRwOUt2ZG9pME1VejE0Y0hDUWdCSTVJRDlhZXRnMWdDOXM5Q1ZORF9BZFo0NEgyaEhNNEtRc0ZyckVFNEo4TlZCUlF4dmQxWFdBOENkMmNZSGxUMmk0b0tfWW9NRG8?oc=5",
+        "published": "Mon, 07 Dec 2026 08:32:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9yUThwXzl2QnBzZE5Yd283NTlRc2hoSWNWZWRwOUt2ZG9pME1VejE0Y0hDUWdCSTVJRDlhZXRnMWdDOXM5Q1ZORF9BZFo0NEgyaEhNNEtRc0ZyckVFNEo4TlZCUlF4dmQxWFdBOENkMmNZSGxUMmk0b0tfWW9NRG8?oc=5\" target=\"_blank\">酒に酔った状態で交際相手に暴行か 男を逮捕「押し倒すようなことはしていない」と否認 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "「切りつけたのは事実」カッターナイフで同居する交際相手の10代息子のリュックを切りつけて壊した疑い_26歳男を逮捕〈札幌市〉 - au Webポータル",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBVdEdQMU01cmtXa2dsSFR0ZDE1WC1VVGROZlRMUTJUcjRQMWxpNzd5aE5lRjZNcTF2WnBBLWR0ZHB3VGlLUkFheE41Yktxb1VvWEk1LTJVT1NnR1ZlRVp5WG1QcExwVkVDZ2NMbFFn?oc=5",
+        "published": "Mon, 07 Dec 2026 10:56:31 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMibkFVX3lxTFBVdEdQMU01cmtXa2dsSFR0ZDE1WC1VVGROZlRMUTJUcjRQMWxpNzd5aE5lRjZNcTF2WnBBLWR0ZHB3VGlLUkFheE41Yktxb1VvWEk1LTJVT1NnR1ZlRVp5WG1QcExwVkVDZ2NMbFFn?oc=5\" target=\"_blank\">「切りつけたのは事実」カッターナイフで同居する交際相手の10代息子のリュックを切りつけて壊した疑い_26歳男を逮捕〈札幌市〉</a>  <font color=\"#6f6f6f\">au Webポータル</font>",
+        "rss_source": {
+          "name": "au Webポータル",
+          "url": "https://article.auone.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "e28ff9d4f431d56429211951",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254131+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254131+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254131+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5",
+        "published": "Mon, 07 Dec 2026 22:39:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5\" target=\"_blank\">「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "札幌の名店“すみれ”が監修した味わい深い一杯！「スゴイラーメン とにかくスゴイ醤油味」をレビュー - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNZ1hZbUtQaTl3WkNGUDhTdFlqdWxJXzNNN0h1SDJ6SURhRVhkdFNLcGpKVHMya3hBV2JjdGZzNzFOTjVQOXFXQnFkYkpkMElTeWhKS2R6RXdDdFl3LXZ0dGV4QXhHY2J2a1VBU0l6TmNvX0QwUV93dmVyaDcwbEFwczJVTGFEc2sy?oc=5",
+        "published": "Mon, 07 Dec 2026 22:50:55 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiiAFBVV95cUxNZ1hZbUtQaTl3WkNGUDhTdFlqdWxJXzNNN0h1SDJ6SURhRVhkdFNLcGpKVHMya3hBV2JjdGZzNzFOTjVQOXFXQnFkYkpkMElTeWhKS2R6RXdDdFl3LXZ0dGV4QXhHY2J2a1VBU0l6TmNvX0QwUV93dmVyaDcwbEFwczJVTGFEc2sy?oc=5\" target=\"_blank\">札幌の名店“すみれ”が監修した味わい深い一杯！「スゴイラーメン とにかくスゴイ醤油味」をレビュー</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "045e1221700f06f3b11b090f",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254163+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254163+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254163+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5",
+        "published": "Mon, 07 Dec 2026 22:39:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5\" target=\"_blank\">「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "札幌の「滑りやすさ」スマホで確認 つるつるウォッチ運用始まる（テレビ北海道） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBqYXNGaWFETXJMNDE5ZEN2bng0cW1laGwwMXpNajktOFFGNEwwZ25fNk9XcHJaR0hRNHNCVWJMbWo1aE13SUlLRHFmQmRjeFpBdXhTZmROX0w1UHFJemp1SUZjWFlKbHdpcGdKSVZ0SXlGRy02VjFoclNuU1VhTnM?oc=5",
+        "published": "Mon, 07 Dec 2026 08:52:22 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBqYXNGaWFETXJMNDE5ZEN2bng0cW1laGwwMXpNajktOFFGNEwwZ25fNk9XcHJaR0hRNHNCVWJMbWo1aE13SUlLRHFmQmRjeFpBdXhTZmROX0w1UHFJemp1SUZjWFlKbHdpcGdKSVZ0SXlGRy02VjFoclNuU1VhTnM?oc=5\" target=\"_blank\">札幌の「滑りやすさ」スマホで確認 つるつるウォッチ運用始まる（テレビ北海道）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "a3e5f79db125a6e514a58073",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254194+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254194+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254194+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "凍結路面で転倒のけがを防ぐ 道路のつるつる度がスマホに表示 危険度を３段階で表示「つるつるウォッチ」運用スタート 札幌市などが開発 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5ySmpLVm4wSllNZ0xIMVYtUFNQMDRBTlcxcDJvYVVDaVV3ZVJaYlR6U2xrcHU4NU1udWNncHAxMzYwbW5Bc3kxcWlMTjVsNTIyQkgyMHY0VFQwbEx2NlFKVnBLVTNxSms?oc=5",
+        "published": "Mon, 07 Dec 2026 03:20:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5ySmpLVm4wSllNZ0xIMVYtUFNQMDRBTlcxcDJvYVVDaVV3ZVJaYlR6U2xrcHU4NU1udWNncHAxMzYwbW5Bc3kxcWlMTjVsNTIyQkgyMHY0VFQwbEx2NlFKVnBLVTNxSms?oc=5\" target=\"_blank\">凍結路面で転倒のけがを防ぐ 道路のつるつる度がスマホに表示 危険度を３段階で表示「つるつるウォッチ」運用スタート 札幌市などが開発</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌の「滑りやすさ」スマホで確認 つるつるウォッチ運用始まる（テレビ北海道） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBqYXNGaWFETXJMNDE5ZEN2bng0cW1laGwwMXpNajktOFFGNEwwZ25fNk9XcHJaR0hRNHNCVWJMbWo1aE13SUlLRHFmQmRjeFpBdXhTZmROX0w1UHFJemp1SUZjWFlKbHdpcGdKSVZ0SXlGRy02VjFoclNuU1VhTnM?oc=5",
+        "published": "Mon, 07 Dec 2026 08:52:22 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBqYXNGaWFETXJMNDE5ZEN2bng0cW1laGwwMXpNajktOFFGNEwwZ25fNk9XcHJaR0hRNHNCVWJMbWo1aE13SUlLRHFmQmRjeFpBdXhTZmROX0w1UHFJemp1SUZjWFlKbHdpcGdKSVZ0SXlGRy02VjFoclNuU1VhTnM?oc=5\" target=\"_blank\">札幌の「滑りやすさ」スマホで確認 つるつるウォッチ運用始まる（テレビ北海道）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "8bf4fe7b224117da9200d205",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254222+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254222+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254222+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5",
+        "published": "Tue, 08 Dec 2026 02:03:17 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5\" target=\"_blank\">通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "札幌の「滑りやすさ」スマホで確認 つるつるウォッチ運用始まる（テレビ北海道） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBqYXNGaWFETXJMNDE5ZEN2bng0cW1laGwwMXpNajktOFFGNEwwZ25fNk9XcHJaR0hRNHNCVWJMbWo1aE13SUlLRHFmQmRjeFpBdXhTZmROX0w1UHFJemp1SUZjWFlKbHdpcGdKSVZ0SXlGRy02VjFoclNuU1VhTnM?oc=5",
+        "published": "Mon, 07 Dec 2026 08:52:22 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBqYXNGaWFETXJMNDE5ZEN2bng0cW1laGwwMXpNajktOFFGNEwwZ25fNk9XcHJaR0hRNHNCVWJMbWo1aE13SUlLRHFmQmRjeFpBdXhTZmROX0w1UHFJemp1SUZjWFlKbHdpcGdKSVZ0SXlGRy02VjFoclNuU1VhTnM?oc=5\" target=\"_blank\">札幌の「滑りやすさ」スマホで確認 つるつるウォッチ運用始まる（テレビ北海道）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "a8986c25db5dc31a60a26665",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254253+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254253+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254253+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5",
+        "published": "Mon, 07 Dec 2026 22:39:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5\" target=\"_blank\">「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "【菅井さんの天気予報 7日(月)】日本列島で寒暖差が激しい！北海道和寒町は最高気温でも-6.3℃…最新の週間予報＆札幌の師走カレンダー - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB6dzkySTlCY2VFVGwwbV95X1pqYV8zYVdhd2NKcWM3UkdNX2hBWDhmcE5KMUVZRWJ1Z1Z3VEtLMDFVWnFpTk5uWTNRVHhPMVdFaGZ2SXQ0N2pBWTFyNlZjM3lybEJUNm9CbVJwUHRIQWxOMXZCQTBRYVBUXzNtaVk?oc=5",
+        "published": "Mon, 07 Dec 2026 09:07:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFB6dzkySTlCY2VFVGwwbV95X1pqYV8zYVdhd2NKcWM3UkdNX2hBWDhmcE5KMUVZRWJ1Z1Z3VEtLMDFVWnFpTk5uWTNRVHhPMVdFaGZ2SXQ0N2pBWTFyNlZjM3lybEJUNm9CbVJwUHRIQWxOMXZCQTBRYVBUXzNtaVk?oc=5\" target=\"_blank\">【菅井さんの天気予報 7日(月)】日本列島で寒暖差が激しい！北海道和寒町は最高気温でも-6.3℃…最新の週間予報＆札幌の師走カレンダー</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "49002026d5d8e6dcd4c4985d",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254283+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254283+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254283+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5",
+        "published": "Tue, 08 Dec 2026 02:03:17 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5\" target=\"_blank\">通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "【菅井さんの天気予報 7日(月)】日本列島で寒暖差が激しい！北海道和寒町は最高気温でも-6.3℃…最新の週間予報＆札幌の師走カレンダー - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB6dzkySTlCY2VFVGwwbV95X1pqYV8zYVdhd2NKcWM3UkdNX2hBWDhmcE5KMUVZRWJ1Z1Z3VEtLMDFVWnFpTk5uWTNRVHhPMVdFaGZ2SXQ0N2pBWTFyNlZjM3lybEJUNm9CbVJwUHRIQWxOMXZCQTBRYVBUXzNtaVk?oc=5",
+        "published": "Mon, 07 Dec 2026 09:07:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFB6dzkySTlCY2VFVGwwbV95X1pqYV8zYVdhd2NKcWM3UkdNX2hBWDhmcE5KMUVZRWJ1Z1Z3VEtLMDFVWnFpTk5uWTNRVHhPMVdFaGZ2SXQ0N2pBWTFyNlZjM3lybEJUNm9CbVJwUHRIQWxOMXZCQTBRYVBUXzNtaVk?oc=5\" target=\"_blank\">【菅井さんの天気予報 7日(月)】日本列島で寒暖差が激しい！北海道和寒町は最高気温でも-6.3℃…最新の週間予報＆札幌の師走カレンダー</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "8ef776eb0cc9a1159bb32395",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254313+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254313+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254313+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌の名店“すみれ”が監修した味わい深い一杯！「スゴイラーメン とにかくスゴイ醤油味」をレビュー - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNZ1hZbUtQaTl3WkNGUDhTdFlqdWxJXzNNN0h1SDJ6SURhRVhkdFNLcGpKVHMya3hBV2JjdGZzNzFOTjVQOXFXQnFkYkpkMElTeWhKS2R6RXdDdFl3LXZ0dGV4QXhHY2J2a1VBU0l6TmNvX0QwUV93dmVyaDcwbEFwczJVTGFEc2sy?oc=5",
+        "published": "Mon, 07 Dec 2026 22:50:55 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiiAFBVV95cUxNZ1hZbUtQaTl3WkNGUDhTdFlqdWxJXzNNN0h1SDJ6SURhRVhkdFNLcGpKVHMya3hBV2JjdGZzNzFOTjVQOXFXQnFkYkpkMElTeWhKS2R6RXdDdFl3LXZ0dGV4QXhHY2J2a1VBU0l6TmNvX0QwUV93dmVyaDcwbEFwczJVTGFEc2sy?oc=5\" target=\"_blank\">札幌の名店“すみれ”が監修した味わい深い一杯！「スゴイラーメン とにかくスゴイ醤油味」をレビュー</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "7階建て全部“蟹”のお店だらけの「札幌かに横丁」が札幌・すすきのにオープン。かにラーメンや蟹の爪が飛び出たおにぎりも - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBZc2p0NFppTmtscUZ4VUJjdjkyMFU5UjZGTW1BQ0hmSHFNWWhnaHNlbEZHcDJYdVdJR0lKeDNhMHJheWxPd3JtSU5sNkY2S3A2VjV5ckdId24xX2kxTE82SG1MMWNCa21oNEE2V3F5Ymt4MGtqcXBxYUVJS29HQlE?oc=5",
+        "published": "Mon, 07 Dec 2026 11:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBZc2p0NFppTmtscUZ4VUJjdjkyMFU5UjZGTW1BQ0hmSHFNWWhnaHNlbEZHcDJYdVdJR0lKeDNhMHJheWxPd3JtSU5sNkY2S3A2VjV5ckdId24xX2kxTE82SG1MMWNCa21oNEE2V3F5Ymt4MGtqcXBxYUVJS29HQlE?oc=5\" target=\"_blank\">7階建て全部“蟹”のお店だらけの「札幌かに横丁」が札幌・すすきのにオープン。かにラーメンや蟹の爪が飛び出たおにぎりも</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "62c8fd4eda631216861e5209",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254342+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254342+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254342+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5",
+        "published": "Mon, 07 Dec 2026 22:39:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5\" target=\"_blank\">「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "＜北海道の天気予報＞足元注意！シャーベット路面 あす朝札幌で10センチの雪も 週後半は寒さ増す【増山予報士と竹井愛乃アナが伝えるきょうの天気】 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1ZaDU2ZTNtNi1wWUxCNXdVbVFXTDVVSV9iZ1lOQVl0aVhoTlQ5LUhUVlZvb1lIOEQ2aDNzcHhoRUF1U3pIRk9aOFY3dERiSW1uMGY4cFNZb2w4OTA5NmRwX0dfVUR5OTBVN25PMXRBczJKMDZhTEFrbXctZFlHMkU?oc=5",
+        "published": "Tue, 08 Dec 2026 01:31:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE1ZaDU2ZTNtNi1wWUxCNXdVbVFXTDVVSV9iZ1lOQVl0aVhoTlQ5LUhUVlZvb1lIOEQ2aDNzcHhoRUF1U3pIRk9aOFY3dERiSW1uMGY4cFNZb2w4OTA5NmRwX0dfVUR5OTBVN25PMXRBczJKMDZhTEFrbXctZFlHMkU?oc=5\" target=\"_blank\">＜北海道の天気予報＞足元注意！シャーベット路面 あす朝札幌で10センチの雪も 週後半は寒さ増す【増山予報士と竹井愛乃アナが伝えるきょうの天気】</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "7fbb3b70c832803700cc5ef4",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254375+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254375+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254375+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5",
+        "published": "Tue, 08 Dec 2026 02:03:17 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5\" target=\"_blank\">通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "＜北海道の天気予報＞足元注意！シャーベット路面 あす朝札幌で10センチの雪も 週後半は寒さ増す【増山予報士と竹井愛乃アナが伝えるきょうの天気】 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1ZaDU2ZTNtNi1wWUxCNXdVbVFXTDVVSV9iZ1lOQVl0aVhoTlQ5LUhUVlZvb1lIOEQ2aDNzcHhoRUF1U3pIRk9aOFY3dERiSW1uMGY4cFNZb2w4OTA5NmRwX0dfVUR5OTBVN25PMXRBczJKMDZhTEFrbXctZFlHMkU?oc=5",
+        "published": "Tue, 08 Dec 2026 01:31:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE1ZaDU2ZTNtNi1wWUxCNXdVbVFXTDVVSV9iZ1lOQVl0aVhoTlQ5LUhUVlZvb1lIOEQ2aDNzcHhoRUF1U3pIRk9aOFY3dERiSW1uMGY4cFNZb2w4OTA5NmRwX0dfVUR5OTBVN25PMXRBczJKMDZhTEFrbXctZFlHMkU?oc=5\" target=\"_blank\">＜北海道の天気予報＞足元注意！シャーベット路面 あす朝札幌で10センチの雪も 週後半は寒さ増す【増山予報士と竹井愛乃アナが伝えるきょうの天気】</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "2cb228ddf6ccd3ac578e996c",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254405+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254405+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254405+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「ばあちゃん」という声が孫に似ていた… 現金50万円だまし取られる 27歳の男再逮捕 札幌市 - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPN2lYajFWZVh3QVB1VGxmVjhlVkpaZnl2QmtEbHdTY1U4aTMzZzZLVUtvSnZMNURjSVRrVm5zb2NocWNuZmdlMFF1QzlzWElrVGY1MFFoejV0bUtBZGJkY0pXaUhOdUgxT2tpTDV4REYtTlYzY3owdUN6TTlYY25CZDhYYTVybVE?oc=5",
+        "published": "Mon, 07 Dec 2026 08:51:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMihwFBVV95cUxPN2lYajFWZVh3QVB1VGxmVjhlVkpaZnl2QmtEbHdTY1U4aTMzZzZLVUtvSnZMNURjSVRrVm5zb2NocWNuZmdlMFF1QzlzWElrVGY1MFFoejV0bUtBZGJkY0pXaUhOdUgxT2tpTDV4REYtTlYzY3owdUN6TTlYY25CZDhYYTVybVE?oc=5\" target=\"_blank\">「ばあちゃん」という声が孫に似ていた… 現金50万円だまし取られる 27歳の男再逮捕 札幌市</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+        "rss_source": {
+          "name": "日テレNEWS NNN",
+          "url": "https://news.ntv.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "繰り返されるアイヌ民族への差別的展示 公共施設利用ガイドライン最終報告案まとまる 使用制限基準明記の一方「表現の自由」配慮も 札幌市 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1mOFJKVV9rODN4TTJWNnRkOEgxSWRQekRJLUpXZ09kR0pSYTFma1dHbE1JY0VIbDJvY0pGekN1cElSck4zOFh1RXB5Q3BUeE9vQWdOVTNaTlN6djFNRDQ3REJCNzFnRTQ?oc=5",
+        "published": "Tue, 08 Dec 2026 00:11:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1mOFJKVV9rODN4TTJWNnRkOEgxSWRQekRJLUpXZ09kR0pSYTFma1dHbE1JY0VIbDJvY0pGekN1cElSck4zOFh1RXB5Q3BUeE9vQWdOVTNaTlN6djFNRDQ3REJCNzFnRTQ?oc=5\" target=\"_blank\">繰り返されるアイヌ民族への差別的展示 公共施設利用ガイドライン最終報告案まとまる 使用制限基準明記の一方「表現の自由」配慮も 札幌市</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "1d4945792bfa6a828ac7ae04",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254448+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254448+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254448+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌の名店“すみれ”が監修した味わい深い一杯！「スゴイラーメン とにかくスゴイ醤油味」をレビュー - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNZ1hZbUtQaTl3WkNGUDhTdFlqdWxJXzNNN0h1SDJ6SURhRVhkdFNLcGpKVHMya3hBV2JjdGZzNzFOTjVQOXFXQnFkYkpkMElTeWhKS2R6RXdDdFl3LXZ0dGV4QXhHY2J2a1VBU0l6TmNvX0QwUV93dmVyaDcwbEFwczJVTGFEc2sy?oc=5",
+        "published": "Mon, 07 Dec 2026 22:50:55 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiiAFBVV95cUxNZ1hZbUtQaTl3WkNGUDhTdFlqdWxJXzNNN0h1SDJ6SURhRVhkdFNLcGpKVHMya3hBV2JjdGZzNzFOTjVQOXFXQnFkYkpkMElTeWhKS2R6RXdDdFl3LXZ0dGV4QXhHY2J2a1VBU0l6TmNvX0QwUV93dmVyaDcwbEFwczJVTGFEc2sy?oc=5\" target=\"_blank\">札幌の名店“すみれ”が監修した味わい深い一杯！「スゴイラーメン とにかくスゴイ醤油味」をレビュー</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "ビルまるごとカニづくし「札幌かに横丁」14日オープン―ラーメン・天ぷら・食べ放題も…リーズナブルなベニズワイから豪華なタラバまで手ごろな価格で「地元の人にこそカニを楽しんでもらいたい」 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB5eFBaRTNKNlhoWWlJNDQ0LXlYeWZOYm9ueTE4NEJ1a1JoeTRvcFlJRmUzcGpaYm92cFZNOHp2b1dEcXNGS2N1WkJDV1A1SFRGa0RQaVpJd3dBT2k4X2JXRmdySVkya3owcXhRQlU3OU9KdHRRQzcxbHNGenRQM1U?oc=5",
+        "published": "Mon, 07 Dec 2026 11:00:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFB5eFBaRTNKNlhoWWlJNDQ0LXlYeWZOYm9ueTE4NEJ1a1JoeTRvcFlJRmUzcGpaYm92cFZNOHp2b1dEcXNGS2N1WkJDV1A1SFRGa0RQaVpJd3dBT2k4X2JXRmdySVkya3owcXhRQlU3OU9KdHRRQzcxbHNGenRQM1U?oc=5\" target=\"_blank\">ビルまるごとカニづくし「札幌かに横丁」14日オープン―ラーメン・天ぷら・食べ放題も…リーズナブルなベニズワイから豪華なタラバまで手ごろな価格で「地元の人にこそカニを楽しんでもらいたい」</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "0209edd083bcb25407d1d05a",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254481+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254481+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254481+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「ばあちゃん」という声が孫に似ていた… 現金50万円だまし取られる 27歳の男再逮捕 札幌市 - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPN2lYajFWZVh3QVB1VGxmVjhlVkpaZnl2QmtEbHdTY1U4aTMzZzZLVUtvSnZMNURjSVRrVm5zb2NocWNuZmdlMFF1QzlzWElrVGY1MFFoejV0bUtBZGJkY0pXaUhOdUgxT2tpTDV4REYtTlYzY3owdUN6TTlYY25CZDhYYTVybVE?oc=5",
+        "published": "Mon, 07 Dec 2026 08:51:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMihwFBVV95cUxPN2lYajFWZVh3QVB1VGxmVjhlVkpaZnl2QmtEbHdTY1U4aTMzZzZLVUtvSnZMNURjSVRrVm5zb2NocWNuZmdlMFF1QzlzWElrVGY1MFFoejV0bUtBZGJkY0pXaUhOdUgxT2tpTDV4REYtTlYzY3owdUN6TTlYY25CZDhYYTVybVE?oc=5\" target=\"_blank\">「ばあちゃん」という声が孫に似ていた… 現金50万円だまし取られる 27歳の男再逮捕 札幌市</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+        "rss_source": {
+          "name": "日テレNEWS NNN",
+          "url": "https://news.ntv.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "凍結路面で転倒のけがを防ぐ 道路のつるつる度がスマホに表示 危険度を３段階で表示「つるつるウォッチ」運用スタート 札幌市などが開発 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5ySmpLVm4wSllNZ0xIMVYtUFNQMDRBTlcxcDJvYVVDaVV3ZVJaYlR6U2xrcHU4NU1udWNncHAxMzYwbW5Bc3kxcWlMTjVsNTIyQkgyMHY0VFQwbEx2NlFKVnBLVTNxSms?oc=5",
+        "published": "Mon, 07 Dec 2026 03:20:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5ySmpLVm4wSllNZ0xIMVYtUFNQMDRBTlcxcDJvYVVDaVV3ZVJaYlR6U2xrcHU4NU1udWNncHAxMzYwbW5Bc3kxcWlMTjVsNTIyQkgyMHY0VFQwbEx2NlFKVnBLVTNxSms?oc=5\" target=\"_blank\">凍結路面で転倒のけがを防ぐ 道路のつるつる度がスマホに表示 危険度を３段階で表示「つるつるウォッチ」運用スタート 札幌市などが開発</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "28d90b7556ef0dda997c1ede",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254510+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254510+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254510+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5",
+        "published": "Mon, 07 Dec 2026 22:39:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5\" target=\"_blank\">「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "施術期間や勤務実態ない者名義の明細を偽装 保険金計33万5630円だまし取る 男3人逮捕 札幌市 - ｄメニューニュース",
+        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFB3Ukx6MzlvS2lSUnB5b0ZlWE5HUDgwZHJlQ0dwN0RYcWZTN1NLLWU1eGplelJRSzY5d21CUkQ5cllmS2tmTFZiM1RsamVPOWhJOHVDUHl5Q3JnYUdnbG5JdU5ockg3ajk0T0lsa1FpcDRqOFQ2bU1sMmNjTdIBgAFBVV95cUxNeTVaa2NPZEtuSU91Q1F6WVo1LW9PNW9nTlBrNHU4bE10MkNNdVFVa1BCbmxlYnMxREp0OUhkUUs0WGJZdmpxUlhJZnJXTVd6UXdUZHV0SS1tdFl5ZDdEUVFaZ2ZtUnA4NDdhdnZxQjFBOTh6UXdtUGc2S21Na0JsTg?oc=5",
+        "published": "Mon, 07 Dec 2026 21:21:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMie0FVX3lxTFB3Ukx6MzlvS2lSUnB5b0ZlWE5HUDgwZHJlQ0dwN0RYcWZTN1NLLWU1eGplelJRSzY5d21CUkQ5cllmS2tmTFZiM1RsamVPOWhJOHVDUHl5Q3JnYUdnbG5JdU5ockg3ajk0T0lsa1FpcDRqOFQ2bU1sMmNjTdIBgAFBVV95cUxNeTVaa2NPZEtuSU91Q1F6WVo1LW9PNW9nTlBrNHU4bE10MkNNdVFVa1BCbmxlYnMxREp0OUhkUUs0WGJZdmpxUlhJZnJXTVd6UXdUZHV0SS1tdFl5ZDdEUVFaZ2ZtUnA4NDdhdnZxQjFBOTh6UXdtUGc2S21Na0JsTg?oc=5\" target=\"_blank\">施術期間や勤務実態ない者名義の明細を偽装 保険金計33万5630円だまし取る 男3人逮捕 札幌市</a>  <font color=\"#6f6f6f\">ｄメニューニュース</font>",
+        "rss_source": {
+          "name": "ｄメニューニュース",
+          "url": "https://topics.smt.docomo.ne.jp"
+        },
+        "collection_role": "source_unconfirmed"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "bde6e98de65affe2578d0e5b",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254542+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254542+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254542+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌・すすきのに、全7階建ての複合飲食施設「札幌かに横丁」が誕生！開業を前に、「かにざんまい札幌本店」「蟹酒場 かにざんまい札幌本店」の2業態が12月1日（火）先行オープン！ | K-FOODS株式会社のプレスリリース - PR TIMES",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBCcjhPbVRYRVdvRDZKY0p5OUtrQXF0cHZnWXdHTkRCdnRUTHlPa0hMM1psVk5oUFl3YkRJWlM3RE90czBmbi1ERDJJcWVYQkpNTnYxUmNFbERMY0xGdXJlUC1tZ0xVRzdZamc?oc=5",
+        "published": "Thu, 26 Nov 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiakFVX3lxTFBCcjhPbVRYRVdvRDZKY0p5OUtrQXF0cHZnWXdHTkRCdnRUTHlPa0hMM1psVk5oUFl3YkRJWlM3RE90czBmbi1ERDJJcWVYQkpNTnYxUmNFbERMY0xGdXJlUC1tZ0xVRzdZamc?oc=5\" target=\"_blank\">札幌・すすきのに、全7階建ての複合飲食施設「札幌かに横丁」が誕生！開業を前に、「かにざんまい札幌本店」「蟹酒場 かにざんまい札幌本店」の2業態が12月1日（火）先行オープン！ | K-FOODS株式会社のプレスリリース</a>  <font color=\"#6f6f6f\">PR TIMES</font>",
+        "rss_source": {
+          "name": "PR TIMES",
+          "url": "https://prtimes.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "ビルまるごとカニづくし「札幌かに横丁」14日オープン―ラーメン・天ぷら・食べ放題も…リーズナブルなベニズワイから豪華なタラバまで手ごろな価格で「地元の人にこそカニを楽しんでもらいたい」 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB5eFBaRTNKNlhoWWlJNDQ0LXlYeWZOYm9ueTE4NEJ1a1JoeTRvcFlJRmUzcGpaYm92cFZNOHp2b1dEcXNGS2N1WkJDV1A1SFRGa0RQaVpJd3dBT2k4X2JXRmdySVkya3owcXhRQlU3OU9KdHRRQzcxbHNGenRQM1U?oc=5",
+        "published": "Mon, 07 Dec 2026 11:00:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFB5eFBaRTNKNlhoWWlJNDQ0LXlYeWZOYm9ueTE4NEJ1a1JoeTRvcFlJRmUzcGpaYm92cFZNOHp2b1dEcXNGS2N1WkJDV1A1SFRGa0RQaVpJd3dBT2k4X2JXRmdySVkya3owcXhRQlU3OU9KdHRRQzcxbHNGenRQM1U?oc=5\" target=\"_blank\">ビルまるごとカニづくし「札幌かに横丁」14日オープン―ラーメン・天ぷら・食べ放題も…リーズナブルなベニズワイから豪華なタラバまで手ごろな価格で「地元の人にこそカニを楽しんでもらいたい」</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "440fad59f9a964e88b439b8b",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254573+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254573+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254573+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌（１２月８日付）おくやみ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBSM3lXZXFPM3VQWWxlem5EWmlCTDBsNzBES2hvckRwMVJvWjltM1lVeTA2RmhENVREZkY1Q1NhTFhxbzV5c2R1eXllOEJzcVpZM0ZwZTRvdHNsQQ?oc=5",
+        "published": "Mon, 07 Dec 2026 11:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTFBSM3lXZXFPM3VQWWxlem5EWmlCTDBsNzBES2hvckRwMVJvWjltM1lVeTA2RmhENVREZkY1Q1NhTFhxbzV5c2R1eXllOEJzcVpZM0ZwZTRvdHNsQQ?oc=5\" target=\"_blank\">札幌（１２月８日付）おくやみ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "アイヌ民族差別展示の防止策、指針素案まとめる 札幌市の専門部会 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TdG5sMjBnMzNtSE1iVS0tcDNxZ2VEZXNISG5XNF9mN0VYb0tzQmpQeHlHRDBmR2Rma2tVdWRYU3IwQW9lZzEzVS1YUHNFeE5oenh4NWZKbFM0Zw?oc=5",
+        "published": "Mon, 07 Dec 2026 09:52:12 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TdG5sMjBnMzNtSE1iVS0tcDNxZ2VEZXNISG5XNF9mN0VYb0tzQmpQeHlHRDBmR2Rma2tVdWRYU3IwQW9lZzEzVS1YUHNFeE5oenh4NWZKbFM0Zw?oc=5\" target=\"_blank\">アイヌ民族差別展示の防止策、指針素案まとめる 札幌市の専門部会</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "227349dfa1deaa80c1b8e688",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254601+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254601+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254601+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5",
+        "published": "Mon, 07 Dec 2026 22:39:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5\" target=\"_blank\">「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "「ばあちゃん」という声が孫に似ていた… 現金50万円だまし取られる 27歳の男再逮捕 札幌市 - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPN2lYajFWZVh3QVB1VGxmVjhlVkpaZnl2QmtEbHdTY1U4aTMzZzZLVUtvSnZMNURjSVRrVm5zb2NocWNuZmdlMFF1QzlzWElrVGY1MFFoejV0bUtBZGJkY0pXaUhOdUgxT2tpTDV4REYtTlYzY3owdUN6TTlYY25CZDhYYTVybVE?oc=5",
+        "published": "Mon, 07 Dec 2026 08:51:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMihwFBVV95cUxPN2lYajFWZVh3QVB1VGxmVjhlVkpaZnl2QmtEbHdTY1U4aTMzZzZLVUtvSnZMNURjSVRrVm5zb2NocWNuZmdlMFF1QzlzWElrVGY1MFFoejV0bUtBZGJkY0pXaUhOdUgxT2tpTDV4REYtTlYzY3owdUN6TTlYY25CZDhYYTVybVE?oc=5\" target=\"_blank\">「ばあちゃん」という声が孫に似ていた… 現金50万円だまし取られる 27歳の男再逮捕 札幌市</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+        "rss_source": {
+          "name": "日テレNEWS NNN",
+          "url": "https://news.ntv.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "e56a8664131f47af7c31d0bc",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254631+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254631+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254631+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「ばあちゃん」という声が孫に似ていた… 現金50万円だまし取られる 27歳の男再逮捕 札幌市 - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPN2lYajFWZVh3QVB1VGxmVjhlVkpaZnl2QmtEbHdTY1U4aTMzZzZLVUtvSnZMNURjSVRrVm5zb2NocWNuZmdlMFF1QzlzWElrVGY1MFFoejV0bUtBZGJkY0pXaUhOdUgxT2tpTDV4REYtTlYzY3owdUN6TTlYY25CZDhYYTVybVE?oc=5",
+        "published": "Mon, 07 Dec 2026 08:51:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMihwFBVV95cUxPN2lYajFWZVh3QVB1VGxmVjhlVkpaZnl2QmtEbHdTY1U4aTMzZzZLVUtvSnZMNURjSVRrVm5zb2NocWNuZmdlMFF1QzlzWElrVGY1MFFoejV0bUtBZGJkY0pXaUhOdUgxT2tpTDV4REYtTlYzY3owdUN6TTlYY25CZDhYYTVybVE?oc=5\" target=\"_blank\">「ばあちゃん」という声が孫に似ていた… 現金50万円だまし取られる 27歳の男再逮捕 札幌市</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+        "rss_source": {
+          "name": "日テレNEWS NNN",
+          "url": "https://news.ntv.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "施術期間や勤務実態ない者名義の明細を偽装 保険金計33万5630円だまし取る 男3人逮捕 札幌市 - ｄメニューニュース",
+        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFB3Ukx6MzlvS2lSUnB5b0ZlWE5HUDgwZHJlQ0dwN0RYcWZTN1NLLWU1eGplelJRSzY5d21CUkQ5cllmS2tmTFZiM1RsamVPOWhJOHVDUHl5Q3JnYUdnbG5JdU5ockg3ajk0T0lsa1FpcDRqOFQ2bU1sMmNjTdIBgAFBVV95cUxNeTVaa2NPZEtuSU91Q1F6WVo1LW9PNW9nTlBrNHU4bE10MkNNdVFVa1BCbmxlYnMxREp0OUhkUUs0WGJZdmpxUlhJZnJXTVd6UXdUZHV0SS1tdFl5ZDdEUVFaZ2ZtUnA4NDdhdnZxQjFBOTh6UXdtUGc2S21Na0JsTg?oc=5",
+        "published": "Mon, 07 Dec 2026 21:21:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMie0FVX3lxTFB3Ukx6MzlvS2lSUnB5b0ZlWE5HUDgwZHJlQ0dwN0RYcWZTN1NLLWU1eGplelJRSzY5d21CUkQ5cllmS2tmTFZiM1RsamVPOWhJOHVDUHl5Q3JnYUdnbG5JdU5ockg3ajk0T0lsa1FpcDRqOFQ2bU1sMmNjTdIBgAFBVV95cUxNeTVaa2NPZEtuSU91Q1F6WVo1LW9PNW9nTlBrNHU4bE10MkNNdVFVa1BCbmxlYnMxREp0OUhkUUs0WGJZdmpxUlhJZnJXTVd6UXdUZHV0SS1tdFl5ZDdEUVFaZ2ZtUnA4NDdhdnZxQjFBOTh6UXdtUGc2S21Na0JsTg?oc=5\" target=\"_blank\">施術期間や勤務実態ない者名義の明細を偽装 保険金計33万5630円だまし取る 男3人逮捕 札幌市</a>  <font color=\"#6f6f6f\">ｄメニューニュース</font>",
+        "rss_source": {
+          "name": "ｄメニューニュース",
+          "url": "https://topics.smt.docomo.ne.jp"
+        },
+        "collection_role": "source_unconfirmed"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "20d4e620d9575e7f9774ec6b",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254663+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254663+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254663+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5",
+        "published": "Mon, 07 Dec 2026 22:39:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5\" target=\"_blank\">「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "「切りつけたのは事実」カッターナイフで同居する交際相手の10代息子のリュックを切りつけて壊した疑い_26歳男を逮捕〈札幌市〉 - au Webポータル",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBVdEdQMU01cmtXa2dsSFR0ZDE1WC1VVGROZlRMUTJUcjRQMWxpNzd5aE5lRjZNcTF2WnBBLWR0ZHB3VGlLUkFheE41Yktxb1VvWEk1LTJVT1NnR1ZlRVp5WG1QcExwVkVDZ2NMbFFn?oc=5",
+        "published": "Mon, 07 Dec 2026 10:56:31 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMibkFVX3lxTFBVdEdQMU01cmtXa2dsSFR0ZDE1WC1VVGROZlRMUTJUcjRQMWxpNzd5aE5lRjZNcTF2WnBBLWR0ZHB3VGlLUkFheE41Yktxb1VvWEk1LTJVT1NnR1ZlRVp5WG1QcExwVkVDZ2NMbFFn?oc=5\" target=\"_blank\">「切りつけたのは事実」カッターナイフで同居する交際相手の10代息子のリュックを切りつけて壊した疑い_26歳男を逮捕〈札幌市〉</a>  <font color=\"#6f6f6f\">au Webポータル</font>",
+        "rss_source": {
+          "name": "au Webポータル",
+          "url": "https://article.auone.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "36383277f4aaac7818d35e0e",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254696+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254696+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254696+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【動画解説】後援会長が決まらない...札幌市長選を巡る問題 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9IMGZvdnpMMDJCaTVkcmI2d1g0SjI3Tlk3em5CODdIdm9ZN2tvX2F5a0JNdGJETFNaY2E3dzBpbW9tZ2pwZXpCZVY3Zlk5UW1GWW05R3cxWWpxQQ?oc=5",
+        "published": "Mon, 07 Dec 2026 04:53:05 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9IMGZvdnpMMDJCaTVkcmI2d1g0SjI3Tlk3em5CODdIdm9ZN2tvX2F5a0JNdGJETFNaY2E3dzBpbW9tZ2pwZXpCZVY3Zlk5UW1GWW05R3cxWWpxQQ?oc=5\" target=\"_blank\">【動画解説】後援会長が決まらない...札幌市長選を巡る問題</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "アイヌ民族差別展示の防止策、指針素案まとめる 札幌市の専門部会 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TdG5sMjBnMzNtSE1iVS0tcDNxZ2VEZXNISG5XNF9mN0VYb0tzQmpQeHlHRDBmR2Rma2tVdWRYU3IwQW9lZzEzVS1YUHNFeE5oenh4NWZKbFM0Zw?oc=5",
+        "published": "Mon, 07 Dec 2026 09:52:12 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TdG5sMjBnMzNtSE1iVS0tcDNxZ2VEZXNISG5XNF9mN0VYb0tzQmpQeHlHRDBmR2Rma2tVdWRYU3IwQW9lZzEzVS1YUHNFeE5oenh4NWZKbFM0Zw?oc=5\" target=\"_blank\">アイヌ民族差別展示の防止策、指針素案まとめる 札幌市の専門部会</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "91a7c1422f8294fcea49beae",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254725+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254725+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254725+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5",
+        "published": "Mon, 07 Dec 2026 22:39:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5\" target=\"_blank\">「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "羊毛ワークショップ【円山動物園】 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE40VmRybzQ5WnkyUGNpeWl2eDc0SXZ4WnFNY2pQd2dFZTAyLXJFOTZkS0NCYUxWbnpqcjFBempkOWh2VG1ubjFkWGZ3M082OHhRSkxQblM0NEpWU3dEamN3NmtaTlU?oc=5",
+        "published": "Tue, 08 Dec 2026 01:50:44 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE40VmRybzQ5WnkyUGNpeWl2eDc0SXZ4WnFNY2pQd2dFZTAyLXJFOTZkS0NCYUxWbnpqcjFBempkOWh2VG1ubjFkWGZ3M082OHhRSkxQblM0NEpWU3dEamN3NmtaTlU?oc=5\" target=\"_blank\">羊毛ワークショップ【円山動物園】</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "1cb9d337163b2e362b44b0c4",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254754+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254754+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254754+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5",
+        "published": "Tue, 08 Dec 2026 02:03:17 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5\" target=\"_blank\">通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "羊毛ワークショップ【円山動物園】 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE40VmRybzQ5WnkyUGNpeWl2eDc0SXZ4WnFNY2pQd2dFZTAyLXJFOTZkS0NCYUxWbnpqcjFBempkOWh2VG1ubjFkWGZ3M082OHhRSkxQblM0NEpWU3dEamN3NmtaTlU?oc=5",
+        "published": "Tue, 08 Dec 2026 01:50:44 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE40VmRybzQ5WnkyUGNpeWl2eDc0SXZ4WnFNY2pQd2dFZTAyLXJFOTZkS0NCYUxWbnpqcjFBempkOWh2VG1ubjFkWGZ3M082OHhRSkxQblM0NEpWU3dEamN3NmtaTlU?oc=5\" target=\"_blank\">羊毛ワークショップ【円山動物園】</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "d08b64141f50a073f7bc6253",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254782+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254782+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254782+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「ばあちゃん」という声が孫に似ていた… 現金50万円だまし取られる 27歳の男再逮捕 札幌市 - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPN2lYajFWZVh3QVB1VGxmVjhlVkpaZnl2QmtEbHdTY1U4aTMzZzZLVUtvSnZMNURjSVRrVm5zb2NocWNuZmdlMFF1QzlzWElrVGY1MFFoejV0bUtBZGJkY0pXaUhOdUgxT2tpTDV4REYtTlYzY3owdUN6TTlYY25CZDhYYTVybVE?oc=5",
+        "published": "Mon, 07 Dec 2026 08:51:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMihwFBVV95cUxPN2lYajFWZVh3QVB1VGxmVjhlVkpaZnl2QmtEbHdTY1U4aTMzZzZLVUtvSnZMNURjSVRrVm5zb2NocWNuZmdlMFF1QzlzWElrVGY1MFFoejV0bUtBZGJkY0pXaUhOdUgxT2tpTDV4REYtTlYzY3owdUN6TTlYY25CZDhYYTVybVE?oc=5\" target=\"_blank\">「ばあちゃん」という声が孫に似ていた… 現金50万円だまし取られる 27歳の男再逮捕 札幌市</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+        "rss_source": {
+          "name": "日テレNEWS NNN",
+          "url": "https://news.ntv.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "羊毛ワークショップ【円山動物園】 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE40VmRybzQ5WnkyUGNpeWl2eDc0SXZ4WnFNY2pQd2dFZTAyLXJFOTZkS0NCYUxWbnpqcjFBempkOWh2VG1ubjFkWGZ3M082OHhRSkxQblM0NEpWU3dEamN3NmtaTlU?oc=5",
+        "published": "Tue, 08 Dec 2026 01:50:44 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE40VmRybzQ5WnkyUGNpeWl2eDc0SXZ4WnFNY2pQd2dFZTAyLXJFOTZkS0NCYUxWbnpqcjFBempkOWh2VG1ubjFkWGZ3M082OHhRSkxQblM0NEpWU3dEamN3NmtaTlU?oc=5\" target=\"_blank\">羊毛ワークショップ【円山動物園】</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "75a0ba95c96ee104c9a6163e",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254809+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254809+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254809+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌（１２月８日付）おくやみ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBSM3lXZXFPM3VQWWxlem5EWmlCTDBsNzBES2hvckRwMVJvWjltM1lVeTA2RmhENVREZkY1Q1NhTFhxbzV5c2R1eXllOEJzcVpZM0ZwZTRvdHNsQQ?oc=5",
+        "published": "Mon, 07 Dec 2026 11:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTFBSM3lXZXFPM3VQWWxlem5EWmlCTDBsNzBES2hvckRwMVJvWjltM1lVeTA2RmhENVREZkY1Q1NhTFhxbzV5c2R1eXllOEJzcVpZM0ZwZTRvdHNsQQ?oc=5\" target=\"_blank\">札幌（１２月８日付）おくやみ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【動画解説】後援会長が決まらない...札幌市長選を巡る問題 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9IMGZvdnpMMDJCaTVkcmI2d1g0SjI3Tlk3em5CODdIdm9ZN2tvX2F5a0JNdGJETFNaY2E3dzBpbW9tZ2pwZXpCZVY3Zlk5UW1GWW05R3cxWWpxQQ?oc=5",
+        "published": "Mon, 07 Dec 2026 04:53:05 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9IMGZvdnpMMDJCaTVkcmI2d1g0SjI3Tlk3em5CODdIdm9ZN2tvX2F5a0JNdGJETFNaY2E3dzBpbW9tZ2pwZXpCZVY3Zlk5UW1GWW05R3cxWWpxQQ?oc=5\" target=\"_blank\">【動画解説】後援会長が決まらない...札幌市長選を巡る問題</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "71583c9074f851fbe0d9f3c4",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254837+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254837+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254837+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5",
+        "published": "Tue, 08 Dec 2026 02:03:17 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5\" target=\"_blank\">通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "「切りつけたのは事実」カッターナイフで同居する交際相手の10代息子のリュックを切りつけて壊した疑い_26歳男を逮捕〈札幌市〉 - au Webポータル",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBVdEdQMU01cmtXa2dsSFR0ZDE1WC1VVGROZlRMUTJUcjRQMWxpNzd5aE5lRjZNcTF2WnBBLWR0ZHB3VGlLUkFheE41Yktxb1VvWEk1LTJVT1NnR1ZlRVp5WG1QcExwVkVDZ2NMbFFn?oc=5",
+        "published": "Mon, 07 Dec 2026 10:56:31 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMibkFVX3lxTFBVdEdQMU01cmtXa2dsSFR0ZDE1WC1VVGROZlRMUTJUcjRQMWxpNzd5aE5lRjZNcTF2WnBBLWR0ZHB3VGlLUkFheE41Yktxb1VvWEk1LTJVT1NnR1ZlRVp5WG1QcExwVkVDZ2NMbFFn?oc=5\" target=\"_blank\">「切りつけたのは事実」カッターナイフで同居する交際相手の10代息子のリュックを切りつけて壊した疑い_26歳男を逮捕〈札幌市〉</a>  <font color=\"#6f6f6f\">au Webポータル</font>",
+        "rss_source": {
+          "name": "au Webポータル",
+          "url": "https://article.auone.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "b51fc936a391f93d0d0e053d",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254868+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254868+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254868+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5",
+        "published": "Mon, 07 Dec 2026 22:39:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5\" target=\"_blank\">「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "【ヒグマ速報】真冬を迎えた札幌市で”ヒグマ”出没か「クマの姿を見た」110番通報_帰宅時に家の付近の草地にクマのような動物１頭を目撃〈札幌市〉 - FNNプライムオンライン",
+        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBLZWJYZUNCUWp3YXIyZmZVajl1d296RThTRzVBb2tpbHowVWVkSUlnLVp3WWppdXlSZUdCQ01LM0dUVjdoSDh4XzltYXdfUQ?oc=5",
+        "published": "Mon, 07 Dec 2026 12:09:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiTkFVX3lxTFBLZWJYZUNCUWp3YXIyZmZVajl1d296RThTRzVBb2tpbHowVWVkSUlnLVp3WWppdXlSZUdCQ01LM0dUVjdoSDh4XzltYXdfUQ?oc=5\" target=\"_blank\">【ヒグマ速報】真冬を迎えた札幌市で”ヒグマ”出没か「クマの姿を見た」110番通報_帰宅時に家の付近の草地にクマのような動物１頭を目撃〈札幌市〉</a>  <font color=\"#6f6f6f\">FNNプライムオンライン</font>",
+        "rss_source": {
+          "name": "FNNプライムオンライン",
+          "url": "https://www.fnn.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "98adcb2996cc50875c1d5b51",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254898+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254898+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254898+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5",
+        "published": "Tue, 08 Dec 2026 02:03:17 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5\" target=\"_blank\">通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "【ヒグマ速報】真冬を迎えた札幌市で”ヒグマ”出没か「クマの姿を見た」110番通報_帰宅時に家の付近の草地にクマのような動物１頭を目撃〈札幌市〉 - FNNプライムオンライン",
+        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBLZWJYZUNCUWp3YXIyZmZVajl1d296RThTRzVBb2tpbHowVWVkSUlnLVp3WWppdXlSZUdCQ01LM0dUVjdoSDh4XzltYXdfUQ?oc=5",
+        "published": "Mon, 07 Dec 2026 12:09:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiTkFVX3lxTFBLZWJYZUNCUWp3YXIyZmZVajl1d296RThTRzVBb2tpbHowVWVkSUlnLVp3WWppdXlSZUdCQ01LM0dUVjdoSDh4XzltYXdfUQ?oc=5\" target=\"_blank\">【ヒグマ速報】真冬を迎えた札幌市で”ヒグマ”出没か「クマの姿を見た」110番通報_帰宅時に家の付近の草地にクマのような動物１頭を目撃〈札幌市〉</a>  <font color=\"#6f6f6f\">FNNプライムオンライン</font>",
+        "rss_source": {
+          "name": "FNNプライムオンライン",
+          "url": "https://www.fnn.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "1c21ada2bd6bd95b60e9288d",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254928+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254928+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254928+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌（１２月８日付）おくやみ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBSM3lXZXFPM3VQWWxlem5EWmlCTDBsNzBES2hvckRwMVJvWjltM1lVeTA2RmhENVREZkY1Q1NhTFhxbzV5c2R1eXllOEJzcVpZM0ZwZTRvdHNsQQ?oc=5",
+        "published": "Mon, 07 Dec 2026 11:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTFBSM3lXZXFPM3VQWWxlem5EWmlCTDBsNzBES2hvckRwMVJvWjltM1lVeTA2RmhENVREZkY1Q1NhTFhxbzV5c2R1eXllOEJzcVpZM0ZwZTRvdHNsQQ?oc=5\" target=\"_blank\">札幌（１２月８日付）おくやみ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "自民本部、伴氏の推薦留保 札幌市長選 支援体制を不安視 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBvOFFmMFgzZjZ2a0FEQVlJRWl5RjFXX2IyNHkwMHByRVRpbWh1ZUdSenZYaTJzVW9QbS0wcXFPX0ttUXZfY3FMX3FfaEVXRDUzWXVHdkhhNXM?oc=5",
+        "published": "Mon, 07 Dec 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWEFVX3lxTFBvOFFmMFgzZjZ2a0FEQVlJRWl5RjFXX2IyNHkwMHByRVRpbWh1ZUdSenZYaTJzVW9QbS0wcXFPX0ttUXZfY3FMX3FfaEVXRDUzWXVHdkhhNXM?oc=5\" target=\"_blank\">自民本部、伴氏の推薦留保 札幌市長選 支援体制を不安視</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "5d698668a0e7bc708e634740",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254954+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254954+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254954+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「ばあちゃん」という声が孫に似ていた… 現金50万円だまし取られる 27歳の男再逮捕 札幌市 - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPN2lYajFWZVh3QVB1VGxmVjhlVkpaZnl2QmtEbHdTY1U4aTMzZzZLVUtvSnZMNURjSVRrVm5zb2NocWNuZmdlMFF1QzlzWElrVGY1MFFoejV0bUtBZGJkY0pXaUhOdUgxT2tpTDV4REYtTlYzY3owdUN6TTlYY25CZDhYYTVybVE?oc=5",
+        "published": "Mon, 07 Dec 2026 08:51:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMihwFBVV95cUxPN2lYajFWZVh3QVB1VGxmVjhlVkpaZnl2QmtEbHdTY1U4aTMzZzZLVUtvSnZMNURjSVRrVm5zb2NocWNuZmdlMFF1QzlzWElrVGY1MFFoejV0bUtBZGJkY0pXaUhOdUgxT2tpTDV4REYtTlYzY3owdUN6TTlYY25CZDhYYTVybVE?oc=5\" target=\"_blank\">「ばあちゃん」という声が孫に似ていた… 現金50万円だまし取られる 27歳の男再逮捕 札幌市</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+        "rss_source": {
+          "name": "日テレNEWS NNN",
+          "url": "https://news.ntv.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【ヒグマ速報】真冬を迎えた札幌市で”ヒグマ”出没か「クマの姿を見た」110番通報_帰宅時に家の付近の草地にクマのような動物１頭を目撃〈札幌市〉 - FNNプライムオンライン",
+        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBLZWJYZUNCUWp3YXIyZmZVajl1d296RThTRzVBb2tpbHowVWVkSUlnLVp3WWppdXlSZUdCQ01LM0dUVjdoSDh4XzltYXdfUQ?oc=5",
+        "published": "Mon, 07 Dec 2026 12:09:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiTkFVX3lxTFBLZWJYZUNCUWp3YXIyZmZVajl1d296RThTRzVBb2tpbHowVWVkSUlnLVp3WWppdXlSZUdCQ01LM0dUVjdoSDh4XzltYXdfUQ?oc=5\" target=\"_blank\">【ヒグマ速報】真冬を迎えた札幌市で”ヒグマ”出没か「クマの姿を見た」110番通報_帰宅時に家の付近の草地にクマのような動物１頭を目撃〈札幌市〉</a>  <font color=\"#6f6f6f\">FNNプライムオンライン</font>",
+        "rss_source": {
+          "name": "FNNプライムオンライン",
+          "url": "https://www.fnn.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "69b9a0436be62a1518ce5764",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.254985+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.254985+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.254985+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5",
+        "published": "Mon, 07 Dec 2026 22:39:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5\" target=\"_blank\">「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "アイヌ民族差別展示の防止策、指針素案まとめる 札幌市の専門部会 - 47NEWS",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE16bjFvTWhiRjEwNUc2TE9JZVR2RWtJeUJZQ2ttLXJkeGhYUTJnUm9waGRlOXZrNnV5V09JUldhMnJwVHd4UGVnLV9ibw?oc=5",
+        "published": "Mon, 07 Dec 2026 09:52:12 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiS0FVX3lxTE16bjFvTWhiRjEwNUc2TE9JZVR2RWtJeUJZQ2ttLXJkeGhYUTJnUm9waGRlOXZrNnV5V09JUldhMnJwVHd4UGVnLV9ibw?oc=5\" target=\"_blank\">アイヌ民族差別展示の防止策、指針素案まとめる 札幌市の専門部会</a>  <font color=\"#6f6f6f\">47NEWS</font>",
+        "rss_source": {
+          "name": "47NEWS",
+          "url": "https://www.47news.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "8d1d17c7ff3b735298867d80",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.255015+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.255015+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.255015+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5",
+        "published": "Mon, 07 Dec 2026 22:39:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5\" target=\"_blank\">「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "屋久島の食・香り・手しごと・旅が札幌に集結 「第2回 屋久島マルシェ」を12/18から開催 | 屋久島マルシェin北海道 運営事務局 - アットプレス",
+        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5aUF9nckxJSV9OcnYwdkJCend4X0VSM0QzcmVxYTVxQ1NULWh5OE16c0xOVWVxbEdxQTA0Rlc1QmNZaDhXWXpZS0pPQlNLQQ?oc=5",
+        "published": "Mon, 07 Dec 2026 01:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiTkFVX3lxTE5aUF9nckxJSV9OcnYwdkJCend4X0VSM0QzcmVxYTVxQ1NULWh5OE16c0xOVWVxbEdxQTA0Rlc1QmNZaDhXWXpZS0pPQlNLQQ?oc=5\" target=\"_blank\">屋久島の食・香り・手しごと・旅が札幌に集結 「第2回 屋久島マルシェ」を12/18から開催 | 屋久島マルシェin北海道 運営事務局</a>  <font color=\"#6f6f6f\">アットプレス</font>",
+        "rss_source": {
+          "name": "アットプレス",
+          "url": "https://www.atpress.ne.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "087f6360d103bbc426a17235",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.255047+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.255047+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.255047+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "アイヌ民族差別展示の防止策、指針素案まとめる 札幌市の専門部会 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TdG5sMjBnMzNtSE1iVS0tcDNxZ2VEZXNISG5XNF9mN0VYb0tzQmpQeHlHRDBmR2Rma2tVdWRYU3IwQW9lZzEzVS1YUHNFeE5oenh4NWZKbFM0Zw?oc=5",
+        "published": "Mon, 07 Dec 2026 09:52:12 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TdG5sMjBnMzNtSE1iVS0tcDNxZ2VEZXNISG5XNF9mN0VYb0tzQmpQeHlHRDBmR2Rma2tVdWRYU3IwQW9lZzEzVS1YUHNFeE5oenh4NWZKbFM0Zw?oc=5\" target=\"_blank\">アイヌ民族差別展示の防止策、指針素案まとめる 札幌市の専門部会</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "自民本部、伴氏の推薦留保 札幌市長選 支援体制を不安視 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBvOFFmMFgzZjZ2a0FEQVlJRWl5RjFXX2IyNHkwMHByRVRpbWh1ZUdSenZYaTJzVW9QbS0wcXFPX0ttUXZfY3FMX3FfaEVXRDUzWXVHdkhhNXM?oc=5",
+        "published": "Mon, 07 Dec 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWEFVX3lxTFBvOFFmMFgzZjZ2a0FEQVlJRWl5RjFXX2IyNHkwMHByRVRpbWh1ZUdSenZYaTJzVW9QbS0wcXFPX0ttUXZfY3FMX3FfaEVXRDUzWXVHdkhhNXM?oc=5\" target=\"_blank\">自民本部、伴氏の推薦留保 札幌市長選 支援体制を不安視</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "1cf0197e8e6edac55dd9507c",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.255074+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.255074+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.255074+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌・すすきのに、全7階建ての複合飲食施設「札幌かに横丁」が誕生！開業を前に、「かにざんまい札幌本店」「蟹酒場 かにざんまい札幌本店」の2業態が12月1日（火）先行オープン！ | K-FOODS株式会社のプレスリリース - PR TIMES",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBCcjhPbVRYRVdvRDZKY0p5OUtrQXF0cHZnWXdHTkRCdnRUTHlPa0hMM1psVk5oUFl3YkRJWlM3RE90czBmbi1ERDJJcWVYQkpNTnYxUmNFbERMY0xGdXJlUC1tZ0xVRzdZamc?oc=5",
+        "published": "Thu, 26 Nov 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiakFVX3lxTFBCcjhPbVRYRVdvRDZKY0p5OUtrQXF0cHZnWXdHTkRCdnRUTHlPa0hMM1psVk5oUFl3YkRJWlM3RE90czBmbi1ERDJJcWVYQkpNTnYxUmNFbERMY0xGdXJlUC1tZ0xVRzdZamc?oc=5\" target=\"_blank\">札幌・すすきのに、全7階建ての複合飲食施設「札幌かに横丁」が誕生！開業を前に、「かにざんまい札幌本店」「蟹酒場 かにざんまい札幌本店」の2業態が12月1日（火）先行オープン！ | K-FOODS株式会社のプレスリリース</a>  <font color=\"#6f6f6f\">PR TIMES</font>",
+        "rss_source": {
+          "name": "PR TIMES",
+          "url": "https://prtimes.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "屋久島の食・香り・手しごと・旅が札幌に集結 「第2回 屋久島マルシェ」を12/18から開催 | 屋久島マルシェin北海道 運営事務局 - アットプレス",
+        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5aUF9nckxJSV9OcnYwdkJCend4X0VSM0QzcmVxYTVxQ1NULWh5OE16c0xOVWVxbEdxQTA0Rlc1QmNZaDhXWXpZS0pPQlNLQQ?oc=5",
+        "published": "Mon, 07 Dec 2026 01:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiTkFVX3lxTE5aUF9nckxJSV9OcnYwdkJCend4X0VSM0QzcmVxYTVxQ1NULWh5OE16c0xOVWVxbEdxQTA0Rlc1QmNZaDhXWXpZS0pPQlNLQQ?oc=5\" target=\"_blank\">屋久島の食・香り・手しごと・旅が札幌に集結 「第2回 屋久島マルシェ」を12/18から開催 | 屋久島マルシェin北海道 運営事務局</a>  <font color=\"#6f6f6f\">アットプレス</font>",
+        "rss_source": {
+          "name": "アットプレス",
+          "url": "https://www.atpress.ne.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "8c9474ec8207171c9b4d9d53",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.255102+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.255102+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.255102+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌・すすきのに、全7階建ての複合飲食施設「札幌かに横丁」が誕生！開業を前に、「かにざんまい札幌本店」「蟹酒場 かにざんまい札幌本店」の2業態が12月1日（火）先行オープン！ | K-FOODS株式会社のプレスリリース - PR TIMES",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBCcjhPbVRYRVdvRDZKY0p5OUtrQXF0cHZnWXdHTkRCdnRUTHlPa0hMM1psVk5oUFl3YkRJWlM3RE90czBmbi1ERDJJcWVYQkpNTnYxUmNFbERMY0xGdXJlUC1tZ0xVRzdZamc?oc=5",
+        "published": "Thu, 26 Nov 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiakFVX3lxTFBCcjhPbVRYRVdvRDZKY0p5OUtrQXF0cHZnWXdHTkRCdnRUTHlPa0hMM1psVk5oUFl3YkRJWlM3RE90czBmbi1ERDJJcWVYQkpNTnYxUmNFbERMY0xGdXJlUC1tZ0xVRzdZamc?oc=5\" target=\"_blank\">札幌・すすきのに、全7階建ての複合飲食施設「札幌かに横丁」が誕生！開業を前に、「かにざんまい札幌本店」「蟹酒場 かにざんまい札幌本店」の2業態が12月1日（火）先行オープン！ | K-FOODS株式会社のプレスリリース</a>  <font color=\"#6f6f6f\">PR TIMES</font>",
+        "rss_source": {
+          "name": "PR TIMES",
+          "url": "https://prtimes.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "「タクシー運転手100名に聞いた 本当は教えたくないウマい店in札幌 らーめん四代目いちまる監修 しょうが味噌ラーメン」 (12月21日発売) | ニュースリリース - 日清食品グループ",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4zamJDTENaSDVKd3h2M0RYeGE0dFlvRXpRV3d1YlFWekd5dWRmeFlQZVRrMTdSU3RmeUZfWkFjWGNXZDJBbXBScTFVcDN5YTktRzRHQm9uUHY?oc=5",
+        "published": "Mon, 07 Dec 2026 06:51:52 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWEFVX3lxTE4zamJDTENaSDVKd3h2M0RYeGE0dFlvRXpRV3d1YlFWekd5dWRmeFlQZVRrMTdSU3RmeUZfWkFjWGNXZDJBbXBScTFVcDN5YTktRzRHQm9uUHY?oc=5\" target=\"_blank\">「タクシー運転手100名に聞いた 本当は教えたくないウマい店in札幌 らーめん四代目いちまる監修 しょうが味噌ラーメン」 (12月21日発売) | ニュースリリース</a>  <font color=\"#6f6f6f\">日清食品グループ</font>",
+        "rss_source": {
+          "name": "日清食品グループ",
+          "url": "https://www.nissin.com"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "899d19720557212b3b6ffc98",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.255131+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.255131+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.255131+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌・すすきのに、全7階建ての複合飲食施設「札幌かに横丁」が誕生！開業を前に、「かにざんまい札幌本店」「蟹酒場 かにざんまい札幌本店」の2業態が12月1日（火）先行オープン！ | K-FOODS株式会社のプレスリリース - PR TIMES",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBCcjhPbVRYRVdvRDZKY0p5OUtrQXF0cHZnWXdHTkRCdnRUTHlPa0hMM1psVk5oUFl3YkRJWlM3RE90czBmbi1ERDJJcWVYQkpNTnYxUmNFbERMY0xGdXJlUC1tZ0xVRzdZamc?oc=5",
+        "published": "Thu, 26 Nov 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiakFVX3lxTFBCcjhPbVRYRVdvRDZKY0p5OUtrQXF0cHZnWXdHTkRCdnRUTHlPa0hMM1psVk5oUFl3YkRJWlM3RE90czBmbi1ERDJJcWVYQkpNTnYxUmNFbERMY0xGdXJlUC1tZ0xVRzdZamc?oc=5\" target=\"_blank\">札幌・すすきのに、全7階建ての複合飲食施設「札幌かに横丁」が誕生！開業を前に、「かにざんまい札幌本店」「蟹酒場 かにざんまい札幌本店」の2業態が12月1日（火）先行オープン！ | K-FOODS株式会社のプレスリリース</a>  <font color=\"#6f6f6f\">PR TIMES</font>",
+        "rss_source": {
+          "name": "PR TIMES",
+          "url": "https://prtimes.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【公式】札幌 vs 新潟の試合結果・データ（明治安田Ｊ２リーグ：2026年12月5日） - Ｊリーグ公式サイト",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9MSXk1QzVYUkRRdk1ubktUa0p3T2dPLVNUZk8weldJX0RQWGZMZW52SUtFZDRHS2trN1FfRHV3NmUyZk1NSjlJemRYWHYzZDBoTVg3V3Z6OA?oc=5",
+        "published": "Sat, 05 Dec 2026 05:03:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE9MSXk1QzVYUkRRdk1ubktUa0p3T2dPLVNUZk8weldJX0RQWGZMZW52SUtFZDRHS2trN1FfRHV3NmUyZk1NSjlJemRYWHYzZDBoTVg3V3Z6OA?oc=5\" target=\"_blank\">【公式】札幌 vs 新潟の試合結果・データ（明治安田Ｊ２リーグ：2026年12月5日）</a>  <font color=\"#6f6f6f\">Ｊリーグ公式サイト</font>",
+        "rss_source": {
+          "name": "Ｊリーグ公式サイト",
+          "url": "https://www.jleague.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "06505db7eedf936404a78482",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.255160+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.255160+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.255160+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌（１２月８日付）おくやみ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBSM3lXZXFPM3VQWWxlem5EWmlCTDBsNzBES2hvckRwMVJvWjltM1lVeTA2RmhENVREZkY1Q1NhTFhxbzV5c2R1eXllOEJzcVpZM0ZwZTRvdHNsQQ?oc=5",
+        "published": "Mon, 07 Dec 2026 11:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTFBSM3lXZXFPM3VQWWxlem5EWmlCTDBsNzBES2hvckRwMVJvWjltM1lVeTA2RmhENVREZkY1Q1NhTFhxbzV5c2R1eXllOEJzcVpZM0ZwZTRvdHNsQQ?oc=5\" target=\"_blank\">札幌（１２月８日付）おくやみ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "＜うちの街ダネ！＞札幌市南区 石山緑地 広がる巨大彫刻群 採石場×芸術 非日常な空間 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5fZF90czJJMmdvZmc5VVVLdW9OY0RTSGVYRnl1eldhYkRYVjZ2LXlLdm1xUFk2YjVDRFlUdEVyMHNFcWJQNzBjVTd0MTl6d2hxNFg5U0ZleXY?oc=5",
+        "published": "Mon, 07 Dec 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWEFVX3lxTE5fZF90czJJMmdvZmc5VVVLdW9OY0RTSGVYRnl1eldhYkRYVjZ2LXlLdm1xUFk2YjVDRFlUdEVyMHNFcWJQNzBjVTd0MTl6d2hxNFg5U0ZleXY?oc=5\" target=\"_blank\">＜うちの街ダネ！＞札幌市南区 石山緑地 広がる巨大彫刻群 採石場×芸術 非日常な空間</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "c775122cf282aca967cc6f31",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.255187+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.255187+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.255187+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【動画解説】後援会長が決まらない...札幌市長選を巡る問題 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9IMGZvdnpMMDJCaTVkcmI2d1g0SjI3Tlk3em5CODdIdm9ZN2tvX2F5a0JNdGJETFNaY2E3dzBpbW9tZ2pwZXpCZVY3Zlk5UW1GWW05R3cxWWpxQQ?oc=5",
+        "published": "Mon, 07 Dec 2026 04:53:05 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9IMGZvdnpMMDJCaTVkcmI2d1g0SjI3Tlk3em5CODdIdm9ZN2tvX2F5a0JNdGJETFNaY2E3dzBpbW9tZ2pwZXpCZVY3Zlk5UW1GWW05R3cxWWpxQQ?oc=5\" target=\"_blank\">【動画解説】後援会長が決まらない...札幌市長選を巡る問題</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "＜うちの街ダネ！＞札幌市南区 石山緑地 広がる巨大彫刻群 採石場×芸術 非日常な空間 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5fZF90czJJMmdvZmc5VVVLdW9OY0RTSGVYRnl1eldhYkRYVjZ2LXlLdm1xUFk2YjVDRFlUdEVyMHNFcWJQNzBjVTd0MTl6d2hxNFg5U0ZleXY?oc=5",
+        "published": "Mon, 07 Dec 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWEFVX3lxTE5fZF90czJJMmdvZmc5VVVLdW9OY0RTSGVYRnl1eldhYkRYVjZ2LXlLdm1xUFk2YjVDRFlUdEVyMHNFcWJQNzBjVTd0MTl6d2hxNFg5U0ZleXY?oc=5\" target=\"_blank\">＜うちの街ダネ！＞札幌市南区 石山緑地 広がる巨大彫刻群 採石場×芸術 非日常な空間</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "f999aed69e04316f6b32710c",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.255217+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.255217+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.255217+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "アイヌ民族差別展示の防止策、指針素案まとめる 札幌市の専門部会 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TdG5sMjBnMzNtSE1iVS0tcDNxZ2VEZXNISG5XNF9mN0VYb0tzQmpQeHlHRDBmR2Rma2tVdWRYU3IwQW9lZzEzVS1YUHNFeE5oenh4NWZKbFM0Zw?oc=5",
+        "published": "Mon, 07 Dec 2026 09:52:12 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TdG5sMjBnMzNtSE1iVS0tcDNxZ2VEZXNISG5XNF9mN0VYb0tzQmpQeHlHRDBmR2Rma2tVdWRYU3IwQW9lZzEzVS1YUHNFeE5oenh4NWZKbFM0Zw?oc=5\" target=\"_blank\">アイヌ民族差別展示の防止策、指針素案まとめる 札幌市の専門部会</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "＜うちの街ダネ！＞札幌市南区 石山緑地 広がる巨大彫刻群 採石場×芸術 非日常な空間 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5fZF90czJJMmdvZmc5VVVLdW9OY0RTSGVYRnl1eldhYkRYVjZ2LXlLdm1xUFk2YjVDRFlUdEVyMHNFcWJQNzBjVTd0MTl6d2hxNFg5U0ZleXY?oc=5",
+        "published": "Mon, 07 Dec 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWEFVX3lxTE5fZF90czJJMmdvZmc5VVVLdW9OY0RTSGVYRnl1eldhYkRYVjZ2LXlLdm1xUFk2YjVDRFlUdEVyMHNFcWJQNzBjVTd0MTl6d2hxNFg5U0ZleXY?oc=5\" target=\"_blank\">＜うちの街ダネ！＞札幌市南区 石山緑地 広がる巨大彫刻群 採石場×芸術 非日常な空間</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "abbcbb27214af988050310f9",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.255244+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.255244+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.255244+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌（１２月８日付）おくやみ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBSM3lXZXFPM3VQWWxlem5EWmlCTDBsNzBES2hvckRwMVJvWjltM1lVeTA2RmhENVREZkY1Q1NhTFhxbzV5c2R1eXllOEJzcVpZM0ZwZTRvdHNsQQ?oc=5",
+        "published": "Mon, 07 Dec 2026 11:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTFBSM3lXZXFPM3VQWWxlem5EWmlCTDBsNzBES2hvckRwMVJvWjltM1lVeTA2RmhENVREZkY1Q1NhTFhxbzV5c2R1eXllOEJzcVpZM0ZwZTRvdHNsQQ?oc=5\" target=\"_blank\">札幌（１２月８日付）おくやみ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "＜秋元・札幌市長動静＞ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1OU0FUZnpBM1lycGl2U1pDU1NDdUlKZlhheE5hc0RCQUJ1cVdBVGJnSnJMZHZyNlFhT21xb2UwLUNyV3JPTVB3MHV6MnhjSU5JNnhKSUR1N1c1UQ?oc=5",
+        "published": "Mon, 07 Dec 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE1OU0FUZnpBM1lycGl2U1pDU1NDdUlKZlhheE5hc0RCQUJ1cVdBVGJnSnJMZHZyNlFhT21xb2UwLUNyV3JPTVB3MHV6MnhjSU5JNnhKSUR1N1c1UQ?oc=5\" target=\"_blank\">＜秋元・札幌市長動静＞</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "dbf4fdea2ca98318d807cb00",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.255273+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.255273+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.255273+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【動画解説】後援会長が決まらない...札幌市長選を巡る問題 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9IMGZvdnpMMDJCaTVkcmI2d1g0SjI3Tlk3em5CODdIdm9ZN2tvX2F5a0JNdGJETFNaY2E3dzBpbW9tZ2pwZXpCZVY3Zlk5UW1GWW05R3cxWWpxQQ?oc=5",
+        "published": "Mon, 07 Dec 2026 04:53:05 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9IMGZvdnpMMDJCaTVkcmI2d1g0SjI3Tlk3em5CODdIdm9ZN2tvX2F5a0JNdGJETFNaY2E3dzBpbW9tZ2pwZXpCZVY3Zlk5UW1GWW05R3cxWWpxQQ?oc=5\" target=\"_blank\">【動画解説】後援会長が決まらない...札幌市長選を巡る問題</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "＜秋元・札幌市長動静＞ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1OU0FUZnpBM1lycGl2U1pDU1NDdUlKZlhheE5hc0RCQUJ1cVdBVGJnSnJMZHZyNlFhT21xb2UwLUNyV3JPTVB3MHV6MnhjSU5JNnhKSUR1N1c1UQ?oc=5",
+        "published": "Mon, 07 Dec 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE1OU0FUZnpBM1lycGl2U1pDU1NDdUlKZlhheE5hc0RCQUJ1cVdBVGJnSnJMZHZyNlFhT21xb2UwLUNyV3JPTVB3MHV6MnhjSU5JNnhKSUR1N1c1UQ?oc=5\" target=\"_blank\">＜秋元・札幌市長動静＞</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "812cafe247ab7740eefc49b3",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.255299+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.255299+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.255299+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "アイヌ民族差別展示の防止策、指針素案まとめる 札幌市の専門部会 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TdG5sMjBnMzNtSE1iVS0tcDNxZ2VEZXNISG5XNF9mN0VYb0tzQmpQeHlHRDBmR2Rma2tVdWRYU3IwQW9lZzEzVS1YUHNFeE5oenh4NWZKbFM0Zw?oc=5",
+        "published": "Mon, 07 Dec 2026 09:52:12 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TdG5sMjBnMzNtSE1iVS0tcDNxZ2VEZXNISG5XNF9mN0VYb0tzQmpQeHlHRDBmR2Rma2tVdWRYU3IwQW9lZzEzVS1YUHNFeE5oenh4NWZKbFM0Zw?oc=5\" target=\"_blank\">アイヌ民族差別展示の防止策、指針素案まとめる 札幌市の専門部会</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "＜秋元・札幌市長動静＞ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1OU0FUZnpBM1lycGl2U1pDU1NDdUlKZlhheE5hc0RCQUJ1cVdBVGJnSnJMZHZyNlFhT21xb2UwLUNyV3JPTVB3MHV6MnhjSU5JNnhKSUR1N1c1UQ?oc=5",
+        "published": "Mon, 07 Dec 2026 19:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE1OU0FUZnpBM1lycGl2U1pDU1NDdUlKZlhheE5hc0RCQUJ1cVdBVGJnSnJMZHZyNlFhT21xb2UwLUNyV3JPTVB3MHV6MnhjSU5JNnhKSUR1N1c1UQ?oc=5\" target=\"_blank\">＜秋元・札幌市長動静＞</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "c1b96645ac472cde04dc0ad4",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.255327+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.255327+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.255327+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌の名店“すみれ”が監修した味わい深い一杯！「スゴイラーメン とにかくスゴイ醤油味」をレビュー - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNZ1hZbUtQaTl3WkNGUDhTdFlqdWxJXzNNN0h1SDJ6SURhRVhkdFNLcGpKVHMya3hBV2JjdGZzNzFOTjVQOXFXQnFkYkpkMElTeWhKS2R6RXdDdFl3LXZ0dGV4QXhHY2J2a1VBU0l6TmNvX0QwUV93dmVyaDcwbEFwczJVTGFEc2sy?oc=5",
+        "published": "Mon, 07 Dec 2026 22:50:55 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiiAFBVV95cUxNZ1hZbUtQaTl3WkNGUDhTdFlqdWxJXzNNN0h1SDJ6SURhRVhkdFNLcGpKVHMya3hBV2JjdGZzNzFOTjVQOXFXQnFkYkpkMElTeWhKS2R6RXdDdFl3LXZ0dGV4QXhHY2J2a1VBU0l6TmNvX0QwUV93dmVyaDcwbEFwczJVTGFEc2sy?oc=5\" target=\"_blank\">札幌の名店“すみれ”が監修した味わい深い一杯！「スゴイラーメン とにかくスゴイ醤油味」をレビュー</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "「タクシー運転手100名に聞いた 本当は教えたくないウマい店in札幌 らーめん四代目いちまる監修 しょうが味噌ラーメン」 (12月21日発売) | ニュースリリース - 日清食品グループ",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4zamJDTENaSDVKd3h2M0RYeGE0dFlvRXpRV3d1YlFWekd5dWRmeFlQZVRrMTdSU3RmeUZfWkFjWGNXZDJBbXBScTFVcDN5YTktRzRHQm9uUHY?oc=5",
+        "published": "Mon, 07 Dec 2026 06:51:52 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWEFVX3lxTE4zamJDTENaSDVKd3h2M0RYeGE0dFlvRXpRV3d1YlFWekd5dWRmeFlQZVRrMTdSU3RmeUZfWkFjWGNXZDJBbXBScTFVcDN5YTktRzRHQm9uUHY?oc=5\" target=\"_blank\">「タクシー運転手100名に聞いた 本当は教えたくないウマい店in札幌 らーめん四代目いちまる監修 しょうが味噌ラーメン」 (12月21日発売) | ニュースリリース</a>  <font color=\"#6f6f6f\">日清食品グループ</font>",
+        "rss_source": {
+          "name": "日清食品グループ",
+          "url": "https://www.nissin.com"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "7bec52c60875a68eb24e3884",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.255357+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.255357+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.255357+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "不漁に負けるな！知床の漁師が札幌で直売イベント 名物「鮭いくら丼」振る舞う - Infoseek",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA5TEFIODBxZDJtS0lOXzBuNXhJMTdxT2pBeEp5c1I5cFlzeWZEV3BpZ0RLMW1lSnQxaUlyVkg1WnhDZk1qdWRoSUk4WW9HdTNFZzItamhpTl9XUGpMUVNoaS1Kb2hMb3VNRnVPdw?oc=5",
+        "published": "Mon, 07 Dec 2026 07:11:39 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMibEFVX3lxTFA5TEFIODBxZDJtS0lOXzBuNXhJMTdxT2pBeEp5c1I5cFlzeWZEV3BpZ0RLMW1lSnQxaUlyVkg1WnhDZk1qdWRoSUk4WW9HdTNFZzItamhpTl9XUGpMUVNoaS1Kb2hMb3VNRnVPdw?oc=5\" target=\"_blank\">不漁に負けるな！知床の漁師が札幌で直売イベント 名物「鮭いくら丼」振る舞う</a>  <font color=\"#6f6f6f\">Infoseek</font>",
+        "rss_source": {
+          "name": "Infoseek",
+          "url": "https://news.infoseek.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "サケとイクラが勢ぞろい オホーツクの漁師たちが鮭イベント 記録的不漁で進む「サケ離れ」食い止める 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBQREw5X19vdHBoS2xSazJzb0lHbm1OZHJiRGkxMTl4dUhIV2ZnOXhnaGw5eHFzcG5uaDNHQld0blVNTUYyY05uLU1LcTgwWl9TNUlXemFGeWttYV83VFVpam11bExqSWpPU1ZvVTduWE9NT09LVWxLTXBGQTVTWjA?oc=5",
+        "published": "Mon, 07 Dec 2026 03:20:28 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBQREw5X19vdHBoS2xSazJzb0lHbm1OZHJiRGkxMTl4dUhIV2ZnOXhnaGw5eHFzcG5uaDNHQld0blVNTUYyY05uLU1LcTgwWl9TNUlXemFGeWttYV83VFVpam11bExqSWpPU1ZvVTduWE9NT09LVWxLTXBGQTVTWjA?oc=5\" target=\"_blank\">サケとイクラが勢ぞろい オホーツクの漁師たちが鮭イベント 記録的不漁で進む「サケ離れ」食い止める 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "3aea6f55c2d26bf2a2833c6b",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.255386+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.255386+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.255386+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "繰り返されるアイヌ民族への差別的展示 公共施設利用ガイドライン最終報告案まとまる 使用制限基準明記の一方「表現の自由」配慮も 札幌市 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1mOFJKVV9rODN4TTJWNnRkOEgxSWRQekRJLUpXZ09kR0pSYTFma1dHbE1JY0VIbDJvY0pGekN1cElSck4zOFh1RXB5Q3BUeE9vQWdOVTNaTlN6djFNRDQ3REJCNzFnRTQ?oc=5",
+        "published": "Tue, 08 Dec 2026 00:11:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1mOFJKVV9rODN4TTJWNnRkOEgxSWRQekRJLUpXZ09kR0pSYTFma1dHbE1JY0VIbDJvY0pGekN1cElSck4zOFh1RXB5Q3BUeE9vQWdOVTNaTlN6djFNRDQ3REJCNzFnRTQ?oc=5\" target=\"_blank\">繰り返されるアイヌ民族への差別的展示 公共施設利用ガイドライン最終報告案まとまる 使用制限基準明記の一方「表現の自由」配慮も 札幌市</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "アイヌ民族差別展示の防止策、指針素案まとめる 札幌市の専門部会 - 47NEWS",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE16bjFvTWhiRjEwNUc2TE9JZVR2RWtJeUJZQ2ttLXJkeGhYUTJnUm9waGRlOXZrNnV5V09JUldhMnJwVHd4UGVnLV9ibw?oc=5",
+        "published": "Mon, 07 Dec 2026 09:52:12 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiS0FVX3lxTE16bjFvTWhiRjEwNUc2TE9JZVR2RWtJeUJZQ2ttLXJkeGhYUTJnUm9waGRlOXZrNnV5V09JUldhMnJwVHd4UGVnLV9ibw?oc=5\" target=\"_blank\">アイヌ民族差別展示の防止策、指針素案まとめる 札幌市の専門部会</a>  <font color=\"#6f6f6f\">47NEWS</font>",
+        "rss_source": {
+          "name": "47NEWS",
+          "url": "https://www.47news.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "2b7563302b308de6ac5db215",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.255414+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.255414+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.255414+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「タクシー運転手100名に聞いた 本当は教えたくないウマい店in札幌 らーめん四代目いちまる監修 しょうが味噌ラーメン」 (12月21日発売) | ニュースリリース - 日清食品グループ",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4zamJDTENaSDVKd3h2M0RYeGE0dFlvRXpRV3d1YlFWekd5dWRmeFlQZVRrMTdSU3RmeUZfWkFjWGNXZDJBbXBScTFVcDN5YTktRzRHQm9uUHY?oc=5",
+        "published": "Mon, 07 Dec 2026 06:51:52 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWEFVX3lxTE4zamJDTENaSDVKd3h2M0RYeGE0dFlvRXpRV3d1YlFWekd5dWRmeFlQZVRrMTdSU3RmeUZfWkFjWGNXZDJBbXBScTFVcDN5YTktRzRHQm9uUHY?oc=5\" target=\"_blank\">「タクシー運転手100名に聞いた 本当は教えたくないウマい店in札幌 らーめん四代目いちまる監修 しょうが味噌ラーメン」 (12月21日発売) | ニュースリリース</a>  <font color=\"#6f6f6f\">日清食品グループ</font>",
+        "rss_source": {
+          "name": "日清食品グループ",
+          "url": "https://www.nissin.com"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "屋久島の食・香り・手しごと・旅が札幌に集結 「第2回 屋久島マルシェ」を12/18から開催 | 屋久島マルシェin北海道 運営事務局 - アットプレス",
+        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5aUF9nckxJSV9OcnYwdkJCend4X0VSM0QzcmVxYTVxQ1NULWh5OE16c0xOVWVxbEdxQTA0Rlc1QmNZaDhXWXpZS0pPQlNLQQ?oc=5",
+        "published": "Mon, 07 Dec 2026 01:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiTkFVX3lxTE5aUF9nckxJSV9OcnYwdkJCend4X0VSM0QzcmVxYTVxQ1NULWh5OE16c0xOVWVxbEdxQTA0Rlc1QmNZaDhXWXpZS0pPQlNLQQ?oc=5\" target=\"_blank\">屋久島の食・香り・手しごと・旅が札幌に集結 「第2回 屋久島マルシェ」を12/18から開催 | 屋久島マルシェin北海道 運営事務局</a>  <font color=\"#6f6f6f\">アットプレス</font>",
+        "rss_source": {
+          "name": "アットプレス",
+          "url": "https://www.atpress.ne.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "2d5f1eda9c1be23304123b4f",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.255452+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.255452+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.255452+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「タクシー運転手100名に聞いた 本当は教えたくないウマい店in札幌 らーめん四代目いちまる監修 しょうが味噌ラーメン」 (12月21日発売) | ニュースリリース - 日清食品グループ",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4zamJDTENaSDVKd3h2M0RYeGE0dFlvRXpRV3d1YlFWekd5dWRmeFlQZVRrMTdSU3RmeUZfWkFjWGNXZDJBbXBScTFVcDN5YTktRzRHQm9uUHY?oc=5",
+        "published": "Mon, 07 Dec 2026 06:51:52 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWEFVX3lxTE4zamJDTENaSDVKd3h2M0RYeGE0dFlvRXpRV3d1YlFWekd5dWRmeFlQZVRrMTdSU3RmeUZfWkFjWGNXZDJBbXBScTFVcDN5YTktRzRHQm9uUHY?oc=5\" target=\"_blank\">「タクシー運転手100名に聞いた 本当は教えたくないウマい店in札幌 らーめん四代目いちまる監修 しょうが味噌ラーメン」 (12月21日発売) | ニュースリリース</a>  <font color=\"#6f6f6f\">日清食品グループ</font>",
+        "rss_source": {
+          "name": "日清食品グループ",
+          "url": "https://www.nissin.com"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "7階建て全部“蟹”のお店だらけの「札幌かに横丁」が札幌・すすきのにオープン。かにラーメンや蟹の爪が飛び出たおにぎりも - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBZc2p0NFppTmtscUZ4VUJjdjkyMFU5UjZGTW1BQ0hmSHFNWWhnaHNlbEZHcDJYdVdJR0lKeDNhMHJheWxPd3JtSU5sNkY2S3A2VjV5ckdId24xX2kxTE82SG1MMWNCa21oNEE2V3F5Ymt4MGtqcXBxYUVJS29HQlE?oc=5",
+        "published": "Mon, 07 Dec 2026 11:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBZc2p0NFppTmtscUZ4VUJjdjkyMFU5UjZGTW1BQ0hmSHFNWWhnaHNlbEZHcDJYdVdJR0lKeDNhMHJheWxPd3JtSU5sNkY2S3A2VjV5ckdId24xX2kxTE82SG1MMWNCa21oNEE2V3F5Ymt4MGtqcXBxYUVJS29HQlE?oc=5\" target=\"_blank\">7階建て全部“蟹”のお店だらけの「札幌かに横丁」が札幌・すすきのにオープン。かにラーメンや蟹の爪が飛び出たおにぎりも</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "d5d07b4684ba62edf245f600",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.255482+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.255482+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.255482+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「タクシー運転手100名に聞いた 本当は教えたくないウマい店in札幌 らーめん四代目いちまる監修 しょうが味噌ラーメン」 (12月21日発売) | ニュースリリース - 日清食品グループ",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4zamJDTENaSDVKd3h2M0RYeGE0dFlvRXpRV3d1YlFWekd5dWRmeFlQZVRrMTdSU3RmeUZfWkFjWGNXZDJBbXBScTFVcDN5YTktRzRHQm9uUHY?oc=5",
+        "published": "Mon, 07 Dec 2026 06:51:52 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWEFVX3lxTE4zamJDTENaSDVKd3h2M0RYeGE0dFlvRXpRV3d1YlFWekd5dWRmeFlQZVRrMTdSU3RmeUZfWkFjWGNXZDJBbXBScTFVcDN5YTktRzRHQm9uUHY?oc=5\" target=\"_blank\">「タクシー運転手100名に聞いた 本当は教えたくないウマい店in札幌 らーめん四代目いちまる監修 しょうが味噌ラーメン」 (12月21日発売) | ニュースリリース</a>  <font color=\"#6f6f6f\">日清食品グループ</font>",
+        "rss_source": {
+          "name": "日清食品グループ",
+          "url": "https://www.nissin.com"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【公式】札幌 vs 新潟の試合結果・データ（明治安田Ｊ２リーグ：2026年12月5日） - Ｊリーグ公式サイト",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9MSXk1QzVYUkRRdk1ubktUa0p3T2dPLVNUZk8weldJX0RQWGZMZW52SUtFZDRHS2trN1FfRHV3NmUyZk1NSjlJemRYWHYzZDBoTVg3V3Z6OA?oc=5",
+        "published": "Sat, 05 Dec 2026 05:03:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE9MSXk1QzVYUkRRdk1ubktUa0p3T2dPLVNUZk8weldJX0RQWGZMZW52SUtFZDRHS2trN1FfRHV3NmUyZk1NSjlJemRYWHYzZDBoTVg3V3Z6OA?oc=5\" target=\"_blank\">【公式】札幌 vs 新潟の試合結果・データ（明治安田Ｊ２リーグ：2026年12月5日）</a>  <font color=\"#6f6f6f\">Ｊリーグ公式サイト</font>",
+        "rss_source": {
+          "name": "Ｊリーグ公式サイト",
+          "url": "https://www.jleague.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "5bf69341784e76c4034e061d",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.255511+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.255511+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.255511+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "屋久島の食・香り・手しごと・旅が札幌に集結 「第2回 屋久島マルシェ」を12/18から開催 | 屋久島マルシェin北海道 運営事務局 - アットプレス",
+        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5aUF9nckxJSV9OcnYwdkJCend4X0VSM0QzcmVxYTVxQ1NULWh5OE16c0xOVWVxbEdxQTA0Rlc1QmNZaDhXWXpZS0pPQlNLQQ?oc=5",
+        "published": "Mon, 07 Dec 2026 01:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiTkFVX3lxTE5aUF9nckxJSV9OcnYwdkJCend4X0VSM0QzcmVxYTVxQ1NULWh5OE16c0xOVWVxbEdxQTA0Rlc1QmNZaDhXWXpZS0pPQlNLQQ?oc=5\" target=\"_blank\">屋久島の食・香り・手しごと・旅が札幌に集結 「第2回 屋久島マルシェ」を12/18から開催 | 屋久島マルシェin北海道 運営事務局</a>  <font color=\"#6f6f6f\">アットプレス</font>",
+        "rss_source": {
+          "name": "アットプレス",
+          "url": "https://www.atpress.ne.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【公式】札幌 vs 新潟の試合結果・データ（明治安田Ｊ２リーグ：2026年12月5日） - Ｊリーグ公式サイト",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9MSXk1QzVYUkRRdk1ubktUa0p3T2dPLVNUZk8weldJX0RQWGZMZW52SUtFZDRHS2trN1FfRHV3NmUyZk1NSjlJemRYWHYzZDBoTVg3V3Z6OA?oc=5",
+        "published": "Sat, 05 Dec 2026 05:03:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE9MSXk1QzVYUkRRdk1ubktUa0p3T2dPLVNUZk8weldJX0RQWGZMZW52SUtFZDRHS2trN1FfRHV3NmUyZk1NSjlJemRYWHYzZDBoTVg3V3Z6OA?oc=5\" target=\"_blank\">【公式】札幌 vs 新潟の試合結果・データ（明治安田Ｊ２リーグ：2026年12月5日）</a>  <font color=\"#6f6f6f\">Ｊリーグ公式サイト</font>",
+        "rss_source": {
+          "name": "Ｊリーグ公式サイト",
+          "url": "https://www.jleague.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "2972188e60d6dc2dfeb85257",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.255540+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.255540+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.255540+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【楽待】北海道札幌市北区 1棟マンション | 収益物件数No.1不動産投資サイト - rakumachi.jp",
+        "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQM0dDNGhmR29VWkYtNEpWdGJ1SU5sN2phWHRXWC1Tc1MzbjRzZlVObm5TTE9iZEplZ3pqSVRIaVoxUndHUHh3UjBacG5kZzh2WHdfb0d3d1g4UWR3SlA4UXB6TmI4dlQxQnlKcmFITWE5aUdMcGZ2UnB4NGJmX3NweVZRTDB5VHlRV3c?oc=5",
+        "published": "Tue, 08 Dec 2026 00:43:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiigFBVV95cUxQM0dDNGhmR29VWkYtNEpWdGJ1SU5sN2phWHRXWC1Tc1MzbjRzZlVObm5TTE9iZEplZ3pqSVRIaVoxUndHUHh3UjBacG5kZzh2WHdfb0d3d1g4UWR3SlA4UXB6TmI4dlQxQnlKcmFITWE5aUdMcGZ2UnB4NGJmX3NweVZRTDB5VHlRV3c?oc=5\" target=\"_blank\">【楽待】北海道札幌市北区 1棟マンション | 収益物件数No.1不動産投資サイト</a>  <font color=\"#6f6f6f\">rakumachi.jp</font>",
+        "rss_source": {
+          "name": "rakumachi.jp",
+          "url": "https://www.rakumachi.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【公式】札幌 vs 新潟の試合結果・データ（明治安田Ｊ２リーグ：2026年12月5日） - Ｊリーグ公式サイト",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9MSXk1QzVYUkRRdk1ubktUa0p3T2dPLVNUZk8weldJX0RQWGZMZW52SUtFZDRHS2trN1FfRHV3NmUyZk1NSjlJemRYWHYzZDBoTVg3V3Z6OA?oc=5",
+        "published": "Sat, 05 Dec 2026 05:03:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE9MSXk1QzVYUkRRdk1ubktUa0p3T2dPLVNUZk8weldJX0RQWGZMZW52SUtFZDRHS2trN1FfRHV3NmUyZk1NSjlJemRYWHYzZDBoTVg3V3Z6OA?oc=5\" target=\"_blank\">【公式】札幌 vs 新潟の試合結果・データ（明治安田Ｊ２リーグ：2026年12月5日）</a>  <font color=\"#6f6f6f\">Ｊリーグ公式サイト</font>",
+        "rss_source": {
+          "name": "Ｊリーグ公式サイト",
+          "url": "https://www.jleague.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "4805af63a214941c8681d523",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:37.255568+00:00",
+    "first_seen_at": "2026-12-08T02:07:37.255568+00:00",
+    "last_seen_at": "2026-12-08T02:07:37.255568+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "group_merge",
+    "reason": "explicit_pair_conflict",
+    "payload": {
+      "groups": [
+        {
+          "event_name": "「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+          "articles": [
+            {
+              "title": "「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5",
+              "published": "Mon, 07 Dec 2026 22:39:01 GMT",
+              "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5\" target=\"_blank\">「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+              "rss_source": {
+                "name": "Yahoo!ニュース",
+                "url": "https://news.yahoo.co.jp"
+              },
+              "collection_role": "supplementary",
+              "collection_reason": "original_unconfirmed_or_unavailable"
+            }
+          ],
+          "article_count": 1
+        },
+        {
+          "event_name": "酒に酔った状態で交際相手に暴行か 男を逮捕「押し倒すようなことはしていない」と否認 札幌市 - Yahoo!ニュース",
+          "articles": [
+            {
+              "title": "酒に酔った状態で交際相手に暴行か 男を逮捕「押し倒すようなことはしていない」と否認 札幌市 - Yahoo!ニュース",
+              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9yUThwXzl2QnBzZE5Yd283NTlRc2hoSWNWZWRwOUt2ZG9pME1VejE0Y0hDUWdCSTVJRDlhZXRnMWdDOXM5Q1ZORF9BZFo0NEgyaEhNNEtRc0ZyckVFNEo4TlZCUlF4dmQxWFdBOENkMmNZSGxUMmk0b0tfWW9NRG8?oc=5",
+              "published": "Mon, 07 Dec 2026 08:32:00 GMT",
+              "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9yUThwXzl2QnBzZE5Yd283NTlRc2hoSWNWZWRwOUt2ZG9pME1VejE0Y0hDUWdCSTVJRDlhZXRnMWdDOXM5Q1ZORF9BZFo0NEgyaEhNNEtRc0ZyckVFNEo4TlZCUlF4dmQxWFdBOENkMmNZSGxUMmk0b0tfWW9NRG8?oc=5\" target=\"_blank\">酒に酔った状態で交際相手に暴行か 男を逮捕「押し倒すようなことはしていない」と否認 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+              "rss_source": {
+                "name": "Yahoo!ニュース",
+                "url": "https://news.yahoo.co.jp"
+              },
+              "collection_role": "supplementary",
+              "collection_reason": "original_unconfirmed_or_unavailable"
+            }
+          ],
+          "article_count": 1
+        }
+      ]
+    },
+    "review_id": "2d8bb36d8f5b2beb58a353c8",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:38.722259+00:00",
+    "first_seen_at": "2026-12-08T02:07:38.722259+00:00",
+    "last_seen_at": "2026-12-08T02:07:38.722259+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "group_merge",
+    "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5",
+    "payload": {
+      "groups": [
+        {
+          "event_name": "「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+          "articles": [
+            {
+              "title": "「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB） - Yahoo!ニュース",
+              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5",
+              "published": "Mon, 07 Dec 2026 22:39:01 GMT",
+              "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE02NE1EXzQtR2Q0c0RwcjcyNU85bER2enhJVWZPZzViY1pZRC1RY3pkVnFaODh6NFp3MlR2dWx0dXlBa1hpakJlR1FCWTVxbEJ5R1pILUxWLXNBVElPSzByVE0wcVpNVThIa0pPOXU3dDRWSFp6TGVrTjlXUk5VQVk?oc=5\" target=\"_blank\">「整骨院からの不正請求が浮上している」と保険会社から警察に情報提供_施術日数水増しして保険金約33万円をだまし取った疑い_元整骨院経営の男など3人を逮捕〈札幌市〉（北海道ニュースUHB）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+              "rss_source": {
+                "name": "Yahoo!ニュース",
+                "url": "https://news.yahoo.co.jp"
+              },
+              "collection_role": "supplementary",
+              "collection_reason": "original_unconfirmed_or_unavailable"
+            }
+          ],
+          "article_count": 1
+        },
+        {
+          "event_name": "通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市 - Yahoo!ニュース",
+          "articles": [
+            {
+              "title": "通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市 - Yahoo!ニュース",
+              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5",
+              "published": "Tue, 08 Dec 2026 02:03:17 GMT",
+              "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5uMHZPZ1VtNHB5cHZRNFRfb0h2Qkc0M2NhbE9Nd0RkUU1HYk0tQWRzN3lHMlBYX1M5Xy1EcTkyTFNINnBZcURORUI3NmljNk9Cc2k3VEQ5eHF0blQyLTZhWDVCRjZPbDFvQlA1NlhJU0xUMW1NWkVhQURIZTZxc2s?oc=5\" target=\"_blank\">通院日数を水増し 保険金33万円詐取疑いで男3人逮捕 勤務実態のない元従業員の名義で書類偽造 知人どうしで共謀か 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+              "rss_source": {
+                "name": "Yahoo!ニュース",
+                "url": "https://news.yahoo.co.jp"
+              },
+              "collection_role": "supplementary",
+              "collection_reason": "original_unconfirmed_or_unavailable"
+            }
+          ],
+          "article_count": 1
+        }
+      ]
+    },
+    "review_id": "4c6973c4fd774201ba92317c",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:07:44.177837+00:00",
+    "first_seen_at": "2026-12-08T02:07:44.177837+00:00",
+    "last_seen_at": "2026-12-08T02:07:44.177837+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "event_attachment",
+    "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMif0FVX3lxTE5XbXNZejhVTWsxZjZMZ3ZsQjBNbGlXTVhOUG95a3pIVW0wa2Zhd1NZTnRvN2JKVGlSUHRQZkJwRGJUUUREU1ZZNTR4Z1Y1RUM2TTNTZUVnNU9MVFJIbXN3ZF8xOTRzMndvbURLQTV3bzg4M3VEeVpwcGRRV29yZzg?oc=5",
+    "payload": {
+      "group": {
+        "event_name": "「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区 - Yahoo!ニュース",
+        "article_count": 1,
+        "source_article_count": 1,
+        "category": "事件・事故",
+        "tracking_value": "medium",
+        "current_stage": "住宅火災の発生と初期確認",
+        "summary": "札幌市南区で、通行人が「一軒家が燃えている」と119番通報し、木造2階建ての住宅が焼損したと報じられています。住人は外出していて無事とされています。隣接する車庫が火元とみられる内容ですが、詳細はまだ確認できません。",
+        "latest": "木造2階建て住宅が焼損し、住人は無事で、隣接する車庫が火元の可能性があると伝えられています。",
+        "next_watch": "火元の特定、出火原因、被害の詳細、消防や警察の確認結果に注目されます。現時点で明確な次の動きは確認できません。",
+        "articles": [
+          {
+            "title": "「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区 - Yahoo!ニュース",
+            "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5XbXNZejhVTWsxZjZMZ3ZsQjBNbGlXTVhOUG95a3pIVW0wa2Zhd1NZTnRvN2JKVGlSUHRQZkJwRGJUUUREU1ZZNTR4Z1Y1RUM2TTNTZUVnNU9MVFJIbXN3ZF8xOTRzMndvbURLQTV3bzg4M3VEeVpwcGRRV29yZzg?oc=5",
+            "published": "Mon, 12 Oct 2026 06:02:15 GMT",
+            "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5XbXNZejhVTWsxZjZMZ3ZsQjBNbGlXTVhOUG95a3pIVW0wa2Zhd1NZTnRvN2JKVGlSUHRQZkJwRGJUUUREU1ZZNTR4Z1Y1RUM2TTNTZUVnNU9MVFJIbXN3ZF8xOTRzMndvbURLQTV3bzg4M3VEeVpwcGRRV29yZzg?oc=5\" target=\"_blank\">「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+            "rss_source": {
+              "name": "Yahoo!ニュース",
+              "url": "https://news.yahoo.co.jp"
+            },
+            "collection_role": "supplementary",
+            "collection_reason": "original_unconfirmed_or_unavailable"
+          }
+        ]
+      }
+    },
+    "review_id": "4ed73f2d0c95e8d6de4d20f5",
+    "schema_version": 2,
+    "observed_at": "2026-12-08T02:08:16.594288+00:00",
+    "diagnostics": {
+      "target_event_id": "0b21a274-d26e-44f3-b8f6-d78f5a018c03",
+      "target_event_name": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市（2026年10月11日掲載） - 日テレNEWS NNN",
+      "target_source_urls": [
+        "https://news.google.com/rss/articles/CBMif0FVX3lxTE1KLW1SUW11X19yZnFoaUZPamdHdHJSN3lQTzd5TjFPY3Nrb2oyZTQwaW9YZFllLTZHNFZiVVdiLTNyZjlMRnNuZmdXcDcyNW9kQURjZTJnNEMwR1d4U2premg3SWo3TllJWEozSndWVGdDZ2VkdnFvOTgtekRBM1E?oc=5"
+      ],
+      "input_urls": [
+        "https://news.google.com/rss/articles/CBMif0FVX3lxTE5XbXNZejhVTWsxZjZMZ3ZsQjBNbGlXTVhOUG95a3pIVW0wa2Zhd1NZTnRvN2JKVGlSUHRQZkJwRGJUUUREU1ZZNTR4Z1Y1RUM2TTNTZUVnNU9MVFJIbXN3ZF8xOTRzMndvbURLQTV3bzg4M3VEeVpwcGRRV29yZzg?oc=5"
+      ],
+      "ai_report": {
+        "relation": "same_event",
+        "event_id": "0b21a274-d26e-44f3-b8f6-d78f5a018c03",
+        "confidence": "high",
+        "multi_event": false,
+        "meaningful_change": false,
+        "current_stage": "火災発生と延焼中",
+        "summary": "札幌市南区の住宅で火災が発生し、隣の建物に延焼中と報じられている。負傷者なしとされている。",
+        "latest": "「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区",
+        "next_watch": "",
+        "completed": false,
+        "completion_quote": "",
+        "evidence_urls": [
+          "https://news.google.com/rss/articles/CBMif0FVX3lxTE5XbXNZejhVTWsxZjZMZ3ZsQjBNbGlXTVhOUG95a3pIVW0wa2Zhd1NZTnRvN2JKVGlSUHRQZkJwRGJUUUREU1ZZNTR4Z1Y1RUM2TTNTZUVnNU9MVFJIbXN3ZF8xOTRzMndvbURLQTV3bzg4M3VEeVpwcGRRV29yZzg?oc=5"
+        ],
+        "identity_matches": [
+          {
+            "incoming_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5XbXNZejhVTWsxZjZMZ3ZsQjBNbGlXTVhOUG95a3pIVW0wa2Zhd1NZTnRvN2JKVGlSUHRQZkJwRGJUUUREU1ZZNTR4Z1Y1RUM2TTNTZUVnNU9MVFJIbXN3ZF8xOTRzMndvbURLQTV3bzg4M3VEeVpwcGRRV29yZzg?oc=5",
+            "existing_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1KLW1SUW11X19yZnFoaUZPamdHdHJSN3lQTzd5TjFPY3Nrb2oyZTQwaW9YZFllLTZHNFZiVVdiLTNyZjlMRnNuZmdXcDcyNW9kQURjZTJnNEMwR1d4U2premg3SWo3TllJWEozSndWVGdDZ2VkdnFvOTgtekRBM1E?oc=5",
+            "anchors": [
+              {
+                "kind": "case",
+                "value": "札幌市南区",
+                "existing_quote": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市（2026年10月11日掲載）",
+                "incoming_quote": "「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区"
+              },
+              {
+                "kind": "detail",
+                "value": "火事",
+                "existing_quote": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市（2026年10月11日掲載）",
+                "incoming_quote": "「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区"
+              }
+            ]
+          }
+        ],
+        "event_identity": {},
+        "progress_evidence": [],
+        "schedules": []
+      },
+      "raw_ai_response": null,
+      "http_status": null,
+      "api_error_code": null,
+      "triage_status": "manual_review",
+      "decision_attempts": 3
+    },
+    "first_seen_at": "2026-12-08T02:08:16.594288+00:00",
+    "last_seen_at": "2026-12-08T02:08:16.594288+00:00",
     "observation_count": 1,
     "legacy_history_present": false
   }
