@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T13:19:46.967800+00:00",
+  "updated_at": "2026-12-09T00:47:33.522024+00:00",
   "ai_pause_reason": null,
-  "waiting_article_count": 4986,
+  "waiting_article_count": 5011,
   "oldest_wait_at": "2026-10-09T19:37:21.457421+00:00",
-  "oldest_wait_hours": 1433.71,
+  "oldest_wait_hours": 1445.17,
   "stages": {
     "collection": {
       "group_count": 0,
@@ -12,37 +12,37 @@
       "oldest_wait_hours": 0
     },
     "status_generation": {
-      "group_count": 4879,
-      "article_count": 4950,
-      "oldest_wait_hours": 1389.81
+      "group_count": 4908,
+      "article_count": 4979,
+      "oldest_wait_hours": 1401.27
     },
     "tracking": {
-      "group_count": 36,
-      "article_count": 36,
-      "oldest_wait_hours": 1433.71
+      "group_count": 32,
+      "article_count": 32,
+      "oldest_wait_hours": 1445.17
     }
   },
   "manual_review_counts": {
     "status_generation": 0,
-    "tracking": 99
+    "tracking": 103
   },
   "collection_retained_counts": {
-    "queued": 2149,
+    "queued": 2153,
     "classified_waiting": 5,
-    "duplicate_source": 331,
-    "out_of_scope": 121,
+    "duplicate_source": 330,
+    "out_of_scope": 122,
     "already_saved": 28,
-    "downstream_waiting": 3074
+    "downstream_waiting": 3101
   },
-  "daily_accounted_usd": 0.184654,
-  "monthly_accounted_usd": 1.320175,
-  "daily_network_calls": 26,
+  "daily_accounted_usd": 0.163685,
+  "monthly_accounted_usd": 1.48386,
+  "daily_network_calls": 17,
   "alerts": [
     "waiting_article_count_at_least_100",
     "oldest_wait_at_least_48_hours",
     "waiting_increased_three_observations"
   ],
-  "daily_tracking_network_calls": 6,
-  "daily_tracking_accounted_usd": 0.130371,
+  "daily_tracking_network_calls": 7,
+  "daily_tracking_accounted_usd": 0.141172,
   "note": "Unique article revisions across active stages; archive/manual review excluded. Spend covers this repository after cost-control deployment."
 }
