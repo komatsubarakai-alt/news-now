@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 8 && github.run_attempt == 1
+    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 9 && github.run_attempt == 1
     timeout-minutes: 28
     runs-on: ubuntu-latest
     steps:
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Classify 30 articles against mixed prior-case catalogue
+      - name: Retest 30 articles with preloaded source observations
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
@@ -61,6 +61,14 @@ jobs:
           SKIP={"covered","out_of_scope","needs_evidence"}
           ROUTES=POST|SKIP
           RULE_ADDENDUM="読める候補資料IDは available_sources、実際に読んだIDは read_source_ids にあります。既存案件と今回の記事を照合するとき、過去の資料と今回の新資料を両方読んで構いません。最後の返答では読んだIDだけを根拠にし、追加で読めないなら不足点を返してください。\n"+'\n必ず指定された応答形式の全項目を返す。使わない文字列は null、配列は空配列。\n\n関連と続報を混同しない。同じ案件で、実施・延期・中止・決定・正式な審議での新たな判断材料など、何が変わったか言える場合は update。別の切り口や同じ情報の報道だけなら related。\n同じ自治体、似た施設名、同じ地域の別ニュースは、それだけでは関連付けない。update/related の前に open_cases と今回調べた根拠を照合する。\n根拠に含まれる新しい事実があっても、当該案件と無関係な文書を根拠とはしない。\n'
+
+
+          FIXED_RULE = """
+          追加調査を始める前に、最初から渡されている短い確認済み資料と過去案件を比較する。これらの短い資料は既に読める根拠であり、もう一度読むよう要求しない。資料一覧は記事との一致が保証されていない。記事の対象に一致する根拠だけを選ぶ。
+          続報には「以前の事実」「今回の新事実」を区別し、今回の新事実を裏付ける出典を返す。正式な審議で議員から計画に関係する新しい懸念が示された場合も進展だが、決定・施工・変更が実施済みとはしない。
+          同じ出来事に関係しても新しい事実がない別媒体の報道は関連記事。公開記録がないのに既掲載としない。記事と一致する根拠がない場合は、無理に載せず不足点と次に見る資料を返す。
+          この試験は保存済み資料の比較だけなので追加のウェブ検索はない。action は decide 固定。見つけた根拠IDを返し、正しい過去案件IDがあれば選択する。
+          """
 
           def judge(output,ctx):
               if not isinstance(output,dict) or output.get('article_id')!=ctx['article_id']:
@@ -178,18 +186,18 @@ jobs:
               def base(instruction):
                   # Same minimal request shape as the prior successful model run.
                   return {'model':'gpt-5.4-mini','input':instruction+'\n'+dump(payload)}
-              body=base(INSTRUCTION+RULE_ADDENDUM)
+              body=base(INSTRUCTION+RULE_ADDENDUM+FIXED_RULE)
               tokens=call('/v1/responses/input_tokens',body).get('input_tokens')
               if type(tokens) is not int or not 0<tokens<8000:
                   raise RuntimeError('cannot establish input cap')
-              upper=tokens+1024+768*5
+              upper=tokens+1024+1536*5
               state,key=j.reserve(revision,dict(article_revision=revision,evidence_versions=versions,case_snapshot_ids=cases),upper)
               if state!='reserved':raise RuntimeError('no send: '+state)
               rr=call('/v1/responses',body|{'store':False,'service_tier':'default',
-                        'max_output_tokens':768,'text':{'format':format_out}})
+                        'max_output_tokens':1536,'text':{'format':format_out}})
               usage=rr.get('usage') or {}
               ii,oo=usage.get('input_tokens'),usage.get('output_tokens')
-              if type(ii) is not int or type(oo) is not int or not (0<ii<=tokens+1024 and 0<=oo<=768):
+              if type(ii) is not int or type(oo) is not int or not (0<ii<=tokens+1024 and 0<=oo<=1536):
                   raise RuntimeError('unconfirmed provider usage')
               pieces=[x.get('text','') for item in rr.get('output',[]) if item.get('type')=='message'
                            for x in item.get('content',[]) if x.get('type')=='output_text']
@@ -202,82 +210,85 @@ jobs:
                       v=json.loads(raw.split("\n",1)[1][:-3])
                   except (TypeError,ValueError):v={}
               if not isinstance(v,dict):v={}
+              if not v.get('action'):
+                  reported=r.get('incomplete_details') or {}
+                  cause=reported.get('reason') if isinstance(reported,dict) else None
+                  if r.get('status')=='incomplete':
+                      v={'provider_problem': 'incomplete_output_limit' if cause=='max_output_tokens' else 'incomplete_response'}
+                  elif any(isinstance(b,dict) and b.get('type')=='refusal' for o in r.get('output',[]) if isinstance(o,dict) for b in o.get('content',[])):
+                      v={'provider_problem':'model_refusal'}
+                  else:
+                      v={'provider_problem':'missing_json_decision'}
               j.settle(key,ii+5*oo,v.get('action','unrecognized') if v.get('action') in ('read','decide') else 'unrecognized')
               return v
 
           CASE_BANK=[('case-stella', '札幌ステラプレイスのエスカレーター', '館内西側は12月5日に再開予定。', 'e6', '2026-12-04T16:02:00+09:00'), ('case-school', '札幌市の給食センター計画', '札幌市東区東雁来で2033年度の稼働を目指す。', 'e4', '2026-12-04T17:44:00+09:00'), ('case-rail', 'ブルーノ・マーズ札幌公演向け臨時特急', 'JR北海道は1月10日・11日に札幌発旭川行き臨時特急を運行予定。', 'e8', '2026-12-03T23:59:59+09:00'), ('case-school-fees', '札幌市の学校給食費支援', '小学生の給食費の無償化。施設建設とは別の制度。', 'e17', '2026-08-12T23:59:59+09:00'), ('case-concert', 'ブルーノ・マーズの札幌公演の日程', 'プレミストドームで公演予定。会場側の日程。', 'e18', '2026-11-27T23:59:59+09:00'), ('case-otaru', '小樽市の令和8年度上期の観光推計', '人流データの調査方法を用いた上期の推計。', 'e1', '2026-12-03T00:00:00+09:00'), ('case-luggage', 'JR札幌駅の冬季手荷物預かり', '駅構内に冬季限定預かり所を設ける予定。', 'e2', '2026-12-03T00:00:00+09:00'), ('case-price', 'エネコープの冬季の灯油価格改定', '配達分の単価を改定予定。', 'e12', '2026-12-04T18:00:00+09:00')]
           CORE_REVIEW={'article-7': ('update', 'case-stella'), 'article-5': ('update', 'case-school'), 'article-9': ('related', 'case-rail'), 'article-10': ('new', None)}
 
+          def checked_decision(v,ctx):
+              if not isinstance(v,dict):
+                  return False,"invalid_output_type",{}
+              if v.get("provider_problem") in ("incomplete_output_limit","incomplete_response","model_refusal","missing_json_decision"):
+                  return False,v["provider_problem"],{}
+              item=v.copy()
+              if "article_id" not in item:item["article_id"]=ctx["article_id"]
+              route=item.get("route")
+              if item.get("action")=="decide" and isinstance(route,str) and route in {"related","covered","out_of_scope","needs_evidence"}:
+                  # Classification controls the write set. Do not let harmless extra text
+                  # make a legitimate related article unprocessable.
+                  item.pop("current_location",None)
+                  item.pop("difference",None)
+              accepted,state=judge(item,ctx)
+              return accepted,state,item
+
           def protocol_smoke(call,db):
-              j=Journal(db); closed=Counter(); diagnostics=Counter(); audits=[]; cases={}
+              j=Journal(db); closed=Counter(); diagnostics=Counter(); audits=[]
               assert len(FIXTURE)==30
               for a in sorted(FIXTURE,key=lambda x:x["order_time"]):
-                  ar=a["id"]; eligible={i:s for i,s in SOURCES.items() if s["day"]<=a["feed_date"]}
+                  ar=a["id"]
+                  eligible={i:s for i,s in SOURCES.items() if s["day"]<=a["feed_date"]}
                   cases={eid:{"case_id":eid,"title":title,"current_location":before,"evidence_ids":[ev]}
                          for eid,title,before,ev,available in CASE_BANK if available<a["feed_time"]}
-                  ctx={"article_id":ar,"available":set(eligible),"read":set(),"cases":cases,"published_cards":{}}
-                  article={k:a[k] for k in ("id","headline","feed_url","feed_source","feed_time")}
-                  refs=[{"source_id":i,"title":SOURCE_TITLES[i],"url":s["url"],"day":s["day"]} for i,s in eligible.items()]
+                  evidence={i:{"title":SOURCE_TITLES[i],"url":s["url"],"source_day":s["day"],"verified_observation":s["facts"]} for i,s in eligible.items()}
+                  ctx={"article_id":ar,"available":set(eligible),"read":set(evidence),"cases":cases,"published_cards":{}}
+                  data={"article":{k:a[k] for k in ("id","headline","feed_url","feed_source","feed_time")},
+                        "available_sources":list(evidence),"read_source_ids":list(evidence),"source_observations":evidence,
+                        "open_cases":sorted(cases.values(),key=lambda x:sig([ar,x["case_id"]])),
+                        "publish_records":[],"final_turn":True}
+                  refs=[sig(s) for s in evidence.values()]
                   views=sorted(eligible)+[sig(v) for v in cases.values()]
-                  notes={}; repair=0; nreads=0; err=""
-                  for turn in range(4):
-                      final=(turn==3 or nreads>=2)
-                      data={"article":article,"available_sources":refs,"open_cases":sorted(cases.values(),key=lambda x:sig([ar,x["case_id"]])),"publish_records":[],
-                            "source_observations":notes,"read_source_ids":list(notes),"final_turn":final,
-                            "feedback":err}
-                      v=response(call,j,ar,[sig(z) for z in notes.values()]+["turn-"+str(turn)],views,data)
-                      if "article_id" not in v:v["article_id"]=ar
-                      ok,state=judge(v,ctx)
-                      if ok and state=="read" and not final:
-                          selected=[i for i in v["source_ids"] if i not in notes]
-                          if selected:
-                              notes.update((i,eligible[i]["facts"]) for i in selected)
-                              ctx["read"]=set(notes);nreads+=1;err=""
-                              continue
-                      if ok and state!="read":
-                          if not (state=="needs_evidence" and not notes and not final and repair==0):
-                              break
-                          err="関連資料があれば根拠不足の前に索引から選んで読む"
-                      else:
-                          if state=="evidence_not_read" and not final:
-                              # An explicit citation of a catalog ID is an evidence request,
-                              # not proof. Read it, then ask for the decision again.
-                              data_ids=v.get("evidence_ids")
-                              unseen=([i for i in data_ids if isinstance(i,str) and i in eligible and i not in notes]
-                                   if isinstance(data_ids,list) else [])
-                              if unseen and len(unseen)<=4:
-                                  notes.update((i,eligible[i]["facts"]) for i in unseen)
-                                  ctx["read"]=set(notes);nreads+=1;err="前回は未読の出典だった。今回読んだ上で判定する"
-                                  continue
-                          diagnostics[state]+=1
-                          err="不備="+state+"。read_source_ids にある根拠だけで、許可された行動を返す"
-                      if repair or turn==3:break
-                      repair=1
-                  if not ok or state=="read":
+                  first=response(call,j,ar,refs,views,data)
+                  ok,state,v=checked_decision(first,ctx)
+                  cleaned=int(ok and v.get("route") in {"related","covered","out_of_scope","needs_evidence"}
+                      and any(first.get(k) is not None for k in ("current_location","difference")))
+                  retry=0
+                  if not ok and state not in {"model_refusal"}:
+                      diagnostics[state]+=1
+                      retry=1
+                      second=response(call,j,ar,refs+["one-editorial-repair"],views,data|{
+                           "feedback":state,
+                           "repair_instruction":"過去資料の事実と今回分の事実を読み比べる。続報にするなら、新しい出典を必ず示す。同じ情報だけなら関連記事。根拠不足なら不足点と次に見る資料を返す。"})
+                      ok,state,v=checked_decision(second,ctx)
+                      if ok and v.get("route") in {"related","covered","out_of_scope","needs_evidence"}:
+                          cleaned=int(any(second.get(k) is not None for k in ("current_location","difference")))
+                  if not ok:
                       diagnostics["unresolved_"+state]+=1
-                      closed["invalid_output"]+=1;label="invalid_output"
-                  else:
-                      label=state;closed[label]+=1
-                      if label=="new":
-                          cid="case-"+ar
-                          cases[cid]={"case_id":cid,"title":a["headline"],"current_location":v["current_location"],
-                                "evidence_ids":v["evidence_ids"]}
-                      if label=="update":
-                          target=cases[v["case_id"]]
-                          target["current_location"]=v["current_location"]
-                          target["evidence_ids"]=sorted(set(target["evidence_ids"])|set(v["evidence_ids"]))
-                  audits.append({"article":ar,"route":label,"sources_read":len(notes),"output_repairs":repair,
-                                 "case":v.get("case_id") if isinstance(v.get("case_id"),str) and v["case_id"] in cases else None})
+                  label=state if ok else "invalid_output"
+                  closed[label]+=1
+                  audits.append({"article":ar,"route":label,"case":v.get("case_id") if ok else None,
+                                 "cleaned_output":cleaned,"repair_calls":retry})
               used,n=db.execute("SELECT COALESCE(SUM(billed),0), COUNT(*) FROM turns").fetchone()
               core=[{"article":a["article"],"actual":a["route"],"case":a["case"],"expected":CORE_REVIEW[a["article"]][0],
-                     "pass": (a["route"],a["case"])==CORE_REVIEW[a["article"]]} for a in audits if a["article"] in CORE_REVIEW]
-              return {"articles":len(audits),"core":core,"core_correct":sum(x["pass"] for x in core),"routes":dict(closed),"format_diagnostics":dict(diagnostics),
-                      "read_articles":sum(bool(row["sources_read"]) for row in audits),"output_repair_articles":sum(row["output_repairs"] for row in audits),
+                     "pass":(a["route"],a["case"])==CORE_REVIEW[a["article"]]} for a in audits if a["article"] in CORE_REVIEW]
+              return {"articles":len(audits),"core":core,"core_correct":sum(x["pass"] for x in core),
+                      "routes":dict(closed),"format_diagnostics":dict(diagnostics),
+                      "cleaned_output_articles":sum(x["cleaned_output"] for x in audits),
+                      "repair_articles":sum(x["repair_calls"] for x in audits),
                       "generation_calls":n,"conservative_usage_microusd":used,"published_articles":0,"audit":audits}
 
           def cli():
               expected={"GITHUB_REPOSITORY":"komatsubarakai-alt/news-now","GITHUB_REF":"refs/heads/newsnow-editorial-shadow-once",
-                 "GITHUB_ACTOR":"komatsubarakai-alt","GITHUB_EVENT_NAME":"push","GITHUB_RUN_NUMBER":"8","GITHUB_RUN_ATTEMPT":"1"}
+                 "GITHUB_ACTOR":"komatsubarakai-alt","GITHUB_EVENT_NAME":"push","GITHUB_RUN_NUMBER":"9","GITHUB_RUN_ATTEMPT":"1"}
               if any(os.environ.get(k)!=v for k,v in expected.items()):
                   print("trial_stopped_context");return 1
               token=os.environ.get("OPENAI_API_KEY")
