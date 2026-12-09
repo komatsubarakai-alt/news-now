@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 18 && github.run_attempt == 1
+    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 19 && github.run_attempt == 1
     timeout-minutes: 28
     runs-on: ubuntu-latest
     steps:
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Run blind comparison of 12 further unused articles
+      - name: Run blind comparison of two changed category controls
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
@@ -31,7 +31,7 @@ jobs:
           from http.client import HTTPSConnection
           from collections import Counter
           MODEL="gpt-5.4-mini-2026-03-17"
-          CAP=1_000_000
+          CAP=150_000
           def dump(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(",",":"))
           def encode(x):return dump(x)
           def sig(x):return hashlib.sha256(dump(x).encode()).hexdigest()
@@ -611,6 +611,8 @@ jobs:
               "observed_business_price":"企業・組織",
               "institutional_agreement":"企業・組織",
               "institutional_public_program":"企業・組織",
+              "wildlife_monitoring_statistics":"地域・インフラ",
+              "local_civic_education":"地域・インフラ",
           }
           NON_EDITORIAL=frozenset(("ad_inventory","product_listing","store_promotion","public_service_catalog"))
 
@@ -685,13 +687,16 @@ jobs:
           VERIFIED_FACT_TYPES={}
           VERIFIED_PROGRESS={}
           CASE_FOCUS_SOURCE={}
-          SOURCE_KINDS={'s3': 'public_service_catalog', 's4': 'product_listing', 's5': 'government_policy', 's8': 'institutional_public_program'}
+          SOURCE_KINDS={'s2': 'wildlife_monitoring_statistics', 's11': 'local_civic_education', 's3': 'public_service_catalog', 's4': 'product_listing', 's5': 'government_policy', 's8': 'institutional_public_program'}
           AUDIT_PUB='-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA1Z5n6RUDj6gEPc4mcpq1\nwACVD1O5+fHyZV4oDsWASmD7G0Z/7NejPR1RSTtKV+pfXKLP0sXrqs7g79c/7jeY\nkTAN+MZpR8/w6T9P55/NHtDsL1YiWQGy3okr3d39yOqRiRZ+cgxieZZ6btx1DxuF\n64nN60JpVqpL5sJ/V4fvfMnpAxVTJkFmrT8LP4LaY6CH1wc65CTREHGQDGf9NMV7\nX+7sI2ypXm1TGPW4Uv46dNjaZ+017FbgRNdf4IUOniDaiARtXkXXm9Pfd9obbh/c\nKRelDFpzpaffZb/Zdl/nBcG8+ROMzvykPQZtW95DYeV6+60z1Sk+Ix1DXDyGb1Iy\n+Wh6tdJcYOzlEbFqUrwqlnxgOKg24cpa7Z9nNtzRXTAPIffBgeLOFp7nzhKnL+j/\n4fPp3cVZ3Jr62DBI0w5oA8Mmx2uxMWB0NNi+j/X7gwptFLZ6NsLeIKoBk5JvqiwD\n2JMYplGEGYsgr9Ul9PU6g978k9pi97i5KS0MipcUtwX9AgMBAAE=\n-----END PUBLIC KEY-----\n'
           GOLD_SHA256='e7508910477d599ffb34a8b4bae3eaa6b96d537b1ea312a104535eec89c02b75'
 
+          FIXTURE=[{'id': 'h96df3921cb1b', 'headline': '札幌市内でのクマ出没件数 過去10年で最少か 有害性高い個体を積極的駆除＆木の実の生育回復など要因か - HTB 北海道テレビ', 'feed_date': '2026-12-02', 'feed_time': '2026-12-02T16:29:00+09:00', 'order_time': '2026-12-02T07:29:00+00:00', 'feed_source': 'HTB 北海道テレビ', 'feed_url': 'https://news.google.com/rss/articles/CBMiWkFVX3lxTFBGSGVtclZ6dDlPZklMYVhub3oxZE9HaHBHQldKbkJKMWFBV3FZMGxWZFhaalNCNnJwWmZuWDIzU0xEZEJvYXFpSGFhWHBMdmkxTWR6dHpIdzk1UQ?oc=5'}, {'id': 'h7931fef57137', 'headline': '助け合いから平和は生まれる 障害者らが札幌で人権セミナー - 北海道新聞デジタル', 'feed_date': '2026-12-08', 'feed_time': '2026-12-08T16:36:00+09:00', 'order_time': '2026-12-08T07:36:00+00:00', 'feed_source': '北海道新聞デジタル', 'feed_url': 'https://news.google.com/rss/articles/CBMiWkFVX3lxTE9BMG52SnFyeEh2bkUtbUZsMmduYXNubnRhT0pfSnFtbFdIc181M2VRd2FrV0FKZVRHT1RpZ3d1RVVoVnJyMkJITGttbnVueUpzVUFrMGI4a3hmZw?oc=5'}]
+          GOLD_SHA256='eaee08a622a90a5cfe8e63f85785fe53ff950e4afdabc70f803b85678503e4c8'
+
           def protocol_smoke(call,db):
               j=Journal(db); closed=Counter(); diagnostics=Counter(); audits=[]; category_total=Counter(); cases={}; notes=[]
-              assert len(FIXTURE)==12
+              assert len(FIXTURE)==2
               editorial_cases={}
               for a in sorted(FIXTURE,key=lambda x:x["order_time"]):
                   ar=a["id"]
@@ -768,7 +773,7 @@ jobs:
 
           def cli():
               expected={"GITHUB_REPOSITORY":"komatsubarakai-alt/news-now","GITHUB_REF":"refs/heads/newsnow-editorial-shadow-once",
-                 "GITHUB_ACTOR":"komatsubarakai-alt","GITHUB_EVENT_NAME":"push","GITHUB_RUN_NUMBER":"18","GITHUB_RUN_ATTEMPT":"1"}
+                 "GITHUB_ACTOR":"komatsubarakai-alt","GITHUB_EVENT_NAME":"push","GITHUB_RUN_NUMBER":"19","GITHUB_RUN_ATTEMPT":"1"}
               if any(os.environ.get(k)!=v for k,v in expected.items()):
                   print("trial_stopped_context");return 1
               token=os.environ.get("OPENAI_API_KEY")
