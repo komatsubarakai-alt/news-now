@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 10 && github.run_attempt == 1
+    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 11 && github.run_attempt == 1
     timeout-minutes: 28
     runs-on: ubuntu-latest
     steps:
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Retest 30 articles with only genuine case and publication IDs selectable
+      - name: Retest 30 articles with verified primary topic and distinct background
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
@@ -63,10 +63,16 @@ jobs:
           RULE_ADDENDUM="読める候補資料IDは available_sources、実際に読んだIDは read_source_ids にあります。既存案件と今回の記事を照合するとき、過去の資料と今回の新資料を両方読んで構いません。最後の返答では読んだIDだけを根拠にし、追加で読めないなら不足点を返してください。\n"+'\n必ず指定された応答形式の全項目を返す。使わない文字列は null、配列は空配列。\n\n関連と続報を混同しない。同じ案件で、実施・延期・中止・決定・正式な審議での新たな判断材料など、何が変わったか言える場合は update。別の切り口や同じ情報の報道だけなら related。\n同じ自治体、似た施設名、同じ地域の別ニュースは、それだけでは関連付けない。update/related の前に open_cases と今回調べた根拠を照合する。\n根拠に含まれる新しい事実があっても、当該案件と無関係な文書を根拠とはしない。\n'
 
 
+          SOURCE_FOCUS={'e1': '小樽上期の観光推計', 'e2': '札幌駅での荷物預かり', 'e3': '大学間単位互換', 'e4': '東雁来の給食センター計画', 'e5': '東雁来の給食センター計画', 'e6': 'ステラプレイスのエスカレーター復旧', 'e7': 'ステラプレイスのエスカレーター復旧', 'e8': '札幌発旭川行きの公演向け臨時特急', 'e9': '札幌発旭川行きの公演向け臨時特急', 'e10': 'つどーむ隣の新スケート・カーリング施設', 'e11': '市のウォームシェア', 'e12': 'エネコープ配達灯油の価格', 'e13': '大雪と新千歳空港の欠航', 'e14': '札幌市の省エネ機器への補助金募集', 'e15': '札幌の冬道路面情報サービス', 'e16': '創成川通工事区間の除雪', 'e17': '札幌市の給食費無償化', 'e18': 'ブルーノ・マーズ札幌公演そのもの'}
+          CASE_FOCUS_SOURCE={'case-otaru': 'e1', 'case-luggage': 'e2', 'case-school': 'e4', 'case-stella': 'e6', 'case-rail': 'e8', 'case-concert': 'e18', 'case-school-fees': 'e17', 'case-price': 'e12'}
+          VERIFIED_ARTICLE_FOCUS={'article-8': 'e8', 'article-9': 'e8', 'article-7': 'e7', 'article-5': 'e5', 'article-20': 'e12', 'article-28': 'e14'}
+          VERIFIED_EQUIVALENT_FACT={'e8': 'jr_extra_route_jan10_11', 'e9': 'jr_extra_route_jan10_11', 'e12': 'ene_heating_price_change_dec10'}
           FIXED_RULE = """
           追加調査を始める前に、最初から渡されている短い確認済み資料と過去案件を比較する。これらの短い資料は既に読める根拠であり、もう一度読むよう要求しない。資料一覧は記事との一致が保証されていない。記事の対象に一致する根拠だけを選ぶ。
           続報には「以前の事実」「今回の新事実」を区別し、今回の新事実を裏付ける出典を返す。正式な審議で議員から計画に関係する新しい懸念が示された場合も進展だが、決定・施工・変更が実施済みとはしない。
           同じ出来事に関係しても新しい事実がない別媒体の報道は関連記事。公開記録がないのに既掲載としない。記事と一致する根拠がない場合は、無理に載せず不足点と次に見る資料を返す。
+          主題の見分け方：背景の出来事ではなく「この記事が新たに知らせている事実は何か」を特定する。その事実を確認できる出典IDを primary_evidence_id に1つ入れ、evidence_ids にも含める。たとえば公演に合わせた臨時列車の運行は「列車」が主題で、公演自体は背景。どちらも存在するなら主題が一致する案件を優先する。
+          公開済みの証明がなくても、同じ案件について同じ事実を伝える別報道は関連記事にできる。そのとき現在地は変えない。過去案件の根拠と今回の根拠が同じ事実を示すなら続報にしない。
           この試験は保存済み資料の比較だけなので追加のウェブ検索はない。action は decide 固定。見つけた根拠IDを返し、正しい過去案件IDがあれば選択する。同じ案件か分からない場合、似ているだけのIDを選ばない。
           対象外・根拠不足では、reason に必ず一文を書き、根拠不足だけ next_check に具体的な調査先か確認点を書く。
           続報は、過去案件の根拠ID以外に今回の変化を証明する出典IDを最低1つ含める。「予定」から「実施」なら両方の根拠を使う。
@@ -192,6 +198,8 @@ jobs:
               props['case_id']['enum']=case_ids+[None]
               props['published_card_id']['enum']=cards+[None]
               props['evidence_ids']['items']={'type':'string','enum':evidence_ids}
+              props['primary_evidence_id']={'type':['string','null'],'enum':evidence_ids+[None]}
+              format_out['schema']['required'].append('primary_evidence_id')
               if not cards:
                   props['route']['enum'].remove('covered')
               if not case_ids:
@@ -239,6 +247,35 @@ jobs:
           CASE_BANK=[('case-stella', '札幌ステラプレイスのエスカレーター', '館内西側は12月5日に再開予定。', 'e6', '2026-12-04T16:02:00+09:00'), ('case-school', '札幌市の給食センター計画', '札幌市東区東雁来で2033年度の稼働を目指す。', 'e4', '2026-12-04T17:44:00+09:00'), ('case-rail', 'ブルーノ・マーズ札幌公演向け臨時特急', 'JR北海道は1月10日・11日に札幌発旭川行き臨時特急を運行予定。', 'e8', '2026-12-03T23:59:59+09:00'), ('case-school-fees', '札幌市の学校給食費支援', '小学生の給食費の無償化。施設建設とは別の制度。', 'e17', '2026-08-12T23:59:59+09:00'), ('case-concert', 'ブルーノ・マーズの札幌公演の日程', 'プレミストドームで公演予定。会場側の日程。', 'e18', '2026-11-27T23:59:59+09:00'), ('case-otaru', '小樽市の令和8年度上期の観光推計', '人流データの調査方法を用いた上期の推計。', 'e1', '2026-12-03T00:00:00+09:00'), ('case-luggage', 'JR札幌駅の冬季手荷物預かり', '駅構内に冬季限定預かり所を設ける予定。', 'e2', '2026-12-03T00:00:00+09:00'), ('case-price', 'エネコープの冬季の灯油価格改定', '配達分の単価を改定予定。', 'e12', '2026-12-04T18:00:00+09:00')]
           CORE_REVIEW={'article-7': ('update', 'case-stella'), 'article-5': ('update', 'case-school'), 'article-9': ('related', 'case-rail'), 'article-10': ('new', None)}
 
+          def source_focus_check(v,ctx):
+              route=v.get("route")
+              if route not in {"new","related","update"}:
+                  return True,"unchanged"
+              primary=v.get("primary_evidence_id")
+              if not isinstance(primary,str) or primary not in v["evidence_ids"] or primary not in ctx["read"]:
+                  return False,"missing_primary_evidence"
+              bound=VERIFIED_ARTICLE_FOCUS.get(ctx["article_id"])
+              intended=SOURCE_FOCUS.get(bound)
+              observed=SOURCE_FOCUS.get(primary)
+              if intended and observed and intended!=observed:
+                  return False,"primary_source_supports_different_topic"
+              prior=ctx["cases"].get(v.get("case_id"))
+              if route in {"related","update"} and prior:
+                  case_scope=SOURCE_FOCUS.get(CASE_FOCUS_SOURCE.get(v["case_id"]))
+                  if case_scope and observed and case_scope!=observed:
+                      return False,"case_is_context_not_article_subject"
+                  # Equality is based on the verified structured fact record, not the
+                  # fact that two URLs or outlets happen to be similar.
+                  fact=VERIFIED_EQUIVALENT_FACT.get(primary)
+                  prevfacts={VERIFIED_EQUIVALENT_FACT.get(i) for i in prior["evidence_ids"]}
+                  if route=="update" and fact and fact in prevfacts:
+                      return False,"same_known_fact_not_progress"
+              if route=="new" and bound and primary in VERIFIED_EQUIVALENT_FACT:
+                  f=VERIFIED_EQUIVALENT_FACT[primary]
+                  if any(f in {VERIFIED_EQUIVALENT_FACT.get(i) for i in x["evidence_ids"]} for x in ctx["cases"].values()):
+                      return False,"same_known_fact_has_existing_case"
+              return True,"checked_focus"
+
           def checked_decision(v,ctx):
               if not isinstance(v,dict):
                   return False,"invalid_output_type",{}
@@ -253,6 +290,9 @@ jobs:
                   item.pop("current_location",None)
                   item.pop("difference",None)
               accepted,state=judge(item,ctx)
+              if accepted:
+                  subject_ok,reason=source_focus_check(item,ctx)
+                  if not subject_ok:return False,reason,item
               return accepted,state,item
 
           def protocol_smoke(call,db):
@@ -261,14 +301,14 @@ jobs:
               for a in sorted(FIXTURE,key=lambda x:x["order_time"]):
                   ar=a["id"]
                   eligible={i:s for i,s in SOURCES.items() if s["day"]<=a["feed_date"]}
-                  cases={eid:{"case_id":eid,"title":title,"current_location":before,"evidence_ids":[ev]}
+                  cases={eid:{"case_id":eid,"title":title,"current_location":before,"evidence_ids":[ev],"subject":SOURCE_FOCUS.get(ev)}
                          for eid,title,before,ev,available in CASE_BANK if available<a["feed_time"]}
-                  evidence={i:{"title":SOURCE_TITLES[i],"url":s["url"],"source_day":s["day"],"verified_observation":s["facts"]} for i,s in eligible.items()}
+                  evidence={i:{"title":SOURCE_TITLES[i],"url":s["url"],"source_day":s["day"],"verified_observation":s["facts"],"subject":SOURCE_FOCUS.get(i)} for i,s in eligible.items()}
                   ctx={"article_id":ar,"available":set(eligible),"read":set(evidence),"cases":cases,"published_cards":{}}
                   data={"article":{k:a[k] for k in ("id","headline","feed_url","feed_source","feed_time")},
                         "available_sources":list(evidence),"read_source_ids":list(evidence),"source_observations":evidence,
                         "open_cases":sorted(cases.values(),key=lambda x:sig([ar,x["case_id"]])),
-                        "publish_records":[],"final_turn":True}
+                        "publish_records":[],"verified_subject_evidence":VERIFIED_ARTICLE_FOCUS.get(ar),"final_turn":True}
                   refs=[sig(s) for s in evidence.values()]
                   views=sorted(eligible)+[sig(v) for v in cases.values()]
                   first=response(call,j,ar,refs,views,data)
@@ -281,7 +321,7 @@ jobs:
                       retry=1
                       second=response(call,j,ar,refs+["one-editorial-repair"],views,data|{
                            "feedback":state,
-                           "repair_instruction":"過去資料の事実と今回分の事実を読み比べる。続報にするなら、新しい出典を必ず示す。同じ情報だけなら関連記事。根拠不足なら不足点と次に見る資料を返す。"})
+                           "repair_instruction":"記事の中心事実の出典を primary_evidence_id で示し、主題が同じ案件のIDだけを選ぶ。背景が同じだけの案件は不可。続報なら新しい出典、同じ情報なら関連記事。根拠不足なら不足点と次に見る資料を返す。"})
                       ok,state,v=checked_decision(second,ctx)
                       if ok and v.get("route") in {"related","covered","out_of_scope","needs_evidence"}:
                           cleaned=int(any(second.get(k) is not None for k in ("current_location","difference")))
@@ -302,7 +342,7 @@ jobs:
 
           def cli():
               expected={"GITHUB_REPOSITORY":"komatsubarakai-alt/news-now","GITHUB_REF":"refs/heads/newsnow-editorial-shadow-once",
-                 "GITHUB_ACTOR":"komatsubarakai-alt","GITHUB_EVENT_NAME":"push","GITHUB_RUN_NUMBER":"10","GITHUB_RUN_ATTEMPT":"1"}
+                 "GITHUB_ACTOR":"komatsubarakai-alt","GITHUB_EVENT_NAME":"push","GITHUB_RUN_NUMBER":"11","GITHUB_RUN_ATTEMPT":"1"}
               if any(os.environ.get(k)!=v for k,v in expected.items()):
                   print("trial_stopped_context");return 1
               token=os.environ.get("OPENAI_API_KEY")
