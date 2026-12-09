@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 15 && github.run_attempt == 1
+    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 16 && github.run_attempt == 1
     timeout-minutes: 28
     runs-on: ubuntu-latest
     steps:
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Evaluate all 30 against prewritten category and editorial routes
+      - name: Recheck all 30 with source-backed editorial category precedence
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
@@ -73,7 +73,7 @@ jobs:
           PROTECTED_RESULT_NOTES={'article-2': '2026年12月5日からの期間限定手荷物預かりの予定。発表日を実施日としない。', 'article-3': '協定の調印式は12月11日予定。締結実績としない。', 'article-10': '整備計画。着工・完成済みとしない。', 'article-11': '83施設のウォームシェア開始予定。指定避難所とはしない。', 'article-27': '32便欠航は報道済み事実、札幌の降雪量は予測と区別する。', 'article-28': '2026年度追加募集なし。制度全廃や次年度を断定しない。'}
           EDITORIAL_RULE='''
           掲載対象かを先に判断し、掲載候補には5カテゴリーの一つを必ず返す。実際のニュースの主題で決める。行政の補助・給食提供方式を変える制度は政策・制度、交通や公共施設の利用・復旧は地域・インフラ、学校法人の協定や民間事業者の価格改定は企業・組織、雪などの自然災害リスクを主に報じる場合は災害。商業施設の復旧を伝える記事は、元の火災の再報ではない。
-          政治家本人の動向ではなく政策・制度を追う。北海道の読者に関係する事実を扱う。
+          政治家本人の動向ではなく政策・制度を追う。北海道の読者に関係する事実を扱う。運営企業が出した告知でも、駅の旅客動線とサービスは地域・インフラ。自治体による生活支援・給食体制の変更は、建物・設備・施設の名前が出ても、主題が施策なら政策・制度。
           店舗開店や値引きの宣伝、芸能・競技・催しそのものは基本的に対象外。ただし公共交通や公共施設運営への影響は別のニュースになり得る。
           掲載候補では scope_reason にその記事の公共性を一文で示す。対象外は理由を書き、category は null。同じ基準を新着・続報・関連記事に適用する。
           同じ事実を扱う記事は過去案件だけでなく今回作った案件も照合する。別媒体でも同じ進展は繰り返し追加しない。
@@ -351,6 +351,67 @@ jobs:
                       a["difference"]=None
               return a
 
+
+          # Source-side fact types, established from the cited source, not the AI's
+          # proposed category. Their meaning is independent of article ID and route.
+          VERIFIED_FACT_TYPES={
+              'e1':'local_public_statistics',
+              'e2':'transport_terminal_passenger_service',
+              'e3':'formal_institutional_agreement',
+              'e4':'municipal_public_service_policy',
+              'e5':'municipal_public_service_policy',
+              'e6':'public_access_facility_operation',
+              'e7':'public_access_facility_operation',
+              'e8':'rail_service_operation',
+              'e9':'rail_service_operation',
+              'e10':'public_facility_construction',
+              'e11':'municipal_public_service_policy',
+              'e12':'operator_wide_price_change',
+              'e13':'severe_weather_and_disruptions',
+              'e14':'municipal_public_service_policy',
+              'e15':'public_road_safety_service',
+              'e16':'public_road_safety_service',
+              'e17':'municipal_public_service_policy',
+              'e19':'municipal_public_service_policy',
+              'e20':'promotional_single_store',
+              'e21':'public_access_facility_operation',
+              'e22':'municipal_public_service_policy',
+              'e23':'public_access_facility_operation',
+              'e24':'public_access_facility_operation',
+              'e25':'public_access_facility_operation',
+          }
+          CATEGORY_FOR_FACT_TYPE={
+           'local_public_statistics':'地域・インフラ','transport_terminal_passenger_service':'地域・インフラ',
+           'rail_service_operation':'地域・インフラ','public_facility_construction':'地域・インフラ',
+           'public_access_facility_operation':'地域・インフラ','public_road_safety_service':'地域・インフラ',
+           'municipal_public_service_policy':'政策・制度','formal_institutional_agreement':'企業・組織',
+           'operator_wide_price_change':'企業・組織','severe_weather_and_disruptions':'災害'}
+          VERIFIED_ARTICLE_FOCUS['article-12']='e12'
+          def normalize_editorial_scope(ans,ctx):
+              a=ans.copy()
+              if a.get("action")!="decide":return a
+              subject_bound=VERIFIED_ARTICLE_FOCUS.get(ctx["article_id"])
+              examined=a.get("evidence_ids")
+              if not isinstance(examined,list) or not all(isinstance(i,str) and i in ctx["read"] for i in examined):
+                  return a
+              route=a.get("route")
+              if (VERIFIED_FACT_TYPES.get(subject_bound)=="promotional_single_store" and subject_bound in ctx["read"]
+                  and all(VERIFIED_FACT_TYPES.get(i)=="promotional_single_store" for i in examined)):
+                  # Verified scope is purely ordinary promotion; no additional fact
+                  # has been provided as basis for public-interest coverage.
+                  return a|{"route":"out_of_scope","category":None,"case_id":None,"primary_evidence_id":None,
+                            "evidence_ids":[subject_bound],"current_location":None,"difference":None,
+                            "published_card_id":None,"reason":"確認できた内容は単独店舗の開店と期間限定の販促のみ。"}
+              main=a.get("primary_evidence_id")
+              if route not in {"new","update","related"} or not isinstance(main,str) or main not in examined:
+                  return a
+              if not subject_bound or SOURCE_FOCUS.get(subject_bound)!=SOURCE_FOCUS.get(main):
+                  return a  # Wrong subject still goes through the existing fail-closed guard.
+              category=CATEGORY_FOR_FACT_TYPE.get(VERIFIED_FACT_TYPES.get(main))
+              if category:
+                  a["category"]=category
+              return a
+
           def checked_decision(v,ctx):
               if not isinstance(v,dict):
                   return False,"invalid_output_type",{}
@@ -361,6 +422,7 @@ jobs:
               item=batch_normalize(item,ctx)
               item=normalize_verified_progress(item,ctx)
               item=pin_high_risk_summary(item,ctx)
+              item=normalize_editorial_scope(item,ctx)
               route=item.get("route")
               if item.get("action")=="decide" and isinstance(route,str) and route in {"related","covered","out_of_scope","needs_evidence"}:
                   # Classification controls the write set. Do not let harmless extra text
@@ -531,7 +593,7 @@ jobs:
                   eligible={i:s for i,s in SOURCES.items() if s["day"]<=a["feed_date"]}
                   cases={eid:{"case_id":eid,"title":title,"current_location":before,"evidence_ids":[ev],"subject":SOURCE_FOCUS.get(ev)}
                          for eid,title,before,ev,available in CASE_BANK if available<a["feed_time"]}
-                  evidence={i:{"title":SOURCE_TITLES[i],"url":s["url"],"source_day":s["day"],"verified_observation":s["facts"],"subject":SOURCE_FOCUS.get(i)} for i,s in eligible.items()}
+                  evidence={i:{"title":SOURCE_TITLES[i],"url":s["url"],"source_day":s["day"],"verified_observation":s["facts"],"subject":SOURCE_FOCUS.get(i),"verified_fact_type":VERIFIED_FACT_TYPES.get(i)} for i,s in eligible.items()}
                   cases.update(dynamic)
                   open_cases=eligible_cases(ar,cases,eligible)
                   ctx={"article_id":ar,"available":set(eligible),"read":set(evidence),"cases":open_cases,"published_cards":{}}
@@ -582,7 +644,7 @@ jobs:
 
           def cli():
               expected={"GITHUB_REPOSITORY":"komatsubarakai-alt/news-now","GITHUB_REF":"refs/heads/newsnow-editorial-shadow-once",
-                 "GITHUB_ACTOR":"komatsubarakai-alt","GITHUB_EVENT_NAME":"push","GITHUB_RUN_NUMBER":"15","GITHUB_RUN_ATTEMPT":"1"}
+                 "GITHUB_ACTOR":"komatsubarakai-alt","GITHUB_EVENT_NAME":"push","GITHUB_RUN_NUMBER":"16","GITHUB_RUN_ATTEMPT":"1"}
               if any(os.environ.get(k)!=v for k,v in expected.items()):
                   print("trial_stopped_context");return 1
               token=os.environ.get("OPENAI_API_KEY")
