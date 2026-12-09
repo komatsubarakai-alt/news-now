@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 9 && github.run_attempt == 1
+    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 10 && github.run_attempt == 1
     timeout-minutes: 28
     runs-on: ubuntu-latest
     steps:
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Retest 30 articles with preloaded source observations
+      - name: Retest 30 articles with only genuine case and publication IDs selectable
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
@@ -67,7 +67,9 @@ jobs:
           追加調査を始める前に、最初から渡されている短い確認済み資料と過去案件を比較する。これらの短い資料は既に読める根拠であり、もう一度読むよう要求しない。資料一覧は記事との一致が保証されていない。記事の対象に一致する根拠だけを選ぶ。
           続報には「以前の事実」「今回の新事実」を区別し、今回の新事実を裏付ける出典を返す。正式な審議で議員から計画に関係する新しい懸念が示された場合も進展だが、決定・施工・変更が実施済みとはしない。
           同じ出来事に関係しても新しい事実がない別媒体の報道は関連記事。公開記録がないのに既掲載としない。記事と一致する根拠がない場合は、無理に載せず不足点と次に見る資料を返す。
-          この試験は保存済み資料の比較だけなので追加のウェブ検索はない。action は decide 固定。見つけた根拠IDを返し、正しい過去案件IDがあれば選択する。
+          この試験は保存済み資料の比較だけなので追加のウェブ検索はない。action は decide 固定。見つけた根拠IDを返し、正しい過去案件IDがあれば選択する。同じ案件か分からない場合、似ているだけのIDを選ばない。
+          対象外・根拠不足では、reason に必ず一文を書き、根拠不足だけ next_check に具体的な調査先か確認点を書く。
+          続報は、過去案件の根拠ID以外に今回の変化を証明する出典IDを最低1つ含める。「予定」から「実施」なら両方の根拠を使う。
           """
 
           def judge(output,ctx):
@@ -183,6 +185,18 @@ jobs:
               format_out=json.loads(json.dumps(OUTPUT_FORMAT))
               if payload.get('final_turn'):
                   format_out['schema']['properties']['action']['enum']=['decide']
+              props=format_out['schema']['properties']
+              case_ids=sorted({row['case_id'] for row in payload['open_cases']})
+              evidence_ids=sorted(payload['source_observations'])
+              cards=sorted({row['card_id'] for row in payload['publish_records']})
+              props['case_id']['enum']=case_ids+[None]
+              props['published_card_id']['enum']=cards+[None]
+              props['evidence_ids']['items']={'type':'string','enum':evidence_ids}
+              if not cards:
+                  props['route']['enum'].remove('covered')
+              if not case_ids:
+                  props['route']['enum'].remove('update')
+                  props['route']['enum'].remove('related')
               def base(instruction):
                   # Same minimal request shape as the prior successful model run.
                   return {'model':'gpt-5.4-mini','input':instruction+'\n'+dump(payload)}
@@ -190,14 +204,14 @@ jobs:
               tokens=call('/v1/responses/input_tokens',body).get('input_tokens')
               if type(tokens) is not int or not 0<tokens<8000:
                   raise RuntimeError('cannot establish input cap')
-              upper=tokens+1024+1536*5
+              upper=tokens+2048+1536*5
               state,key=j.reserve(revision,dict(article_revision=revision,evidence_versions=versions,case_snapshot_ids=cases),upper)
               if state!='reserved':raise RuntimeError('no send: '+state)
               rr=call('/v1/responses',body|{'store':False,'service_tier':'default',
                         'max_output_tokens':1536,'text':{'format':format_out}})
               usage=rr.get('usage') or {}
               ii,oo=usage.get('input_tokens'),usage.get('output_tokens')
-              if type(ii) is not int or type(oo) is not int or not (0<ii<=tokens+1024 and 0<=oo<=1536):
+              if type(ii) is not int or type(oo) is not int or not (0<ii<=tokens+2048 and 0<=oo<=1536):
                   raise RuntimeError('unconfirmed provider usage')
               pieces=[x.get('text','') for item in rr.get('output',[]) if item.get('type')=='message'
                            for x in item.get('content',[]) if x.get('type')=='output_text']
@@ -288,7 +302,7 @@ jobs:
 
           def cli():
               expected={"GITHUB_REPOSITORY":"komatsubarakai-alt/news-now","GITHUB_REF":"refs/heads/newsnow-editorial-shadow-once",
-                 "GITHUB_ACTOR":"komatsubarakai-alt","GITHUB_EVENT_NAME":"push","GITHUB_RUN_NUMBER":"9","GITHUB_RUN_ATTEMPT":"1"}
+                 "GITHUB_ACTOR":"komatsubarakai-alt","GITHUB_EVENT_NAME":"push","GITHUB_RUN_NUMBER":"10","GITHUB_RUN_ATTEMPT":"1"}
               if any(os.environ.get(k)!=v for k,v in expected.items()):
                   print("trial_stopped_context");return 1
               token=os.environ.get("OPENAI_API_KEY")
