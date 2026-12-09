@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 20 && github.run_attempt == 1
+    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 21 && github.run_attempt == 1
     timeout-minutes: 25
     runs-on: ubuntu-latest
     steps:
@@ -758,6 +758,7 @@ jobs:
           SNAPSHOTS={'6180bbe46585fd44bd33104df466d4667c1b1e4b': 'c9e4677abe6f3aaae250f004a701eb74d167fea9114d406caa762ae478abf316', '866dbda521f4986f11a3e051e21acc75996acd48': '53fe0249edc13ae2557132030df89dd1af56ae5a496c0aa77c5686bb86798591', '7a8084aa3a1a847196d11cc83594e32bb8a81dea': '11a9bcd7af9c33f7d017cc8cda49a21f59b0eb116974c3e02564170c182eb358', '96722ae9147797a678ca632d4d505bb7f4631d80': '4dbeabd9194b597e31b70177447bc50e46311e317fddf5091d7b2b8257706021', '174dc9d1893970c7051b222e3cb6b66a21a13241': 'cf940d715a8c6b2202a4dbd15ed51a0906324df5ab5c9a09dd03e7d10a40d661', 'c40b9319b4f7b37bf29548b222d1fa1d7464d6e5': 'add6cb37b28e34ce0bfa400b5ed37da42d53083f2c61a0c1c881c94c9af00c73', '4e2f9b06ae07f8195026ad697a17d44091983983': 'c3c3aaffcfa3f41ff7059b2381ace84a035f34bfd9afa9562b849bc831b23bc7', '90ab21b7b87f54132daf3992005b749fa945893f': '3ebe392b71b043c8052820aaf7ba4fb31bc8240f58636249cd4502a4d7158352', '359591d10b948cb04743c1ed09a1bf5089a1b550': '056b66c4933cabc257fbf59227df01f52112307513b97727cdd7a0104330096c', 'e866cbe157b478dd3342ec2ce748044b54a0b934': 'd145d205f4a4b18cb49eb6d3c0ea702ea6c054fc6567a0a476f025352f70803f', '31a494c64c8429b1f13f175a0e546fb17e5a6552': '94028342a0f897db3c8c280e409e1b4ea49f7555e16f7f10d7132a5a29209f02', 'be6bbc3c209ff6829af3396bfbe608dc6d4e4a2f': 'ac9df26e7d1c6af2d64757e1f9706c67f3acaa78263398d3f42fd907a9a70882', 'ae2ca046c1ae8ea4d01b68898cc6d0fb2f3c340a': '3daf1b8ff725b28c1662532f0b4cbd14a6c3f323e934f3d7443375f0d32c62ed', 'ac3e1a937638a293b8adb1c033325ef5c5000620': 'c1fb87073c66f5a6f12c41bfa42273ab589ba969e7f450423c064288fd9ea609', '0f564ff4af74aa3ef9cf34dfac3acf6a560ad77d': '1566225aa72e0d744e5fd11d10cac5d00bdc9c5c8a84f760e4f54dd5b00ae78e'}
 
           def dump(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(",",":"))
+          def encode(x):return dump(x)
           def sha(x):return hashlib.sha256(x).hexdigest()
           def http_api(secret,endpoint,body):
               if endpoint not in ('/v1/responses/input_tokens','/v1/responses'):raise ValueError('invalid endpoint')
@@ -1045,7 +1046,7 @@ jobs:
                   "model_articles":len(out),"bad_batches":bad,"budget":cost,**route(known,out)}
           def main():
               expected={"GITHUB_REPOSITORY":"komatsubarakai-alt/news-now","GITHUB_REF":"refs/heads/newsnow-editorial-shadow-once",
-                 "GITHUB_ACTOR":"komatsubarakai-alt","GITHUB_EVENT_NAME":"push","GITHUB_RUN_NUMBER":"20","GITHUB_RUN_ATTEMPT":"1"}
+                 "GITHUB_ACTOR":"komatsubarakai-alt","GITHUB_EVENT_NAME":"push","GITHUB_RUN_NUMBER":"21","GITHUB_RUN_ATTEMPT":"1"}
               if any(os.environ.get(k)!=v for k,v in expected.items()):return 1
               key=os.getenv("OPENAI_API_KEY")
               if not key: print(dump({"status":"no_credential","published":0}));return 1
