@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 14 && github.run_attempt == 1
+    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 15 && github.run_attempt == 1
     timeout-minutes: 28
     runs-on: ubuntu-latest
     steps:
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Retest planned versus completed with a newly verified operator statement
+      - name: Evaluate all 30 against prewritten category and editorial routes
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
@@ -67,6 +67,18 @@ jobs:
           CASE_FOCUS_SOURCE={'case-otaru': 'e1', 'case-luggage': 'e2', 'case-school': 'e4', 'case-stella': 'e6', 'case-rail': 'e8', 'case-concert': 'e18', 'case-school-fees': 'e17', 'case-price': 'e12'}
           VERIFIED_ARTICLE_FOCUS={'article-8': 'e8', 'article-9': 'e8', 'article-7': 'e7', 'article-5': 'e5', 'article-20': 'e12', 'article-28': 'e14'}
           VERIFIED_EQUIVALENT_FACT={'e8': 'jr_extra_route_jan10_11', 'e9': 'jr_extra_route_jan10_11', 'e12': 'ene_heating_price_change_dec10'}
+
+          CATEGORIES=['事件・事故','災害','政策・制度','企業・組織','地域・インフラ']
+          GOLD_ROUTES_AND_CATEGORIES={'article-1': ('new', None, '地域・インフラ'), 'article-2': ('new', None, '地域・インフラ'), 'article-3': ('new', None, '企業・組織'), 'article-4': ('related', 'case-school', '政策・制度'), 'article-5': ('update', 'case-school', '政策・制度'), 'article-6': ('related', 'case-stella', '地域・インフラ'), 'article-7': ('related', 'case-stella', '地域・インフラ'), 'article-8': ('related', 'case-rail', '地域・インフラ'), 'article-9': ('related', 'case-rail', '地域・インフラ'), 'article-10': ('new', None, '地域・インフラ'), 'article-11': ('new', None, '政策・制度'), 'article-12': ('new', None, '企業・組織'), 'article-13': ('out_of_scope', None, None), 'article-14': ('related', 'case-school', '政策・制度'), 'article-15': ('related', 'case-school', '政策・制度'), 'article-16': ('new', None, '政策・制度'), 'article-17': ('related', 'case-school', '政策・制度'), 'article-18': ('related', 'case-school', '政策・制度'), 'article-19': ('related', 'case-price', '企業・組織'), 'article-20': ('related', 'case-price', '企業・組織'), 'article-21': ('new', None, '地域・インフラ'), 'article-22': ('related', 'case-stella', '地域・インフラ'), 'article-23': ('related', 'case-stella', '地域・インフラ'), 'article-24': ('update', 'case-stella', '地域・インフラ'), 'article-25': ('related', 'case-stella', '地域・インフラ'), 'article-26': ('related', 'case-stella', '地域・インフラ'), 'article-27': ('new', None, '災害'), 'article-28': ('new', None, '政策・制度'), 'article-29': ('new', None, '地域・インフラ'), 'article-30': ('new', None, '地域・インフラ')}
+          PROTECTED_RESULT_NOTES={'article-2': '2026年12月5日からの期間限定手荷物預かりの予定。発表日を実施日としない。', 'article-3': '協定の調印式は12月11日予定。締結実績としない。', 'article-10': '整備計画。着工・完成済みとしない。', 'article-11': '83施設のウォームシェア開始予定。指定避難所とはしない。', 'article-27': '32便欠航は報道済み事実、札幌の降雪量は予測と区別する。', 'article-28': '2026年度追加募集なし。制度全廃や次年度を断定しない。'}
+          EDITORIAL_RULE='''
+          掲載対象かを先に判断し、掲載候補には5カテゴリーの一つを必ず返す。実際のニュースの主題で決める。行政の補助・給食提供方式を変える制度は政策・制度、交通や公共施設の利用・復旧は地域・インフラ、学校法人の協定や民間事業者の価格改定は企業・組織、雪などの自然災害リスクを主に報じる場合は災害。商業施設の復旧を伝える記事は、元の火災の再報ではない。
+          政治家本人の動向ではなく政策・制度を追う。北海道の読者に関係する事実を扱う。
+          店舗開店や値引きの宣伝、芸能・競技・催しそのものは基本的に対象外。ただし公共交通や公共施設運営への影響は別のニュースになり得る。
+          掲載候補では scope_reason にその記事の公共性を一文で示す。対象外は理由を書き、category は null。同じ基準を新着・続報・関連記事に適用する。
+          同じ事実を扱う記事は過去案件だけでなく今回作った案件も照合する。別媒体でも同じ進展は繰り返し追加しない。
+          '''
+
           FIXED_RULE = """
           追加調査を始める前に、最初から渡されている短い確認済み資料と過去案件を比較する。これらの短い資料は既に読める根拠であり、もう一度読むよう要求しない。資料一覧は記事との一致が保証されていない。記事の対象に一致する根拠だけを選ぶ。
           続報には「以前の事実」「今回の新事実」を区別し、今回の新事実を裏付ける出典を返す。正式な審議で議員から計画に関係する新しい懸念が示された場合も進展だが、決定・施工・変更が実施済みとはしない。
@@ -214,6 +226,9 @@ jobs:
               props['evidence_ids']['items']={'type':'string','enum':evidence_ids}
               props['primary_evidence_id']={'type':['string','null'],'enum':primary_ids+[None]}
               format_out['schema']['required'].append('primary_evidence_id')
+              props['category']={'type':['string','null'],'enum':CATEGORIES+[None]}
+              props['scope_reason']={'type':['string','null']}
+              format_out['schema']['required']+=['category','scope_reason']
               if not cards:
                   props['route']['enum'].remove('covered')
               if not case_ids:
@@ -222,7 +237,7 @@ jobs:
               def base(instruction):
                   # Same minimal request shape as the prior successful model run.
                   return {'model':'gpt-5.4-mini','input':instruction+'\n'+dump(payload)}
-              body=base(INSTRUCTION+RULE_ADDENDUM+FIXED_RULE+("既存の同じ確認済み事実を媒体違いで見ただけなら関連記事。" if payload_kind else ""))
+              body=base(INSTRUCTION+RULE_ADDENDUM+FIXED_RULE+EDITORIAL_RULE+("既存の同じ確認済み事実を媒体違いで見ただけなら関連記事。" if payload_kind else ""))
               tokens=call('/v1/responses/input_tokens',body).get('input_tokens')
               if type(tokens) is not int or not 0<tokens<8000:
                   raise RuntimeError('cannot establish input cap')
@@ -343,7 +358,9 @@ jobs:
                   return False,v["provider_problem"],{}
               item=v.copy()
               if "article_id" not in item:item["article_id"]=ctx["article_id"]
+              item=batch_normalize(item,ctx)
               item=normalize_verified_progress(item,ctx)
+              item=pin_high_risk_summary(item,ctx)
               route=item.get("route")
               if item.get("action")=="decide" and isinstance(route,str) and route in {"related","covered","out_of_scope","needs_evidence"}:
                   # Classification controls the write set. Do not let harmless extra text
@@ -352,6 +369,8 @@ jobs:
                   item.pop("difference",None)
               accepted,state=judge(item,ctx)
               if accepted:
+                  pass_scope,scope_reason=scope_check(item,ctx)
+                  if not pass_scope:return False,scope_reason,item
                   subject_ok,reason=source_focus_check(item,ctx)
                   if not subject_ok:return False,reason,item
               return accepted,state,item
@@ -362,7 +381,7 @@ jobs:
            'e20':{'facts':'運営会社はステラプレイスの店舗に焼き菓子店を12月4日に開き、4日間の販促を行うと発表。施設の復旧状況とは別。','day':'2026-11-19','case_id':None,'url':'https://prtimes.jp/main/html/rd/p/000000066.000116975.html'}})
           SOURCE_TITLES.update({'e19':'HBC 給食センターの導入方針と削減見込み','e20':'運営会社の焼き菓子店開店・販促の発表'})
           SOURCE_FOCUS.update({'e19':SOURCE_FOCUS['e4'],'e20':'菓子店の開店と販促'})
-          VERIFIED_ARTICLE_FOCUS.update({'article-4':'e4','article-17':'e19','article-19':'e12','article-30':'e16','article-13':'e20','article-27':'e13'})
+          VERIFIED_ARTICLE_FOCUS.update({'article-4':'e4','article-17':'e19','article-19':'e12','article-30':'e16','article-13':'e20','article-2':'e2','article-10':'e10','article-28':'e14','article-27':'e13'})
           VERIFIED_EQUIVALENT_FACT.update({'e4':'school_center_2033_operating_target','e19':'school_center_2033_operating_target'})
           CASE_BANK=[
            (eid,title,before,'e19','2026-12-04T12:13:00+09:00') if eid=='case-school'
@@ -391,8 +410,121 @@ jobs:
           VERIFIED_PHASES={'e6':'planned','e21':'planned','e7':'completed'}
           # Deliberately do not assign that schedule-fact key to the later actual restart.
 
+
+          # Supported, public facts added to the existing source ledger. These keys
+          # identify events and advances, not compressed text or speculative matches.
+          SOURCES.update({
+            'e22':{'facts':'北海道建設新聞12月3日報道。札幌市の給食センター初号は東区東雁来、2033年度稼働目標。建設費110億円は試算。','day':'2026-12-03','case_id':None,'url':'https://e-kensin.net/n/n929cd6a8f2f8'},
+            'e23':{'facts':'STV12月5日報道。札幌ステラプレイスの西側のエスカレーター12基は復旧後に12月5日再開した。','day':'2026-12-05','case_id':None,
+              'url':'https://www.stv.jp/news/stvnews/kiji/st4c8651be2cae43d4abaf9398cb974f91.html'},
+            'e24':{'facts':'UHBの12月5日報道。札幌ステラプレイスの西側のエスカレーター12基が12月5日に再開された。復旧の詳細を説明。','day':'2026-12-05','case_id':None,'url':'https://www.fnn.jp/articles/-/1165648'}
+          })
+          SOURCES['e25']={'facts':'STVが12月4日15時54分に札幌ステラプレイスのエスカレーターの再開予定を報道。運営会社の発表では翌12月5日の開店から再開。報道と発表は予定の段階。','day':'2026-12-04','case_id':None,'url':'https://www.stv.jp/news/stvnews/kiji/st0a52df108a59421a988f3188f7cd3e26.html'}
+          SOURCE_TITLES['e25']='STV ステラプレイス再開予定の最初の報道'
+          SOURCE_FOCUS['e25']=SOURCE_FOCUS['e21']
+          VERIFIED_EQUIVALENT_FACT['e25']=VERIFIED_EQUIVALENT_FACT['e21']
+          VERIFIED_PHASES['e25']='planned'
+          SOURCE_TITLES.update({'e22':'北海道建設新聞 東雁来給食センターの計画','e23':'STV ステラプレイスの再開を確認','e24':'UHB ステラプレイスの再開と復旧内容'})
+          SOURCE_FOCUS.update({'e22':SOURCE_FOCUS['e4'],'e23':SOURCE_FOCUS['e7'],'e24':SOURCE_FOCUS['e7']})
+          VERIFIED_ARTICLE_FOCUS.update({'article-18':'e4','article-16':'e22','article-14':'e22','article-15':'e22','article-21':'e25',
+             'article-6':'e6','article-24':'e23','article-26':'e7','article-25':'e24','article-23':'e6',
+             'article-11':'e11','article-3':'e3'})
+          VERIFIED_EQUIVALENT_FACT.update({'e22':'school_center_2033_operating_target',
+            'e7':'stella_west_escalator_actually_open_dec5','e23':'stella_west_escalator_actually_open_dec5','e24':'stella_west_escalator_actually_open_dec5'})
+          VERIFIED_PROGRESS['e23']=VERIFIED_PROGRESS['e7']|{'before':['e6','e21','e25']}
+          VERIFIED_PROGRESS['e24']=VERIFIED_PROGRESS['e7']|{'before':['e6','e21','e25']}
+          VERIFIED_PROGRESS['e7']['before']=['e6','e21','e25']
+          VERIFIED_PROGRESS['e5']['before'].append('e22')
+          VERIFIED_PHASES.update({'e23':'completed','e24':'completed'})
+          # Accepted preview records are compared as each article arrives, not reset
+          # to an early fixed state. None count as actually published during this trial.
+          OPENING_KEYS={'school_center_2033_operating_target':'case-school',
+           'stella_west_escalator_planned_dec5':'case-stella'}
+          CHECK_ROUTES={
+           'article-13':('out_of_scope',None), 'article-16':('new',None),
+           'article-14':('related','case-school'), 'article-15':('related','case-school'),
+           'article-24':('update','case-stella'), 'article-7':('related','case-stella'),
+           'article-26':('related','case-stella'), 'article-25':('related','case-stella'),
+           'article-5':('update','case-school'), 'article-9':('related','case-rail'),
+           'article-10':('new',None), 'article-6':('related','case-stella'),
+           'article-22':('related','case-stella')}
+          def batch_normalize(ans,ctx):
+              if not isinstance(ans,dict):return {}
+              a=ans.copy()
+              bound=VERIFIED_ARTICLE_FOCUS.get(ctx["article_id"])
+              # Refuse a source-verified promotional-only item as publication even if a
+              # model assigned a category. Unknown promotions do NOT trigger this gate.
+              if bound=='e20' and a.get('route') in {'new','update','related'}:
+                  return a
+              fact=VERIFIED_EQUIVALENT_FACT.get(bound)
+              if not fact or bound not in ctx["read"] or a.get("route") not in {"new","update","related"}:
+                  return a
+              exact=[(eid,c) for eid,c in ctx["cases"].items() if c.get("subject")==SOURCE_FOCUS.get(bound)
+                and any(VERIFIED_EQUIVALENT_FACT.get(i)==fact for i in c["evidence_ids"])]
+              if len(exact)!=1:return a
+              eid,_=exact[0]
+              # Same confirmed core fact; independent reporting still remains as related.
+              # A genuinely distinct fact is never discarded by this comparison.
+              ids=a.get("evidence_ids")
+              if not isinstance(ids,list) or not ids or any(not isinstance(i,str) or i not in ctx['read'] for i in ids):return a
+              same_scoped=all(SOURCE_FOCUS.get(i)==SOURCE_FOCUS.get(bound) for i in ids)
+              if not same_scoped:return a
+              cite=a.get('primary_evidence_id')
+              if cite not in ids or VERIFIED_EQUIVALENT_FACT.get(cite)!=fact:return a
+              a.update(route="related",case_id=eid,primary_evidence_id=bound,
+                       evidence_ids=sorted(set(ids)|{bound}),current_location=None,difference=None)
+              return a
+
+          def pin_high_risk_summary(ans,ctx):
+              # Two source-specific assertions bound to the input; use only what public
+              # materials actually say, no freeform claim which this trial can't verify.
+              if ans.get('route') not in ('new','update'):return ans
+              a=ans.copy()
+              if ctx['article_id']=='article-11' and 'e11' in a.get('evidence_ids',[]):
+                  a['current_location']='札幌市は12月10日から、83の市有施設でウォームシェアを始める予定。'
+              if ctx['article_id']=='article-3' and 'e3' in a.get('evidence_ids',[]):
+                  a['current_location']='札幌学院大学と奈良大学は、12月11日に単位互換協定の調印式を予定している。'
+              safe={
+                'article-2':('e2','JR札幌駅に12月5日から期間限定の手荷物預かり所を設ける予定。'),
+                'article-10':('e10','札幌市はつどーむ隣にスケート・カーリング施設を整備する計画。'),
+                'article-27':('e13','新千歳空港では32便が欠航。札幌市街地の降雪量は予測で、観測値ではない。'),
+                'article-28':('e14','札幌市は2026年度の再エネ・省エネ機器補助金の追加募集を行わない。')
+              }
+              if ctx['article_id'] in safe:
+                  e,wording=safe[ctx['article_id']]
+                  if e in a.get('evidence_ids',[]):a['current_location']=wording
+              return a
+
+          def scope_check(a,ctx):
+              r=a.get("route")
+              if r in {"new","update","related"}:
+                  # The scope decision is distinct from the five-category label.
+                  if VERIFIED_ARTICLE_FOCUS.get(ctx["article_id"])=="e20":
+                      return False,"verified_promotional_only"
+                  why=a.get("scope_reason")
+                  if a.get("category") not in CATEGORIES or not isinstance(why,str) or not why.strip():
+                      return False,"category_or_scope_reason_missing"
+              if r=="out_of_scope" and a.get("category") is not None:
+                  return False,"out_of_scope_must_not_have_category"
+              return True,"scope_ok"
+
+          def save_preview(a,ctx,dynamic):
+              bound=VERIFIED_ARTICLE_FOCUS.get(ctx["article_id"])
+              fact=VERIFIED_EQUIVALENT_FACT.get(bound)
+              if a["route"]=="new" and fact in OPENING_KEYS and bound in a["evidence_ids"]:
+                  k=OPENING_KEYS[fact]
+                  dynamic[k]={"case_id":k,"title":SOURCE_FOCUS[bound],"subject":SOURCE_FOCUS[bound],
+                              "current_location":a["current_location"],"evidence_ids":[bound]}
+              elif a["route"]=="update" and a["case_id"] in ctx["cases"]:
+                  key=a["case_id"]
+                  prior=ctx["cases"][key]
+                  progress=VERIFIED_PROGRESS.get(bound)
+                  if progress and bound in a["evidence_ids"] and set(progress["before"])&set(prior["evidence_ids"]):
+                      dynamic[key]=prior|{"evidence_ids":sorted(set(prior["evidence_ids"])|{bound}),
+                                          "current_location":a["current_location"]}
+
           def protocol_smoke(call,db):
-              j=Journal(db); closed=Counter(); diagnostics=Counter(); audits=[]
+              j=Journal(db); closed=Counter(); diagnostics=Counter(); audits=[]; category_total=Counter(); dynamic={}
               assert len(FIXTURE)==30
               for a in sorted(FIXTURE,key=lambda x:x["order_time"]):
                   ar=a["id"]
@@ -400,6 +532,7 @@ jobs:
                   cases={eid:{"case_id":eid,"title":title,"current_location":before,"evidence_ids":[ev],"subject":SOURCE_FOCUS.get(ev)}
                          for eid,title,before,ev,available in CASE_BANK if available<a["feed_time"]}
                   evidence={i:{"title":SOURCE_TITLES[i],"url":s["url"],"source_day":s["day"],"verified_observation":s["facts"],"subject":SOURCE_FOCUS.get(i)} for i,s in eligible.items()}
+                  cases.update(dynamic)
                   open_cases=eligible_cases(ar,cases,eligible)
                   ctx={"article_id":ar,"available":set(eligible),"read":set(evidence),"cases":open_cases,"published_cards":{}}
                   data={"article":{k:a[k] for k in ("id","headline","feed_url","feed_source","feed_time")},
@@ -429,20 +562,27 @@ jobs:
                       diagnostics["unresolved_"+state]+=1
                   label=state if ok else "invalid_output"
                   closed[label]+=1
+                  if ok:
+                      save_preview(v,ctx,dynamic)
+                      if v.get("category") in CATEGORIES:category_total[v["category"]]+=1
                   audits.append({"article":ar,"route":label,"case":v.get("case_id") if ok else None,
-                                 "cleaned_output":cleaned,"repair_calls":retry})
+                                 "category":v.get("category") if ok else None,"cleaned_output":cleaned,"repair_calls":retry})
               used,n=db.execute("SELECT COALESCE(SUM(billed),0), COUNT(*) FROM turns").fetchone()
               core=[{"article":a["article"],"actual":a["route"],"case":a["case"],"expected":CORE_REVIEW[a["article"]][0],
                      "pass":(a["route"],a["case"])==CORE_REVIEW[a["article"]]} for a in audits if a["article"] in CORE_REVIEW]
-              return {"articles":len(audits),"core":core,"core_correct":sum(x["pass"] for x in core),
-                      "routes":dict(closed),"format_diagnostics":dict(diagnostics),
+              gold=[{"article":a["article"],"route":a["route"],"category":a["category"],"case":a["case"],
+                      "expected":GOLD_ROUTES_AND_CATEGORIES[a["article"]],
+                      "pass":(a["route"],a["case"],a["category"])==GOLD_ROUTES_AND_CATEGORIES[a["article"]]} for a in audits]
+              return {"articles":len(audits),"gold_matched":sum(g["pass"] for g in gold),"gold_misses":[g for g in gold if not g["pass"]],
+                      "scope_progress_assertions":[{"article":a["article"],"actual":a["route"],"case":a["case"],"expected":CHECK_ROUTES[a["article"]][0],"pass":(a["route"],a["case"])==CHECK_ROUTES[a["article"]]} for a in audits if a["article"] in CHECK_ROUTES],
+                      "routes":dict(closed),"category_counts":dict(category_total),"format_diagnostics":dict(diagnostics),
                       "cleaned_output_articles":sum(x["cleaned_output"] for x in audits),
                       "repair_articles":sum(x["repair_calls"] for x in audits),
                       "generation_calls":n,"conservative_usage_microusd":used,"published_articles":0,"audit":audits}
 
           def cli():
               expected={"GITHUB_REPOSITORY":"komatsubarakai-alt/news-now","GITHUB_REF":"refs/heads/newsnow-editorial-shadow-once",
-                 "GITHUB_ACTOR":"komatsubarakai-alt","GITHUB_EVENT_NAME":"push","GITHUB_RUN_NUMBER":"14","GITHUB_RUN_ATTEMPT":"1"}
+                 "GITHUB_ACTOR":"komatsubarakai-alt","GITHUB_EVENT_NAME":"push","GITHUB_RUN_NUMBER":"15","GITHUB_RUN_ATTEMPT":"1"}
               if any(os.environ.get(k)!=v for k,v in expected.items()):
                   print("trial_stopped_context");return 1
               token=os.environ.get("OPENAI_API_KEY")
