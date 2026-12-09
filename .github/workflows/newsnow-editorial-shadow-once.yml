@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 1 && github.run_attempt == 1
+    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 2 && github.run_attempt == 1
     timeout-minutes: 28
     runs-on: ubuntu-latest
     steps:
@@ -105,13 +105,28 @@ jobs:
                   conn.request('POST',endpoint,body=encode(body).encode(),
                                headers={'Content-Type':'application/json','Authorization':'Bearer '+secret})
                   r=conn.getresponse()
-                  if r.status!=200: raise RuntimeError('API returned HTTP '+str(r.status))
+                  if r.status!=200:
+                      # No free-form API error text is ever printed or stored.
+                      try:
+                          body_error=json.loads(r.read(12000)).get("error",{})
+                          code=body_error.get("code")
+                          param=body_error.get("param")
+                      except (ValueError,TypeError,AttributeError):
+                          code=param=None
+                      fixed_codes={"unsupported_parameter","unsupported_value","invalid_value","invalid_request_error",
+                                   "invalid_json_schema","insufficient_quota","model_not_found","context_length_exceeded",
+                                   "invalid_api_key","rate_limit_exceeded","missing_required_parameter","unknown_parameter"}
+                      fixed_params={"model","text","text.format","reasoning","reasoning.effort","service_tier","input",
+                                    "instructions","max_output_tokens","store","format"}
+                      raise RuntimeError("provider_http|"+str(r.status)+"|"+(code if isinstance(code,str) and code in fixed_codes else "other")+
+                                         "|"+(param if isinstance(param,str) and param in fixed_params else "other"))
                   return json.loads(r.read(500_000))
               finally:conn.close()
 
           def response(call,j,revision,versions,cases,payload):
               def base(instruction):
-                  return {'model':MODEL,'input':dump(payload),'instructions':instruction}
+                  # Same minimal request shape as the prior successful model run.
+                  return {'model':'gpt-5.4-mini','input':instruction+'\n'+dump(payload)}
               body=base(INSTRUCTION)
               tokens=call('/v1/responses/input_tokens',body).get('input_tokens')
               if type(tokens) is not int or not 0<tokens<8000:
@@ -120,7 +135,7 @@ jobs:
               state,key=j.reserve(revision,dict(article_revision=revision,evidence_versions=versions,case_snapshot_ids=cases),upper)
               if state!='reserved':raise RuntimeError('no send: '+state)
               rr=call('/v1/responses',body|{'store':False,'service_tier':'default',
-                        'reasoning':{'effort':'none'},'max_output_tokens':768,'text':{'format':{'type':'json_object'}}})
+                        'max_output_tokens':768})
               usage=rr.get('usage') or {}
               ii,oo=usage.get('input_tokens'),usage.get('output_tokens')
               if type(ii) is not int or type(oo) is not int or not (0<ii<=tokens+256 and 0<=oo<=768):
@@ -128,7 +143,13 @@ jobs:
               pieces=[x.get('text','') for item in rr.get('output',[]) if item.get('type')=='message'
                            for x in item.get('content',[]) if x.get('type')=='output_text']
               try:v=json.loads(''.join(pieces))
-              except (TypeError,ValueError):v={}
+              except (TypeError,ValueError):
+                  try:
+                      raw=''.join(pieces).strip()
+                      if not (raw.startswith(chr(96)*3) and raw.endswith(chr(96)*3) and "\n" in raw):
+                          raise ValueError("not a fenced JSON response")
+                      v=json.loads(raw.split("\n",1)[1][:-3])
+                  except (TypeError,ValueError):v={}
               if not isinstance(v,dict):v={}
               j.settle(key,ii+5*oo,v.get('action','unrecognized') if v.get('action') in ('read','decide') else 'unrecognized')
               return v
@@ -170,7 +191,7 @@ jobs:
 
           def cli():
               expected={"GITHUB_REPOSITORY":"komatsubarakai-alt/news-now","GITHUB_REF":"refs/heads/newsnow-editorial-shadow-once",
-                 "GITHUB_ACTOR":"komatsubarakai-alt","GITHUB_EVENT_NAME":"push","GITHUB_RUN_NUMBER":"1","GITHUB_RUN_ATTEMPT":"1"}
+                 "GITHUB_ACTOR":"komatsubarakai-alt","GITHUB_EVENT_NAME":"push","GITHUB_RUN_NUMBER":"2","GITHUB_RUN_ATTEMPT":"1"}
               if any(os.environ.get(k)!=v for k,v in expected.items()):
                   print("trial_stopped_context");return 1
               token=os.environ.get("OPENAI_API_KEY")
@@ -183,7 +204,7 @@ jobs:
                       used,count,uncertain=db.execute("SELECT COALESCE(SUM(billed),0),COUNT(billed),COALESCE(SUM(CASE WHEN billed IS NULL THEN reserved ELSE 0 END),0) FROM turns").fetchone()
                       error=str(e)
                       # Allow only a fixed HTTP-status or fixed category string into public logs.
-                      safe=error if error in {f"API returned HTTP {x}" for x in (400,401,403,404,408,409,429,500,502,503,504)} else type(e).__name__
+                      safe=error if error.startswith("provider_http|") else type(e).__name__
                       print(dump({"status":"failed_and_stopped","kind":safe,"generation_calls_confirmed":count,
                           "conservative_usage_microusd":used,"unconfirmed_reserve_microusd":uncertain,"published_articles":0}))
                       return 1
