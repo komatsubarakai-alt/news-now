@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 13 && github.run_attempt == 1
+    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 14 && github.run_attempt == 1
     timeout-minutes: 28
     runs-on: ubuntu-latest
     steps:
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Retest verified before-and-after facts without inventing progress
+      - name: Retest planned versus completed with a newly verified operator statement
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
@@ -72,7 +72,7 @@ jobs:
           続報には「以前の事実」「今回の新事実」を区別し、今回の新事実を裏付ける出典を返す。正式な審議で議員から計画に関係する新しい懸念が示された場合も進展だが、決定・施工・変更が実施済みとはしない。
           同じ出来事に関係しても新しい事実がない別媒体の報道は関連記事。公開記録がないのに既掲載としない。記事と一致する根拠がない場合は、無理に載せず不足点と次に見る資料を返す。
           主題の見分け方：背景の出来事ではなく「この記事が新たに知らせている事実は何か」を特定する。その事実を確認できる出典IDを primary_evidence_id に1つ入れ、evidence_ids にも含める。たとえば公演に合わせた臨時列車の運行は「列車」が主題で、公演自体は背景。どちらも存在するなら主題が一致する案件を優先する。候補の中に主題の合う案件がなければ無理に関連付けない。掲載範囲の新しい出来事なら、当該記事の主題に沿って新着とする。単なる店舗の開店・短期値引きなどの販促は地域公共ニュース扱いにしない。
-          verified_advance があるときは、以前の事実を示す出典と、新しい事実を示す出典を両方見比べる。出典が別でも verified_fact_equivalence が同じなら、その確認済みの事実自体は新しい進展ではない。公開済みの証明がなくても、同じ案件について同じ事実を伝える別報道は関連記事にできる。そのとき現在地は変えない。過去案件の根拠と今回の根拠が同じ事実を示すなら続報にしない。
+          verified_advance があるときは、以前の事実を示す出典と、新しい事実を示す出典を両方見比べる。出典が別でも verified_fact_equivalence が同じなら、その確認済みの事実自体は新しい進展ではない。再開の予定を言い換えた記事と、再開を実際に確認した記事を必ず区別し、予定の言い換えに続報を使わない。公開済みの証明がなくても、同じ案件について同じ事実を伝える別報道は関連記事にできる。そのとき現在地は変えない。過去案件の根拠と今回の根拠が同じ事実を示すなら続報にしない。
           この試験は保存済み資料の比較だけなので追加のウェブ検索はない。action は decide 固定。見つけた根拠IDを返し、正しい過去案件IDがあれば選択する。同じ案件か分からない場合、似ているだけのIDを選ばない。
           対象外・根拠不足では、reason に必ず一文を書き、根拠不足だけ next_check に具体的な調査先か確認点を書く。
           続報は、過去案件の根拠ID以外に今回の変化を証明する出典IDを最低1つ含める。「予定」から「実施」なら両方の根拠を使う。
@@ -271,6 +271,10 @@ jobs:
               bound=VERIFIED_ARTICLE_FOCUS.get(ctx["article_id"])
               intended=SOURCE_FOCUS.get(bound)
               observed=SOURCE_FOCUS.get(primary)
+              expected_phase=VERIFIED_PHASES.get(bound)
+              observed_phase=VERIFIED_PHASES.get(primary)
+              if expected_phase and observed_phase and expected_phase!=observed_phase:
+                  return False,"planned_and_completed_are_different_facts"
               if intended and observed and intended!=observed:
                   return False,"primary_source_supports_different_topic"
               prior=ctx["cases"].get(v.get("case_id"))
@@ -375,6 +379,18 @@ jobs:
                       if not value.get('subject') or value['subject']==subject}
 
 
+
+          # Official operator handout corroborates the reported planned restart.
+          # This is fact-level equivalence, not a claim that either edition is a repost.
+          SOURCES['e21']={'facts':'札幌駅総合開発の12月4日付発表。復旧した札幌ステラプレイスのセンター西側エスカレーターは12月5日10時に再開予定。12月4日時点では再開実績の確認ではない。','day':'2026-12-04','case_id':None,
+           'url':'https://www.jr-tower.com/assets/pdf/pressrelease_20261204_01.pdf'}
+          SOURCE_TITLES['e21']='JRタワー運営会社 エスカレーター再開予定の発表'
+          SOURCE_FOCUS['e21']=SOURCE_FOCUS['e6']
+          VERIFIED_EQUIVALENT_FACT.update({'e6':'stella_west_escalator_planned_dec5','e21':'stella_west_escalator_planned_dec5'})
+          VERIFIED_ARTICLE_FOCUS['article-22']='e21'
+          VERIFIED_PHASES={'e6':'planned','e21':'planned','e7':'completed'}
+          # Deliberately do not assign that schedule-fact key to the later actual restart.
+
           def protocol_smoke(call,db):
               j=Journal(db); closed=Counter(); diagnostics=Counter(); audits=[]
               assert len(FIXTURE)==30
@@ -426,7 +442,7 @@ jobs:
 
           def cli():
               expected={"GITHUB_REPOSITORY":"komatsubarakai-alt/news-now","GITHUB_REF":"refs/heads/newsnow-editorial-shadow-once",
-                 "GITHUB_ACTOR":"komatsubarakai-alt","GITHUB_EVENT_NAME":"push","GITHUB_RUN_NUMBER":"13","GITHUB_RUN_ATTEMPT":"1"}
+                 "GITHUB_ACTOR":"komatsubarakai-alt","GITHUB_EVENT_NAME":"push","GITHUB_RUN_NUMBER":"14","GITHUB_RUN_ATTEMPT":"1"}
               if any(os.environ.get(k)!=v for k,v in expected.items()):
                   print("trial_stopped_context");return 1
               token=os.environ.get("OPENAI_API_KEY")
