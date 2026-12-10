@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 37 && github.run_attempt == 1
+    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 38 && github.run_attempt == 1
     timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
@@ -22,7 +22,13 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Save source link snapshot
+      - name: Restore only the exact earlier snapshot
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: .newsnow-source-link-replay-20261210
+          key: newsnow-editorial-shadow-20261210-v5-link-replay
+          fail-on-cache-miss: true
+      - name: Check restored snapshot using article URLs only
         run: |
           umask 077
           file=$(mktemp)
@@ -467,9 +473,4 @@ jobs:
            elif action=='use':use_batch(Path(root),json.loads(rest[0]))
            else:raise ValueError('unsupported_mode')
           NEWSNOW_LINK_REPLAY
-          python -I -B "$file" intake .newsnow-source-link-replay-20261210
-      - name: Persist public-source snapshot
-        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
-        with:
-          path: .newsnow-source-link-replay-20261210
-          key: newsnow-editorial-shadow-20261210-v5-link-replay
+          python -I -B "$file" use .newsnow-source-link-replay-20261210 '{"links.sqlite":"bc860a39af0ad6a3d99a8b83543f9d4dfb4c5608f5399192e10603338d5ef879","manifest.json":"7e8675eb44895397e2ba5a9b8f6649ba164ade39e5824b31fd624c969dc9dc95"}'
