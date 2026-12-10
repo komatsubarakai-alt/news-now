@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 39 && github.run_attempt == 1
+    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 40 && github.run_attempt == 1
     timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
@@ -243,22 +243,22 @@ jobs:
              self.out.append((self.link,' '.join(self.txt)));self.link=None
           class HtmlArticle(Metadata):
            def __init__(self):
-            super().__init__();self.h=[];self.hh=False;self.after=False;self.text=[];self.meta={};self.block=None
+            super().__init__();self.h=[];self.hh=[];self.after=False;self.text=[];self.meta={};self.block=None
            def handle_starttag(self,t,attrs):
             super().handle_starttag(t,attrs)
             a=dict(attrs)
-            if t=='h1':self.hh=True
+            if t=='h1':self.hh=[];self.inside_h=True
             if t in ('script','style','nav','footer','header'):self.block=t
             if t=='meta':
              k=a.get('property') or a.get('name') or a.get('itemprop')
              if k and a.get('content'):self.meta[k]=a['content']
            def handle_data(self,d):
             super().handle_data(d)
-            if self.hh:self.h.append(d)
+            if getattr(self,'inside_h',False):self.hh.append(d)
             if self.after and not self.block and d.strip() and len(self.text)<45:self.text.append(d.strip())
            def handle_endtag(self,t):
             super().handle_endtag(t)
-            if t=='h1':self.hh=False;self.after=True
+            if t=='h1':self.h.append(clean(' '.join(self.hh)));self.inside_h=False;self.after=True
             if self.block==t:self.block=None
           def code(e):return 'HTTP_'+str(e.code) if isinstance(e,HTTPError) else type(e).__name__
           def collect(host,prior):
@@ -274,7 +274,7 @@ jobs:
               v=urlsplit(u)
               if v.hostname!=host or not re.fullmatch(r'/articles/hbc/\d+',v.path):continue
               u=v.scheme+'://'+host+v.path+'?display=1'
-             if not checked_url(u) or urlsplit(u).hostname!=host or len(clean(label))<15:continue
+             if not checked_url(u) or urlsplit(u).hostname!=host or len(clean(label))<15 or u in PRIOR_URL:continue
              label_day=stamp_label(label)
              if label_day and label_day.date().isoformat()!=DAY:continue
              links.setdefault(u,label)
@@ -285,14 +285,21 @@ jobs:
             if not robots.can_fetch(UA,u):return None,'robots_disallow'
             try:
              p=HtmlArticle(); p.feed(fetch(u))
-             h=clean(' '.join(p.h))
-             if not h or len(h)<14:return None,'article_title_missing'
+             hs={x for x in p.h if len(x)>=14}
+             nodes=[n for n in article_nodes(p.rows) if len(clean(n.get('headline')))>=14]
+             og=clean(p.meta.get('og:title'))
+             og=re.split(r'[|｜]',og,maxsplit=1)[0].strip()
+             corroborated=hs & ({clean(n.get('headline')) for n in nodes}|{og})
+             if len(corroborated)==1:h=next(iter(corroborated))
+             elif len(hs)==1:h=next(iter(hs))
+             else:return None,'article_heading_unverified'
              if digest(h) in prior or u in PRIOR_URL:return None,'previously_used'
              if RISK.search(h):return None,'outside_trial_safety'
-             if not re.sub(r"[^\w]","",h) in re.sub(r"[^\w]","",clean(label)):return None,'list_heading_disagrees'
-             meta=[n for n in article_nodes(p.rows) if clean(n.get('headline'))==h]
+             meta=[n for n in nodes if clean(n.get('headline'))==h]
              dates=[x for x in [time_of(p.meta.get('article:published_time')),time_of(p.meta.get('datePublished')),
                *(time_of(n.get('datePublished')) for n in meta),stamp_label(' '.join(p.text[:20]))] if x]
+             if not dates and re.sub(r'[^\w]','',h) in re.sub(r'[^\w]','',clean(label)):
+              if stamp_label(label):dates=[stamp_label(label)]
              if not dates or len({x.date() for x in dates})!=1:return None,'page_date_unverified'
              t=dates[0]; now=datetime.now(JST).isoformat()
              if t.date().isoformat()!=DAY:return None,'outside_sample_day'
