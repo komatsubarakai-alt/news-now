@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 23 && github.run_attempt == 1
+    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 24 && github.run_attempt == 1
     timeout-minutes: 8
     runs-on: ubuntu-latest
     steps:
@@ -46,11 +46,11 @@ jobs:
       - name: Preserve sources and filter verified reprints before AI
         run: python source_filter.py --rss sapporo_news.xml
 
-      - name: Search for the publisher and check the non-publishing decision
+      - name: Check official publisher first and search only unresolved articles
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
-          python -I -B - <<'NEWSNOW_SOURCE_CHECK'
+          python -I -B - <<'NEWSNOW_OFFICIAL_CHECK'
           """One-shot, non-publishing source search on production-collector output."""
           import hashlib,html,json,os,re,time,unicodedata
           from collections import Counter
@@ -58,16 +58,17 @@ jobs:
           from email.utils import parsedate_to_datetime
           from html.parser import HTMLParser
           from pathlib import Path
-          from urllib.parse import urlsplit
+          from urllib.parse import urlsplit, urljoin
           from urllib.request import Request,build_opener,HTTPRedirectHandler
           from urllib.robotparser import RobotFileParser
           from xml.etree import ElementTree as ET
           MODEL='gpt-5.4-mini'
           MAX_ARTICLES=2
+          TARGET_IDS={'40006d43c1ace8c1','d986b054a8534bb0'}
           RESERVE_PER_ARTICLE=.75
           MAX_TRIAL=1.50
           MAX_TOOLS=2
-          SOURCES={'www.htb.co.jp':r'/news/archives_\d+\.html','www.uhb.jp':r'/news/single\.html','www.fnn.jp':r'/articles/-/\d+','www.stv.jp':r'/news/stvnews/kiji/st[a-f\d]+\.html','www.tv-hokkaido.co.jp':r'/news/[^?#]{1,140}','www.tvh.jp':r'/news/[^?#]{1,140}','www.city.sapporo.jp':r'/[\w/-]+\.html'}
+          SOURCES={'www.htb.co.jp':r'/news/archives_\d+\.html','www.uhb.jp':r'/news/single\.html','www.fnn.jp':r'/articles/-/\d+','www.stv.jp':r'/news/stvnews/kiji/st[a-f\d]+\.html','m.stv.jp':r'/news/stvnews/kiji/st[a-f\d]+\.html','www.tv-hokkaido.co.jp':r'/news/[^?#]{1,140}','www.tvh.jp':r'/news/[^?#]{1,140}','www.city.sapporo.jp':r'/[\w/-]+\.html'}
           UA='NewsNowEvidenceCheck/0.1'
           JST=timezone(timedelta(hours=9))
           SKIP=re.compile('銃|爆|殺|襲|死|暴|火災|事故|防衛|砲|テロ|詐欺|逮捕|容疑|自衛隊|遺体|戦争|感染|災害|刃|脅迫|強盗|虐待|侵入|避難所')
@@ -123,7 +124,10 @@ jobs:
                 and ':' not in t[:20] and len(t)<260):
               try:date=parsedate_to_datetime(a.get('published','')).astimezone(JST)
               except (TypeError,ValueError):continue
-              slots[name]=(t,date,name,x,y,category)
+              aid=hashlib.sha256(t.encode()).hexdigest()[:16]
+              if aid not in TARGET_IDS:continue
+              published_source=(a.get('rss_source') or {}).get('url','')
+              slots[name]=(t,date,name,x,y,category,urlsplit(published_source).hostname)
            return len(raw),len(f),list(slots.values())[:MAX_ARTICLES]
           def request_search(title,date):
            if not os.environ.get('OPENAI_API_KEY'):raise ValueError('secret_missing')
@@ -135,23 +139,77 @@ jobs:
            assert len(body)<3500
            r=json.loads(get(Request('https://api.openai.com/v1/responses',data=body,headers={'Authorization':'Bearer '+os.environ['OPENAI_API_KEY'],'Content-Type':'application/json'}),800000,60))
            urls={};n=0
+           diag=Counter()
            for item in r.get('output',[]):
             if item.get('type')=='web_search_call':
              n+=1
+             diag['tool_action_'+str(item.get('action',{}).get('type','missing'))]+=1
              for s in item.get('action',{}).get('sources',[]):
+              diag['source_urls_returned']+=bool(s.get('url'))
               if urlok(s.get('url')): urls.setdefault(s['url'],0)
+              elif s.get('url'):diag['rejected_source_url']+=1
             for p in item.get('content',[]):
              for a in p.get('annotations',[]):
-              if a.get('type')=='url_citation' and urlok(a.get('url')):urls[a['url']]=1
-           return n,sorted(urls,key=urls.get,reverse=True)[:4],r.get('usage',{}),r.get('status')
+              if a.get('type')=='url_citation':
+               diag['citation_urls_returned']+=bool(a.get('url'))
+               if urlok(a.get('url')):urls[a['url']]=1
+               elif a.get('url'):diag['rejected_citation_url']+=1
+           return n,sorted(urls,key=urls.get,reverse=True)[:4],r.get('usage',{}),r.get('status'),dict(diag)
+          OFFICIAL_INDEX={'www.htb.co.jp':('https://www.htb.co.jp/news/',),
+           'www.city.sapporo.jp':('https://www.city.sapporo.jp/new/shinchaku.xml','https://www.city.sapporo.jp/somu/koho/hodo/houdou.xml')}
           robots={}
-          def verify(u,title,date,x,y):
+          index_cache={}
+          def allowed(host,u):
+           if host not in robots:
+            raw=get(Request(f'https://{host}/robots.txt',headers={'User-Agent':UA}),60000,sec=7)
+            rp=RobotFileParser();rp.parse(raw.decode('utf-8','replace').splitlines());robots[host]=rp
+           return robots[host].can_fetch(UA,u)
+          class Anchors(HTMLParser):
+           def __init__(self,base): super().__init__();self.base=base;self.hit=[];self.buf=[];self.link=None
+           def handle_starttag(self,t,a):
+            if t!='a':return
+            self.link=urljoin(self.base,dict(a).get('href') or '');self.buf=[]
+           def handle_data(self,d):
+            if self.link and len(self.buf)<50:self.buf.append(d)
+           def handle_endtag(self,t):
+            if t=='a' and self.link:
+             text=' '.join(self.buf).strip()
+             if urlok(self.link) and urlsplit(self.link).hostname==urlsplit(self.base).hostname:
+              self.hit.append((self.link,text,None))
+             self.link=None
+          def match_text(t):
+           t=re.sub(r'\s+(?:20\d{2}年.*|\d{1,2}月\d{1,2}日.*)$','',t.strip())
+           return plain(tidy(t)).split('2026年12月')[0].strip('()（）')
+          def catalog(host,title):
+           reasons=[]; opts=[]
+           for feed in OFFICIAL_INDEX.get(host,()):
+            if feed not in index_cache:
+             try:
+              if not allowed(host,feed):raise PermissionError()
+              b=get(Request(feed,headers={'User-Agent':UA}),1500000,sec=9)
+              if feed.endswith('.xml'):
+               data=[]
+               for node in ET.fromstring(b).iter():
+                if node.tag.rsplit('}',1)[-1]!='item':continue
+                row={i.tag.rsplit('}',1)[-1]:i.text for i in node}
+                u=row.get('link','')
+                if urlok(u) and urlsplit(u).hostname==host:
+                 data.append((u,row.get('title',''),row.get('date') or row.get('pubDate')))
+              else:
+               p=Anchors(feed);p.feed(b.decode('utf-8','replace'));data=p.hit
+              index_cache[feed]=(data,None)
+             except Exception as e:index_cache[feed]=([],type(e).__name__)
+            data,error=index_cache[feed]
+            if error:reasons.append(error)
+            t=match_text(title)
+            for u,h,d in data:
+             if t and len(t)>=18 and t==match_text(h or '') and u not in [z[0] for z in opts]:opts.append((u,d))
+           if len(opts)>1: return [],reasons+['ambiguous_catalog']
+           return opts,reasons
+          def verify(u,title,date,x,y,feed_date=None):
            if not urlok(u):return False,'unapproved_url'
            host=urlsplit(u).hostname
-           if host not in robots:
-            raw=get(Request(f'https://{host}/robots.txt',headers={'User-Agent':UA}),60000)
-            rp=RobotFileParser();rp.parse(raw.decode('utf-8','replace').splitlines());robots[host]=rp
-           if not robots[host].can_fetch(UA,u):return False,'robots'
+           if not allowed(host,u):return False,'robots'
            p=Publisher();p.feed(get(Request(u,headers={'User-Agent':UA,'Accept':'text/html'})).decode('utf-8','replace'))
            headline=plain(p.meta.get('og:title','') or ''.join(p.heading))
            text=plain(p.meta.get('og:description','')+' '.join(p.text))
@@ -164,8 +222,16 @@ jobs:
            except (AttributeError,ValueError):
             s=' '.join(p.text)
             m=re.search(r'掲載.{0,15}(20\d{2})年\s*(\d{1,2})月\s*(\d{1,2})日\s*(\d{1,2}):(\d\d)|(20\d{2})年\s*(\d{1,2})月\s*(\d{1,2})日\s*(\d{1,2}):(\d\d)\s*掲載',s)
-            if not m:return False,'date_unverified'
-            ts=datetime(*map(int,m.groups()[:5] if m.group(1) else m.groups()[5:]),tzinfo=JST)
+            if not m:
+             # The municipal RSS entry is independently emitted by the same publisher.
+             if host!='www.city.sapporo.jp' or not feed_date:return False,'date_unverified'
+             try:ts=datetime.fromisoformat(feed_date.replace('Z','+00:00'))
+             except ValueError:
+              try:ts=parsedate_to_datetime(feed_date)
+              except (ValueError,TypeError):return False,'date_unverified'
+             if ts.tzinfo is None:ts=ts.replace(tzinfo=JST)
+             ts=ts.astimezone(JST)
+            else:ts=datetime(*map(int,m.groups()[:5] if m.group(1) else m.groups()[5:]),tzinfo=JST)
            if ts>datetime.now(JST) or ts.date()!=day:return False,'edition_day_mismatch'
            if len(headline)<12 or len(text)<90 or not (re.search(x,headline) and re.search(y,headline) and re.search(x,text) and re.search(y,text)):
             return False,'facts_unverified'
@@ -178,12 +244,24 @@ jobs:
            start=time.monotonic();nr,nf,rows=loadrows()
            print(json.dumps({'raw':nr,'after_production_filter':nf,'quota':MAX_ARTICLES,'selected':len(rows),'currency_cap':MAX_TRIAL,'phase':'approved_once'}),flush=True)
            reserved=0; summary=Counter()
-           for title,date,kind,x,y,category in rows:
+           for title,date,kind,x,y,category,host in rows:
+            row={'article_id':hashlib.sha256(title.encode()).hexdigest()[:16],'search':0,'page_checks':0,'obstacles':[]}
+            options,reasons=catalog(host,title)
+            row.update(official_catalog_hits=len(options),official_catalog_errors=reasons)
+            for u,d in options:
+             row['page_checks']+=1
+             try:ok,reason=verify(u,title,date,x,y,d)
+             except Exception as e:ok,reason=False,type(e).__name__
+             if ok:
+              row.update(result='preview_candidate',category=category,evidence=reason,route='official_catalog');break
+             row['obstacles'].append(reason)
+            if 'result' in row:
+             print(json.dumps(row,ensure_ascii=False),flush=True);summary[row['result']]+=1
+             continue
             if reserved+RESERVE_PER_ARTICLE>MAX_TRIAL:break
             reserved+=RESERVE_PER_ARTICLE
-            row={'article_id':hashlib.sha256(title.encode()).hexdigest()[:16],'search':0,'page_checks':0,'obstacles':[]}
             try:
-             n,urls,usage,status=request_search(title,date);row.update(search=n,candidate_urls=len(urls),usage=usage,api_status=status)
+             n,urls,usage,status,diag=request_search(title,date);row.update(search=n,candidate_urls=len(urls),usage=usage,api_status=status,search_diagnostics=diag,route='ai_fallback')
              for u in urls if n>0 else []:
               row['page_checks']+=1
               try: ok,reason=verify(u,title,date,x,y)
@@ -196,4 +274,4 @@ jobs:
             print(json.dumps(row,ensure_ascii=False),flush=True);summary[row['result']]+=1
            print(json.dumps({'results':summary,'network_requests_reserved_max_usd':reserved,'wall_seconds':round(time.monotonic()-start,2),'production_writes':0,'publications':0}),flush=True)
           if __name__=='__main__':main()
-          NEWSNOW_SOURCE_CHECK
+          NEWSNOW_OFFICIAL_CHECK
