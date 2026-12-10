@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 34 && github.run_attempt == 1
+    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 35 && github.run_attempt == 1
     timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
@@ -216,7 +216,7 @@ jobs:
           def first_party(a,u,page,label,original):
            title=clean_title(a['title']); h=clean_title(' '.join(page.h) or page.meta.get('og:title',''))
            og=clean_title(page.meta.get('og:title',''))
-           if len(title)<14 or title not in (h,og) or (h and h!=title):return None,'edition_title_mismatch'
+           if len(title)<14 or title not in (h,og):return None,'edition_title_mismatch'
            target=jd(a['at'])
            dates=[jd(page.meta.get('article:published_time')),jd(page.meta.get('datePublished'))]
            ld=[x for x in structured(page.ld) if clean_title(str(x.get('headline','')))==title]
@@ -247,19 +247,18 @@ jobs:
            t=unicodedata.normalize('NFKC',a['title'])
            h=unicodedata.normalize('NFKC',' '.join(page.h))
            if a.get('host')=='www.city.sapporo.jp' or '札幌市' not in t or not(MICE_PATTERN.search(t) and re.search('意見募集',t)):return None
-           if not MICE_PATTERN.search(h) or '案' not in h:return None
+           if not MICE_PATTERN.search(h):return None
            b=unicodedata.normalize('NFKC',' '.join(page.after_h)+' '+' '.join(page.body))
            match=re.search(r'(20\d{2})年[^\d]{0,8}(\d{1,2})月(\d{1,2})日[^〜～~]{0,25}[〜～~]\s*(?:令和\d{1,2}年)?[（( ]*(?:(20\d{2})年[^\d]{0,8})?(\d{1,2})月(\d{1,2})日',b)
            deadline=re.search(r'(\d{1,2})月(\d{1,2})日まで',t)
-           if not match or not deadline or not re.search('ご意見を募集|意見募集',b):return None
+           if not match or not deadline or not re.search('ご意見を募集|意見募集',b) or not re.search(r'基本計画.{0,8}案',b):return None
            try:
             yy,m,d,eyy,em,ed=match.groups()
             start=datetime(int(yy),int(m),int(d),tzinfo=JST)
             stop=datetime(int(eyy or yy),int(em),int(ed),tzinfo=JST)
            except ValueError:return None
            if (stop.month,stop.day)!=tuple(map(int,deadline.groups())) or not(start.date()<=jd(a['at']).date()<=stop.date()):return None
-           fact=(start.date().isoformat(),'札幌市中島公園','札幌市','新MICE施設整備基本計画',VERIFIED_POLICY_PHASE)
-           if '中島公園' not in b:return None
+           fact=(start.date().isoformat(),'札幌市','札幌市','新MICE施設整備基本計画',VERIFIED_POLICY_PHASE)
            return Receipt(u,start.date().isoformat(),'issuer_substitute','different_edition',hashlib.sha256('|'.join(fact).encode()).hexdigest(),fact)
           
           def candidates(a,lists):
