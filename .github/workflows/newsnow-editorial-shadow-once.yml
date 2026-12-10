@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 36 && github.run_attempt == 1
+    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 37 && github.run_attempt == 1
     timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
@@ -22,12 +22,11 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Save and reopen the official article links in a second process
+      - name: Save source link snapshot
         run: |
           umask 077
-          work=$(mktemp -d)
-          trap 'rm -rf "$work"' EXIT
-          cat > "$work/links.py" <<'NEWSNOW_LEDGER'
+          file=$(mktemp)
+          cat > "$file" <<'NEWSNOW_LINK_REPLAY'
           """One-shot, non-publishing source search on production-collector output."""
           import hashlib,html,json,os,re,time,unicodedata
           from collections import Counter
@@ -401,44 +400,76 @@ jobs:
             except Exception as e:blocked.append(type(e).__name__)
            return None,','.join(dict.fromkeys(blocked)) if blocked else reason
           
-          def intake_only(dbfile, transfer):
+          def intake_batch(root):
            now=datetime.now(JST)
-           root='https://www.htb.co.jp/news/'
-           p=LinkedList(root);p.feed(fetch_allowed(root,2000000,7))
-           hits=[(u,label) for u,label in p.entries if 'ウォームシェアスポット' in label]
-           if len({u for u,_ in hits})!=1:raise ValueError('recent_htb_control_missing_or_ambiguous')
-           link,label=next((u,label) for u,label in hits if parsed_stamp(label))
-           dt=parsed_stamp(label)
-           if dt.date()!=now.date():raise ValueError('recent_htb_control_day_changed')
-           # Simulates the article intake's headline/time; taken from real official list at execution.
-           a={'title':clean_title(label),'at':dt.isoformat(),'host':'www.htb.co.jp'}
-           lists={k:[] for k in LISTS};lists['htb']=[(u,l,root) for u,l in p.entries]
+           index='https://www.htb.co.jp/news/'
+           parser=LinkedList(index)
+           parser.feed(fetch_allowed(index,2000000,7))
+           selectors=(
+            lambda text:'ウォームシェアスポット' in text,
+            lambda text:'配達灯油価格' in text,
+            lambda text:'予約状況' in text and 'JR北海道' in text,
+           )
+           articles=[]; used=set()
+           for match in selectors:
+            chosen={u:(u,label,dt) for u,label in parser.entries
+                    if match(label) and (dt:=parsed_stamp(label)) and (now.date()-dt.date()).days in (0,1)}
+            if len(chosen)!=1:continue
+            u,l,dt=next(iter(chosen.values()))
+            if u in used:continue
+            used.add(u)
+            articles.append({'title':clean_title(l),'at':dt.isoformat(),'host':'www.htb.co.jp'})
+           if len(articles)<2:raise ValueError('fewer_than_two_distinct_live_controls')
+           ln={k:[] for k in LISTS};ln['htb']=[(u,l,index) for u,l in parser.entries]
+           root.mkdir(mode=0o700,parents=False,exist_ok=False)
+           dbfile=root/'links.sqlite'; manifest=root/'manifest.json'
            with closing(connect(dbfile,write=True)) as db:
-            first=remember(db,[a],lists,now)
-            second=remember(db,[a],lists,now)
-            total=db.execute('SELECT count(*) FROM catalog').fetchone()[0]
-            assert first==second==total==1
-            saved,status=remembered(db,a,now);assert len(saved)==1 and saved[0][0]==link
-           transfer.write_text(json.dumps({'article':a,'snapsha':hashlib.sha256(dbfile.read_bytes()).hexdigest()},ensure_ascii=False),encoding='utf-8')
-           print(json.dumps({'ingest':{'stored_links':total,'duplicate_ingestion_added':0,'article_page_reads':0,'publisher_list_reads':1}},ensure_ascii=False),flush=True)
+            expected=len(articles)
+            assert remember(db,articles,ln,now)==expected
+            assert remember(db,articles,ln,now)==expected
+            assert db.execute('SELECT count(*) FROM catalog').fetchone()[0]==expected
+            assert {remembered(db,a,now)[0][0][0] for a in articles}==used
+           manifest.write_text(json.dumps({'articles':articles},ensure_ascii=False),encoding='utf-8')
+           meta=assert_bundle(root)
+           print(json.dumps({'snapshot':meta,'saved_links':len(used),'duplicate_added':0,'article_reads':0,'publisher_list_reads':1},ensure_ascii=False),flush=True)
           
-          def later_only(dbfile,transfer):
-           imported=json.loads(transfer.read_text(encoding='utf-8'))
-           assert hashlib.sha256(dbfile.read_bytes()).hexdigest()==imported['snapsha']
-           a=imported['article'];now=datetime.now(JST)
-           # Second process has no publisher list and never invokes load_lists.
-           empty={k:[] for k in LISTS}
-           assert not candidates(a,empty)
-           with closing(connect(dbfile)) as db:
-            p,why=verify_saved(db,a,now)
-            assert p is not None,why
-            assert p.mode=='original'
-            assert hashlib.sha256(dbfile.read_bytes()).hexdigest()==imported['snapsha']
-           print(json.dumps({'restart':{'list_candidates':0,'publisher_list_reads':0,'verified_articles':1,'source':p.url,'jst_date':p.date,'status':why,'ai_requests':0,'publications':0,'production_writes':0}},ensure_ascii=False),flush=True)
+          def assert_bundle(root,expected=None):
+           expected_files={'links.sqlite','manifest.json'}
+           assert not root.is_symlink() and {p.name for p in root.iterdir()}==expected_files
+           proof={}
+           for name in sorted(expected_files):
+            f=root/name
+            assert not f.is_symlink() and f.is_file() and 0<f.stat().st_size<=65536
+            proof[name]=hashlib.sha256(f.read_bytes()).hexdigest()
+           if expected is not None:assert proof==expected,'wrong_snapshot_bytes'
+           return proof
+          
+          def use_batch(root,expected):
+           assert_bundle(root,expected)
+           manifest=json.loads((root/'manifest.json').read_text(encoding='utf-8'))
+           a=manifest['articles'];assert 2<=len(a)<=3 and all(catalog_key(x) is not None for x in a)
+           assert len({catalog_key(x) for x in a})==len(a)
+           empty={k:[] for k in LISTS}; now=datetime.now(JST); proofs=[]
+           with closing(connect(root/'links.sqlite')) as db:
+            for article in a:
+             assert candidates(article,empty)==[]
+             receipt,status=verify_saved(db,article,now)
+             proofs.append({'url':receipt.url if receipt else None,'at':receipt.date if receipt else None,'status':status})
+           assert_bundle(root,expected)
+           good=sum(bool(x['url']) for x in proofs)
+           print(json.dumps({'restore_check':{'articles':len(a),'verified_articles':good,'held_articles':len(a)-good,
+                            'origin_reads':proofs,'publisher_list_reads':0,'ai_requests':0,'publications':0,'production_writes':0}},ensure_ascii=False),flush=True)
+           if good!=len(a):raise ValueError('restored_but_not_all_originals_verified')
           
           if __name__=='__main__':
-           cmd,db,transfer=sys.argv[1:]
-           {'intake':intake_only,'later':later_only}[cmd](Path(db),Path(transfer))
-          NEWSNOW_LEDGER
-          python -I -B "$work/links.py" intake "$work/links.sqlite" "$work/control.json"
-          python -I -B "$work/links.py" later "$work/links.sqlite" "$work/control.json"
+           action,root,*rest=sys.argv[1:]
+           if action=='intake':intake_batch(Path(root))
+           elif action=='use':use_batch(Path(root),json.loads(rest[0]))
+           else:raise ValueError('unsupported_mode')
+          NEWSNOW_LINK_REPLAY
+          python -I -B "$file" intake .newsnow-source-link-replay-20261210
+      - name: Persist public-source snapshot
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: .newsnow-source-link-replay-20261210
+          key: newsnow-editorial-shadow-20261210-v5-link-replay
