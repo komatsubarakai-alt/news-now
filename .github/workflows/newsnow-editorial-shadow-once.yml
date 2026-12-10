@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 24 && github.run_attempt == 1
+    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 25 && github.run_attempt == 1
     timeout-minutes: 8
     runs-on: ubuntu-latest
     steps:
@@ -46,11 +46,9 @@ jobs:
       - name: Preserve sources and filter verified reprints before AI
         run: python source_filter.py --rss sapporo_news.xml
 
-      - name: Check official publisher first and search only unresolved articles
-        env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      - name: Verify previously identified issuer evidence without publishing
         run: |
-          python -I -B - <<'NEWSNOW_OFFICIAL_CHECK'
+          python -I -B - <<'NEWSNOW_ALT_CHECK'
           """One-shot, non-publishing source search on production-collector output."""
           import hashlib,html,json,os,re,time,unicodedata
           from collections import Counter
@@ -66,7 +64,7 @@ jobs:
           MAX_ARTICLES=2
           TARGET_IDS={'40006d43c1ace8c1','d986b054a8534bb0'}
           RESERVE_PER_ARTICLE=.75
-          MAX_TRIAL=1.50
+          MAX_TRIAL=0.0
           MAX_TOOLS=2
           SOURCES={'www.htb.co.jp':r'/news/archives_\d+\.html','www.uhb.jp':r'/news/single\.html','www.fnn.jp':r'/articles/-/\d+','www.stv.jp':r'/news/stvnews/kiji/st[a-f\d]+\.html','m.stv.jp':r'/news/stvnews/kiji/st[a-f\d]+\.html','www.tv-hokkaido.co.jp':r'/news/[^?#]{1,140}','www.tvh.jp':r'/news/[^?#]{1,140}','www.city.sapporo.jp':r'/[\w/-]+\.html'}
           UA='NewsNowEvidenceCheck/0.1'
@@ -240,6 +238,41 @@ jobs:
            b=re.sub(r'(htb北海道ニュース|uhb北海道文化放送|fnnプライムオンライン|札幌市)$','',b)
            if a!=b and not(a in b or b in a):return False,'exact_edition_unproved'
            return True,'later_verified_version' if ts-date>timedelta(minutes=5) else 'verified'
+          # Explicit, reviewed evidence locator; transport still checks the live original pages.
+          RX_PRESS='https://prtimes.jp/main/html/rd/p/000002245.000026157.html'
+          STV_REPORT='https://www.stv.jp/news/stvnews/kiji/stea862164d75a40a1b49906c3d5e842f7.html'
+          CITY_TRIGGER='d986b054a8534bb0'
+          AGREEMENT_FACT='札幌市とRX Japanは2026年12月9日、札幌産業展示場を活用した産業振興に向けた連携協定を締結した。'
+          def alternative_page(u):
+           if u not in (RX_PRESS,STV_REPORT):raise ValueError('unregistered_source')
+           host=urlsplit(u).hostname
+           if not allowed(host,u):raise PermissionError('robots')
+           raw=get(Request(u,headers={'User-Agent':UA,'Accept':'text/html'}),1800000,sec=12)
+           p=Publisher();p.feed(raw.decode('utf-8','replace'))
+           title=p.meta.get('og:title') or ''.join(p.heading)
+           return title,' '.join(p.text)[:180000]
+          def agreement_fields(issuer_title,issuer_body,report_title,report_body):
+           heading=plain(issuer_title); core=plain(issuer_body); news=plain(report_body)
+           if 'rxjapan' not in heading or '札幌市' not in heading or '協定を締結' not in heading:return False,'issuer_title_mismatch'
+           if not re.search(r'2026年12月9日.{0,30}札幌市と札幌産業展示場を活用した産業振興に向けた連携協定を締結',core):return False,'issuer_event_mismatch'
+           if not re.search(r'12月\s*0?9日|2026/12/09',report_body) and not re.search(r'12月\s*0?9日|2026/12/09',report_title):
+            return False,'report_date_mismatch'
+           if not all(w in news for w in ('札幌市','札幌産業展示場','rxjapan','連携協定を結びました')):return False,'independent_fact_mismatch'
+           if re.search(r'(?:協定|締結).{0,8}(?:取り消|撤回|誤り|訂正)',core+news):return False,'conflict_or_correction'
+           return True,'participants_date_subject_and_signed_phase'
+          def alternative(title,date,host):
+           if hashlib.sha256(title.encode()).hexdigest()[:16]!=CITY_TRIGGER or host!='www.city.sapporo.jp':
+            return None, 'no_registered_evidence'
+           if date.astimezone(JST).date().isoformat() not in {'2026-12-09','2026-12-10'}:
+            return None,'rss_date_mismatch'
+           try:
+            issuer_title,issuer_body=alternative_page(RX_PRESS)
+            rep_title,rep_body=alternative_page(STV_REPORT)
+           except Exception as e:return None,type(e).__name__ + (':' + str(getattr(e,'code')) if getattr(e,'code',None) else '')
+           ok,why=agreement_fields(issuer_title,issuer_body,rep_title,rep_body)
+           if not ok:return None,why
+           return {'origin_page_verified':False,'source':RX_PRESS,'secondary_corroboration':STV_REPORT,'narrative':AGREEMENT_FACT},why
+          
           def main():
            start=time.monotonic();nr,nf,rows=loadrows()
            print(json.dumps({'raw':nr,'after_production_filter':nf,'quota':MAX_ARTICLES,'selected':len(rows),'currency_cap':MAX_TRIAL,'phase':'approved_once'}),flush=True)
@@ -258,7 +291,16 @@ jobs:
             if 'result' in row:
              print(json.dumps(row,ensure_ascii=False),flush=True);summary[row['result']]+=1
              continue
-            if reserved+RESERVE_PER_ARTICLE>MAX_TRIAL:break
+            alt,why=alternative(title,date,host)
+            row['alternative_check']=why
+            if alt:
+             row.update(result='preview_candidate',category=category,route='verified_alternate_source',**alt)
+             print(json.dumps(row,ensure_ascii=False),flush=True);summary[row['result']]+=1
+             continue
+            if reserved+RESERVE_PER_ARTICLE>MAX_TRIAL:
+             row.update(result='source_hold',route='no_repeat_paid_search')
+             print(json.dumps(row,ensure_ascii=False),flush=True);summary[row['result']]+=1
+             continue
             reserved+=RESERVE_PER_ARTICLE
             try:
              n,urls,usage,status,diag=request_search(title,date);row.update(search=n,candidate_urls=len(urls),usage=usage,api_status=status,search_diagnostics=diag,route='ai_fallback')
@@ -274,4 +316,4 @@ jobs:
             print(json.dumps(row,ensure_ascii=False),flush=True);summary[row['result']]+=1
            print(json.dumps({'results':summary,'network_requests_reserved_max_usd':reserved,'wall_seconds':round(time.monotonic()-start,2),'production_writes':0,'publications':0}),flush=True)
           if __name__=='__main__':main()
-          NEWSNOW_OFFICIAL_CHECK
+          NEWSNOW_ALT_CHECK
