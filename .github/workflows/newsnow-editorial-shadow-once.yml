@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 33 && github.run_attempt == 1
+    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 34 && github.run_attempt == 1
     timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
@@ -107,7 +107,7 @@ jobs:
           ORIGINS={'www.stv.jp':'stv','m.stv.jp':'stv','www.htb.co.jp':'htb','www.uhb.jp':'uhb','www.city.sapporo.jp':'sapporo'}
           VERIFIED_POLICY_PHASE='public_consultation_draft'
           MAX_ARTICLE_FETCH=18
-          MICE_PATTERN=re.compile(r'新MICE施設整備基本計画',re.I)
+          MICE_PATTERN=re.compile(r'新\s*MICE\s*施設(?:の|整備)?基本計画',re.I)
           def clean_title(s):
            s=unicodedata.normalize('NFKC',s)
            s=re.split(r'\s*[|｜]\s*(?:ニュース|STV札幌テレビ|HTB北海道ニュース|UHB北海道文化放送)\b',s,maxsplit=1,flags=re.I)[0]
@@ -342,5 +342,28 @@ jobs:
             print(json.dumps(row,ensure_ascii=False),flush=True)
            print(json.dumps({'articles_total':len(out),'outcomes':Counter(x['final'] for x in out),'case_groups':Counter(x['case_gate'] for x in out if 'case_gate' in x),'article_fetches':fetches['started'],'runtime_seconds':round(time.monotonic()-t,2),'ai_requests':0,'publications':0,'production_writes':0},ensure_ascii=False),flush=True)
           
-          if __name__=='__main__':run_archives()
+          def controls():
+           # Recheck only the historical notice whose adapter changed; do not rerun untouched rows.
+           raw=base64.b64decode(ITEMS_B64);assert hashlib.sha256(raw).hexdigest()==FROZEN_SHA
+           a=next(r for r in json.loads(raw) if MICE_PATTERN.search(r['title']) and '意見募集' in r['title'])
+           lists,health=load_lists()
+           print(json.dumps({'publisher_lists':health},ensure_ascii=False),flush=True)
+           cache={};fetches={'started':0}
+           near=[(u,label,root) for u,label,root in lists['htb'] if 'ウォームシェアスポット' in label]
+           receipt,why=find_receipt(a,lists,cache,fetches)
+           rr={'id':a['id'],'checks':why,'candidates':len(candidates(a,lists))}
+           if receipt:rr.update(source=receipt.url,mode=receipt.mode,source_date=receipt.date,phase=receipt.fact[-1],edition=receipt.edition)
+           print(json.dumps({'historical_control':rr},ensure_ascii=False),flush=True)
+           near_state={'matching_list_items':len(near)}
+           if len(near)==1:
+            u,label,_=near[0]; dt=parsed_stamp(label)
+            if dt:
+             now_article={'id':'fresh-htb-control','host':'www.htb.co.jp','at':dt.isoformat(),'title':clean_title(label)}
+             rec,why=find_receipt(now_article,lists,cache,fetches)
+             near_state.update(checks=why,source=rec.url if rec else None,source_kind=rec.mode if rec else None)
+            else:near_state['checks']=['index_date_unconfirmed']
+           print(json.dumps({'recent_control':near_state,'ai_requests':0,'publications':0,'production_writes':0},ensure_ascii=False),flush=True)
+          
+          if __name__=='__main__':controls()
+          
           NEWSNOW_ARCHIVE
