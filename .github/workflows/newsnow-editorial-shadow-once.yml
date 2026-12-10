@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 49 && github.run_attempt == 1
+    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 50 && github.run_attempt == 1
     timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Test frozen editorial prompt with unseen December 5 articles
+      - name: Test frozen editorial prompt with unseen December 4 articles
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
@@ -203,12 +203,12 @@ jobs:
           from datetime import datetime
           import os, re, sqlite3, sys
 
-          DAY='2026-12-05'
+          DAY='2026-12-04'
           CHANNELS={'www.htb.co.jp':('https://www.htb.co.jp/news/','HTB北海道テレビ'),
                     'newsdig.tbs.co.jp':('https://newsdig.tbs.co.jp/list/hbc/latest?page=3','HBC北海道放送')}
           UA='NewsNowEditorialReview/1.0'
           # At most 16 pages, two 8-input no-tool model calls, no retries.
-          MAX_PER_HOST=12
+          MAX_PER_HOST=16
           RISK=re.compile(r'銃|刃物|殺害|殺人|性暴力|性犯罪|不同意性交|爆弾|テロ|襲撃|放火|自殺|ミサイル|強盗|暴行|死亡|虐待|わいせつ|不正アクセス|性的')
           TITLE_SUFFIX=re.compile(r'\s+-\s+[^\n]+$')
           class NoRedirect(HTTPRedirectHandler):
@@ -368,7 +368,7 @@ jobs:
              result.append({'id':r['revision'][:20],'url':r['source_url'],'publisher':r['publisher'],
                 'published':r['published'],'source_scope':r['support_scope'],'headline':r['headline'],
                 'verified_excerpt':r['excerpt'] if r['support_scope']=='article_excerpt' else None})
-           assert len(result)<=24
+           assert len(result)<=32
            print(json.dumps({'intake_day':DAY,'intake':dict(zip(CHANNELS,[s for _,s in batches])),
             'source_ready':len(result),'same_edition_excluded':exact_rep,
             'observed':[{'id':r['id'],'url':r['url'],'headline':r['headline'],'published':r['published'],'scope':r['source_scope']} for r in result]},ensure_ascii=False),flush=True)
