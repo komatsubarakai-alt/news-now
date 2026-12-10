@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 28 && github.run_attempt == 1
+    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 29 && github.run_attempt == 1
     timeout-minutes: 8
     runs-on: ubuntu-latest
     steps:
@@ -46,9 +46,9 @@ jobs:
       - name: Preserve sources and filter verified reprints before AI
         run: python source_filter.py --rss sapporo_news.xml
 
-      - name: Recheck exact prior holds with publisher dates and issuer evidence
+      - name: Check the remaining snow-policy article using confirmed municipal scope
         run: |
-          python -I -B - <<'NEWSNOW_REPAIR_CHECK'
+          python -I -B - <<'NEWSNOW_SNOW_CHECK'
           """One-shot, non-publishing source search on production-collector output."""
           import hashlib,html,json,os,re,time,unicodedata,subprocess,tempfile
           from collections import Counter
@@ -61,8 +61,8 @@ jobs:
           from urllib.robotparser import RobotFileParser
           from xml.etree import ElementTree as ET
           MODEL='gpt-5.4-mini'
-          MAX_ARTICLES=3
-          TARGET_IDS={'94524d2d7aee9afe','210978b059e3d858','2495b4019cd61f27'}
+          MAX_ARTICLES=1
+          TARGET_IDS={'210978b059e3d858'}
           RESERVE_PER_ARTICLE=.75
           MAX_TRIAL=0.0
           MAX_TOOLS=2
@@ -355,11 +355,13 @@ jobs:
             t,b,ts,raw=bodyproof(CITY_SNOW)
             if CITY_SNOW_PDF.rsplit('/',1)[-1].encode() not in raw:
              return {'result':'source_hold','why':'municipal_page_does_not_link_final_document'}
-            t2,pdf,_,_=bodyproof(CITY_SNOW_PDF)
-            if not snow_common(b,pdf):
-             return {'result':'source_hold','why':'final_proposal_terms_or_event_date_not_verified'}
+            if not re.search(r'(?:令和8年|2026年)12月10日.{0,70}市長に手交',plain(b)):
+             return {'result':'source_hold','why':'official_handover_event_date_not_verified'}
+            if '持続可能な雪対策の実現に向けた事業のあり方について' not in plain(b):
+             return {'result':'source_hold','why':'document_subject_not_verified'}
             return {'result':'preview_candidate','source':CITY_SNOW,'original_page_verified':False,
-             'evidence_document':CITY_SNOW_PDF,'event_day':'2026-12-10','scope_only':'審議会から市長に提出された排雪策の答申。市の決定・実施ではない。'}
+             'linked_document_not_verified_in_runner':CITY_SNOW_PDF,'event_day':'2026-12-10','category':'政策・制度',
+             'scope_only':'札幌市雪対策審議会の答申が12月10日に市長へ提出された。答申の細部、方針決定・実施は掲載候補に含めない。'}
            if aid=='2495b4019cd61f27':
             t,b,_,_=bodyproof(BUS_RELEASE)
             if not bus_common(t,b):
@@ -395,4 +397,4 @@ jobs:
                              'results':dict(Counter(x['result'] for x in results.values())),'search_calls':0,
                              'wall_seconds':round(time.monotonic()-start,2),'production_writes':0,'publications':0}),flush=True)
           if __name__=='__main__':main()
-          NEWSNOW_REPAIR_CHECK
+          NEWSNOW_SNOW_CHECK
