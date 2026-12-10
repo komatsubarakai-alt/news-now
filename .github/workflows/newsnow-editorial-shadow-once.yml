@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 35 && github.run_attempt == 1
+    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/newsnow-editorial-shadow-once' && github.actor == 'komatsubarakai-alt' && github.run_number == 36 && github.run_attempt == 1
     timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
@@ -22,9 +22,12 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Verify the official lists and event identity without publishing
+      - name: Save and reopen the official article links in a second process
         run: |
-          python -I -B - <<'NEWSNOW_ARCHIVE'
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          cat > "$work/links.py" <<'NEWSNOW_LEDGER'
           """One-shot, non-publishing source search on production-collector output."""
           import hashlib,html,json,os,re,time,unicodedata
           from collections import Counter
@@ -89,10 +92,6 @@ jobs:
             raw=get(Request(f'https://{host}/robots.txt',headers={'User-Agent':UA}),60000,sec=7)
             rp=RobotFileParser();rp.parse(raw.decode('utf-8','replace').splitlines());robots[host]=rp
            return robots[host].can_fetch(UA,u)
-          FROZEN_SHA='8ccdc4336450a318194510caffa19038571fe4dd9e9274f6e6cdbfc050a6fdba'
-          ITEMS_B64='WwogIHsKICAgICJhdCI6ICIyMDI2LTExLTI1VDA1OjMxOjAwKzA5OjAwIiwKICAgICJob3N0IjogIm5ld3MueWFob28uY28uanAiLAogICAgImlkIjogIjIzMjY3YTJmNWRlYyIsCiAgICAicHVibGlzaGVyIjogIllhaG9vIeODi+ODpeODvOOCuSIsCiAgICAidGl0bGUiOiAi44Os44Oz44K/44Kr44O844KS6YGL6Lui44GX6KGd56qB5LqL5pWFIOS/oeWPt+eEoeimluOBiyDpgY7lpLHpgYvou6Loh7Tlgrfjga7nlpHjgYTjgaflpJblm73kurrjga7nlLfpgK7mjZUg5pyt5bmM5biC55m955+z5Yy6IgogIH0sCiAgewogICAgImF0IjogIjIwMjYtMTEtMjVUMDU6NDM6NTMrMDk6MDAiLAogICAgImhvc3QiOiAid3d3LnN0di5qcCIsCiAgICAiaWQiOiAiMzI3ZTVjNGYzOTVkIiwKICAgICJwdWJsaXNoZXIiOiAi77yz77y077y25pyt5bmM44OG44Os44OTIOaUvumAgSIsCiAgICAidGl0bGUiOiAi44Os44Oz44K/44Kr44O844KS6YGL6Lui44GX6KGd56qB5LqL5pWFIOS/oeWPt+eEoeimluOBiyDpgY7lpLHpgYvou6Loh7Tlgrfjga7nlpHjgYTjgaflpJblm73kurrjga7nlLfpgK7mjZUg5pyt5bmM5biC55m955+z5Yy6IO+9nCDjg4vjg6Xjg7zjgrkiCiAgfSwKICB7CiAgICAiYXQiOiAiMjAyNi0xMS0yNVQwNjowNzowMCswOTowMCIsCiAgICAiaG9zdCI6ICJuZXdzLnlhaG9vLmNvLmpwIiwKICAgICJpZCI6ICI2ZmJmYTRiYjNkZTQiLAogICAgInB1Ymxpc2hlciI6ICJZYWhvbyHjg4vjg6Xjg7zjgrkiLAogICAgInRpdGxlIjogIuOAkOe2muWgseOAkeiHqui7oui7iuOBqOi7iuOBjOihneeqgSDoh6rou6Lou4rjga7nlLfmgKfjgYzou4rjga7kuIvmlbfjgY3jgasg5Y+z6Laz44KS5oyf44G+44KM44KL44KC5ZG944Gr5Yil5p2h44Gq44GXIOacreW5jOW4guWMl+WMuiIKICB9LAogIHsKICAgICJhdCI6ICIyMDI2LTExLTI1VDE3OjE3OjAwKzA5OjAwIiwKICAgICJob3N0IjogInd3dy5odGIuY28uanAiLAogICAgImlkIjogIjgwNGMxZTE5YWEwMCIsCiAgICAicHVibGlzaGVyIjogIkhUQiDljJfmtbfpgZPjg4bjg6zjg5MiLAogICAgInRpdGxlIjogIuacreW5jOW4giA2Neats+S7peS4iuOBruS7i+itt+S/nemZuuaWmeOCkjnlubTjgbbjgorlgKTkuIrjgZLjgbgg5pyI6aGNNjUyMuWGhuOBq+W8leOBjeS4iuOBkuaWuemHnSIKICB9LAogIHsKICAgICJhdCI6ICIyMDI2LTExLTI1VDE3OjE3OjA4KzA5OjAwIiwKICAgICJob3N0IjogIm5ld3MueWFob28uY28uanAiLAogICAgImlkIjogIjk5ODQxOTM5NzkwNyIsCiAgICAicHVibGlzaGVyIjogIllhaG9vIeODi+ODpeODvOOCuSIsCiAgICAidGl0bGUiOiAi5pyt5bmM5biCIDY15q2z5Lul5LiK44Gu5LuL6K235L+d6Zm65paZ44KSOeW5tOOBtuOCiuWApOS4iuOBkuOBuCDmnIjpoY02NTIy5YaG44Gr5byV44GN5LiK44GS5pa56YedIgogIH0sCiAgewogICAgImF0IjogIjIwMjYtMTEtMjVUMTg6NDU6MDArMDk6MDAiLAogICAgImhvc3QiOiAid3d3Lml3YXRlLW5wLmNvLmpwIiwKICAgICJpZCI6ICJhNTYwZTUzZWRjZmEiLAogICAgInB1Ymxpc2hlciI6ICLlsqnmiYvml6XloLEiLAogICAgInRpdGxlIjogIuiKseW3u+epuua4r+eZuuedgOOBruacreW5jOODu+Wkp+mYquS+v+OCkuWkp+W5heWJsuW8leOBjSDmnaXlubQz5pyI44G+44Gn44Kt44Oj44Oz44Oa44O844OzIgogIH0sCiAgewogICAgImF0IjogIjIwMjYtMTEtMjVUMTk6MTc6MTArMDk6MDAiLAogICAgImhvc3QiOiAibmV3cy55YWhvby5jby5qcCIsCiAgICAiaWQiOiAiN2VhODJlNTViZWM2IiwKICAgICJwdWJsaXNoZXIiOiAiWWFob28h44OL44Ol44O844K5IiwKICAgICJ0aXRsZSI6ICLmmLzjgoLnnKDjgonjgarjgYTjgrnjgrnjgq3jg47jgbgg44Kz44Kz44OO44K544K544Kt44OO6ZaL5qWtM+WRqOW5tOOAjOWcsOWfn+OBruS6uuOBqOS4gOe3kuOBq+ebm+OCiuS4iuOBkuOCi+OAjeW5tOmWkzE0MDDkuIfkurropo/mqKHjgbjmiJDplbcg5pyt5bmM5biC5Lit5aSu5Yy6IgogIH0sCiAgewogICAgImF0IjogIjIwMjYtMTEtMjZUMTI6MTA6NDErMDk6MDAiLAogICAgImhvc3QiOiAid3d3LmtlbmJpeWEuY29tIiwKICAgICJpZCI6ICI5ZTMwM2M3YjNiOGUiLAogICAgInB1Ymxpc2hlciI6ICLlgaXnvo7lrrYiLAogICAgInRpdGxlIjogIuacreW5jOODlOODtOOCqei3oeWcsOOBruWGjemWi+eZuuOAgeW7uuioreW3peS6i+OBjOmAsuWxleOAgjIwMjflubQ05pyI56uj5bel44G444CB6auY57Sa44Ob44OG44Or44KC6ZaL5qWt5pel5rG65a6aIgogIH0sCiAgewogICAgImF0IjogIjIwMjYtMTEtMjZUMTk6MzM6MDMrMDk6MDAiLAogICAgImhvc3QiOiAid3d3LmNoaWJhLXR2LmNvbSIsCiAgICAiaWQiOiAiNzU3N2E1YzkwMmE1IiwKICAgICJwdWJsaXNoZXIiOiAi5Y2D6JGJ44OG44Os44OT5pS+6YCB5qCq5byP5Lya56S+IiwKICAgICJ0aXRsZSI6ICLjgJhJQ+mWiemOluOAmemBk+WkrumBkyDmnK3luYzljZdJQ+OBp+e3iuaApeW3peS6iyDkuIvjgornt5rlh7rlj6Popo/liLbkuojlrprvvLsyNuaXpTIzOjMwLTI35pelMDU6MDDvvL0iCiAgfSwKICB7CiAgICAiYXQiOiAiMjAyNi0xMS0yNlQyMjoyOTowNCswOTowMCIsCiAgICAiaG9zdCI6ICJuZXdzLnlhaG9vLmNvLmpwIiwKICAgICJpZCI6ICJiYjViNjY4MGE2MjMiLAogICAgInB1Ymxpc2hlciI6ICJZYWhvbyHjg4vjg6Xjg7zjgrkiLAogICAgInRpdGxlIjogIuacreW5jOWNg+eni+W6teOBjOOAjOeUn+ODjuODvOOCueODnuODsyDjg4Hjg6fjgrPjg6zjg7zjg4jjgI0gM+WbnuebruOBruWGrOWto+mZkOWumuiyqeWjsu+8iOOBv+OCk+OBquOBrue1jOa4iOaWsOiBnuODjeODg+ODiOODr+ODvOOCr++8iSIKICB9LAogIHsKICAgICJhdCI6ICIyMDI2LTExLTI3VDA0OjAwOjAwKzA5OjAwIiwKICAgICJob3N0IjogInd3dy5ob2trYWlkby1ucC5jby5qcCIsCiAgICAiaWQiOiAiMzgyMTZlODlkM2FmIiwKICAgICJwdWJsaXNoZXIiOiAi5YyX5rW36YGT5paw6IGe44OH44K444K/44OrIiwKICAgICJ0aXRsZSI6ICLmnK3luYzluILjgIHpnZ7oqrLnqI7kuJbluK/jgas1MDAw5YaGIOeJqeS+oemrmOWvvuetluOBp+aWuemHnSDmnaXlubQz5pyI5pyr44G+44Gn44GrIgogIH0sCiAgewogICAgImF0IjogIjIwMjYtMTEtMjdUMTE6NTU6MDArMDk6MDAiLAogICAgImhvc3QiOiAibmV3cy55YWhvby5jby5qcCIsCiAgICAiaWQiOiAiYTgzOGZiMTg1ODhlIiwKICAgICJwdWJsaXNoZXIiOiAiWWFob28h44OL44Ol44O844K5IiwKICAgICJ0aXRsZSI6ICIyMDI35bm05paw5pil56aP6KKL44GK5oqr6Zyy55uuIOebrueOieOBr+OAjOm7hOmHkeemj+iii+OAjTE1NTDkuIflhoYg5Li45LqV5LuK5LqV5pyt5bmM5pys5bqX44Go5pyt5bmM5LiJ6LaK44Gn5oq96YG46LKp5aOyIgogIH0sCiAgewogICAgImF0IjogIjIwMjYtMTEtMjhUMTI6MDA6MDArMDk6MDAiLAogICAgImhvc3QiOiAibmV3c2RpZy50YnMuY28uanAiLAogICAgImlkIjogIjNjNmNmNzU5ZmE3YSIsCiAgICAicHVibGlzaGVyIjogIlRCUyBORVdTIERJRyIsCiAgICAidGl0bGUiOiAi5YyX5rW36YGT5paw5bm557ea44Gu5pyt5bmM5bu25Ly444Gn5LqL5qWt6LK744GMM+WFhjQxMzDlhITlhobjgavlopfliqAg6LOH5p2Q6auY6aiw44Gn5b2T5Yid6KiI55S744KI44KK57SEMeWFhjEwMDDlhITlhoblopciCiAgfSwKICB7CiAgICAiYXQiOiAiMjAyNi0xMS0yOFQxMzowNzowMCswOTowMCIsCiAgICAiaG9zdCI6ICJ3d3cuaHRiLmNvLmpwIiwKICAgICJpZCI6ICI3NDFiZDNmZWI0MjMiLAogICAgInB1Ymxpc2hlciI6ICJIVEIg5YyX5rW36YGT44OG44Os44OTIiwKICAgICJ0aXRsZSI6ICLlk4HoqZXkvJrlj5fos57jga7jgrfjgq/jg6njg6Hjg7PjgoTjgrPjg4Hjg6fjgqbjg6njg7PjgoIg57SE77yS77yQ77yQ77yQ54K544Gu6Ymi6Iqx44Gq44Gp44KS5bGV56S66LKp5aOyIFwi5oSP5aSW44GqXCLjgrPjg7zjg4rjg7zjgoLkurrmsJcg5pyt5bmMIgogIH0sCiAgewogICAgImF0IjogIjIwMjYtMTEtMzBUMTA6MDU6MTIrMDk6MDAiLAogICAgImhvc3QiOiAicHJ0aW1lcy5qcCIsCiAgICAiaWQiOiAiM2FlMDI5MjI1YWE4IiwKICAgICJwdWJsaXNoZXIiOiAiUFIgVElNRVMiLAogICAgInRpdGxlIjogIuOAkOacreW5jOODuzEy5pyI6ZmQ5a6a44CR5YWI552AMzAw57WE44Gr5ZCN5YWl44KM44OJ44OD44Kw44K/44Kw44KS44OX44Os44K844Oz44OI44CC44K044OH44Kj44OQ44Gu44OB44On44Kz44Os44O844OI44Go44CM44K344On44Kz44Op44OG44Kj44Ko44Oe44K144O844Or44CN44Go44Gu5bel5oi/U21pdGjmnK3luYzpmZDlrprjgrPjg6njg5znhLzjgY3oj5PlrZDjgoLvvZzlt6XmiL9TbWl0aOS6rOeOi+ODl+ODqeOCtuODm+ODhuODq+acreW5jOW6lyIKICB9LAogIHsKICAgICJhdCI6ICIyMDI2LTExLTMwVDE1OjQyOjM4KzA5OjAwIiwKICAgICJob3N0IjogInd3dy51aGIuanAiLAogICAgImlkIjogImMzYzBhMTA5ZWNmNyIsCiAgICAicHVibGlzaGVyIjogIlVIQiDljJfmtbfpgZPmlofljJbmlL7pgIEiLAogICAgInRpdGxlIjogIuOAkOOCv+OCpOODpOmAn+WgseOAkei1sOihjOS4reOBruODgOODs+ODl+OCq+ODvOOBi+OCieW3puW+jOi8quOAjOODgOODluODq+OCv+OCpOODpOOAjeWkluOCjOOCi1/kuZfnlKjou4oz5Y+w44Gr55u45qyh44GE44Gn6KGd56qB44CI5YyX5rW36YGT5pyt5bmM5biC44CJIgogIH0sCiAgewogICAgImF0IjogIjIwMjYtMTEtMzBUMTY6NTk6MDArMDk6MDAiLAogICAgImhvc3QiOiAibmV3cy55YWhvby5jby5qcCIsCiAgICAiaWQiOiAiMzk3ODk0ZDkyYWM0IiwKICAgICJwdWJsaXNoZXIiOiAiWWFob28h44OL44Ol44O844K5IiwKICAgICJ0aXRsZSI6ICLjgr/jgqTjg6Qy5pys5aSW44KM4oCm6LuKM+WPsOOBq+ihneeqgeOAjOOBlOOCjeOBlOOCjei7ouOBjOOBo+OBpuOBhOOBo+OBn+OAjeODiOODqeODg+OCr+a4m+mAn+S4reOBq+OCv+OCpOODpOiEseiQvSDmnK3luYzluIIiCiAgfSwKICB7CiAgICAiYXQiOiAiMjAyNi0xMS0zMFQxNzozNDowMCswOTowMCIsCiAgICAiaG9zdCI6ICJ3d3cuaHRiLmNvLmpwIiwKICAgICJpZCI6ICJhNTJjNTg5ZTQ3NTYiLAogICAgInB1Ymxpc2hlciI6ICJIVEIg5YyX5rW36YGT44OG44Os44OTIiwKICAgICJ0aXRsZSI6ICLjgrfjg6fjg5njg6vjg63jg7zjg4Djg7zjgpLpgYvou6LkuK3jgavjgqrjg7zjg4jjg5DjgqTjgajooZ3nqoHjgIHnlLfmgKfjgpLmrbvkuqHjgZXjgZvjgZ/jgajjgZfjgabpgK7mjZXjga7nlLfmgKfjgpLkuI3otbfoqLTlh6bliIYg5pyt5bmM5Zyw5qScIgogIH0sCiAgewogICAgImF0IjogIjIwMjYtMTEtMzBUMjA6MTU6MDArMDk6MDAiLAogICAgImhvc3QiOiAid3d3LmZubi5qcCIsCiAgICAiaWQiOiAiODhhMzJlMGQzYzE4IiwKICAgICJwdWJsaXNoZXIiOiAiRk5O44OX44Op44Kk44Og44Kq44Oz44Op44Kk44OzIiwKICAgICJ0aXRsZSI6ICLjgJDjgqzjgr3jg6rjg7PkvqHmoLzjgJHjgIzlnLDnjYTjgb/jgZ/jgYTjgarlgKTmrrXjgI3lgKTkuIrjgZLnm67liY3jgIHmnK3luYzjgafjga/mma7mrrXjga4xLjXlgI3jga7lrqLjgYzntabmsrnjgatf5LiA5pmp44GnMUwxNTjlhobjgYvjgok55YaG5LiK5piH44Gr5a6i44Gv44Gf44KB5oGv4oCm6KOc5Yqp6YeR44GvMTLmnIjjgYvjgonmr47mnIg15YaG44Ga44Gk57iu5bCPX+KAnDE4MOWGhuWPsOW+jOWNiuKAneOBq+WIsOmBlOOBmeOCi+WPr+iDveaAp+OCgiIKICB9LAogIHsKICAgICJhdCI6ICIyMDI2LTExLTMwVDIwOjE1OjAxKzA5OjAwIiwKICAgICJob3N0IjogIm5ld3MueWFob28uY28uanAiLAogICAgImlkIjogImMxZTMyODQ1YzZiZCIsCiAgICAicHVibGlzaGVyIjogIllhaG9vIeODi+ODpeODvOOCuSIsCiAgICAidGl0bGUiOiAi44CQ44Ks44K944Oq44Oz5L6h5qC844CR44CM5Zyw542E44G/44Gf44GE44Gq5YCk5q6144CN5YCk5LiK44GS55uu5YmN44CB5pyt5bmM44Gn44Gv5pmu5q6144GuMS415YCN44Gu5a6i44GM57Wm5rK544GrX+S4gOaZqeOBpzFMMTU45YaG44GL44KJOeWGhuS4iuaYh+OBq+WuouOBr+OBn+OCgeaBr+KApuijnOWKqemHkeOBrzEy5pyI44GL44KJ5q+O5pyINeWGhuOBmuOBpOe4ruWwj1/igJwxODDlhoblj7DlvozljYrigJ3jgavliLDpgZTjgZnjgovlj6/og73mgKfjgoIiCiAgfSwKICB7CiAgICAiYXQiOiAiMjAyNi0xMS0zMFQyMDo1MDoyNiswOTowMCIsCiAgICAiaG9zdCI6ICJuZXdzLnlhaG9vLmNvLmpwIiwKICAgICJpZCI6ICI3ZTFkMGM5YTZiNTEiLAogICAgInB1Ymxpc2hlciI6ICJZYWhvbyHjg4vjg6Xjg7zjgrkiLAogICAgInRpdGxlIjogIjXlpKfpg73luILlnI/jgafllK/kuIDjgarjgYTmnK3luYzjga7nkrDnirbpq5jpgJ/mp4vmg7PjgYzmnKzmoLzlp4vli5Ug57WM5riI5Zuj5L2T44KE6K2w5ZOh44KJ44GM5pyf5oiQ5Lya44KS6Kit56uLIOa4i+a7nue3qeWSjOOBqOeJqea1geWKueeOh+WMluOCkueLmeOBhuS4gOaWuSAx5YWG5YaG6L+R44GE5LqL5qWt6LK744Gq44Gp6auY44GE44OP44O844OJ44Or44KCIgogIH0sCiAgewogICAgImF0IjogIjIwMjYtMTItMDFUMDI6MzM6NDMrMDk6MDAiLAogICAgImhvc3QiOiAibmV3c2NsaXAuYmUiLAogICAgImlkIjogImYxMThmZjg0YTQzOCIsCiAgICAicHVibGlzaGVyIjogIm5ld3NjbGlwLmJlIiwKICAgICJ0aXRsZSI6ICLjgr/jgqTluILloLTnibnljJbjga7jgqTjg7Pjg5Djgqbjg7Pjg4nmlK/mj7TjgIHmnK3luYzjga5OSVNPUkHjgYzkuovmpa3lsZXplosiCiAgfSwKICB7CiAgICAiYXQiOiAiMjAyNi0xMi0wMVQwODo1NDowNiswOTowMCIsCiAgICAiaG9zdCI6ICJ3d3cuaG9ra2FpZG8tbnAuY28uanAiLAogICAgImlkIjogImJlYjVkZjcxMzUwNiIsCiAgICAicHVibGlzaGVyIjogIuWMl+a1t+mBk+aWsOiBnuODh+OCuOOCv+ODqyIsCiAgICAidGl0bGUiOiAi5pyt5bmM57WQ44G25rex5aSc44OQ44K56YGL5LyRIOeomuWGheW4guawkeOAjOS4jeS+v+OBq+OBquOCi+OAjSAx5pel44GL44KJMjflubQz5pyI44G+44GnIgogIH0sCiAgewogICAgImF0IjogIjIwMjYtMTItMDFUMDk6NDg6NTErMDk6MDAiLAogICAgImhvc3QiOiAid3d3LmV2ZW50LW1hcmtldGluZy5jby5qcCIsCiAgICAiaWQiOiAiZWM0MTUxY2NjY2Q1IiwKICAgICJwdWJsaXNoZXIiOiAid3d3LmV2ZW50LW1hcmtldGluZy5jby5qcCIsCiAgICAidGl0bGUiOiAi5pyt5bmM5biC44CB5pawTUlDReaWveioreOBruWfuuacrOioiOeUu+ahiOOBp+aEj+imi+WLn+mbhiAzLDAwMO+9njUsMDAw5Lq66KaP5qih44Gu5a2m5Lya44KS5Y2Y6aSo44Gn6ZaL5YKs44CB5Lit5bO25YWs5ZyS5ZGo6L6644Gr5pW05YKZ44G4IDEy5pyIMjjml6Xjgb7jgaciCiAgfSwKICB7CiAgICAiYXQiOiAiMjAyNi0xMi0wMVQxMDozMTowNyswOTowMCIsCiAgICAiaG9zdCI6ICJ3d3cucmFrdW1hY2hpLmpwIiwKICAgICJpZCI6ICIyYmFjMDYxNDUwYTMiLAogICAgInB1Ymxpc2hlciI6ICJ3d3cucmFrdW1hY2hpLmpwIiwKICAgICJ0aXRsZSI6ICLlnLDkuIvpiYTljZfljJfnt5rmvoTlt53pp4XlvpLmrak25YiG77yB5pyt5bmM5aSn5a2m5b6S5q2p5ZyP5YaF44Gu5aW944Ki44Kv44K744K5TVMiCiAgfSwKICB7CiAgICAiYXQiOiAiMjAyNi0xMi0wMVQxNjo1OToxMiswOTowMCIsCiAgICAiaG9zdCI6ICJuZXdzLnlhaG9vLmNvLmpwIiwKICAgICJpZCI6ICIwMjQ0NmQwYWM5ZmIiLAogICAgInB1Ymxpc2hlciI6ICJZYWhvbyHjg4vjg6Xjg7zjgrkiLAogICAgInRpdGxlIjogIuOAkOWAkueUo+aDheWgseOAkeeEoea3u+WKoOOBruixhuiFkOOChOOBiuOBi+OCieODieODvOODiuODhOOBjOS6uuawl+OBoOOBo+OBn+KApuacreW5jOOBruOAjOixhuWkquOAjeOBjOS6i+alreWBnOatouODu+egtOeUo+eUs+iri+OBuCDosqDlgrXnt4/poY3jga/ntIQ4MDAw5LiH5YaGIOOCs+ODreODiuiejeizh+i/lOa4iOOChOWOn+adkOaWmemrmOmosOOBjOebtOaSg++8iOadseS6rOWVhuW3peODquOCteODvOODge+8ie+8iEhCQ+ODi+ODpeODvOOCueWMl+a1t+mBk++8iSIKICB9LAogIHsKICAgICJhdCI6ICIyMDI2LTEyLTAxVDE3OjM4OjEzKzA5OjAwIiwKICAgICJob3N0IjogInd3dy5ob2trYWlkby1ucC5jby5qcCIsCiAgICAiaWQiOiAiNmNhMmIyZWI0YTA5IiwKICAgICJwdWJsaXNoZXIiOiAi5YyX5rW36YGT5paw6IGe44OH44K444K/44OrIiwKICAgICJ0aXRsZSI6ICLmnK3luYzjgIzosYblpKrjgI3jgYzoh6rlt7HnoLTnlKPnlLPoq4vjgbgg6LKg5YK1OOWNg+S4h+WGhiDnhKHmt7vliqDjga7osYbohZDjgIHmsrnmj5rjgZLoo73pgKAiCiAgfSwKICB7CiAgICAiYXQiOiAiMjAyNi0xMi0wMVQyMTowOToxMSswOTowMCIsCiAgICAiaG9zdCI6ICJ3d3cuNDduZXdzLmpwIiwKICAgICJpZCI6ICJkOTA1NDc2YWUyYTUiLAogICAgInB1Ymxpc2hlciI6ICI0N05FV1MiLAogICAgInRpdGxlIjogIumBk+OBrumnheOAgeaJi+eosuWxseWPo+WcsOWMuuOBrua0u+aAp+WMluacn+W+hSDmnK3luYzluILjgavopoHmnJsg5paw5bm557ea6KaB5a++562W5Zyf5Y+X44GR5YWl44KMIgogIH0sCiAgewogICAgImF0IjogIjIwMjYtMTItMDNUMjM6NTk6MDArMDk6MDAiLAogICAgImhvc3QiOiAid3d3LmZubi5qcCIsCiAgICAiaWQiOiAiYWYyZjYxMjEzNTMxIiwKICAgICJwdWJsaXNoZXIiOiAiRk5O44OX44Op44Kk44Og44Kq44Oz44Op44Kk44OzIiwKICAgICJzdXBwbGVtZW50IjogInB1Ymxpc2hlcl9wdWJsaWNfaXRlbV9jYWxlbmRhcl9kYXlfb25seSIsCiAgICAidGl0bGUiOiAi5YyX5rW36YGT44Gn5aSn6ZuqIOepuuOBruS+v+asoOiIquebuOasoeOBkCDmnaXpgLHjga8xMOW5tOOBqzHluqbjga7igJzokZfjgZfjgYTpq5jmuKnigJ0iCiAgfSwKICB7CiAgICAiYXQiOiAiMjAyNi0xMi0xMFQyMzo1OTowMCswOTowMCIsCiAgICAiaG9zdCI6ICJ3ZWF0aGVybmV3cy5qcCIsCiAgICAiaWQiOiAiNTk4YjY1MzA3NTllIiwKICAgICJwdWJsaXNoZXIiOiAi44Km44Kn44K244O844OL44Ol44O844K5IiwKICAgICJzdXBwbGVtZW50IjogInB1Ymxpc2hlcl9wdWJsaWNfaXRlbV9jYWxlbmRhcl9kYXlfb25seSIsCiAgICAidGl0bGUiOiAi5LuK5pyd44Gu5pyt5bmM5biC44Gv56mN6ZuqMzFjbSDlsbHmsr/jgYTjgafjga81MGNt6LaF44Gu5omA44KCIgogIH0KXQo='
-          PRIOR_B64='W3siaWQiOiIyMzI2N2EyZjVkZWMiLCJjYXRlZ29yeSI6IuS6i+S7tuODu+S6i+aVhSIsInJvdXRlIjoibmV3IiwiZmluYWwiOiJoZWxkX3NvdXJjZSIsImNhc2VfcGFyZW50IjpudWxsfSx7ImlkIjoiMzI3ZTVjNGYzOTVkIiwiY2F0ZWdvcnkiOiLkuovku7bjg7vkuovmlYUiLCJyb3V0ZSI6InJlbGF0ZWQiLCJmaW5hbCI6ImhlbGRfc291cmNlIiwiY2FzZV9wYXJlbnQiOiIyMzI2N2EyZjVkZWMifSx7ImlkIjoiNmZiZmE0YmIzZGU0IiwiY2F0ZWdvcnkiOiLkuovku7bjg7vkuovmlYUiLCJyb3V0ZSI6Im5ldyIsImZpbmFsIjoiaGVsZF9zb3VyY2UiLCJjYXNlX3BhcmVudCI6bnVsbH0seyJpZCI6IjgwNGMxZTE5YWEwMCIsImNhdGVnb3J5Ijoi5pS/562W44O75Yi25bqmIiwicm91dGUiOiJuZXciLCJmaW5hbCI6ImhlbGRfc291cmNlIiwiY2FzZV9wYXJlbnQiOm51bGx9LHsiaWQiOiI5OTg0MTkzOTc5MDciLCJjYXRlZ29yeSI6IuaUv+etluODu+WItuW6piIsInJvdXRlIjoicmVsYXRlZCIsImZpbmFsIjoiaGVsZF9zb3VyY2UiLCJjYXNlX3BhcmVudCI6IjgwNGMxZTE5YWEwMCJ9LHsiaWQiOiJhNTYwZTUzZWRjZmEiLCJjYXRlZ29yeSI6bnVsbCwicm91dGUiOiJleGNsdWRlIiwiZmluYWwiOiJleGNsdWRlZCIsImNhc2VfcGFyZW50IjpudWxsfSx7ImlkIjoiN2VhODJlNTViZWM2IiwiY2F0ZWdvcnkiOm51bGwsInJvdXRlIjoiZXhjbHVkZSIsImZpbmFsIjoiaGVsZF9zY29wZSIsImNhc2VfcGFyZW50IjpudWxsfSx7ImlkIjoiOWUzMDNjN2IzYjhlIiwiY2F0ZWdvcnkiOiLlnLDln5/jg7vjgqTjg7Pjg5Xjg6kiLCJyb3V0ZSI6Im5ldyIsImZpbmFsIjoiaGVsZF9zb3VyY2UiLCJjYXNlX3BhcmVudCI6bnVsbH0seyJpZCI6Ijc1NzdhNWM5MDJhNSIsImNhdGVnb3J5Ijoi5Zyw5Z+f44O744Kk44Oz44OV44OpIiwicm91dGUiOiJuZXciLCJmaW5hbCI6ImhlbGRfc291cmNlIiwiY2FzZV9wYXJlbnQiOm51bGx9LHsiaWQiOiJiYjViNjY4MGE2MjMiLCJjYXRlZ29yeSI6bnVsbCwicm91dGUiOiJleGNsdWRlIiwiZmluYWwiOiJleGNsdWRlZCIsImNhc2VfcGFyZW50IjpudWxsfSx7ImlkIjoiMzgyMTZlODlkM2FmIiwiY2F0ZWdvcnkiOiLmlL/nrZbjg7vliLbluqYiLCJyb3V0ZSI6Im5ldyIsImZpbmFsIjoiaGVsZF9zb3VyY2UiLCJjYXNlX3BhcmVudCI6IjgwNGMxZTE5YWEwMCJ9LHsiaWQiOiJhODM4ZmIxODU4OGUiLCJjYXRlZ29yeSI6bnVsbCwicm91dGUiOiJleGNsdWRlIiwiZmluYWwiOiJleGNsdWRlZCIsImNhc2VfcGFyZW50IjpudWxsfSx7ImlkIjoiM2M2Y2Y3NTlmYTdhIiwiY2F0ZWdvcnkiOiLlnLDln5/jg7vjgqTjg7Pjg5Xjg6kiLCJyb3V0ZSI6Im5ldyIsImZpbmFsIjoiaGVsZF9zb3VyY2UiLCJjYXNlX3BhcmVudCI6bnVsbH0seyJpZCI6Ijc0MWJkM2ZlYjQyMyIsImNhdGVnb3J5IjpudWxsLCJyb3V0ZSI6ImV4Y2x1ZGUiLCJmaW5hbCI6ImV4Y2x1ZGVkIiwiY2FzZV9wYXJlbnQiOm51bGx9LHsiaWQiOiIzYWUwMjkyMjVhYTgiLCJjYXRlZ29yeSI6bnVsbCwicm91dGUiOiJleGNsdWRlIiwiZmluYWwiOiJleGNsdWRlZCIsImNhc2VfcGFyZW50IjpudWxsfSx7ImlkIjoiYzNjMGExMDllY2Y3IiwiY2F0ZWdvcnkiOiLkuovku7bjg7vkuovmlYUiLCJyb3V0ZSI6Im5ldyIsImZpbmFsIjoiaGVsZF9zb3VyY2UiLCJjYXNlX3BhcmVudCI6bnVsbH0seyJpZCI6IjM5Nzg5NGQ5MmFjNCIsImNhdGVnb3J5Ijoi5LqL5Lu244O75LqL5pWFIiwicm91dGUiOiJyZWxhdGVkIiwiZmluYWwiOiJoZWxkX3NvdXJjZSIsImNhc2VfcGFyZW50IjoiYzNjMGExMDllY2Y3In0seyJpZCI6ImE1MmM1ODllNDc1NiIsImNhdGVnb3J5Ijoi5LqL5Lu244O75LqL5pWFIiwicm91dGUiOiJuZXciLCJmaW5hbCI6ImhlbGRfc291cmNlIiwiY2FzZV9wYXJlbnQiOm51bGx9LHsiaWQiOiI4OGEzMmUwZDNjMTgiLCJjYXRlZ29yeSI6IuS8gealreODu+e1hOe5lCIsInJvdXRlIjoibmV3IiwiZmluYWwiOiJoZWxkX3NvdXJjZSIsImNhc2VfcGFyZW50IjpudWxsfSx7ImlkIjoiYzFlMzI4NDVjNmJkIiwiY2F0ZWdvcnkiOiLkvIHmpa3jg7vntYTnuZQiLCJyb3V0ZSI6InJlbGF0ZWQiLCJmaW5hbCI6ImhlbGRfc291cmNlIiwiY2FzZV9wYXJlbnQiOiI4OGEzMmUwZDNjMTgifSx7ImlkIjoiN2UxZDBjOWE2YjUxIiwiY2F0ZWdvcnkiOiLmlL/nrZbjg7vliLbluqYiLCJyb3V0ZSI6Im5ldyIsImZpbmFsIjoiaGVsZF9zb3VyY2UiLCJjYXNlX3BhcmVudCI6bnVsbH0seyJpZCI6ImYxMThmZjg0YTQzOCIsImNhdGVnb3J5IjpudWxsLCJyb3V0ZSI6ImV4Y2x1ZGUiLCJmaW5hbCI6ImhlbGRfc2NvcGUiLCJjYXNlX3BhcmVudCI6bnVsbH0seyJpZCI6ImJlYjVkZjcxMzUwNiIsImNhdGVnb3J5Ijoi5Zyw5Z+f44O744Kk44Oz44OV44OpIiwicm91dGUiOiJuZXciLCJmaW5hbCI6ImhlbGRfc291cmNlIiwiY2FzZV9wYXJlbnQiOm51bGx9LHsiaWQiOiJlYzQxNTFjY2NjZDUiLCJjYXRlZ29yeSI6IuaUv+etluODu+WItuW6piIsInJvdXRlIjoibmV3IiwiZmluYWwiOiJoZWxkX3NvdXJjZSIsImNhc2VfcGFyZW50IjoiMzgyMTZlODlkM2FmIn0seyJpZCI6IjJiYWMwNjE0NTBhMyIsImNhdGVnb3J5IjpudWxsLCJyb3V0ZSI6ImV4Y2x1ZGUiLCJmaW5hbCI6ImV4Y2x1ZGVkIiwiY2FzZV9wYXJlbnQiOm51bGx9LHsiaWQiOiIwMjQ0NmQwYWM5ZmIiLCJjYXRlZ29yeSI6IuS8gealreODu+e1hOe5lCIsInJvdXRlIjoibmV3IiwiZmluYWwiOiJoZWxkX3NvdXJjZSIsImNhc2VfcGFyZW50IjpudWxsfSx7ImlkIjoiNmNhMmIyZWI0YTA5IiwiY2F0ZWdvcnkiOiLkvIHmpa3jg7vntYTnuZQiLCJyb3V0ZSI6InJlbGF0ZWQiLCJmaW5hbCI6ImhlbGRfc291cmNlIiwiY2FzZV9wYXJlbnQiOiIwMjQ0NmQwYWM5ZmIifSx7ImlkIjoiZDkwNTQ3NmFlMmE1IiwiY2F0ZWdvcnkiOiLmlL/nrZbjg7vliLbluqYiLCJyb3V0ZSI6Im5ldyIsImZpbmFsIjoiaGVsZF9zb3VyY2UiLCJjYXNlX3BhcmVudCI6bnVsbH0seyJpZCI6ImFmMmY2MTIxMzUzMSIsImNhdGVnb3J5Ijoi54G95a6zIiwicm91dGUiOiJuZXciLCJmaW5hbCI6ImhlbGRfc291cmNlIiwiY2FzZV9wYXJlbnQiOm51bGx9LHsiaWQiOiI1OThiNjUzMDc1OWUiLCJjYXRlZ29yeSI6IueBveWusyIsInJvdXRlIjoicmVsYXRlZCIsImZpbmFsIjoiaGVsZF9zb3VyY2UiLCJjYXNlX3BhcmVudCI6ImFmMmY2MTIxMzUzMSJ9XQ=='
-          PRIOR_SHA='bc685ffeda566a49e76639ea5f6e060d08df83de79ce8c65ebe9fd50ffeb7489'
           """Bounded publisher-list replay. No AI, publishing or automatic case update."""
           from dataclasses import dataclass
           from urllib.error import HTTPError
@@ -308,61 +307,138 @@ jobs:
            if ar.fact[4]!=br.fact[4]:return 'phase_change_requires_additional_proof'
            return 'related_same_verified_event'
           
-          def run_archives():
-           t=time.monotonic(); raw=base64.b64decode(ITEMS_B64);assert hashlib.sha256(raw).hexdigest()==FROZEN_SHA
-           old=base64.b64decode(PRIOR_B64);assert hashlib.sha256(old).hexdigest()==PRIOR_SHA
-           items=json.loads(raw);previous={r['id']:r for r in json.loads(old)}
-           assert len(items)==len(previous)==30 and {a['id'] for a in items}==previous.keys()
-           lists,health=load_lists();print(json.dumps({'publisher_lists':health},ensure_ascii=False),flush=True)
-           resolved={};fetches={'started':0};cache={};seen={};out=[];idx={x['id']:x for x in items}
-           for a in items:
-            old=previous[a['id']]
-            base={'id':a['id'],'category':old.get('category'),'route':old['route'],'prior':old['final']}
-            if old['final']=='excluded':base['final']='excluded'
-            elif old['final']=='held_scope':base['final']='held_scope'
-            else:
-             rec,notes=find_receipt(a,lists,cache,fetches);resolved[a['id']]=rec
-             base['checks']=notes
-             if not rec:base['final']='held_source'
-             else:base.update(source=rec.url,source_date=rec.date,edition=rec.edition,source_kind=rec.mode)
-            out.append(base)
-           for a,row in zip(items,out):
-            ident=a['id']; old=previous[ident]; rec=resolved.get(ident); parent=old.get('case_parent')
-            if parent is not None:
-             row['case_gate']=link_gate(a,idx.get(parent),rec,resolved.get(parent));row['case_parent']=parent
-            if 'final' not in row:
-             if parent and row['case_gate']=='related_same_verified_event':
-              row['final']='related_verified'
-             elif parent and row['case_gate']=='same_verified_source_not_new_event':
-              row['final']='same_source_reference'
-             elif parent or old['route']!='new':row['final']='held_case_or_scope'
-             elif edition_key(rec) in seen:row['final']='same_source_reference'
-             else:row['final']='preview_candidate';seen[edition_key(rec)]=ident
-            print(json.dumps(row,ensure_ascii=False),flush=True)
-           print(json.dumps({'articles_total':len(out),'outcomes':Counter(x['final'] for x in out),'case_groups':Counter(x['case_gate'] for x in out if 'case_gate' in x),'article_fetches':fetches['started'],'runtime_seconds':round(time.monotonic()-t,2),'ai_requests':0,'publications':0,'production_writes':0},ensure_ascii=False),flush=True)
+          """Nonpublishing link retention: write at acquisition; verify independently later."""
+          import sqlite3,sys
+          from contextlib import closing
+          from pathlib import Path
+          from dataclasses import replace
+          CATALOG_RETENTION_DAYS=35
+          RECORD_LIMIT=40000
+          ALLOWED_LISTS=frozenset(u for brand,urls in LISTS.items() if brand!='sapporo' for u in urls)
+          HEADER_VERSION=1
           
-          def controls():
-           # Recheck only the historical notice whose adapter changed; do not rerun untouched rows.
-           raw=base64.b64decode(ITEMS_B64);assert hashlib.sha256(raw).hexdigest()==FROZEN_SHA
-           a=next(r for r in json.loads(raw) if MICE_PATTERN.search(r['title']) and '意見募集' in r['title'])
-           lists,health=load_lists()
-           print(json.dumps({'publisher_lists':health},ensure_ascii=False),flush=True)
-           cache={};fetches={'started':0}
-           near=[(u,label,root) for u,label,root in lists['htb'] if 'ウォームシェアスポット' in label]
-           receipt,why=find_receipt(a,lists,cache,fetches)
-           rr={'id':a['id'],'checks':why,'candidates':len(candidates(a,lists))}
-           if receipt:rr.update(source=receipt.url,mode=receipt.mode,source_date=receipt.date,phase=receipt.fact[-1],edition=receipt.edition)
-           print(json.dumps({'historical_control':rr},ensure_ascii=False),flush=True)
-           near_state={'matching_list_items':len(near)}
-           if len(near)==1:
-            u,label,_=near[0]; dt=parsed_stamp(label)
-            if dt:
-             now_article={'id':'fresh-htb-control','host':'www.htb.co.jp','at':dt.isoformat(),'title':clean_title(label)}
-             rec,why=find_receipt(now_article,lists,cache,fetches)
-             near_state.update(checks=why,source=rec.url if rec else None,source_kind=rec.mode if rec else None)
-            else:near_state['checks']=['index_date_unconfirmed']
-           print(json.dumps({'recent_control':near_state,'ai_requests':0,'publications':0,'production_writes':0},ensure_ascii=False),flush=True)
+          def catalog_key(article):
+           host=article.get('host','')
+           ts=jd(article.get('at'))
+           title=clean_title(article.get('title',''))
+           if host not in ORIGINS or host=='www.city.sapporo.jp' or ts is None or not 14<=len(title)<=320:
+            return None
+           return ORIGINS[host],ts.date().isoformat(),hashlib.sha256(title.encode()).hexdigest()
           
-          if __name__=='__main__':controls()
+          def valid_listing(key,link,root,stamp):
+           if root not in ALLOWED_LISTS or not urlok(link):return False
+           if ORIGINS.get(urlsplit(link).hostname)!=key[0] or ORIGINS.get(urlsplit(root).hostname)!=key[0]:return False
+           if stamp is not None and (not jd(stamp) or jd(stamp).date().isoformat()!=key[1]):return False
+           return True
           
-          NEWSNOW_ARCHIVE
+          def connect(path,write=False):
+           path=Path(path).resolve()
+           db=sqlite3.connect(path if write else path.as_uri()+'?mode=ro',uri=not write,timeout=4)
+           try:
+            ver=db.execute('PRAGMA user_version').fetchone()[0]
+            if ver==0 and write:
+             with db:
+              db.execute("""CREATE TABLE IF NOT EXISTS catalog (
+                 origin TEXT NOT NULL, published_day TEXT NOT NULL, title_sha TEXT NOT NULL,
+                 article_url TEXT NOT NULL, official_list TEXT NOT NULL, list_stamp TEXT,
+                 first_seen TEXT NOT NULL, last_seen TEXT NOT NULL,
+                 PRIMARY KEY(origin,published_day,title_sha,article_url)) WITHOUT ROWID""")
+              db.execute('PRAGMA user_version=1')
+            elif ver!=HEADER_VERSION:raise ValueError('unrecognized_ledger_version')
+            return db
+           except Exception:
+            db.close();raise
+          
+          def remember(db,articles,lists,now):
+           if not now.tzinfo:raise ValueError('timezone_required')
+           seen=now.astimezone(JST).isoformat()
+           rows=set()
+           for a in articles:
+            key=catalog_key(a)
+            if not key:continue
+            for link,label,root,alternate in candidates(a,lists):
+             if alternate:continue
+             stamp=parsed_stamp(label,jd(a['at']).year)
+             stamp=stamp.isoformat() if stamp else None
+             if valid_listing(key,link,root,stamp):rows.add((*key,link,root,stamp))
+           # Sort keys and use transaction so a partially written crawl is never visible.
+           with db:
+            for key0,day,title,link,root,stamp in sorted(rows,key=lambda x:tuple(v or '' for v in x)):
+             db.execute("""INSERT INTO catalog VALUES(?,?,?,?,?,?,?,?)
+               ON CONFLICT(origin,published_day,title_sha,article_url) DO UPDATE SET
+               last_seen=max(catalog.last_seen,excluded.last_seen),
+               list_stamp=coalesce(catalog.list_stamp,excluded.list_stamp)
+               WHERE excluded.last_seen>=catalog.last_seen""",(key0,day,title,link,root,stamp,seen,seen))
+            if db.execute('SELECT count(*) FROM catalog').fetchone()[0]>RECORD_LIMIT:
+             # Do not overwrite any saved candidate to make room. This transaction rolls back.
+             raise OverflowError('catalog_record_limit')
+           return len({r[:4] for r in rows})
+          
+          def remembered(db,a,now):
+           key=catalog_key(a)
+           if not key:return [],'no_registered_origin'
+           earliest=(now.astimezone(JST)-timedelta(days=CATALOG_RETENTION_DAYS)).isoformat()
+           rows=db.execute("""SELECT article_url,official_list,list_stamp FROM catalog
+            WHERE origin=? AND published_day=? AND title_sha=? AND last_seen>=? ORDER BY article_url LIMIT 4""",(*key,earliest)).fetchall()
+           rows=[(u,root,stamp) for u,root,stamp in rows if valid_listing(key,u,root,stamp)]
+           canonical={(urlsplit(u).path,urlsplit(u).query) for u,_,_ in rows}
+           if len(canonical)>1:return [],'ambiguous_saved_links'
+           if not rows:return [],'no_saved_link'
+           return rows,'saved_candidates_unverified'
+          
+          def verify_saved(db,a,now,read_page=fetch_allowed):
+           rows,reason=remembered(db,a,now)
+           blocked=[]
+           for u,root,dt in rows[:2]:
+            try:
+             page=ArticlePage();page.feed(read_page(u,1900000,7))
+             stamp=jd(dt)
+             label=stamp.strftime('%Y/%m/%d %H:%M') if stamp else ''
+             proof,issue=first_party(a,u,page,label,True)
+             if proof:return proof,'saved_link_rechecked'
+             blocked.append(issue)
+            except HTTPError as e:blocked.append('HTTP_'+str(e.code))
+            except Exception as e:blocked.append(type(e).__name__)
+           return None,','.join(dict.fromkeys(blocked)) if blocked else reason
+          
+          def intake_only(dbfile, transfer):
+           now=datetime.now(JST)
+           root='https://www.htb.co.jp/news/'
+           p=LinkedList(root);p.feed(fetch_allowed(root,2000000,7))
+           hits=[(u,label) for u,label in p.entries if 'ウォームシェアスポット' in label]
+           if len({u for u,_ in hits})!=1:raise ValueError('recent_htb_control_missing_or_ambiguous')
+           link,label=next((u,label) for u,label in hits if parsed_stamp(label))
+           dt=parsed_stamp(label)
+           if dt.date()!=now.date():raise ValueError('recent_htb_control_day_changed')
+           # Simulates the article intake's headline/time; taken from real official list at execution.
+           a={'title':clean_title(label),'at':dt.isoformat(),'host':'www.htb.co.jp'}
+           lists={k:[] for k in LISTS};lists['htb']=[(u,l,root) for u,l in p.entries]
+           with closing(connect(dbfile,write=True)) as db:
+            first=remember(db,[a],lists,now)
+            second=remember(db,[a],lists,now)
+            total=db.execute('SELECT count(*) FROM catalog').fetchone()[0]
+            assert first==second==total==1
+            saved,status=remembered(db,a,now);assert len(saved)==1 and saved[0][0]==link
+           transfer.write_text(json.dumps({'article':a,'snapsha':hashlib.sha256(dbfile.read_bytes()).hexdigest()},ensure_ascii=False),encoding='utf-8')
+           print(json.dumps({'ingest':{'stored_links':total,'duplicate_ingestion_added':0,'article_page_reads':0,'publisher_list_reads':1}},ensure_ascii=False),flush=True)
+          
+          def later_only(dbfile,transfer):
+           imported=json.loads(transfer.read_text(encoding='utf-8'))
+           assert hashlib.sha256(dbfile.read_bytes()).hexdigest()==imported['snapsha']
+           a=imported['article'];now=datetime.now(JST)
+           # Second process has no publisher list and never invokes load_lists.
+           empty={k:[] for k in LISTS}
+           assert not candidates(a,empty)
+           with closing(connect(dbfile)) as db:
+            p,why=verify_saved(db,a,now)
+            assert p is not None,why
+            assert p.mode=='original'
+            assert hashlib.sha256(dbfile.read_bytes()).hexdigest()==imported['snapsha']
+           print(json.dumps({'restart':{'list_candidates':0,'publisher_list_reads':0,'verified_articles':1,'source':p.url,'jst_date':p.date,'status':why,'ai_requests':0,'publications':0,'production_writes':0}},ensure_ascii=False),flush=True)
+          
+          if __name__=='__main__':
+           cmd,db,transfer=sys.argv[1:]
+           {'intake':intake_only,'later':later_only}[cmd](Path(db),Path(transfer))
+          NEWSNOW_LEDGER
+          python -I -B "$work/links.py" intake "$work/links.sqlite" "$work/control.json"
+          python -I -B "$work/links.py" later "$work/links.sqlite" "$work/control.json"
