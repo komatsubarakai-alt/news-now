@@ -1,4 +1,332 @@
 {
   "schema_version": 1,
-  "items": []
+  "items": [
+    {
+      "review_id": "fc1380a32be42b702961abb0",
+      "stage": "event_attachment",
+      "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMif0FVX3lxTE5xZnlyMEdpcHh4Y3NWcnFRWV9nb3B1QXdWdVBuN1ZEZm1KUFpnSWJVc0FocUV0QzdpMEtqY3lDLVNhQ2lUZURLOXhKWWtLVDhFSnJMa1FZWmVhRHdLeXhueFoxREJYeEFSbWZXdVR3YVFyeVZ1ejlrb1RsdWV6c0k?oc=5",
+      "observed_at": "2026-12-14T01:00:37.695418+00:00",
+      "diagnostics": {
+        "target_event_id": "0b65c57a-4dc7-4ff6-a818-fdaaf5d25ac3",
+        "target_event_name": "「学校付近で下半身を出していたようだ」路上で下半身露出→小学校に侵入した男を逮捕 札幌市 - Yahoo!ニュース",
+        "target_source_urls": [
+          "https://news.google.com/rss/articles/CBMif0FVX3lxTE12a0pFLU5ZWFJ2WWY1eEZHNHJMdUdaZGh4a3F1VXZpU0xUek1mNlduSFdSUFBQLVVyeWF3TUJsV201T2dtbDNLY3RRdDNqXzhnZC1CajhZR09ZZHk0NVFCQ1hQblloaVAzdzNCcVEwM3VKMTI2aDg2bWtTaEJoSjg?oc=5"
+        ],
+        "input_urls": [
+          "https://news.google.com/rss/articles/CBMif0FVX3lxTE5xZnlyMEdpcHh4Y3NWcnFRWV9nb3B1QXdWdVBuN1ZEZm1KUFpnSWJVc0FocUV0QzdpMEtqY3lDLVNhQ2lUZURLOXhKWWtLVDhFSnJMa1FZWmVhRHdLeXhueFoxREJYeEFSbWZXdVR3YVFyeVZ1ejlrb1RsdWV6c0k?oc=5"
+        ],
+        "ai_report": {
+          "relation": "same_event",
+          "event_id": "0b65c57a-4dc7-4ff6-a818-fdaaf5d25ac3",
+          "confidence": "high",
+          "multi_event": false,
+          "meaningful_change": false,
+          "current_stage": "逮捕",
+          "summary": "札幌市で、路上で下半身を露出したうえ小学校に侵入したとして男が逮捕された事案です。",
+          "latest": "【露出男が闖入】朝の小学校が緊迫「不審な男が敷地内にいる。学校付近で下半身を露出したようだ」駆けつけた警察官が25歳\"酒酔い\"男を逮捕「記憶がないので説明のしようがない」＜北海道札幌市＞",
+          "next_watch": "",
+          "completed": false,
+          "completion_quote": "",
+          "evidence_urls": [
+            "https://news.google.com/rss/articles/CBMif0FVX3lxTE5xZnlyMEdpcHh4Y3NWcnFRWV9nb3B1QXdWdVBuN1ZEZm1KUFpnSWJVc0FocUV0QzdpMEtqY3lDLVNhQ2lUZURLOXhKWWtLVDhFSnJMa1FZWmVhRHdLeXhueFoxREJYeEFSbWZXdVR3YVFyeVZ1ejlrb1RsdWV6c0k?oc=5"
+          ],
+          "identity_matches": [
+            {
+              "incoming_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5xZnlyMEdpcHh4Y3NWcnFRWV9nb3B1QXdWdVBuN1ZEZm1KUFpnSWJVc0FocUV0QzdpMEtqY3lDLVNhQ2lUZURLOXhKWWtLVDhFSnJMa1FZWmVhRHdLeXhueFoxREJYeEFSbWZXdVR3YVFyeVZ1ejlrb1RsdWV6c0k?oc=5",
+              "existing_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTF12a0pFLUU5ZWFJ2WWY1eEZHNHJMdUdaZGh4a3F1VXZpU0xUek1mNlduSFdSUFBQLVVyeWF3TUJsV201T2dtbDNLY3RRdDNqXzhnZC1CajhZR09ZZHk0NVFCQ1hQblloaVAzdzNCcVEwM3VKMTI2aDg2bWtTaEJoSjg?oc=5",
+              "anchors": [
+                {
+                  "kind": "case",
+                  "value": "札幌市",
+                  "existing_quote": "札幌市",
+                  "incoming_quote": "＜北海道札幌市＞"
+                },
+                {
+                  "kind": "entity",
+                  "value": "小学校",
+                  "existing_quote": "小学校に侵入した男を逮捕 札幌市",
+                  "incoming_quote": "朝の小学校が緊迫「不審な男が敷地内にいる。学校付近で下半身を露出したようだ」駆けつけた警察官が25歳\"酒酔い\"男を逮捕「記憶がないので説明のしようがない」＜北海道札幌市＞"
+                }
+              ]
+            }
+          ],
+          "event_identity": {},
+          "progress_evidence": [],
+          "schedules": []
+        },
+        "raw_ai_response": null,
+        "http_status": null,
+        "api_error_code": null,
+        "triage_status": "needs_evidence",
+        "decision_attempts": 2
+      },
+      "event_id": null,
+      "event_name": "【露出男が闖入】朝の小学校が緊迫「不審な男が敷地内にいる。学校付近で下半身を露出したようだ」駆けつけた警察官が25歳\"酒酔い\"男を逮捕「記憶がないので説明のしようがない」＜北海道札幌市＞ - Yahoo!ニュース",
+      "article_urls": [
+        "https://news.google.com/rss/articles/CBMif0FVX3lxTE5xZnlyMEdpcHh4Y3NWcnFRWV9nb3B1QXdWdVBuN1ZEZm1KUFpnSWJVc0FocUV0QzdpMEtqY3lDLVNhQ2lUZURLOXhKWWtLVDhFSnJMa1FZWmVhRHdLeXhueFoxREJYeEFSbWZXdVR3YVFyeVZ1ejlrb1RsdWV6c0k?oc=5"
+      ]
+    },
+    {
+      "review_id": "eb369b45d4bc9a3a46c04df7",
+      "stage": "event_attachment",
+      "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4zTTM0eU01TU9aMU9NcWNyQ1NwREwwNlpzaDFrWnc3RnFrbXFhQ2NXNnQwU3B5bWU5bU9SMjNORDFWTGw1WEhrMnBZY1lIWVVJQmZMdlRBSGtKVkxCbE9MYXFsaS1FYmc?oc=5",
+      "observed_at": "2026-12-14T01:00:37.695418+00:00",
+      "diagnostics": {
+        "target_event_id": "0b21a274-d26e-44f3-b8f6-d78f5a018c03",
+        "target_event_name": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市（2026年10月11日掲載） - 日テレNEWS NNN",
+        "target_source_urls": [
+          "https://news.google.com/rss/articles/CBMif0FVX3lxTE1KLW1SUW11X19yZnFoaUZPamdHdHJSN3lQTzd5TjFPY3Nrb2oyZTQwaW9YZFllLTZHNFZiVVdiLTNyZjlMRnNuZmdXcDcyNW9kQURjZTJnNEMwR1d4U2premg3SWo3TllJWEozSndWVGdDZ2VkdnFvOTgtekRBM1E?oc=5"
+        ],
+        "input_urls": [
+          "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4zTTM0eU01TU9aMU9NcWNyQ1NwREwwNlpzaDFrWnc3RnFrbXFhQ2NXNnQwU3B5bWU5bU9SMjNORDFWTGw1WEhrMnBZY1lIWVVJQmZMdlRBSGtKVkxCbE9MYXFsaS1FYmc?oc=5"
+        ],
+        "ai_report": {
+          "relation": "same_event",
+          "event_id": "0b21a274-d26e-44f3-b8f6-d78f5a018c03",
+          "confidence": "high",
+          "multi_event": false,
+          "meaningful_change": false,
+          "current_stage": "火災発生と延焼中",
+          "summary": "札幌市南区の住宅火災について、通行人の通報で木造2階建て住宅が焼損し、住人は外出して無事とされています。",
+          "latest": "「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区",
+          "next_watch": "",
+          "completed": false,
+          "completion_quote": "",
+          "evidence_urls": [
+            "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4zTTM0eU01TU9aMU9NcWNyQ1NwREwwNlpzaDFrWnc3RnFrbXFhQ2NXNnQwU3B5bWU5bU9SMjNORDFWTGw1WEhrMnBZY1lIWVVJQmZMdlRBSGtKVkxCbE9MYXFsaS1FYmc?oc=5"
+          ],
+          "identity_matches": [
+            {
+              "incoming_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4zTTM0eU01TU9aMU9NcWNyQ1NwREwwNlpzaDFrWnc3RnFrbXFhQ2NXNnQwU3B5bWU5bU9SMjNORDFWTGw1WEhrMnBZY1lIWVVJQmZMdlRBSGtKVkxCbE9MYXFsaS1FYmc?oc=5",
+              "existing_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1KLW1SUW11X19yZnFoaUZPamdHdHJSN3lQTzd5TjFPY3Nrb2oyZTQwaW9YZFllLTZHNFZiVVdiLTNyZjlMRnNuZmdXcDcyNW9kQURjZTJnNEMwR1d4U2premg3SWo3TllJWEozSndWVGdDZ2VkdnFvOTgtekRBM1E?oc=5",
+              "anchors": [
+                {
+                  "kind": "case",
+                  "value": "札幌市南区",
+                  "existing_quote": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市（2026年10月11日掲載）",
+                  "incoming_quote": "「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区"
+                },
+                {
+                  "kind": "detail",
+                  "value": "住宅で火事",
+                  "existing_quote": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市（2026年10月11日掲載）",
+                  "incoming_quote": "「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区"
+                }
+              ]
+            }
+          ],
+          "event_identity": {},
+          "progress_evidence": [],
+          "schedules": []
+        },
+        "raw_ai_response": null,
+        "http_status": null,
+        "api_error_code": null,
+        "triage_status": "needs_evidence",
+        "decision_attempts": 2
+      },
+      "event_id": null,
+      "event_name": "「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区 - TBS NEWS DIG",
+      "article_urls": [
+        "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4zTTM0eU01TU9aMU9NcWNyQ1NwREwwNlpzaDFrWnc3RnFrbXFhQ2NXNnQwU3B5bWU5bU9SMjNORDFWTGw1WEhrMnBZY1lIWVVJQmZMdlRBSGtKVkxCbE9MYXFsaS1FYmc?oc=5"
+      ]
+    },
+    {
+      "review_id": "9386f71603ac8cdf71c9ede6",
+      "stage": "event_attachment",
+      "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMihwFBVV95cUxNX2drRlI0a0NvTVlaTVkxM3VnbXd3bGQ2SXNHRjN1UHN3OW1adEt0SVZ0N0dpSG50QmFwWmJmdmt3UWxWTlpyaGJPMk8yUnFKWGFkS1lUci1UR1FxSzRxTElsXzExNG1LcXdfZndfdFVXdnhRU2Jvc0FTRnBrYkNOQlRiVEp5MEU?oc=5",
+      "observed_at": "2026-12-14T01:00:37.695418+00:00",
+      "diagnostics": {
+        "target_event_id": "fb3fcaa7-b236-4ffa-92f6-26c9d27817fe",
+        "target_event_name": "【速報】札幌中心部「北海道大学植物園」にシカ出没 JR札幌駅から徒歩10分ほどの距離 北海道 - ライブドアニュース",
+        "target_source_urls": [
+          "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1OMlhTNGJMa3A5TVN4dlRtNTlJMzVtWVhxbTNzdlJLRWJxZXhvblhvQllOa1BKT1lKTFNFajhSUno3NzBHVjFENzJmQnpjNGVuU0duX1I3MmxkZXlwWGY4?oc=5"
+        ],
+        "input_urls": [
+          "https://news.google.com/rss/articles/CBMihwFBVV95cUxNX2drRlI0a0NvTVlaTVkxM3VnbXd3bGQ2SXNHRjN1UHN3OW1adEt0SVZ0N0dpSG50QmFwWmJmdmt3UWxWTlpyaGJPMk8yUnFKWGFkS1lUci1UR1FxSzRxTElsXzExNG1LcXdfZndfdFVXdnhRU2Jvc0FTRnBrYkNOQlRiVEp5MEU?oc=5"
+        ],
+        "ai_report": {
+          "relation": "same_event",
+          "event_id": "fb3fcaa7-b236-4ffa-92f6-26c9d27817fe",
+          "confidence": "high",
+          "multi_event": false,
+          "meaningful_change": false,
+          "current_stage": "札幌中心部の北海道大学植物園にシカが出没した段階",
+          "summary": "札幌中心部の北海道大学植物園にシカが出没したことが報じられています。",
+          "latest": "オスのシカが中心部に出没",
+          "next_watch": "周辺での目撃継続や捕獲・移動の有無",
+          "completed": false,
+          "completion_quote": "",
+          "evidence_urls": [
+            "https://news.google.com/rss/articles/CBMihwFBVV95cUxNX2drRlI0a0NvTVlaTVkxM3VnbXd3bGQ2SXNHRjN1UHN3OW1adEt0SVZ0N0dpSG50QmFwWmJmdmt3UWxWTlpyaGJPMk8yUnFKWGFkS1lUci1UR1FxSzRxTElsXzExNG1LcXdfZndfdFVXdnhRU2Jvc0FTRnBrYkNOQlRiVEp5MEU?oc=5"
+          ],
+          "identity_matches": [
+            {
+              "incoming_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNX2drRlI0a0NvTVlaTVkxM3VnbXd3bGQ2SXNHRjN1UHN3OW1adEt0SVZ0N0dpSG50QmFwWmJmdmt3UWxWTlpyaGJPMk8yUnFKWGFkS1lUci1UR1FxSzRxTElsXzExNG1LcXdfZndfdFVXdnhRU2Jvc0FTRnBrYkNOQlRiVEp5MEU?oc=5",
+              "existing_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1OMlhTNGJMa3A5TVN4dlRtNTlJMzVtWVhxbTNzdlJLRWJxZXhvblhvQllOa1BKT1lKTFNFajhSUno3NzBHVjFENzJmQnpjNGVuU0duX1I3MmxkZXlwWGY4?oc=5",
+              "anchors": [
+                {
+                  "kind": "case",
+                  "value": "札幌中心部",
+                  "existing_quote": "【速報】札幌中心部「北海道大学植物園」にシカ出没 JR札幌駅から徒歩10分ほどの距離 北海道",
+                  "incoming_quote": "オスのシカが中心部に出没「びっくり、初めて見た」１０月はシカの繁殖期…交通事故に注意 札幌市"
+                },
+                {
+                  "kind": "entity",
+                  "value": "シカ",
+                  "existing_quote": "【速報】札幌中心部「北海道大学植物園」にシカ出没 JR札幌駅から徒歩10分ほどの距離 北海道",
+                  "incoming_quote": "オスのシカが中心部に出没「びっくり、初めて見た」１０月はシカの繁殖期…交通事故に注意 札幌市"
+                }
+              ]
+            }
+          ],
+          "event_identity": {},
+          "progress_evidence": [],
+          "schedules": []
+        },
+        "raw_ai_response": null,
+        "http_status": null,
+        "api_error_code": null,
+        "triage_status": "needs_evidence",
+        "decision_attempts": 2
+      },
+      "event_id": null,
+      "event_name": "オスのシカが中心部に出没「びっくり、初めて見た」１０月はシカの繁殖期…交通事故に注意 札幌市 - 日テレNEWS NNN",
+      "article_urls": [
+        "https://news.google.com/rss/articles/CBMihwFBVV95cUxNX2drRlI0a0NvTVlaTVkxM3VnbXd3bGQ2SXNHRjN1UHN3OW1adEt0SVZ0N0dpSG50QmFwWmJmdmt3UWxWTlpyaGJPMk8yUnFKWGFkS1lUci1UR1FxSzRxTElsXzExNG1LcXdfZndfdFVXdnhRU2Jvc0FTRnBrYkNOQlRiVEp5MEU?oc=5"
+      ]
+    },
+    {
+      "review_id": "31f071e6e4538599ade7bde2",
+      "stage": "event_attachment",
+      "reason": "uncertain_or_invalid_evidence",
+      "observed_at": "2026-12-14T01:00:37.695418+00:00",
+      "diagnostics": {
+        "target_event_id": "fb3fcaa7-b236-4ffa-92f6-26c9d27817fe",
+        "target_event_name": null,
+        "target_source_urls": [],
+        "input_urls": [
+          "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1EQnQ4MnpGRTg5eHkyVWZTcmV1cGEzaEdyeV9NY1ctTnMtQWZuLU1IcURUbi12S2dsa0dPZFdyMUtXRVExZEpUMlBEQ2owWkJzT0hlR1ZhalVzZw?oc=5"
+        ],
+        "ai_report": {
+          "relation": "same_event",
+          "event_id": "fb3fcaa7-b236-4ffa-92f6-26c9d27817fe",
+          "confidence": "high",
+          "multi_event": false,
+          "meaningful_change": false,
+          "current_stage": "札幌中心部の北海道大学植物園にシカが出没した段階",
+          "summary": "札幌中心部の北海道大学植物園にシカが出没したことが報じられています。",
+          "latest": "札幌中心部の北海道大学植物園にシカが出没したことが報じられています。",
+          "next_watch": "園内でのシカの状況や回収・誘導の有無",
+          "completed": false,
+          "completion_quote": "",
+          "evidence_urls": [
+            "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1OMlhTNGJMa3A5TVN4dlRtNTlJMzVtWVhxbTNzdlJLRWJxZXhvblhvQllOa1BKT1lKTFNFajhSUno3NzBHVjFENzJmQnpjNGVuU0duX1I3MmxkZXlwWGY4?oc=5",
+            "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1EQnQ4MnpGRTg5eHkyVWZTcmV1cGEzaEdyeV9NY1ctTnMtQWZuLU1IcURUbi12S2dsa0dPZFdyMUtXRVExZEpUMlBEQ2owWkJzT0hlR1ZhalVzZw?oc=5"
+          ],
+          "identity_matches": [
+            {
+              "incoming_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1EQnQ4MnpGRTg5eHkyVWZTcmV1cGEzaEdyeV9NY1ctTnMtQWZuLU1IcURUbi12S2dsa0dPZFdyMUtXRVExZEpUMlBEQ2owWkJzT0hlR1ZhalVzZw?oc=5",
+              "existing_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1OMlhTNGJMa3A5TVN4dlRtNTlJMzVtWVhxbTNzdlJLRWJxZXhvblhvQllOa1BKT1lKTFNFajhSUno3NzBHVjFENzJmQnpjNGVuU0duX1I3MmxkZXlwWGY4?oc=5",
+              "anchors": [
+                {
+                  "kind": "case",
+                  "value": "北海道大学植物園",
+                  "existing_quote": "【速報】札幌中心部「北海道大学植物園」にシカ出没 JR札幌駅から徒歩10分ほどの距離 北海道",
+                  "incoming_quote": "繁殖時期 要注意「園内にシカがいる」札幌中心部に大きな角のシカ出没 北大植物園"
+                },
+                {
+                  "kind": "detail",
+                  "value": "シカ出没",
+                  "existing_quote": "【速報】札幌中心部「北海道大学植物園」にシカ出没 JR札幌駅から徒歩10分ほどの距離 北海道",
+                  "incoming_quote": "繁殖時期 要注意「園内にシカがいる」札幌中心部に大きな角のシカ出没 北大植物園"
+                }
+              ]
+            }
+          ],
+          "event_identity": {},
+          "progress_evidence": [],
+          "schedules": []
+        },
+        "raw_ai_response": null,
+        "http_status": null,
+        "api_error_code": null,
+        "triage_status": "needs_evidence",
+        "decision_attempts": 2
+      },
+      "event_id": null,
+      "event_name": "繁殖時期 要注意「園内にシカがいる」札幌中心部に大きな角のシカ出没 北大植物園 - HTB 北海道テレビ",
+      "article_urls": [
+        "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1EQnQ4MnpGRTg5eHkyVWZTcmV1cGEzaEdyeV9NY1ctTnMtQWZuLU1IcURUbi12S2dsa0dPZFdyMUtXRVExZEpUMlBEQ2owWkJzT0hlR1ZhalVzZw?oc=5"
+      ]
+    },
+    {
+      "review_id": "ca62c042639bcf068df1ac5f",
+      "stage": "event_attachment",
+      "reason": "uncertain_or_invalid_evidence",
+      "observed_at": "2026-12-14T01:00:37.695418+00:00",
+      "diagnostics": {
+        "target_event_id": "fb3fcaa7-b236-4ffa-92f6-26c9d27817fe",
+        "target_event_name": null,
+        "target_source_urls": [],
+        "input_urls": [
+          "https://news.google.com/rss/articles/CBMiggFBVV95cUxNR1dwMjJVVWtjbk1jSTdnUzFlc3ptV2lORmJXc0pSakhJZTdHUHJVTW9XZmx6cmFZdUlfSHlBal84dTNxVmpuSGF5Yy1hU2NaVVM2MUpHcFA1aUJxangzMzI5d1BkQ3c1Rk1DR29GckNLRlh2d3ZDNDFIQkxBOW1sUW1n?oc=5"
+        ],
+        "ai_report": {
+          "relation": "same_event",
+          "event_id": "fb3fcaa7-b236-4ffa-92f6-26c9d27817fe",
+          "confidence": "high",
+          "multi_event": false,
+          "meaningful_change": false,
+          "current_stage": "札幌中心部の北海道大学植物園にシカが出没した段階",
+          "summary": "札幌中心部の北海道大学植物園周辺でシカが出没した出来事。",
+          "latest": "オスのシカが中心部に出没「びっくり、初めて見た」１０月はシカの繁殖期…交通事故に注意 札幌市",
+          "next_watch": "周辺での目撃継続や交通への影響の有無",
+          "completed": false,
+          "completion_quote": "",
+          "evidence_urls": [
+            "https://news.google.com/rss/articles/CBMiggFBVV95cUxNR1dwMjJVVWtjbk1jSTdnUzFlc3ptV2lORmJXc0pSakhJZTdHUHJVTW9XZmx6cmFZdUlfSHlBal84dTNxVmpuSGF5Yy1hU2NaVVM2MUpHcFA1aUJxangzMzI5d1BkQ3c1Rk1DR29GckNLRlh2d3ZDNDFIQkxBOW1sUW1n?oc=5",
+            "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1OMlhTNGJMa3A5TVN4dlRtNTlJMzVtWVhxbTNzdlJLRWJxZXhvblhvQllOa1BKT1lKTFNFajhSUno3NzBHVjFENzJmQnpjNGVuU0duX1I3MmxkZXlwWGY4?oc=5"
+          ],
+          "identity_matches": [
+            {
+              "incoming_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNR1dwMjJVVWtjbk1jSTdnUzFlc3ptV2lORmJXc0pSakhJZTdHUHJVTW9XZmx6cmFZdUlfSHlBal84dTNxVmpuSGF5Yy1hU2NaVVM2MUpHcFA1aUJxangzMzI5d1BkQ3c1Rk1DR29GckNLRlh2d3ZDNDFIQkxBOW1sUW1n?oc=5",
+              "existing_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1OMlhTNGJMa3A5TVN4dlRtNTlJMzVtWVhxbTNzdlJLRWJxZXhvblhvQllOa1BKT1lKTFNFajhSUno3NzBHVjFENzJmQnpjNGVuU0duX1I3MmxkZXlwWGY4?oc=5",
+              "anchors": [
+                {
+                  "kind": "case",
+                  "value": "札幌中心部",
+                  "existing_quote": "【速報】札幌中心部「北海道大学植物園」にシカ出没 JR札幌駅から徒歩10分ほどの距離 北海道",
+                  "incoming_quote": "オスのシカが中心部に出没「びっくり、初めて見た」１０月はシカの繁殖期…交通事故に注意 札幌市"
+                },
+                {
+                  "kind": "entity",
+                  "value": "シカ",
+                  "existing_quote": "【速報】札幌中心部「北海道大学植物園」にシカ出没 JR札幌駅から徒歩10分ほどの距離 北海道",
+                  "incoming_quote": "オスのシカが中心部に出没「びっくり、初めて見た」１０月はシカの繁殖期…交通事故に注意 札幌市"
+                }
+              ]
+            }
+          ],
+          "event_identity": {
+            "value": "札幌中心部のシカ出没",
+            "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNR1dwMjJVVWtjbk1jSTdnUzFlc3ptV2lORmJXc0pSakhJZTdHUHJVTW9XZmx6cmFZdUlfSHlBal84dTNxVmpuSGF5Yy1hU2NaVVM2MUpHcFA1aUJxangzMzI5d1BkQ3c1Rk1DR29GckNLRlh2d3ZDNDFIQkxBOW1sUW1n?oc=5",
+            "quote": "オスのシカが中心部に出没「びっくり、初めて見た」１０月はシカの繁殖期…交通事故に注意 札幌市"
+          },
+          "progress_evidence": [],
+          "schedules": []
+        },
+        "raw_ai_response": null,
+        "http_status": null,
+        "api_error_code": null,
+        "triage_status": "needs_evidence",
+        "decision_attempts": 2
+      },
+      "event_id": null,
+      "event_name": "オスのシカが中心部に出没「びっくり、初めて見た」１０月はシカの繁殖期…交通事故に注意 札幌市 ｜ ニュース - ＳＴＶ札幌テレビ 放送",
+      "article_urls": [
+        "https://news.google.com/rss/articles/CBMiggFBVV95cUxNR1dwMjJVVWtjbk1jSTdnUzFlc3ptV2lORmJXc0pSakhJZTdHUHJVTW9XZmx6cmFZdUlfSHlBal84dTNxVmpuSGF5Yy1hU2NaVVM2MUpHcFA1aUJxangzMzI5d1BkQ3c1Rk1DR29GckNLRlh2d3ZDNDFIQkxBOW1sUW1n?oc=5"
+      ]
+    }
+  ]
 }
