@@ -1,48 +1,48 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T18:29:15.830571+00:00",
+  "updated_at": "2026-12-17T22:50:48.997461+00:00",
   "ai_pause_reason": null,
-  "waiting_article_count": 5700,
+  "waiting_article_count": 5705,
   "oldest_wait_at": "2026-10-09T19:37:21.457421+00:00",
-  "oldest_wait_hours": 1654.87,
+  "oldest_wait_hours": 1659.22,
   "stages": {
     "collection": {
-      "group_count": 20,
-      "article_count": 20,
-      "oldest_wait_hours": 0.0
+      "group_count": 0,
+      "article_count": 0,
+      "oldest_wait_hours": 0
     },
     "status_generation": {
-      "group_count": 5557,
-      "article_count": 5633,
-      "oldest_wait_hours": 1571.74
+      "group_count": 5585,
+      "article_count": 5662,
+      "oldest_wait_hours": 1576.1
     },
     "tracking": {
-      "group_count": 47,
-      "article_count": 47,
-      "oldest_wait_hours": 1654.87
+      "group_count": 43,
+      "article_count": 43,
+      "oldest_wait_hours": 1659.22
     }
   },
   "manual_review_counts": {
     "status_generation": 0,
-    "tracking": 104
+    "tracking": 109
   },
   "collection_retained_counts": {
-    "queued": 2540,
+    "queued": 2548,
     "classified_waiting": 5,
-    "duplicate_source": 363,
+    "duplicate_source": 367,
     "out_of_scope": 138,
     "already_saved": 28,
-    "downstream_waiting": 3434
+    "downstream_waiting": 3438
   },
-  "daily_accounted_usd": 0.0,
-  "monthly_accounted_usd": 2.770699,
-  "daily_network_calls": 0,
+  "daily_accounted_usd": 0.154372,
+  "monthly_accounted_usd": 2.925071,
+  "daily_network_calls": 16,
   "alerts": [
     "waiting_article_count_at_least_100",
     "oldest_wait_at_least_48_hours",
     "waiting_increased_three_observations"
   ],
-  "daily_tracking_network_calls": 0,
-  "daily_tracking_accounted_usd": 0.0,
+  "daily_tracking_network_calls": 6,
+  "daily_tracking_accounted_usd": 0.139894,
   "note": "Unique article revisions across active stages; archive/manual review excluded. Spend covers this repository after cost-control deployment."
 }

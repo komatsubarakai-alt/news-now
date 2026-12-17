@@ -505878,10 +505878,30 @@
     },
     "review_id": "79063898a00ba5034238f863",
     "schema_version": 2,
-    "observed_at": "2026-11-19T21:40:38.252211+00:00",
+    "observed_at": "2026-12-17T22:50:19.932890+00:00",
+    "observation_history": [
+      {
+        "stage": "group_merge",
+        "reason": "budget_deferred",
+        "payload": {
+          "remaining_from": [
+            0,
+            6
+          ],
+          "group_count": 33
+        },
+        "review_id": "79063898a00ba5034238f863",
+        "schema_version": 2,
+        "observed_at": "2026-11-19T21:40:38.252211+00:00",
+        "first_seen_at": "2026-11-19T21:40:38.252211+00:00",
+        "last_seen_at": "2026-11-19T21:40:38.252211+00:00",
+        "observation_count": 1,
+        "legacy_history_present": false
+      }
+    ],
     "first_seen_at": "2026-11-19T21:40:38.252211+00:00",
-    "last_seen_at": "2026-11-19T21:40:38.252211+00:00",
-    "observation_count": 1,
+    "last_seen_at": "2026-12-17T22:50:19.932890+00:00",
+    "observation_count": 2,
     "legacy_history_present": false
   },
   {
@@ -642403,7 +642423,7 @@
     },
     "review_id": "bfeab8d55918602a4f02cc8e",
     "schema_version": 2,
-    "observed_at": "2026-12-12T19:49:19.305165+00:00",
+    "observed_at": "2026-12-17T22:50:34.221084+00:00",
     "diagnostics": {
       "target_event_id": "c14a0e3e-653c-4b41-8000-b4d0597275ae",
       "target_event_name": "札幌市厚別区の住宅火災",
@@ -642428,8 +642448,8 @@
         "meaningful_change": false,
         "current_stage": "住宅火災の発生・消火進行と被害確認の段階",
         "summary": "札幌市厚別区大谷地西1丁目の住宅火災で、女性1人の遺体が見つかり、50代男性が搬送されたと報じられています。住宅が全焼し、隣接建物にも延焼したとされています。",
-        "latest": "「札幌市で住宅火災 消防が消火活動中（ANNニュース）」",
-        "next_watch": "鎮火後の被害確認、負傷者・死傷者の確定、原因調査の発表",
+        "latest": "札幌市で住宅火災 消防が消火活動中（ANNニュース）",
+        "next_watch": "消火完了や被害・出火原因の確認",
         "completed": false,
         "completion_quote": "",
         "evidence_urls": [
@@ -642448,26 +642468,22 @@
               },
               {
                 "kind": "entity",
-                "value": "消防車など21台",
+                "value": "消防が消火活動中",
                 "existing_quote": "【速報】大量の煙が噴出…札幌市厚別区大谷地で住宅火災_住人とみられる女性逃げ遅れか_消防車など21台で消火活動中〈北海道札幌市〉",
                 "incoming_quote": "札幌市で住宅火災 消防が消火活動中（ANNニュース）"
               }
             ]
           }
         ],
-        "event_identity": {
-          "value": "札幌市で住宅火災",
-          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5OVElERXhuSXlqTWNvVk1sMUEwN1d6Y1VRaXF3ZEl3M2JFRFpYZmFicGQ1VUliNTJMZG5QeDZGRkhzNzNZWWswdmZpRU5TdnZSWWRmTURsLW03UmZDWDlFd1EtUDY?oc=5",
-          "quote": "札幌市で住宅火災 消防が消火活動中（ANNニュース）"
-        },
+        "event_identity": {},
         "progress_evidence": [],
         "schedules": []
       },
       "raw_ai_response": null,
       "http_status": null,
       "api_error_code": null,
-      "triage_status": "needs_evidence",
-      "decision_attempts": 2
+      "triage_status": "manual_review",
+      "decision_attempts": 3
     },
     "observation_history": [
       {
@@ -642567,11 +642583,113 @@
         "last_seen_at": "2026-12-09T00:47:00.063968+00:00",
         "observation_count": 1,
         "legacy_history_present": false
+      },
+      {
+        "stage": "event_attachment",
+        "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMiZEFVX3lxTE5OVElERXhuSXlqTWNvVk1sMUEwN1d6Y1VRaXF3ZEl3M2JFRFpYZmFicGQ1VUliNTJMZG5QeDZGRkhzNzNZWWswdmZpRU5TdnZSWWRmTURsLW03UmZDWDlFd1EtUDY?oc=5",
+        "payload": {
+          "group": {
+            "event_name": "札幌市で住宅火災 消防が消火活動中（ANNニュース） - www.nagoyatv.com",
+            "article_count": 1,
+            "source_article_count": 1,
+            "category": "事件・事故",
+            "tracking_value": "medium",
+            "current_stage": "札幌市で住宅火災が発生し、消防が消火活動中",
+            "summary": "記事タイトルと公開日時から確認できる範囲では、札幌市で住宅火災が起き、消防が消火活動を行っている段階です。被害状況や出火原因、けが人の有無などは分かりません。",
+            "latest": "2026年10月12日03:17GMT時点で、消防が消火活動中と報じられています。",
+            "next_watch": "現時点で明確な次の動きは確認できません。今後は鎮火の有無、被害の拡大、けが人の有無、出火原因の確認が続報の焦点になります。",
+            "articles": [
+              {
+                "title": "札幌市で住宅火災 消防が消火活動中（ANNニュース） - www.nagoyatv.com",
+                "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5OVElERXhuSXlqTWNvVk1sMUEwN1d6Y1VRaXF3ZEl3M2JFRFpYZmFicGQ1VUliNTJMZG5QeDZGRkhzNzNZWWswdmZpRU5TdnZSWWRmTURsLW03UmZDWDlFd1EtUDY?oc=5",
+                "published": "Mon, 12 Oct 2026 03:17:00 GMT",
+                "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE5OVElERXhuSXlqTWNvVk1sMUEwN1d6Y1VRaXF3ZEl3M2JFRFpYZmFicGQ1VUliNTJMZG5QeDZGRkhzNzNZWWswdmZpRU5TdnZSWWRmTURsLW03UmZDWDlFd1EtUDY?oc=5\" target=\"_blank\">札幌市で住宅火災 消防が消火活動中（ANNニュース）</a>  <font color=\"#6f6f6f\">www.nagoyatv.com</font>",
+                "rss_source": {
+                  "name": "www.nagoyatv.com",
+                  "url": "https://www.nagoyatv.com"
+                },
+                "collection_role": "primary"
+              }
+            ]
+          }
+        },
+        "review_id": "bfeab8d55918602a4f02cc8e",
+        "schema_version": 2,
+        "observed_at": "2026-12-12T19:49:19.305165+00:00",
+        "diagnostics": {
+          "target_event_id": "c14a0e3e-653c-4b41-8000-b4d0597275ae",
+          "target_event_name": "札幌市厚別区の住宅火災",
+          "target_source_urls": [
+            "https://news.google.com/rss/articles/CBMif0FVX3lxTE5jcDMycTlHNXBmM2xSU2dWZVlYYjhxMjhYMDRBLTMzX0tUWWZhWVcySGdRSktmRVRlN0pXQWRSZVBYaXAzbjd6UzF4M1pJVWdQbDFVNHdCaGluMWJzV1dvZF82WENKbnAwa0xXMlNSanhZQ2c2UzltU01OVWZIY0U?oc=5",
+            "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1OejY4R1pULTNNY3Y5ckNaQjJVeElHMkJkRzJBc3lNWlQ2dmlMSGpPOWJtckptUngxZDg3ZERMVUFfRlc3T1dXcUg2RTdSYjEtM25QWlo5VQ?oc=5",
+            "https://news.google.com/rss/articles/CBMif0FVX3lxTE9KcTVXazU5S3I1cXdTN0RoWWY0M2htTDdjeGpRTjdVLXNwTDcweFI4Y2VPa2g3d210NnA5LWlQdkxVRmpkRjhHdXpvX2dRWmQ0TUpseXRJR2VIQ1JtS2xaQ2hiMmFxUldYMUkyMGs1aXMwQmRCMF9PNkRqVGE4NGc?oc=5",
+            "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBBZ0hKcUtDUWhIeHRhbnpOeVNnYzRLOGVPeWQtSHJ4YjZHc1UtTWc2Y0kyckx6TmRlUFZSSGhocDlURzk1R3h4bmwtYUw2Ym8wN3dKUlUtTQ?oc=5",
+            "https://news.google.com/rss/articles/CBMif0FVX3lxTE11TTJvd2VXc0pXR3d1SGVSSWRIQzJCU3NScjhBSnJadHRtS2hnT0txdV9NRlZZME1TVUQ1RWVLTHNwUTBDd0JsSWdJTEZNaHotZ1lXQTd4ckdBTm5pZWUzRDRrUjFPYV95YTAycm9IaDBUalNuNHZOakRIMWJxZkE?oc=5",
+            "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBEZWY1U1hrQlBnSnZLTV9nN2lUYllsOEJFd3NzVkNRUzA2YW16em9tTzgzcXZVRlFIc2trX0ZWZjNyd3hpRGpBSDMtTUgtOEotS1NROXhraw?oc=5",
+            "https://news.google.com/rss/articles/CBMiTkFVX3lxTE8ydjVaY1N4OVJVZ0JoOHpTa0tKOFNmOGdaVlgyVVJ4NEI4X0UtS3pPN2hBR2NQSTFfZ2lIVUpmTnZIdnhxTXgtX0xabFRTUQ?oc=5",
+            "https://news.google.com/rss/articles/CBMif0FVX3lxTE9Dc21maDJwNkpvbUwwNUEtcVVZa1hyTzdiZG51bVplWnNpYThIcGNuTzk2SUUxNFdJNk95MTItNVVyRC1TR3diY2s1eTlQeEJOSzZZUXJGZFAzdGtYZWhpRDJ3MVpjd1JGdWk2NVRqV3ZNWGhMblBwcHpoOXNfM0k?oc=5"
+          ],
+          "input_urls": [
+            "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5OVElERXhuSXlqTWNvVk1sMUEwN1d6Y1VRaXF3ZEl3M2JFRFpYZmFicGQ1VUliNTJMZG5QeDZGRkhzNzNZWWswdmZpRU5TdnZSWWRmTURsLW03UmZDWDlFd1EtUDY?oc=5"
+          ],
+          "ai_report": {
+            "relation": "same_event",
+            "event_id": "c14a0e3e-653c-4b41-8000-b4d0597275ae",
+            "confidence": "high",
+            "multi_event": false,
+            "meaningful_change": false,
+            "current_stage": "住宅火災の発生・消火進行と被害確認の段階",
+            "summary": "札幌市厚別区大谷地西1丁目の住宅火災で、女性1人の遺体が見つかり、50代男性が搬送されたと報じられています。住宅が全焼し、隣接建物にも延焼したとされています。",
+            "latest": "「札幌市で住宅火災 消防が消火活動中（ANNニュース）」",
+            "next_watch": "鎮火後の被害確認、負傷者・死傷者の確定、原因調査の発表",
+            "completed": false,
+            "completion_quote": "",
+            "evidence_urls": [
+              "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5OVElERXhuSXlqTWNvVk1sMUEwN1d6Y1VRaXF3ZEl3M2JFRFpYZmFicGQ1VUliNTJMZG5QeDZGRkhzNzNZWWswdmZpRU5TdnZSWWRmTURsLW03UmZDWDlFd1EtUDY?oc=5"
+            ],
+            "identity_matches": [
+              {
+                "incoming_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5OVElERXhuSXlqTWNvVk1sMUEwN1d6Y1VRaXF3ZEl3M2JFRFpYZmFicGQ1VUliNTJMZG5QeDZGRkhzNzNZWWswdmZpRU5TdnZSWWRmTURsLW03UmZDWDlFd1EtUDY?oc=5",
+                "existing_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5jcDMycTlHNXBmM2xSU2dWZVlYYjhxMjhYMDRBLTMzX0tUWWZhWVcySGdRSktmRVRlN0pXQWRSZVBYaXAzbjd6UzF4M1pJVWdQbDFVNHdCaGluMWJzV1dvZF82WENKbnAwa0xXMlNSanhZQ2c2UzltU01OVWZIY0U?oc=5",
+                "anchors": [
+                  {
+                    "kind": "case",
+                    "value": "札幌市厚別区大谷地",
+                    "existing_quote": "【速報】大量の煙が噴出…札幌市厚別区大谷地で住宅火災_住人とみられる女性逃げ遅れか_消防車など21台で消火活動中〈北海道札幌市〉",
+                    "incoming_quote": "札幌市で住宅火災 消防が消火活動中（ANNニュース）"
+                  },
+                  {
+                    "kind": "entity",
+                    "value": "消防車など21台",
+                    "existing_quote": "【速報】大量の煙が噴出…札幌市厚別区大谷地で住宅火災_住人とみられる女性逃げ遅れか_消防車など21台で消火活動中〈北海道札幌市〉",
+                    "incoming_quote": "札幌市で住宅火災 消防が消火活動中（ANNニュース）"
+                  }
+                ]
+              }
+            ],
+            "event_identity": {
+              "value": "札幌市で住宅火災",
+              "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5OVElERXhuSXlqTWNvVk1sMUEwN1d6Y1VRaXF3ZEl3M2JFRFpYZmFicGQ1VUliNTJMZG5QeDZGRkhzNzNZWWswdmZpRU5TdnZSWWRmTURsLW03UmZDWDlFd1EtUDY?oc=5",
+              "quote": "札幌市で住宅火災 消防が消火活動中（ANNニュース）"
+            },
+            "progress_evidence": [],
+            "schedules": []
+          },
+          "raw_ai_response": null,
+          "http_status": null,
+          "api_error_code": null,
+          "triage_status": "needs_evidence",
+          "decision_attempts": 2
+        },
+        "first_seen_at": "2026-12-09T00:47:00.063968+00:00",
+        "last_seen_at": "2026-12-12T19:49:19.305165+00:00",
+        "observation_count": 2,
+        "legacy_history_present": false
       }
     ],
     "first_seen_at": "2026-12-09T00:47:00.063968+00:00",
-    "last_seen_at": "2026-12-12T19:49:19.305165+00:00",
-    "observation_count": 2,
+    "last_seen_at": "2026-12-17T22:50:34.221084+00:00",
+    "observation_count": 3,
     "legacy_history_present": false
   },
   {
@@ -652315,24 +652433,25 @@
     },
     "review_id": "eb369b45d4bc9a3a46c04df7",
     "schema_version": 2,
-    "observed_at": "2026-12-14T01:00:37.695418+00:00",
+    "observed_at": "2026-12-17T22:50:34.221084+00:00",
     "diagnostics": {
-      "target_event_id": "0b21a274-d26e-44f3-b8f6-d78f5a018c03",
-      "target_event_name": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市（2026年10月11日掲載） - 日テレNEWS NNN",
+      "target_event_id": "8402e218-cae2-418d-9d9b-77207ebd89f6",
+      "target_event_name": "札幌市南区で木造2階建て住宅が激しく燃える 住人の90代夫婦は外出中で無事 車庫が火元の可能性 - HTB 北海道テレビ",
       "target_source_urls": [
-        "https://news.google.com/rss/articles/CBMif0FVX3lxTE1KLW1SUW11X19yZnFoaUZPamdHdHJSN3lQTzd5TjFPY3Nrb2oyZTQwaW9YZFllLTZHNFZiVVdiLTNyZjlMRnNuZmdXcDcyNW9kQURjZTJnNEMwR1d4U2premg3SWo3TllJWEozSndWVGdDZ2VkdnFvOTgtekRBM1E?oc=5"
+        "https://news.google.com/rss/articles/CBMiWkFVX3lxTE04TlZiM3hwNEF0TFJUSFdQNnpjeXZRZTIzWEdIYkxiQjdaV3JGYWs4aGpZVzVlZnZaU08zME0wODNvNTlYOUF1MlY3SExDemd3TUlwWGFLN3NaUQ?oc=5",
+        "https://news.google.com/rss/articles/CBMibEFVX3lxTE0wUEsxdEF2ZTBfY242LWMxRUVlSWh2Q0JtUWlYTkJtX0JKR1g4VjZPeVJIVmVJRUVXakIycTN0TE1FQi1BSlZZWG9WbjJTcWNvNXNNYXdXZ1NXV2t6bHNpRDB1aWFTS0FNcVFrTw?oc=5"
       ],
       "input_urls": [
         "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4zTTM0eU01TU9aMU9NcWNyQ1NwREwwNlpzaDFrWnc3RnFrbXFhQ2NXNnQwU3B5bWU5bU9SMjNORDFWTGw1WEhrMnBZY1lIWVVJQmZMdlRBSGtKVkxCbE9MYXFsaS1FYmc?oc=5"
       ],
       "ai_report": {
         "relation": "same_event",
-        "event_id": "0b21a274-d26e-44f3-b8f6-d78f5a018c03",
+        "event_id": "8402e218-cae2-418d-9d9b-77207ebd89f6",
         "confidence": "high",
         "multi_event": false,
         "meaningful_change": false,
-        "current_stage": "火災発生と延焼中",
-        "summary": "札幌市南区の住宅火災について、通行人の通報で木造2階建て住宅が焼損し、住人は外出して無事とされています。",
+        "current_stage": "札幌市南区で住宅火災が発生した段階",
+        "summary": "札幌市南区で木造2階建て住宅が焼損した火災について、通行人の119番通報で発生が伝えられ、住人は外出していて無事、隣接する車庫が火元の可能性が示されています。",
         "latest": "「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区",
         "next_watch": "",
         "completed": false,
@@ -652343,18 +652462,18 @@
         "identity_matches": [
           {
             "incoming_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4zTTM0eU01TU9aMU9NcWNyQ1NwREwwNlpzaDFrWnc3RnFrbXFhQ2NXNnQwU3B5bWU5bU9SMjNORDFWTGw1WEhrMnBZY1lIWVVJQmZMdlRBSGtKVkxCbE9MYXFsaS1FYmc?oc=5",
-            "existing_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1KLW1SUW11X19yZnFoaUZPamdHdHJSN3lQTzd5TjFPY3Nrb2oyZTQwaW9YZFllLTZHNFZiVVdiLTNyZjlMRnNuZmdXcDcyNW9kQURjZTJnNEMwR1d4U2premg3SWo3TllJWEozSndWVGdDZ2VkdnFvOTgtekRBM1E?oc=5",
+            "existing_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE04TlZiM3hwNEF0TFJUSFdQNnpjeXZRZTIzWEdIYkxiQjdaV3JGYWs4aGpZVzVlZnZaU08zME0wODNvNTlYOUF1MlY3SExDemd3TUlwWGFLN3NaUQ?oc=5",
             "anchors": [
               {
                 "kind": "case",
                 "value": "札幌市南区",
-                "existing_quote": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市（2026年10月11日掲載）",
+                "existing_quote": "札幌市南区で木造2階建て住宅が激しく燃える 住人の90代夫婦は外出中で無事 車庫が火元の可能性",
                 "incoming_quote": "「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区"
               },
               {
                 "kind": "detail",
-                "value": "住宅で火事",
-                "existing_quote": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市（2026年10月11日掲載）",
+                "value": "車庫が火元",
+                "existing_quote": "札幌市南区で木造2階建て住宅が激しく燃える 住人の90代夫婦は外出中で無事 車庫が火元の可能性",
                 "incoming_quote": "「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区"
               }
             ]
@@ -652367,8 +652486,8 @@
       "raw_ai_response": null,
       "http_status": null,
       "api_error_code": null,
-      "triage_status": "needs_evidence",
-      "decision_attempts": 2
+      "triage_status": "manual_review",
+      "decision_attempts": 3
     },
     "observation_history": [
       {
@@ -652465,11 +652584,102 @@
         "last_seen_at": "2026-12-10T04:13:06.155543+00:00",
         "observation_count": 1,
         "legacy_history_present": false
+      },
+      {
+        "stage": "event_attachment",
+        "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4zTTM0eU01TU9aMU9NcWNyQ1NwREwwNlpzaDFrWnc3RnFrbXFhQ2NXNnQwU3B5bWU5bU9SMjNORDFWTGw1WEhrMnBZY1lIWVVJQmZMdlRBSGtKVkxCbE9MYXFsaS1FYmc?oc=5",
+        "payload": {
+          "group": {
+            "event_name": "「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区 - TBS NEWS DIG",
+            "article_count": 1,
+            "source_article_count": 1,
+            "category": "事件・事故",
+            "tracking_value": "medium",
+            "current_stage": "住宅火災の発生確認段階",
+            "summary": "札幌市南区で木造2階建て住宅が焼損する火災が発生し、通行人が119番通報しました。住人は外出していて無事とされています。隣接する車庫が火元の可能性があると報じられています。",
+            "latest": "木造2階建て住宅の焼損が確認され、住人の無事と隣接車庫が火元の可能性が示されています。",
+            "next_watch": "火災原因の特定や、被害の詳しい範囲についての発表があるか注目されます。",
+            "articles": [
+              {
+                "title": "「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区 - TBS NEWS DIG",
+                "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4zTTM0eU01TU9aMU9NcWNyQ1NwREwwNlpzaDFrWnc3RnFrbXFhQ2NXNnQwU3B5bWU5bU9SMjNORDFWTGw1WEhrMnBZY1lIWVVJQmZMdlRBSGtKVkxCbE9MYXFsaS1FYmc?oc=5",
+                "published": "Mon, 12 Oct 2026 05:58:00 GMT",
+                "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4zTTM0eU01TU9aMU9NcWNyQ1NwREwwNlpzaDFrWnc3RnFrbXFhQ2NXNnQwU3B5bWU5bU9SMjNORDFWTGw1WEhrMnBZY1lIWVVJQmZMdlRBSGtKVkxCbE9MYXFsaS1FYmc?oc=5\" target=\"_blank\">「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+                "rss_source": {
+                  "name": "TBS NEWS DIG",
+                  "url": "https://newsdig.tbs.co.jp"
+                },
+                "collection_role": "primary"
+              }
+            ]
+          }
+        },
+        "review_id": "eb369b45d4bc9a3a46c04df7",
+        "schema_version": 2,
+        "observed_at": "2026-12-14T01:00:37.695418+00:00",
+        "diagnostics": {
+          "target_event_id": "0b21a274-d26e-44f3-b8f6-d78f5a018c03",
+          "target_event_name": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市（2026年10月11日掲載） - 日テレNEWS NNN",
+          "target_source_urls": [
+            "https://news.google.com/rss/articles/CBMif0FVX3lxTE1KLW1SUW11X19yZnFoaUZPamdHdHJSN3lQTzd5TjFPY3Nrb2oyZTQwaW9YZFllLTZHNFZiVVdiLTNyZjlMRnNuZmdXcDcyNW9kQURjZTJnNEMwR1d4U2premg3SWo3TllJWEozSndWVGdDZ2VkdnFvOTgtekRBM1E?oc=5"
+          ],
+          "input_urls": [
+            "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4zTTM0eU01TU9aMU9NcWNyQ1NwREwwNlpzaDFrWnc3RnFrbXFhQ2NXNnQwU3B5bWU5bU9SMjNORDFWTGw1WEhrMnBZY1lIWVVJQmZMdlRBSGtKVkxCbE9MYXFsaS1FYmc?oc=5"
+          ],
+          "ai_report": {
+            "relation": "same_event",
+            "event_id": "0b21a274-d26e-44f3-b8f6-d78f5a018c03",
+            "confidence": "high",
+            "multi_event": false,
+            "meaningful_change": false,
+            "current_stage": "火災発生と延焼中",
+            "summary": "札幌市南区の住宅火災について、通行人の通報で木造2階建て住宅が焼損し、住人は外出して無事とされています。",
+            "latest": "「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区",
+            "next_watch": "",
+            "completed": false,
+            "completion_quote": "",
+            "evidence_urls": [
+              "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4zTTM0eU01TU9aMU9NcWNyQ1NwREwwNlpzaDFrWnc3RnFrbXFhQ2NXNnQwU3B5bWU5bU9SMjNORDFWTGw1WEhrMnBZY1lIWVVJQmZMdlRBSGtKVkxCbE9MYXFsaS1FYmc?oc=5"
+            ],
+            "identity_matches": [
+              {
+                "incoming_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4zTTM0eU01TU9aMU9NcWNyQ1NwREwwNlpzaDFrWnc3RnFrbXFhQ2NXNnQwU3B5bWU5bU9SMjNORDFWTGw1WEhrMnBZY1lIWVVJQmZMdlRBSGtKVkxCbE9MYXFsaS1FYmc?oc=5",
+                "existing_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1KLW1SUW11X19yZnFoaUZPamdHdHJSN3lQTzd5TjFPY3Nrb2oyZTQwaW9YZFllLTZHNFZiVVdiLTNyZjlMRnNuZmdXcDcyNW9kQURjZTJnNEMwR1d4U2premg3SWo3TllJWEozSndWVGdDZ2VkdnFvOTgtekRBM1E?oc=5",
+                "anchors": [
+                  {
+                    "kind": "case",
+                    "value": "札幌市南区",
+                    "existing_quote": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市（2026年10月11日掲載）",
+                    "incoming_quote": "「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区"
+                  },
+                  {
+                    "kind": "detail",
+                    "value": "住宅で火事",
+                    "existing_quote": "【速報】「一軒家が燃えている」と通報 南区の住宅で火事 隣の建物に延焼中 負傷者なし 北海道札幌市（2026年10月11日掲載）",
+                    "incoming_quote": "「一軒家が燃えている」通行人が119番、木造2階建ての住宅が焼損、住人は外出していて無事、隣接する車庫が火元か 札幌市南区"
+                  }
+                ]
+              }
+            ],
+            "event_identity": {},
+            "progress_evidence": [],
+            "schedules": []
+          },
+          "raw_ai_response": null,
+          "http_status": null,
+          "api_error_code": null,
+          "triage_status": "needs_evidence",
+          "decision_attempts": 2
+        },
+        "first_seen_at": "2026-12-10T04:13:06.155543+00:00",
+        "last_seen_at": "2026-12-14T01:00:37.695418+00:00",
+        "observation_count": 2,
+        "legacy_history_present": false
       }
     ],
     "first_seen_at": "2026-12-10T04:13:06.155543+00:00",
-    "last_seen_at": "2026-12-14T01:00:37.695418+00:00",
-    "observation_count": 2,
+    "last_seen_at": "2026-12-17T22:50:34.221084+00:00",
+    "observation_count": 3,
     "legacy_history_present": false
   },
   {
@@ -669928,7 +670138,7 @@
     },
     "review_id": "f5388c3a13db1b382c1ea362",
     "schema_version": 2,
-    "observed_at": "2026-12-12T19:49:19.305165+00:00",
+    "observed_at": "2026-12-17T22:50:34.221084+00:00",
     "diagnostics": {
       "target_event_id": "",
       "target_event_name": null,
@@ -669957,12 +670167,82 @@
       "raw_ai_response": null,
       "http_status": null,
       "api_error_code": null,
-      "triage_status": "needs_evidence",
-      "decision_attempts": 2
+      "triage_status": "manual_review",
+      "decision_attempts": 3
     },
+    "observation_history": [
+      {
+        "stage": "event_attachment",
+        "reason": "uncertain_or_invalid_evidence",
+        "payload": {
+          "group": {
+            "event_name": "札幌市で住宅火災 消防が消火活動中 - khb東日本放送",
+            "article_count": 1,
+            "source_article_count": 1,
+            "category": "事件・事故",
+            "tracking_value": "medium",
+            "current_stage": "札幌市で住宅火災が発生し、消防が消火活動中",
+            "summary": "札幌市で住宅火災が起き、消防が消火活動を続けていることが分かります。記事タイトルと公開日時から確認できる範囲では、鎮火や被害状況の詳細は分かりません。",
+            "latest": "2026年10月12日 03:15:35 GMT時点で、消防が消火活動中と報じられています。",
+            "next_watch": "現時点で明確な次の動きは確認できません",
+            "articles": [
+              {
+                "title": "札幌市で住宅火災 消防が消火活動中 - khb東日本放送",
+                "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1DTU5wTS1CNkR2R3FwMk5jMVB3NENPazd6MEU4bno4Rm8zZUxQQ0ttdFVLclUxMXNqZzNWOU5MVlBEOWoxWUZuSEZpMWFIbVk?oc=5",
+                "published": "Mon, 12 Oct 2026 03:15:35 GMT",
+                "description": "<a href=\"https://news.google.com/rss/articles/CBMiT0FVX3lxTE1DTU5wTS1CNkR2R3FwMk5jMVB3NENPazd6MEU4bno4Rm8zZUxQQ0ttdFVLclUxMXNqZzNWOU5MVlBEOWoxWUZuSEZpMWFIbVk?oc=5\" target=\"_blank\">札幌市で住宅火災 消防が消火活動中</a>  <font color=\"#6f6f6f\">khb東日本放送</font>",
+                "rss_source": {
+                  "name": "khb東日本放送",
+                  "url": "https://www.khb-tv.co.jp"
+                },
+                "collection_role": "primary"
+              }
+            ]
+          }
+        },
+        "review_id": "f5388c3a13db1b382c1ea362",
+        "schema_version": 2,
+        "observed_at": "2026-12-12T19:49:19.305165+00:00",
+        "diagnostics": {
+          "target_event_id": "",
+          "target_event_name": null,
+          "target_source_urls": [],
+          "input_urls": [
+            "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1DTU5wTS1CNkR2R3FwMk5jMVB3NENPazd6MEU4bno4Rm8zZUxQQ0ttdFVLclUxMXNqZzNWOU5MVlBEOWoxWUZuSEZpMWFIbVk?oc=5"
+          ],
+          "ai_report": {
+            "relation": "uncertain",
+            "event_id": "",
+            "confidence": "low",
+            "multi_event": false,
+            "meaningful_change": false,
+            "current_stage": "",
+            "summary": "",
+            "latest": "",
+            "next_watch": "",
+            "completed": false,
+            "completion_quote": "",
+            "evidence_urls": [],
+            "identity_matches": [],
+            "event_identity": {},
+            "progress_evidence": [],
+            "schedules": []
+          },
+          "raw_ai_response": null,
+          "http_status": null,
+          "api_error_code": null,
+          "triage_status": "needs_evidence",
+          "decision_attempts": 2
+        },
+        "first_seen_at": "2026-12-12T19:49:19.305165+00:00",
+        "last_seen_at": "2026-12-12T19:49:19.305165+00:00",
+        "observation_count": 1,
+        "legacy_history_present": false
+      }
+    ],
     "first_seen_at": "2026-12-12T19:49:19.305165+00:00",
-    "last_seen_at": "2026-12-12T19:49:19.305165+00:00",
-    "observation_count": 1,
+    "last_seen_at": "2026-12-17T22:50:34.221084+00:00",
+    "observation_count": 2,
     "legacy_history_present": false
   },
   {
@@ -701376,6 +701656,2309 @@
     },
     "first_seen_at": "2026-12-17T13:14:16.544986+00:00",
     "last_seen_at": "2026-12-17T13:14:16.544986+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "酒酔い運転でスピードを出しショベルローダーに“当て逃げ”した疑い 札幌市の56歳の男を逮捕 - HTB 北海道テレビ",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9QQmJjZU1XMU1IczgtRHVWMVVTbmU5SnpYSUJreDd3WUpxMy15djhDLVM4UkJWVzlaN2IyUEV3UTRDU29qSUhKTklQX0FWZkJac1NoblBNRkhSZw?oc=5",
+        "published": "Wed, 16 Dec 2026 14:28:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9QQmJjZU1XMU1IczgtRHVWMVVTbmU5SnpYSUJreDd3WUpxMy15djhDLVM4UkJWVzlaN2IyUEV3UTRDU29qSUhKTklQX0FWZkJac1NoblBNRkhSZw?oc=5\" target=\"_blank\">酒酔い運転でスピードを出しショベルローダーに“当て逃げ”した疑い 札幌市の56歳の男を逮捕</a>  <font color=\"#6f6f6f\">HTB 北海道テレビ</font>",
+        "rss_source": {
+          "name": "HTB 北海道テレビ",
+          "url": "https://www.htb.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【札幌市】入園無料＆手ぶらで雪遊び！「滝野スノーワールド」が12月23日より冬期営業スタート。 - Infoseek",
+        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE93VV9oY1QxTGhzN1h0UXI0RDVQWk5JRWswdEE3TWNnbk52LV8wYkpRWDhiNGlQRm5SWHUxMDlWd3QwSWt5ZjM2NlBVaFVoT3VrakFoQllZUE1xRDJRTzJzdG1CWF9sSWE1?oc=5",
+        "published": "Thu, 17 Dec 2026 11:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiaEFVX3lxTE93VV9oY1QxTGhzN1h0UXI0RDVQWk5JRWswdEE3TWNnbk52LV8wYkpRWDhiNGlQRm5SWHUxMDlWd3QwSWt5ZjM2NlBVaFVoT3VrakFoQllZUE1xRDJRTzJzdG1CWF9sSWE1?oc=5\" target=\"_blank\">【札幌市】入園無料＆手ぶらで雪遊び！「滝野スノーワールド」が12月23日より冬期営業スタート。</a>  <font color=\"#6f6f6f\">Infoseek</font>",
+        "rss_source": {
+          "name": "Infoseek",
+          "url": "https://news.infoseek.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "3ce6ab8bfd941e0e981002b6",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616240+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616240+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616240+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "酒酔い運転でスピードを出しショベルローダーに“当て逃げ”した疑い 札幌市の56歳の男を逮捕 - HTB 北海道テレビ",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9QQmJjZU1XMU1IczgtRHVWMVVTbmU5SnpYSUJreDd3WUpxMy15djhDLVM4UkJWVzlaN2IyUEV3UTRDU29qSUhKTklQX0FWZkJac1NoblBNRkhSZw?oc=5",
+        "published": "Wed, 16 Dec 2026 14:28:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9QQmJjZU1XMU1IczgtRHVWMVVTbmU5SnpYSUJreDd3WUpxMy15djhDLVM4UkJWVzlaN2IyUEV3UTRDU29qSUhKTklQX0FWZkJac1NoblBNRkhSZw?oc=5\" target=\"_blank\">酒酔い運転でスピードを出しショベルローダーに“当て逃げ”した疑い 札幌市の56歳の男を逮捕</a>  <font color=\"#6f6f6f\">HTB 北海道テレビ</font>",
+        "rss_source": {
+          "name": "HTB 北海道テレビ",
+          "url": "https://www.htb.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "バリアフリーチェックシステムの概要 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5KLWg5VURDV2ZWUW54WkpObWdFOVBCMExVbzk5REFEaEFWREpob1dCV3VnODMyYUc4MFFLTnVpT0tsWGUxUWl5cm1NeUN4eGdjQ1Vyb1Nn?oc=5",
+        "published": "Tue, 15 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE5KLWg5VURDV2ZWUW54WkpObWdFOVBCMExVbzk5REFEaEFWREpob1dCV3VnODMyYUc4MFFLTnVpT0tsWGUxUWl5cm1NeUN4eGdjQ1Vyb1Nn?oc=5\" target=\"_blank\">バリアフリーチェックシステムの概要</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "50a1b1c74e9573e6b15a4f81",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616285+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616285+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616285+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "酒酔い運転でスピードを出しショベルローダーに“当て逃げ”した疑い 札幌市の56歳の男を逮捕 - HTB 北海道テレビ",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9QQmJjZU1XMU1IczgtRHVWMVVTbmU5SnpYSUJreDd3WUpxMy15djhDLVM4UkJWVzlaN2IyUEV3UTRDU29qSUhKTklQX0FWZkJac1NoblBNRkhSZw?oc=5",
+        "published": "Wed, 16 Dec 2026 14:28:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9QQmJjZU1XMU1IczgtRHVWMVVTbmU5SnpYSUJreDd3WUpxMy15djhDLVM4UkJWVzlaN2IyUEV3UTRDU29qSUhKTklQX0FWZkJac1NoblBNRkhSZw?oc=5\" target=\"_blank\">酒酔い運転でスピードを出しショベルローダーに“当て逃げ”した疑い 札幌市の56歳の男を逮捕</a>  <font color=\"#6f6f6f\">HTB 北海道テレビ</font>",
+        "rss_source": {
+          "name": "HTB 北海道テレビ",
+          "url": "https://www.htb.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌市介護保険事業計画推進委員会の概要 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1nZENUN00teTJkRFptWlZGalVxQkF0SFVKLVNTTEhNeDN3R2lhOWJMaFM4Y1pzekVtWERabU9HbklqZG1VQlhDYmFmYW9OLUZKQW5ESmotcw?oc=5",
+        "published": "Tue, 01 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE1nZENUN00teTJkRFptWlZGalVxQkF0SFVKLVNTTEhNeDN3R2lhOWJMaFM4Y1pzekVtWERabU9HbklqZG1VQlhDYmFmYW9OLUZKQW5ESmotcw?oc=5\" target=\"_blank\">札幌市介護保険事業計画推進委員会の概要</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "9d85452f45ab607fc70da843",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616309+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616309+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616309+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "北海道どさんこプラザ札幌店 20周年記念企画 「海の幸 歳末大市」を開催します - Excite エキサイト",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5GQVR1Z1l1TnBveVFWWldKSHZHN0N3Uzh3WlpLUC1iUGZlY2FZbkMwUnVOTDl6aHFKZkgzVTVzdnNWMF9VeUMwcG5naEdiUW1GSnFtamY1QWxXVzlDelNsOVprUTBjLXpXMEFsdW9rc25FbFk?oc=5",
+        "published": "Thu, 17 Dec 2026 15:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMic0FVX3lxTE5GQVR1Z1l1TnBveVFWWldKSHZHN0N3Uzh3WlpLUC1iUGZlY2FZbkMwUnVOTDl6aHFKZkgzVTVzdnNWMF9VeUMwcG5naEdiUW1GSnFtamY1QWxXVzlDelNsOVprUTBjLXpXMEFsdW9rc25FbFk?oc=5\" target=\"_blank\">北海道どさんこプラザ札幌店 20周年記念企画 「海の幸 歳末大市」を開催します</a>  <font color=\"#6f6f6f\">Excite エキサイト</font>",
+        "rss_source": {
+          "name": "Excite エキサイト",
+          "url": "http://www.excite.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "北海道どさんこプラザ札幌店 20周年記念企画 「海の幸 歳末大市」を開催します - RBB TODAY",
+        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1iMm42Sl85RFRma3gyT2hXZkZSLUFHMHE2a1owN1QzVmtpZjdYRmlhOWVBaTFpZko2WDNQUXBWVWlXVEhKMGVwNUxkQWtUUHlQbGdaeWg2SldyQTNzT1gtOUVRV1dWR00zYU5iWVBkX3RFeGRSNDNVVQ?oc=5",
+        "published": "Thu, 17 Dec 2026 15:40:02 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMieEFVX3lxTE1iMm42Sl85RFRma3gyT2hXZkZSLUFHMHE2a1owN1QzVmtpZjdYRmlhOWVBaTFpZko2WDNQUXBWVWlXVEhKMGVwNUxkQWtUUHlQbGdaeWg2SldyQTNzT1gtOUVRV1dWR00zYU5iWVBkX3RFeGRSNDNVVQ?oc=5\" target=\"_blank\">北海道どさんこプラザ札幌店 20周年記念企画 「海の幸 歳末大市」を開催します</a>  <font color=\"#6f6f6f\">RBB TODAY</font>",
+        "rss_source": {
+          "name": "RBB TODAY",
+          "url": "https://www.rbbtoday.com"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "f8b620cbca38b790313ff55a",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616329+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616329+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616329+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "酒酔い運転でスピードを出しショベルローダーに“当て逃げ”した疑い 札幌市の56歳の男を逮捕 - HTB 北海道テレビ",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9QQmJjZU1XMU1IczgtRHVWMVVTbmU5SnpYSUJreDd3WUpxMy15djhDLVM4UkJWVzlaN2IyUEV3UTRDU29qSUhKTklQX0FWZkJac1NoblBNRkhSZw?oc=5",
+        "published": "Wed, 16 Dec 2026 14:28:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9QQmJjZU1XMU1IczgtRHVWMVVTbmU5SnpYSUJreDd3WUpxMy15djhDLVM4UkJWVzlaN2IyUEV3UTRDU29qSUhKTklQX0FWZkJac1NoblBNRkhSZw?oc=5\" target=\"_blank\">酒酔い運転でスピードを出しショベルローダーに“当て逃げ”した疑い 札幌市の56歳の男を逮捕</a>  <font color=\"#6f6f6f\">HTB 北海道テレビ</font>",
+        "rss_source": {
+          "name": "HTB 北海道テレビ",
+          "url": "https://www.htb.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌市内の大学へのご支援（ご寄付）のお願い - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE96WWVJclU3MmpsLXBQSjBRM2VpM0hnMWdBYU1hZVFuVWRhbWtGNjRPM3V6cm1RdzhraW1kQmx3Q3dWRUpaeUVJRmlSUzBxdjh5d0F6VTJ0Yw?oc=5",
+        "published": "Tue, 01 Dec 2026 03:07:48 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE96WWVJclU3MmpsLXBQSjBRM2VpM0hnMWdBYU1hZVFuVWRhbWtGNjRPM3V6cm1RdzhraW1kQmx3Q3dWRUpaeUVJRmlSUzBxdjh5d0F6VTJ0Yw?oc=5\" target=\"_blank\">札幌市内の大学へのご支援（ご寄付）のお願い</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "f0cbabf6075cae6db8dabc44",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616347+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616347+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616347+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "新千歳—バンクーバー「愛される路線に」 18日就航、札幌で記念式典 - 47NEWS",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5QaFBaLWJmTkFGSHlwZTFTbzBKaXlwMHd1ZUt5TWJRVXpDdHc1UUpOdkMwMVotZkU2YUMyVllXSWVCTkZSUGVBbjY1Zw?oc=5",
+        "published": "Thu, 17 Dec 2026 12:17:11 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiS0FVX3lxTE5QaFBaLWJmTkFGSHlwZTFTbzBKaXlwMHd1ZUt5TWJRVXpDdHc1UUpOdkMwMVotZkU2YUMyVllXSWVCTkZSUGVBbjY1Zw?oc=5\" target=\"_blank\">新千歳—バンクーバー「愛される路線に」 18日就航、札幌で記念式典</a>  <font color=\"#6f6f6f\">47NEWS</font>",
+        "rss_source": {
+          "name": "47NEWS",
+          "url": "https://www.47news.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "新千歳―バンクーバー「愛される路線に」 18日就航、札幌で記念式典 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBWbnNLQktXdV9jOXFXOTZremRKTkNPSU4wbzdpdzdYbXhMV0tfLTVRNlhzOG1ORjJNT2tJRDlZN0ZKV1VRNTFWLVVZWlJiNGVzUE9UVmJYc0swdw?oc=5",
+        "published": "Thu, 17 Dec 2026 12:17:11 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTFBWbnNLQktXdV9jOXFXOTZremRKTkNPSU4wbzdpdzdYbXhMV0tfLTVRNlhzOG1ORjJNT2tJRDlZN0ZKV1VRNTFWLVVZWlJiNGVzUE9UVmJYc0swdw?oc=5\" target=\"_blank\">新千歳―バンクーバー「愛される路線に」 18日就航、札幌で記念式典</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "af0ca143dff8fcf5a846b923",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616369+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616369+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616369+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "国宝・松本城が札幌の冬を彩る！さっぽろ雪まつりに幅18メートルの大雪像が登場へ…のべ1400人が30日かけ制作！ - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8wbE11VVRzRUJoVFVJbUw0dzJCNml3Q2J0TEtVU2JMN3V3d0VobG5JXzNWU21FdmEta3dLMmRvU2tva3FBbnZGOG05NUUxLTFkRnNfcGN3UkZCdEZ0UTJDQjFGTlNJRTltdHc4RTVvVldYOXlwblNsZ1ZHVjZ0dFU?oc=5",
+        "published": "Thu, 17 Dec 2026 11:13:10 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8wbE11VVRzRUJoVFVJbUw0dzJCNml3Q2J0TEtVU2JMN3V3d0VobG5JXzNWU21FdmEta3dLMmRvU2tva3FBbnZGOG05NUUxLTFkRnNfcGN3UkZCdEZ0UTJDQjFGTlNJRTltdHc4RTVvVldYOXlwblNsZ1ZHVjZ0dFU?oc=5\" target=\"_blank\">国宝・松本城が札幌の冬を彩る！さっぽろ雪まつりに幅18メートルの大雪像が登場へ…のべ1400人が30日かけ制作！</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "「ちいぽけ」がさっぽろ雪まつりに ちいかわ、ハチワレ、うさぎの雪像や限定グッズ（コミックナタリー） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE42c3ZsN290QXF2al9wY3M2LVBOUEJEZnA2cV8tY0NMeGFxM0FJR0tGZzhmeFN2Njl3cHJYdm1DYU1na2FXRzZIY1lIVThPbkN4M05KWEs3OGx5ak1JY251cXdCcTVqc2o1d3BGS0NDdnFwSzVZS0djMkZMUWZaamM?oc=5",
+        "published": "Thu, 17 Dec 2026 07:08:10 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE42c3ZsN290QXF2al9wY3M2LVBOUEJEZnA2cV8tY0NMeGFxM0FJR0tGZzhmeFN2Njl3cHJYdm1DYU1na2FXRzZIY1lIVThPbkN4M05KWEs3OGx5ak1JY251cXdCcTVqc2o1d3BGS0NDdnFwSzVZS0djMkZMUWZaamM?oc=5\" target=\"_blank\">「ちいぽけ」がさっぽろ雪まつりに ちいかわ、ハチワレ、うさぎの雪像や限定グッズ（コミックナタリー）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "159f6a930125f68701709cac",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616389+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616389+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616389+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "新千歳―バンクーバー「愛される路線に」 18日就航、札幌で記念式典 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBWbnNLQktXdV9jOXFXOTZremRKTkNPSU4wbzdpdzdYbXhMV0tfLTVRNlhzOG1ORjJNT2tJRDlZN0ZKV1VRNTFWLVVZWlJiNGVzUE9UVmJYc0swdw?oc=5",
+        "published": "Thu, 17 Dec 2026 12:17:11 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTFBWbnNLQktXdV9jOXFXOTZremRKTkNPSU4wbzdpdzdYbXhMV0tfLTVRNlhzOG1ORjJNT2tJRDlZN0ZKV1VRNTFWLVVZWlJiNGVzUE9UVmJYc0swdw?oc=5\" target=\"_blank\">新千歳―バンクーバー「愛される路線に」 18日就航、札幌で記念式典</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "北海道内、18日警報級の暴風雪恐れ 交通機関の乱れ警戒 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5UcVljSnpNZnZKMXowa3oyYVduS25hbHFyYUNUUVVLTlNzZTEtQXJuMDd1b3J3OVQ3TVVzUmhJVVR0X3M5ZWlCZEt2OHc3cThuZXJPMC1veVZOdw?oc=5",
+        "published": "Thu, 17 Dec 2026 01:20:05 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5UcVljSnpNZnZKMXowa3oyYVduS25hbHFyYUNUUVVLTlNzZTEtQXJuMDd1b3J3OVQ3TVVzUmhJVVR0X3M5ZWlCZEt2OHc3cThuZXJPMC1veVZOdw?oc=5\" target=\"_blank\">北海道内、18日警報級の暴風雪恐れ 交通機関の乱れ警戒</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "cdce7dcedd69de1799e48174",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616406+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616406+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616406+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "国宝・松本城が札幌の冬を彩る！さっぽろ雪まつりに幅18メートルの大雪像が登場へ…のべ1400人が30日かけ制作！ - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8wbE11VVRzRUJoVFVJbUw0dzJCNml3Q2J0TEtVU2JMN3V3d0VobG5JXzNWU21FdmEta3dLMmRvU2tva3FBbnZGOG05NUUxLTFkRnNfcGN3UkZCdEZ0UTJDQjFGTlNJRTltdHc4RTVvVldYOXlwblNsZ1ZHVjZ0dFU?oc=5",
+        "published": "Thu, 17 Dec 2026 11:13:10 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8wbE11VVRzRUJoVFVJbUw0dzJCNml3Q2J0TEtVU2JMN3V3d0VobG5JXzNWU21FdmEta3dLMmRvU2tva3FBbnZGOG05NUUxLTFkRnNfcGN3UkZCdEZ0UTJDQjFGTlNJRTltdHc4RTVvVldYOXlwblNsZ1ZHVjZ0dFU?oc=5\" target=\"_blank\">国宝・松本城が札幌の冬を彩る！さっぽろ雪まつりに幅18メートルの大雪像が登場へ…のべ1400人が30日かけ制作！</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "【札幌市北区】12/18 最高5℃、冷えるタイミングがありそう、風が冷たく感じられそう、朝から昼間は雪や雨の予想【朝版】 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE05WG9LZV96bzMybjIyNUJQNTd5RmVzNHREWTNacjE0MFlRaWJTcUVJVEdlR3NtYWZQY0JzWWdxOFNOa2pvUU9nS1BMN21FMjJGMDI4SW9nRDNRWjJWenBGaC1Sa3lpa3g5MTdoZG0tMy1sV3gtNzI2WUJRMTVzdk0?oc=5",
+        "published": "Thu, 17 Dec 2026 20:40:06 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE05WG9LZV96bzMybjIyNUJQNTd5RmVzNHREWTNacjE0MFlRaWJTcUVJVEdlR3NtYWZQY0JzWWdxOFNOa2pvUU9nS1BMN21FMjJGMDI4SW9nRDNRWjJWenBGaC1Sa3lpa3g5MTdoZG0tMy1sV3gtNzI2WUJRMTVzdk0?oc=5\" target=\"_blank\">【札幌市北区】12/18 最高5℃、冷えるタイミングがありそう、風が冷たく感じられそう、朝から昼間は雪や雨の予想【朝版】</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "2190b353692eb8056373c8bf",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616425+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616425+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616425+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "国宝・松本城が札幌の冬を彩る！さっぽろ雪まつりに幅18メートルの大雪像が登場へ…のべ1400人が30日かけ制作！ - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8wbE11VVRzRUJoVFVJbUw0dzJCNml3Q2J0TEtVU2JMN3V3d0VobG5JXzNWU21FdmEta3dLMmRvU2tva3FBbnZGOG05NUUxLTFkRnNfcGN3UkZCdEZ0UTJDQjFGTlNJRTltdHc4RTVvVldYOXlwblNsZ1ZHVjZ0dFU?oc=5",
+        "published": "Thu, 17 Dec 2026 11:13:10 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8wbE11VVRzRUJoVFVJbUw0dzJCNml3Q2J0TEtVU2JMN3V3d0VobG5JXzNWU21FdmEta3dLMmRvU2tva3FBbnZGOG05NUUxLTFkRnNfcGN3UkZCdEZ0UTJDQjFGTlNJRTltdHc4RTVvVldYOXlwblNsZ1ZHVjZ0dFU?oc=5\" target=\"_blank\">国宝・松本城が札幌の冬を彩る！さっぽろ雪まつりに幅18メートルの大雪像が登場へ…のべ1400人が30日かけ制作！</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "【札幌市中央区】12/18 最高5℃、冷え込み、昼間は雪や雨、風もややある予想【朝版】 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE0yUWpJajI1Wm1oelEtWGtKMHF2eElrVXA5cDR3ZUM2V3MydWZpSkZVVEZnTjNpTXEzMmtlNEpsZDl5WDJONTNaRWx6c21lcWNmS2F4RTlBbm5mYWszUEw2aVRwUC01VVpocGQzNlV0QkFONjNidUpBVzJ1Z1oxcGM?oc=5",
+        "published": "Thu, 17 Dec 2026 20:39:58 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE0yUWpJajI1Wm1oelEtWGtKMHF2eElrVXA5cDR3ZUM2V3MydWZpSkZVVEZnTjNpTXEzMmtlNEpsZDl5WDJONTNaRWx6c21lcWNmS2F4RTlBbm5mYWszUEw2aVRwUC01VVpocGQzNlV0QkFONjNidUpBVzJ1Z1oxcGM?oc=5\" target=\"_blank\">【札幌市中央区】12/18 最高5℃、冷え込み、昼間は雪や雨、風もややある予想【朝版】</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "0a8a1bb81d2bf2ef64d4b8b5",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616444+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616444+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616444+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "危険運転致傷とひき逃げ疑いで男を送検 札幌白石署 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5YZVBOaHoxNHRNM1c5eGlpNjVHR2NWTV9ZWWlhY01XdjJNLVJHUkpDby1TejlNSjcwOU5qMnVLRWhQb2NfdXI5cFlxMlhZVW83VUJGLV83U2lEQQ?oc=5",
+        "published": "Thu, 17 Dec 2026 13:42:25 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5YZVBOaHoxNHRNM1c5eGlpNjVHR2NWTV9ZWWlhY01XdjJNLVJHUkpDby1TejlNSjcwOU5qMnVLRWhQb2NfdXI5cFlxMlhZVW83VUJGLV83U2lEQQ?oc=5\" target=\"_blank\">危険運転致傷とひき逃げ疑いで男を送検 札幌白石署</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "新千歳―バンクーバー「愛される路線に」 18日就航、札幌で記念式典 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBWbnNLQktXdV9jOXFXOTZremRKTkNPSU4wbzdpdzdYbXhMV0tfLTVRNlhzOG1ORjJNT2tJRDlZN0ZKV1VRNTFWLVVZWlJiNGVzUE9UVmJYc0swdw?oc=5",
+        "published": "Thu, 17 Dec 2026 12:17:11 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTFBWbnNLQktXdV9jOXFXOTZremRKTkNPSU4wbzdpdzdYbXhMV0tfLTVRNlhzOG1ORjJNT2tJRDlZN0ZKV1VRNTFWLVVZWlJiNGVzUE9UVmJYc0swdw?oc=5\" target=\"_blank\">新千歳―バンクーバー「愛される路線に」 18日就航、札幌で記念式典</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "ac5135200d7bf2cfe198c198",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616459+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616459+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616459+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "危険運転致傷とひき逃げ疑いで男を送検 札幌白石署 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5YZVBOaHoxNHRNM1c5eGlpNjVHR2NWTV9ZWWlhY01XdjJNLVJHUkpDby1TejlNSjcwOU5qMnVLRWhQb2NfdXI5cFlxMlhZVW83VUJGLV83U2lEQQ?oc=5",
+        "published": "Thu, 17 Dec 2026 13:42:25 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5YZVBOaHoxNHRNM1c5eGlpNjVHR2NWTV9ZWWlhY01XdjJNLVJHUkpDby1TejlNSjcwOU5qMnVLRWhQb2NfdXI5cFlxMlhZVW83VUJGLV83U2lEQQ?oc=5\" target=\"_blank\">危険運転致傷とひき逃げ疑いで男を送検 札幌白石署</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "北海道内、18日警報級の暴風雪恐れ 交通機関の乱れ警戒 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5UcVljSnpNZnZKMXowa3oyYVduS25hbHFyYUNUUVVLTlNzZTEtQXJuMDd1b3J3OVQ3TVVzUmhJVVR0X3M5ZWlCZEt2OHc3cThuZXJPMC1veVZOdw?oc=5",
+        "published": "Thu, 17 Dec 2026 01:20:05 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5UcVljSnpNZnZKMXowa3oyYVduS25hbHFyYUNUUVVLTlNzZTEtQXJuMDd1b3J3OVQ3TVVzUmhJVVR0X3M5ZWlCZEt2OHc3cThuZXJPMC1veVZOdw?oc=5\" target=\"_blank\">北海道内、18日警報級の暴風雪恐れ 交通機関の乱れ警戒</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "89e86b25967adef6faa2bf73",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616477+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616477+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616477+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "危険運転致傷とひき逃げ疑いで男を送検 札幌白石署 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5YZVBOaHoxNHRNM1c5eGlpNjVHR2NWTV9ZWWlhY01XdjJNLVJHUkpDby1TejlNSjcwOU5qMnVLRWhQb2NfdXI5cFlxMlhZVW83VUJGLV83U2lEQQ?oc=5",
+        "published": "Thu, 17 Dec 2026 13:42:25 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5YZVBOaHoxNHRNM1c5eGlpNjVHR2NWTV9ZWWlhY01XdjJNLVJHUkpDby1TejlNSjcwOU5qMnVLRWhQb2NfdXI5cFlxMlhZVW83VUJGLV83U2lEQQ?oc=5\" target=\"_blank\">危険運転致傷とひき逃げ疑いで男を送検 札幌白石署</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "1年中、どこかでイベント 元気いっぱいの町 厚別西町内会連合会＜MYタウン厚別区＞ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5VOWlYTV9qa0RmVkN6Qm54c1dSOUtzMFJ2a1dXX2hJN3lvTHJQSTcxNWZJNzU3NUZod3hFVlpQRDR2X1F2SlEyd0FvdW1sQk5VVUdET1U2U29sdmpXNnBrRUFRUHg?oc=5",
+        "published": "Thu, 17 Dec 2026 21:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE5VOWlYTV9qa0RmVkN6Qm54c1dSOUtzMFJ2a1dXX2hJN3lvTHJQSTcxNWZJNzU3NUZod3hFVlpQRDR2X1F2SlEyd0FvdW1sQk5VVUdET1U2U29sdmpXNnBrRUFRUHg?oc=5\" target=\"_blank\">1年中、どこかでイベント 元気いっぱいの町 厚別西町内会連合会＜MYタウン厚別区＞</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "a2f853ce4a987c2e0cf6ccdb",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616495+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616495+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616495+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "新千歳―バンクーバー「愛される路線に」 18日就航、札幌で記念式典 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBWbnNLQktXdV9jOXFXOTZremRKTkNPSU4wbzdpdzdYbXhMV0tfLTVRNlhzOG1ORjJNT2tJRDlZN0ZKV1VRNTFWLVVZWlJiNGVzUE9UVmJYc0swdw?oc=5",
+        "published": "Thu, 17 Dec 2026 12:17:11 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTFBWbnNLQktXdV9jOXFXOTZremRKTkNPSU4wbzdpdzdYbXhMV0tfLTVRNlhzOG1ORjJNT2tJRDlZN0ZKV1VRNTFWLVVZWlJiNGVzUE9UVmJYc0swdw?oc=5\" target=\"_blank\">新千歳―バンクーバー「愛される路線に」 18日就航、札幌で記念式典</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "1年中、どこかでイベント 元気いっぱいの町 厚別西町内会連合会＜MYタウン厚別区＞ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5VOWlYTV9qa0RmVkN6Qm54c1dSOUtzMFJ2a1dXX2hJN3lvTHJQSTcxNWZJNzU3NUZod3hFVlpQRDR2X1F2SlEyd0FvdW1sQk5VVUdET1U2U29sdmpXNnBrRUFRUHg?oc=5",
+        "published": "Thu, 17 Dec 2026 21:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE5VOWlYTV9qa0RmVkN6Qm54c1dSOUtzMFJ2a1dXX2hJN3lvTHJQSTcxNWZJNzU3NUZod3hFVlpQRDR2X1F2SlEyd0FvdW1sQk5VVUdET1U2U29sdmpXNnBrRUFRUHg?oc=5\" target=\"_blank\">1年中、どこかでイベント 元気いっぱいの町 厚別西町内会連合会＜MYタウン厚別区＞</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "1abf95c0facbcdf0be46d998",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616511+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616511+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616511+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "国宝・松本城が札幌の冬を彩る！さっぽろ雪まつりに幅18メートルの大雪像が登場へ…のべ1400人が30日かけ制作！ - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8wbE11VVRzRUJoVFVJbUw0dzJCNml3Q2J0TEtVU2JMN3V3d0VobG5JXzNWU21FdmEta3dLMmRvU2tva3FBbnZGOG05NUUxLTFkRnNfcGN3UkZCdEZ0UTJDQjFGTlNJRTltdHc4RTVvVldYOXlwblNsZ1ZHVjZ0dFU?oc=5",
+        "published": "Thu, 17 Dec 2026 11:13:10 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8wbE11VVRzRUJoVFVJbUw0dzJCNml3Q2J0TEtVU2JMN3V3d0VobG5JXzNWU21FdmEta3dLMmRvU2tva3FBbnZGOG05NUUxLTFkRnNfcGN3UkZCdEZ0UTJDQjFGTlNJRTltdHc4RTVvVldYOXlwblNsZ1ZHVjZ0dFU?oc=5\" target=\"_blank\">国宝・松本城が札幌の冬を彩る！さっぽろ雪まつりに幅18メートルの大雪像が登場へ…のべ1400人が30日かけ制作！</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "部活関連費約36万円を横領 中学校教諭を懲戒免職 ウィンドブレーカー代など未払いで発覚 当初は「盗まれた」と虚偽説明 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1oTVhvRGF6akpMX0ctbHhQYTJ3dHh3cVMwcW5TQkxoT1M5aERPTFUteWtEZjBOSGtxY0xTRXlZYVAwZ2dPcllEVlJVbXNQeFhHbDdrcWdtYzlfY0k0ZVYtTXhuNnZVbWdqZHFEdzJzOHo5TV80X2E1LXE5Q2hRc0E?oc=5",
+        "published": "Thu, 17 Dec 2026 21:29:51 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE1oTVhvRGF6akpMX0ctbHhQYTJ3dHh3cVMwcW5TQkxoT1M5aERPTFUteWtEZjBOSGtxY0xTRXlZYVAwZ2dPcllEVlJVbXNQeFhHbDdrcWdtYzlfY0k0ZVYtTXhuNnZVbWdqZHFEdzJzOHo5TV80X2E1LXE5Q2hRc0E?oc=5\" target=\"_blank\">部活関連費約36万円を横領 中学校教諭を懲戒免職 ウィンドブレーカー代など未払いで発覚 当初は「盗まれた」と虚偽説明 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "7ec7da99eb2610cb6137c722",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616528+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616528+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616528+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌・宮の沢に製菓製パン機器の専門店「テンポスバスターズ」（みんなの経済新聞ネットワーク） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9QTUd3b1UzaTVXcmhiQi15aG9OOWVBVDhNNHVFOVRTMl9ua3BXSjRoMlR4Sld1R29QQXBZbm1qRWlVQXliUnZFZFQ1MHZEMnVQZjcwYUQ1VGlUUWc3SjNkV3F0anl4emxiNWZIVmdBRkhWUzd2N21jem9pd1lOZHc?oc=5",
+        "published": "Thu, 17 Dec 2026 14:18:14 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9QTUd3b1UzaTVXcmhiQi15aG9OOWVBVDhNNHVFOVRTMl9ua3BXSjRoMlR4Sld1R29QQXBZbm1qRWlVQXliUnZFZFQ1MHZEMnVQZjcwYUQ1VGlUUWc3SjNkV3F0anl4emxiNWZIVmdBRkhWUzd2N21jem9pd1lOZHc?oc=5\" target=\"_blank\">札幌・宮の沢に製菓製パン機器の専門店「テンポスバスターズ」（みんなの経済新聞ネットワーク）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "部活関連費約36万円を横領 中学校教諭を懲戒免職 ウィンドブレーカー代など未払いで発覚 当初は「盗まれた」と虚偽説明 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1oTVhvRGF6akpMX0ctbHhQYTJ3dHh3cVMwcW5TQkxoT1M5aERPTFUteWtEZjBOSGtxY0xTRXlZYVAwZ2dPcllEVlJVbXNQeFhHbDdrcWdtYzlfY0k0ZVYtTXhuNnZVbWdqZHFEdzJzOHo5TV80X2E1LXE5Q2hRc0E?oc=5",
+        "published": "Thu, 17 Dec 2026 21:29:51 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE1oTVhvRGF6akpMX0ctbHhQYTJ3dHh3cVMwcW5TQkxoT1M5aERPTFUteWtEZjBOSGtxY0xTRXlZYVAwZ2dPcllEVlJVbXNQeFhHbDdrcWdtYzlfY0k0ZVYtTXhuNnZVbWdqZHFEdzJzOHo5TV80X2E1LXE5Q2hRc0E?oc=5\" target=\"_blank\">部活関連費約36万円を横領 中学校教諭を懲戒免職 ウィンドブレーカー代など未払いで発覚 当初は「盗まれた」と虚偽説明 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "9d857383c86103c59b752122",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616547+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616547+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616547+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "巡業での対戦で一山本関に勝った札幌の中学3年が錣山部屋入門へ 相撲歴2年余りで体重約100キロから145キロに「大きな名前を背負うような力士になりたい」 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBpVlBBQjM2c215eGxadzFfd2Q4WkRIQ3cxSEg4bkdsZjB3QmNQcmgwTWx2YXRwaERuMEhzXy1FNERKVkthR1JlNUQ1MG5oNVNlNkd0LTlCOA?oc=5",
+        "published": "Thu, 17 Dec 2026 12:07:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTFBpVlBBQjM2c215eGxadzFfd2Q4WkRIQ3cxSEg4bkdsZjB3QmNQcmgwTWx2YXRwaERuMEhzXy1FNERKVkthR1JlNUQ1MG5oNVNlNkd0LTlCOA?oc=5\" target=\"_blank\">巡業での対戦で一山本関に勝った札幌の中学3年が錣山部屋入門へ 相撲歴2年余りで体重約100キロから145キロに「大きな名前を背負うような力士になりたい」</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "JR北海道が大雪対策で札幌駅「ポイント除雪」を4か所に集中 快速エアポートを優先運行へ 77億円投じるも作業員不足が課題 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9oQ05DZk5LT1ZLc3M2ZVIwdzVvbTBITlpoNE9HVkU1SVZsMWp5Z3hwek1OcWJXVmhWY3haZmI2N1NQSUJZN3ZxQTBCanh6eGkxY0t1ZzZNMFQ4ZU1lUWVZ?oc=5",
+        "published": "Wed, 16 Dec 2026 13:55:31 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiX0FVX3lxTE9oQ05DZk5LT1ZLc3M2ZVIwdzVvbTBITlpoNE9HVkU1SVZsMWp5Z3hwek1OcWJXVmhWY3haZmI2N1NQSUJZN3ZxQTBCanh6eGkxY0t1ZzZNMFQ4ZU1lUWVZ?oc=5\" target=\"_blank\">JR北海道が大雪対策で札幌駅「ポイント除雪」を4か所に集中 快速エアポートを優先運行へ 77億円投じるも作業員不足が課題</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "a15d302a9b2b24f1cda1afc2",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616565+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616565+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616565+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌・宮の沢に製菓製パン機器の専門店「テンポスバスターズ」（みんなの経済新聞ネットワーク） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9QTUd3b1UzaTVXcmhiQi15aG9OOWVBVDhNNHVFOVRTMl9ua3BXSjRoMlR4Sld1R29QQXBZbm1qRWlVQXliUnZFZFQ1MHZEMnVQZjcwYUQ1VGlUUWc3SjNkV3F0anl4emxiNWZIVmdBRkhWUzd2N21jem9pd1lOZHc?oc=5",
+        "published": "Thu, 17 Dec 2026 14:18:14 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9QTUd3b1UzaTVXcmhiQi15aG9OOWVBVDhNNHVFOVRTMl9ua3BXSjRoMlR4Sld1R29QQXBZbm1qRWlVQXliUnZFZFQ1MHZEMnVQZjcwYUQ1VGlUUWc3SjNkV3F0anl4emxiNWZIVmdBRkhWUzd2N21jem9pd1lOZHc?oc=5\" target=\"_blank\">札幌・宮の沢に製菓製パン機器の専門店「テンポスバスターズ」（みんなの経済新聞ネットワーク）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "【札幌市北区】12/18 最高5℃、冷えるタイミングがありそう、風が冷たく感じられそう、朝から昼間は雪や雨の予想【朝版】 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE05WG9LZV96bzMybjIyNUJQNTd5RmVzNHREWTNacjE0MFlRaWJTcUVJVEdlR3NtYWZQY0JzWWdxOFNOa2pvUU9nS1BMN21FMjJGMDI4SW9nRDNRWjJWenBGaC1Sa3lpa3g5MTdoZG0tMy1sV3gtNzI2WUJRMTVzdk0?oc=5",
+        "published": "Thu, 17 Dec 2026 20:40:06 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE05WG9LZV96bzMybjIyNUJQNTd5RmVzNHREWTNacjE0MFlRaWJTcUVJVEdlR3NtYWZQY0JzWWdxOFNOa2pvUU9nS1BMN21FMjJGMDI4SW9nRDNRWjJWenBGaC1Sa3lpa3g5MTdoZG0tMy1sV3gtNzI2WUJRMTVzdk0?oc=5\" target=\"_blank\">【札幌市北区】12/18 最高5℃、冷えるタイミングがありそう、風が冷たく感じられそう、朝から昼間は雪や雨の予想【朝版】</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "0e6f2d970e3ea8b5d87c7ea3",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616584+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616584+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616584+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "国宝・松本城が札幌の冬を彩る！さっぽろ雪まつりに幅18メートルの大雪像が登場へ…のべ1400人が30日かけ制作！ - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8wbE11VVRzRUJoVFVJbUw0dzJCNml3Q2J0TEtVU2JMN3V3d0VobG5JXzNWU21FdmEta3dLMmRvU2tva3FBbnZGOG05NUUxLTFkRnNfcGN3UkZCdEZ0UTJDQjFGTlNJRTltdHc4RTVvVldYOXlwblNsZ1ZHVjZ0dFU?oc=5",
+        "published": "Thu, 17 Dec 2026 11:13:10 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8wbE11VVRzRUJoVFVJbUw0dzJCNml3Q2J0TEtVU2JMN3V3d0VobG5JXzNWU21FdmEta3dLMmRvU2tva3FBbnZGOG05NUUxLTFkRnNfcGN3UkZCdEZ0UTJDQjFGTlNJRTltdHc4RTVvVldYOXlwblNsZ1ZHVjZ0dFU?oc=5\" target=\"_blank\">国宝・松本城が札幌の冬を彩る！さっぽろ雪まつりに幅18メートルの大雪像が登場へ…のべ1400人が30日かけ制作！</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "札幌・宮の沢に製菓製パン機器の専門店「テンポスバスターズ」（みんなの経済新聞ネットワーク） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9QTUd3b1UzaTVXcmhiQi15aG9OOWVBVDhNNHVFOVRTMl9ua3BXSjRoMlR4Sld1R29QQXBZbm1qRWlVQXliUnZFZFQ1MHZEMnVQZjcwYUQ1VGlUUWc3SjNkV3F0anl4emxiNWZIVmdBRkhWUzd2N21jem9pd1lOZHc?oc=5",
+        "published": "Thu, 17 Dec 2026 14:18:14 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9QTUd3b1UzaTVXcmhiQi15aG9OOWVBVDhNNHVFOVRTMl9ua3BXSjRoMlR4Sld1R29QQXBZbm1qRWlVQXliUnZFZFQ1MHZEMnVQZjcwYUQ1VGlUUWc3SjNkV3F0anl4emxiNWZIVmdBRkhWUzd2N21jem9pd1lOZHc?oc=5\" target=\"_blank\">札幌・宮の沢に製菓製パン機器の専門店「テンポスバスターズ」（みんなの経済新聞ネットワーク）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "133f4d3cec515d810450f0ec",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616603+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616603+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616603+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌・宮の沢に製菓製パン機器の専門店「テンポスバスターズ」（みんなの経済新聞ネットワーク） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9QTUd3b1UzaTVXcmhiQi15aG9OOWVBVDhNNHVFOVRTMl9ua3BXSjRoMlR4Sld1R29QQXBZbm1qRWlVQXliUnZFZFQ1MHZEMnVQZjcwYUQ1VGlUUWc3SjNkV3F0anl4emxiNWZIVmdBRkhWUzd2N21jem9pd1lOZHc?oc=5",
+        "published": "Thu, 17 Dec 2026 14:18:14 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9QTUd3b1UzaTVXcmhiQi15aG9OOWVBVDhNNHVFOVRTMl9ua3BXSjRoMlR4Sld1R29QQXBZbm1qRWlVQXliUnZFZFQ1MHZEMnVQZjcwYUQ1VGlUUWc3SjNkV3F0anl4emxiNWZIVmdBRkhWUzd2N21jem9pd1lOZHc?oc=5\" target=\"_blank\">札幌・宮の沢に製菓製パン機器の専門店「テンポスバスターズ」（みんなの経済新聞ネットワーク）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "「ちいぽけ」がさっぽろ雪まつりに ちいかわ、ハチワレ、うさぎの雪像や限定グッズ（コミックナタリー） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE42c3ZsN290QXF2al9wY3M2LVBOUEJEZnA2cV8tY0NMeGFxM0FJR0tGZzhmeFN2Njl3cHJYdm1DYU1na2FXRzZIY1lIVThPbkN4M05KWEs3OGx5ak1JY251cXdCcTVqc2o1d3BGS0NDdnFwSzVZS0djMkZMUWZaamM?oc=5",
+        "published": "Thu, 17 Dec 2026 07:08:10 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE42c3ZsN290QXF2al9wY3M2LVBOUEJEZnA2cV8tY0NMeGFxM0FJR0tGZzhmeFN2Njl3cHJYdm1DYU1na2FXRzZIY1lIVThPbkN4M05KWEs3OGx5ak1JY251cXdCcTVqc2o1d3BGS0NDdnFwSzVZS0djMkZMUWZaamM?oc=5\" target=\"_blank\">「ちいぽけ」がさっぽろ雪まつりに ちいかわ、ハチワレ、うさぎの雪像や限定グッズ（コミックナタリー）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "69f5ddd60c1258000e048b97",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616620+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616620+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616620+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌・宮の沢に製菓製パン機器の専門店「テンポスバスターズ」（みんなの経済新聞ネットワーク） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9QTUd3b1UzaTVXcmhiQi15aG9OOWVBVDhNNHVFOVRTMl9ua3BXSjRoMlR4Sld1R29QQXBZbm1qRWlVQXliUnZFZFQ1MHZEMnVQZjcwYUQ1VGlUUWc3SjNkV3F0anl4emxiNWZIVmdBRkhWUzd2N21jem9pd1lOZHc?oc=5",
+        "published": "Thu, 17 Dec 2026 14:18:14 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9QTUd3b1UzaTVXcmhiQi15aG9OOWVBVDhNNHVFOVRTMl9ua3BXSjRoMlR4Sld1R29QQXBZbm1qRWlVQXliUnZFZFQ1MHZEMnVQZjcwYUQ1VGlUUWc3SjNkV3F0anl4emxiNWZIVmdBRkhWUzd2N21jem9pd1lOZHc?oc=5\" target=\"_blank\">札幌・宮の沢に製菓製パン機器の専門店「テンポスバスターズ」（みんなの経済新聞ネットワーク）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "おつまみを炙って楽しむ！テントの中でたき火と食事「非日常空間で英気を養って」札幌中心部のホテルでイベント - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1fUE0yclQ0ZkVZbURFcUhadkNZQlpmSE1GbXNZUlhTQ0NNd2FWMGJKY0JuWV9LZG00dnNOc2ZDdDVDUmlBNUIyOWpTaWRYYlVveGt1RzFTWWtxTGdWaF9RSWdoQ1EyNFdWeENtNFE1cjVGNmJqOEtvamMxNnBtTTQ?oc=5",
+        "published": "Wed, 16 Dec 2026 11:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE1fUE0yclQ0ZkVZbURFcUhadkNZQlpmSE1GbXNZUlhTQ0NNd2FWMGJKY0JuWV9LZG00dnNOc2ZDdDVDUmlBNUIyOWpTaWRYYlVveGt1RzFTWWtxTGdWaF9RSWdoQ1EyNFdWeENtNFE1cjVGNmJqOEtvamMxNnBtTTQ?oc=5\" target=\"_blank\">おつまみを炙って楽しむ！テントの中でたき火と食事「非日常空間で英気を養って」札幌中心部のホテルでイベント</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "a684fcf5afeefb2b1c3ab966",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616639+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616639+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616639+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「ちいぽけ」がさっぽろ雪まつりに ちいかわ、ハチワレ、うさぎの雪像や限定グッズ（コミックナタリー） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE42c3ZsN290QXF2al9wY3M2LVBOUEJEZnA2cV8tY0NMeGFxM0FJR0tGZzhmeFN2Njl3cHJYdm1DYU1na2FXRzZIY1lIVThPbkN4M05KWEs3OGx5ak1JY251cXdCcTVqc2o1d3BGS0NDdnFwSzVZS0djMkZMUWZaamM?oc=5",
+        "published": "Thu, 17 Dec 2026 07:08:10 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE42c3ZsN290QXF2al9wY3M2LVBOUEJEZnA2cV8tY0NMeGFxM0FJR0tGZzhmeFN2Njl3cHJYdm1DYU1na2FXRzZIY1lIVThPbkN4M05KWEs3OGx5ak1JY251cXdCcTVqc2o1d3BGS0NDdnFwSzVZS0djMkZMUWZaamM?oc=5\" target=\"_blank\">「ちいぽけ」がさっぽろ雪まつりに ちいかわ、ハチワレ、うさぎの雪像や限定グッズ（コミックナタリー）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "おつまみを炙って楽しむ！テントの中でたき火と食事「非日常空間で英気を養って」札幌中心部のホテルでイベント - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1fUE0yclQ0ZkVZbURFcUhadkNZQlpmSE1GbXNZUlhTQ0NNd2FWMGJKY0JuWV9LZG00dnNOc2ZDdDVDUmlBNUIyOWpTaWRYYlVveGt1RzFTWWtxTGdWaF9RSWdoQ1EyNFdWeENtNFE1cjVGNmJqOEtvamMxNnBtTTQ?oc=5",
+        "published": "Wed, 16 Dec 2026 11:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE1fUE0yclQ0ZkVZbURFcUhadkNZQlpmSE1GbXNZUlhTQ0NNd2FWMGJKY0JuWV9LZG00dnNOc2ZDdDVDUmlBNUIyOWpTaWRYYlVveGt1RzFTWWtxTGdWaF9RSWdoQ1EyNFdWeENtNFE1cjVGNmJqOEtvamMxNnBtTTQ?oc=5\" target=\"_blank\">おつまみを炙って楽しむ！テントの中でたき火と食事「非日常空間で英気を養って」札幌中心部のホテルでイベント</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "99999c75d20e2e069ace69dc",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616655+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616655+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616655+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "国宝・松本城が札幌の冬を彩る！さっぽろ雪まつりに幅18メートルの大雪像が登場へ…のべ1400人が30日かけ制作！ - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8wbE11VVRzRUJoVFVJbUw0dzJCNml3Q2J0TEtVU2JMN3V3d0VobG5JXzNWU21FdmEta3dLMmRvU2tva3FBbnZGOG05NUUxLTFkRnNfcGN3UkZCdEZ0UTJDQjFGTlNJRTltdHc4RTVvVldYOXlwblNsZ1ZHVjZ0dFU?oc=5",
+        "published": "Thu, 17 Dec 2026 11:13:10 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8wbE11VVRzRUJoVFVJbUw0dzJCNml3Q2J0TEtVU2JMN3V3d0VobG5JXzNWU21FdmEta3dLMmRvU2tva3FBbnZGOG05NUUxLTFkRnNfcGN3UkZCdEZ0UTJDQjFGTlNJRTltdHc4RTVvVldYOXlwblNsZ1ZHVjZ0dFU?oc=5\" target=\"_blank\">国宝・松本城が札幌の冬を彩る！さっぽろ雪まつりに幅18メートルの大雪像が登場へ…のべ1400人が30日かけ制作！</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "おつまみを炙って楽しむ！テントの中でたき火と食事「非日常空間で英気を養って」札幌中心部のホテルでイベント - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1fUE0yclQ0ZkVZbURFcUhadkNZQlpmSE1GbXNZUlhTQ0NNd2FWMGJKY0JuWV9LZG00dnNOc2ZDdDVDUmlBNUIyOWpTaWRYYlVveGt1RzFTWWtxTGdWaF9RSWdoQ1EyNFdWeENtNFE1cjVGNmJqOEtvamMxNnBtTTQ?oc=5",
+        "published": "Wed, 16 Dec 2026 11:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE1fUE0yclQ0ZkVZbURFcUhadkNZQlpmSE1GbXNZUlhTQ0NNd2FWMGJKY0JuWV9LZG00dnNOc2ZDdDVDUmlBNUIyOWpTaWRYYlVveGt1RzFTWWtxTGdWaF9RSWdoQ1EyNFdWeENtNFE1cjVGNmJqOEtvamMxNnBtTTQ?oc=5\" target=\"_blank\">おつまみを炙って楽しむ！テントの中でたき火と食事「非日常空間で英気を養って」札幌中心部のホテルでイベント</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "d33c8f2d8c056c8aaee93b42",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616672+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616672+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616672+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌・宮の沢に製菓製パン機器の専門店「テンポスバスターズ」（みんなの経済新聞ネットワーク） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9QTUd3b1UzaTVXcmhiQi15aG9OOWVBVDhNNHVFOVRTMl9ua3BXSjRoMlR4Sld1R29QQXBZbm1qRWlVQXliUnZFZFQ1MHZEMnVQZjcwYUQ1VGlUUWc3SjNkV3F0anl4emxiNWZIVmdBRkhWUzd2N21jem9pd1lOZHc?oc=5",
+        "published": "Thu, 17 Dec 2026 14:18:14 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9QTUd3b1UzaTVXcmhiQi15aG9OOWVBVDhNNHVFOVRTMl9ua3BXSjRoMlR4Sld1R29QQXBZbm1qRWlVQXliUnZFZFQ1MHZEMnVQZjcwYUQ1VGlUUWc3SjNkV3F0anl4emxiNWZIVmdBRkhWUzd2N21jem9pd1lOZHc?oc=5\" target=\"_blank\">札幌・宮の沢に製菓製パン機器の専門店「テンポスバスターズ」（みんなの経済新聞ネットワーク）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "【札幌市中央区】12/18 最高5℃、冷え込み、昼間は雪や雨、風もややある予想【朝版】 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE0yUWpJajI1Wm1oelEtWGtKMHF2eElrVXA5cDR3ZUM2V3MydWZpSkZVVEZnTjNpTXEzMmtlNEpsZDl5WDJONTNaRWx6c21lcWNmS2F4RTlBbm5mYWszUEw2aVRwUC01VVpocGQzNlV0QkFONjNidUpBVzJ1Z1oxcGM?oc=5",
+        "published": "Thu, 17 Dec 2026 20:39:58 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE0yUWpJajI1Wm1oelEtWGtKMHF2eElrVXA5cDR3ZUM2V3MydWZpSkZVVEZnTjNpTXEzMmtlNEpsZDl5WDJONTNaRWx6c21lcWNmS2F4RTlBbm5mYWszUEw2aVRwUC01VVpocGQzNlV0QkFONjNidUpBVzJ1Z1oxcGM?oc=5\" target=\"_blank\">【札幌市中央区】12/18 最高5℃、冷え込み、昼間は雪や雨、風もややある予想【朝版】</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "9a171017e9982d23eb5c5cc2",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616688+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616688+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616688+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【札幌市】入園無料＆手ぶらで雪遊び！「滝野スノーワールド」が12月23日より冬期営業スタート。 - ライブドアニュース",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9zX3BWTFNvbGZRTzdVdk1EcFg3cTlKazR1cjlUYVpLWEI3MTZVOUJWTzFYNUVlLWdhMVNRTWV3b1NSaHNxb0FxQ0c4Z2oybGlhbjVIMVg2c2UxUVNhakww?oc=5",
+        "published": "Thu, 17 Dec 2026 11:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiX0FVX3lxTE9zX3BWTFNvbGZRTzdVdk1EcFg3cTlKazR1cjlUYVpLWEI3MTZVOUJWTzFYNUVlLWdhMVNRTWV3b1NSaHNxb0FxQ0c4Z2oybGlhbjVIMVg2c2UxUVNhakww?oc=5\" target=\"_blank\">【札幌市】入園無料＆手ぶらで雪遊び！「滝野スノーワールド」が12月23日より冬期営業スタート。</a>  <font color=\"#6f6f6f\">ライブドアニュース</font>",
+        "rss_source": {
+          "name": "ライブドアニュース",
+          "url": "https://news.livedoor.com"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "「部活費を盗まれた」とウソ…札幌・琴似中バレー部顧問の男性教諭が約35万円を横領し懲戒免職 札幌市教育委員会 - ライブドアニュース",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE90aGRreE5NcG1rdWt4V3p1NllONFptOTYwY3VLd3hsaXNjYU1IendXYlV2eEdyREhNNzd3djdzdzR3d19XYVVGTDZROU1BbmYwN1U3VzFFZVFVWEY5MHN3?oc=5",
+        "published": "Thu, 17 Dec 2026 12:36:30 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiX0FVX3lxTE90aGRreE5NcG1rdWt4V3p1NllONFptOTYwY3VLd3hsaXNjYU1IendXYlV2eEdyREhNNzd3djdzdzR3d19XYVVGTDZROU1BbmYwN1U3VzFFZVFVWEY5MHN3?oc=5\" target=\"_blank\">「部活費を盗まれた」とウソ…札幌・琴似中バレー部顧問の男性教諭が約35万円を横領し懲戒免職 札幌市教育委員会</a>  <font color=\"#6f6f6f\">ライブドアニュース</font>",
+        "rss_source": {
+          "name": "ライブドアニュース",
+          "url": "https://news.livedoor.com"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "97c2a06e2b97afc013103666",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616716+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616716+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616716+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【札幌市】入園無料＆手ぶらで雪遊び！「滝野スノーワールド」が12月23日より冬期営業スタート。 - ライブドアニュース",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9zX3BWTFNvbGZRTzdVdk1EcFg3cTlKazR1cjlUYVpLWEI3MTZVOUJWTzFYNUVlLWdhMVNRTWV3b1NSaHNxb0FxQ0c4Z2oybGlhbjVIMVg2c2UxUVNhakww?oc=5",
+        "published": "Thu, 17 Dec 2026 11:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiX0FVX3lxTE9zX3BWTFNvbGZRTzdVdk1EcFg3cTlKazR1cjlUYVpLWEI3MTZVOUJWTzFYNUVlLWdhMVNRTWV3b1NSaHNxb0FxQ0c4Z2oybGlhbjVIMVg2c2UxUVNhakww?oc=5\" target=\"_blank\">【札幌市】入園無料＆手ぶらで雪遊び！「滝野スノーワールド」が12月23日より冬期営業スタート。</a>  <font color=\"#6f6f6f\">ライブドアニュース</font>",
+        "rss_source": {
+          "name": "ライブドアニュース",
+          "url": "https://news.livedoor.com"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "「ナルミヤキャラクターズ POP UP SHOP」が2026年12月11日(金)より札幌PARCOに期間限定オープン！ - PR TIMES",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9vbG5ZWnZvTW9GMWloNG5xdjc4R09YSEYtOGVRNlBSQ1dfa2k0QkRGUXR4d0FwRW1VNnhPNE1tYzh0V3FpVTJjV1FiWHhtR0VTY0pYWlExTjRIYl9rNC1NZkliVVVKakg2QUE?oc=5",
+        "published": "Tue, 01 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiakFVX3lxTE9vbG5ZWnZvTW9GMWloNG5xdjc4R09YSEYtOGVRNlBSQ1dfa2k0QkRGUXR4d0FwRW1VNnhPNE1tYzh0V3FpVTJjV1FiWHhtR0VTY0pYWlExTjRIYl9rNC1NZkliVVVKakg2QUE?oc=5\" target=\"_blank\">「ナルミヤキャラクターズ POP UP SHOP」が2026年12月11日(金)より札幌PARCOに期間限定オープン！</a>  <font color=\"#6f6f6f\">PR TIMES</font>",
+        "rss_source": {
+          "name": "PR TIMES",
+          "url": "https://prtimes.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "134ac0a1c84efa17ee929808",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616734+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616734+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616734+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "国宝・松本城が札幌の冬を彩る！さっぽろ雪まつりに幅18メートルの大雪像が登場へ…のべ1400人が30日かけ制作！ - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8wbE11VVRzRUJoVFVJbUw0dzJCNml3Q2J0TEtVU2JMN3V3d0VobG5JXzNWU21FdmEta3dLMmRvU2tva3FBbnZGOG05NUUxLTFkRnNfcGN3UkZCdEZ0UTJDQjFGTlNJRTltdHc4RTVvVldYOXlwblNsZ1ZHVjZ0dFU?oc=5",
+        "published": "Thu, 17 Dec 2026 11:13:10 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8wbE11VVRzRUJoVFVJbUw0dzJCNml3Q2J0TEtVU2JMN3V3d0VobG5JXzNWU21FdmEta3dLMmRvU2tva3FBbnZGOG05NUUxLTFkRnNfcGN3UkZCdEZ0UTJDQjFGTlNJRTltdHc4RTVvVldYOXlwblNsZ1ZHVjZ0dFU?oc=5\" target=\"_blank\">国宝・松本城が札幌の冬を彩る！さっぽろ雪まつりに幅18メートルの大雪像が登場へ…のべ1400人が30日かけ制作！</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "さっぽろ圏スマートアプリのご案内 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBpSTZYUXZQR3pBUGZ1TDR4U1lUbVh0S3VjXzQyakVleEdtcWNUekFOR19hOFBRcHExR21GVVpaVkc0YXM0UFlvRVBJYmRFUzBYcEEwc0NuSQ?oc=5",
+        "published": "Tue, 15 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTFBpSTZYUXZQR3pBUGZ1TDR4U1lUbVh0S3VjXzQyakVleEdtcWNUekFOR19hOFBRcHExR21GVVpaVkc0YXM0UFlvRVBJYmRFUzBYcEEwc0NuSQ?oc=5\" target=\"_blank\">さっぽろ圏スマートアプリのご案内</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "3eef2f671de6cdeeb64912c4",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616753+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616753+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616753+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "「ナルミヤキャラクターズ POP UP SHOP」が2026年12月11日(金)より札幌PARCOに期間限定オープン！ - PR TIMES",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9vbG5ZWnZvTW9GMWloNG5xdjc4R09YSEYtOGVRNlBSQ1dfa2k0QkRGUXR4d0FwRW1VNnhPNE1tYzh0V3FpVTJjV1FiWHhtR0VTY0pYWlExTjRIYl9rNC1NZkliVVVKakg2QUE?oc=5",
+        "published": "Tue, 01 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiakFVX3lxTE9vbG5ZWnZvTW9GMWloNG5xdjc4R09YSEYtOGVRNlBSQ1dfa2k0QkRGUXR4d0FwRW1VNnhPNE1tYzh0V3FpVTJjV1FiWHhtR0VTY0pYWlExTjRIYl9rNC1NZkliVVVKakg2QUE?oc=5\" target=\"_blank\">「ナルミヤキャラクターズ POP UP SHOP」が2026年12月11日(金)より札幌PARCOに期間限定オープン！</a>  <font color=\"#6f6f6f\">PR TIMES</font>",
+        "rss_source": {
+          "name": "PR TIMES",
+          "url": "https://prtimes.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【札幌市】入園無料＆手ぶらで雪遊び！「滝野スノーワールド」が12月23日より冬期営業スタート。 - Infoseek",
+        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE93VV9oY1QxTGhzN1h0UXI0RDVQWk5JRWswdEE3TWNnbk52LV8wYkpRWDhiNGlQRm5SWHUxMDlWd3QwSWt5ZjM2NlBVaFVoT3VrakFoQllZUE1xRDJRTzJzdG1CWF9sSWE1?oc=5",
+        "published": "Thu, 17 Dec 2026 11:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiaEFVX3lxTE93VV9oY1QxTGhzN1h0UXI0RDVQWk5JRWswdEE3TWNnbk52LV8wYkpRWDhiNGlQRm5SWHUxMDlWd3QwSWt5ZjM2NlBVaFVoT3VrakFoQllZUE1xRDJRTzJzdG1CWF9sSWE1?oc=5\" target=\"_blank\">【札幌市】入園無料＆手ぶらで雪遊び！「滝野スノーワールド」が12月23日より冬期営業スタート。</a>  <font color=\"#6f6f6f\">Infoseek</font>",
+        "rss_source": {
+          "name": "Infoseek",
+          "url": "https://news.infoseek.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "297f1fcc7a053619f05474fe",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616769+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616769+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616769+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌市内2ホテルで初の同時開催！無料で楽しめるホテルロビーアート展 『HAPPY SMILE ART in 三井ガーデンホテルズ』 - ニコニコニュース",
+        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE02dDYxS0NTMzJyN3EwOFl1WUNDMEVQYWZIa3hpQnVIOVVkN3gza1NjVlVabVE3YzA4eV9relVESjlIRmpjTXFkQTNWd1AzVnVLd3RWcmhqa2tyTGh5NW1JV3dRMER4RnpsS21XTm1ZZFBNN3hNVVhfZE9hZw?oc=5",
+        "published": "Thu, 17 Dec 2026 15:15:39 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMie0FVX3lxTE02dDYxS0NTMzJyN3EwOFl1WUNDMEVQYWZIa3hpQnVIOVVkN3gza1NjVlVabVE3YzA4eV9relVESjlIRmpjTXFkQTNWd1AzVnVLd3RWcmhqa2tyTGh5NW1JV3dRMER4RnpsS21XTm1ZZFBNN3hNVVhfZE9hZw?oc=5\" target=\"_blank\">札幌市内2ホテルで初の同時開催！無料で楽しめるホテルロビーアート展 『HAPPY SMILE ART in 三井ガーデンホテルズ』</a>  <font color=\"#6f6f6f\">ニコニコニュース</font>",
+        "rss_source": {
+          "name": "ニコニコニュース",
+          "url": "https://news.nicovideo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌市内の大学へのご支援（ご寄付）のお願い - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE96WWVJclU3MmpsLXBQSjBRM2VpM0hnMWdBYU1hZVFuVWRhbWtGNjRPM3V6cm1RdzhraW1kQmx3Q3dWRUpaeUVJRmlSUzBxdjh5d0F6VTJ0Yw?oc=5",
+        "published": "Tue, 01 Dec 2026 03:07:48 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE96WWVJclU3MmpsLXBQSjBRM2VpM0hnMWdBYU1hZVFuVWRhbWtGNjRPM3V6cm1RdzhraW1kQmx3Q3dWRUpaeUVJRmlSUzBxdjh5d0F6VTJ0Yw?oc=5\" target=\"_blank\">札幌市内の大学へのご支援（ご寄付）のお願い</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "cfb6ba9f354f199f45399548",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616785+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616785+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616785+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "レンズが捉えた北海道の1年　札幌で報道写真展はじまる　道内を巡回 - ｄメニューニュース",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOUXMtZVlvak1PTjBLRFhTRUZXd3dYX3d3azRxY3ZkVU9JVGNGell2OFB2TDhYS0JVOG1IaXRtVm1XTjBHeHhQU2JMM2dhS1NUcnpWTzRRa0JYVEF3ZTdCS0tpTXdtVDJ0eWNEaFJTRmxCRmVVVWtTZ1ljRWRKaWVURnp3T2NVdUl5Tm85VEZrRUpGaVdiSTRjNdIBngFBVV95cUxPVnpUYUtoWXUyVGFITzZDZFUxOVQ2aTVLQmFGTXFDYzFNaF9VLVVzTm11Yy04cXFJSEpRakMwRGJiV3dlNk9yRzNzRG8wY3cxelhqNkw1UWJkU3FoUURnbzZmZmRoMklBX2tyTF9LTXIzMkx6bUFWMWRLeXRYZGcwdUV2MERILVRzSnBJcm02NDZCYVlJc3N6TTJvLUJEUQ?oc=5",
+        "published": "Thu, 17 Dec 2026 07:20:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMimAFBVV95cUxOUXMtZVlvak1PTjBLRFhTRUZXd3dYX3d3azRxY3ZkVU9JVGNGell2OFB2TDhYS0JVOG1IaXRtVm1XTjBHeHhQU2JMM2dhS1NUcnpWTzRRa0JYVEF3ZTdCS0tpTXdtVDJ0eWNEaFJTRmxCRmVVVWtTZ1ljRWRKaWVURnp3T2NVdUl5Tm85VEZrRUpGaVdiSTRjNdIBngFBVV95cUxPVnpUYUtoWXUyVGFITzZDZFUxOVQ2aTVLQmFGTXFDYzFNaF9VLVVzTm11Yy04cXFJSEpRakMwRGJiV3dlNk9yRzNzRG8wY3cxelhqNkw1UWJkU3FoUURnbzZmZmRoMklBX2tyTF9LTXIzMkx6bUFWMWRLeXRYZGcwdUV2MERILVRzSnBJcm02NDZCYVlJc3N6TTJvLUJEUQ?oc=5\" target=\"_blank\">レンズが捉えた北海道の1年　札幌で報道写真展はじまる　道内を巡回</a>  <font color=\"#6f6f6f\">ｄメニューニュース</font>",
+        "rss_source": {
+          "name": "ｄメニューニュース",
+          "url": "https://topics.smt.docomo.ne.jp"
+        },
+        "collection_role": "source_unconfirmed"
+      },
+      "article_b": {
+        "title": "悪質なカニの電話勧誘販売　札幌の2業者を処分 - ｄメニューニュース",
+        "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOa2F3cWhkV3piU1pSSTVGY1lPRFNfZlFIN2xmdUp1RDBlb1kxOExyY1JsZ3pDREZ0bWFpdHNBbkd0a0VDV1ZvbS14bWRYcFZhdGN1N2NocmZGcmFTMnhxVmJYUGd0NGVXN0xDeFMxVmJRQmgxQkdPUDA0ZzhiU3dkWXJpbXBpZUVua2fSAY8BQVVfeXFMT05xaXlfb0dLT2VqYnphY3I1ZjRkUXZfY0kyWWdkdEFDTTRBMkhOdWtBejgyRmpVYUktSk1KaWVhZ3dnYk1DSXNienViS2pvcG4tVUtJNkVGeDF5TVBPSGItVUpkd1hKa0owaXNGb09ZY3FqV2twOHFMQ3hVTDJxUGl3Y1Y0eFNxU1U0N1ZrUmM?oc=5",
+        "published": "Thu, 17 Dec 2026 08:01:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiigFBVV95cUxOa2F3cWhkV3piU1pSSTVGY1lPRFNfZlFIN2xmdUp1RDBlb1kxOExyY1JsZ3pDREZ0bWFpdHNBbkd0a0VDV1ZvbS14bWRYcFZhdGN1N2NocmZGcmFTMnhxVmJYUGd0NGVXN0xDeFMxVmJRQmgxQkdPUDA0ZzhiU3dkWXJpbXBpZUVua2fSAY8BQVVfeXFMT05xaXlfb0dLT2VqYnphY3I1ZjRkUXZfY0kyWWdkdEFDTTRBMkhOdWtBejgyRmpVYUktSk1KaWVhZ3dnYk1DSXNienViS2pvcG4tVUtJNkVGeDF5TVBPSGItVUpkd1hKa0owaXNGb09ZY3FqV2twOHFMQ3hVTDJxUGl3Y1Y0eFNxU1U0N1ZrUmM?oc=5\" target=\"_blank\">悪質なカニの電話勧誘販売　札幌の2業者を処分</a>  <font color=\"#6f6f6f\">ｄメニューニュース</font>",
+        "rss_source": {
+          "name": "ｄメニューニュース",
+          "url": "https://topics.smt.docomo.ne.jp"
+        },
+        "collection_role": "source_unconfirmed"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "a180ccafb33fd07ee0fa40b3",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616807+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616807+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616807+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "2026年の発生件数は435件 札幌で“火事多発”の理由 非常時に役立つグッズとは 北海道 【フカよみ】 - TVer",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5ucWt6NWdpeXZnRWg4Q2p1S3EwMklka3NOYTlHWUNYOERYUG4xLWppUDlTX0VFREhPSFRMLUEtVERWaFoxUUJrQVR5aw?oc=5",
+        "published": "Thu, 17 Dec 2026 16:04:27 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiS0FVX3lxTE5ucWt6NWdpeXZnRWg4Q2p1S3EwMklka3NOYTlHWUNYOERYUG4xLWppUDlTX0VFREhPSFRMLUEtVERWaFoxUUJrQVR5aw?oc=5\" target=\"_blank\">2026年の発生件数は435件 札幌で“火事多発”の理由 非常時に役立つグッズとは 北海道 【フカよみ】</a>  <font color=\"#6f6f6f\">TVer</font>",
+        "rss_source": {
+          "name": "TVer",
+          "url": "https://tver.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "「ナルミヤキャラクターズ POP UP SHOP」が2026年12月11日(金)より札幌PARCOに期間限定オープン！ - PR TIMES",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9vbG5ZWnZvTW9GMWloNG5xdjc4R09YSEYtOGVRNlBSQ1dfa2k0QkRGUXR4d0FwRW1VNnhPNE1tYzh0V3FpVTJjV1FiWHhtR0VTY0pYWlExTjRIYl9rNC1NZkliVVVKakg2QUE?oc=5",
+        "published": "Tue, 01 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiakFVX3lxTE9vbG5ZWnZvTW9GMWloNG5xdjc4R09YSEYtOGVRNlBSQ1dfa2k0QkRGUXR4d0FwRW1VNnhPNE1tYzh0V3FpVTJjV1FiWHhtR0VTY0pYWlExTjRIYl9rNC1NZkliVVVKakg2QUE?oc=5\" target=\"_blank\">「ナルミヤキャラクターズ POP UP SHOP」が2026年12月11日(金)より札幌PARCOに期間限定オープン！</a>  <font color=\"#6f6f6f\">PR TIMES</font>",
+        "rss_source": {
+          "name": "PR TIMES",
+          "url": "https://prtimes.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "44f743229855040bb7023c2f",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616823+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616823+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616823+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【札幌市】入園無料＆手ぶらで雪遊び！「滝野スノーワールド」が12月23日より冬期営業スタート。 - ライブドアニュース",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9zX3BWTFNvbGZRTzdVdk1EcFg3cTlKazR1cjlUYVpLWEI3MTZVOUJWTzFYNUVlLWdhMVNRTWV3b1NSaHNxb0FxQ0c4Z2oybGlhbjVIMVg2c2UxUVNhakww?oc=5",
+        "published": "Thu, 17 Dec 2026 11:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiX0FVX3lxTE9zX3BWTFNvbGZRTzdVdk1EcFg3cTlKazR1cjlUYVpLWEI3MTZVOUJWTzFYNUVlLWdhMVNRTWV3b1NSaHNxb0FxQ0c4Z2oybGlhbjVIMVg2c2UxUVNhakww?oc=5\" target=\"_blank\">【札幌市】入園無料＆手ぶらで雪遊び！「滝野スノーワールド」が12月23日より冬期営業スタート。</a>  <font color=\"#6f6f6f\">ライブドアニュース</font>",
+        "rss_source": {
+          "name": "ライブドアニュース",
+          "url": "https://news.livedoor.com"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "さっぽろ圏スマートアプリのご案内 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBpSTZYUXZQR3pBUGZ1TDR4U1lUbVh0S3VjXzQyakVleEdtcWNUekFOR19hOFBRcHExR21GVVpaVkc0YXM0UFlvRVBJYmRFUzBYcEEwc0NuSQ?oc=5",
+        "published": "Tue, 15 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTFBpSTZYUXZQR3pBUGZ1TDR4U1lUbVh0S3VjXzQyakVleEdtcWNUekFOR19hOFBRcHExR21GVVpaVkc0YXM0UFlvRVBJYmRFUzBYcEEwc0NuSQ?oc=5\" target=\"_blank\">さっぽろ圏スマートアプリのご案内</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "10f6d48ef18dbb601661bce8",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616840+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616840+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616840+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【札幌市】入園無料＆手ぶらで雪遊び！「滝野スノーワールド」が12月23日より冬期営業スタート。 - ライブドアニュース",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9zX3BWTFNvbGZRTzdVdk1EcFg3cTlKazR1cjlUYVpLWEI3MTZVOUJWTzFYNUVlLWdhMVNRTWV3b1NSaHNxb0FxQ0c4Z2oybGlhbjVIMVg2c2UxUVNhakww?oc=5",
+        "published": "Thu, 17 Dec 2026 11:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiX0FVX3lxTE9zX3BWTFNvbGZRTzdVdk1EcFg3cTlKazR1cjlUYVpLWEI3MTZVOUJWTzFYNUVlLWdhMVNRTWV3b1NSaHNxb0FxQ0c4Z2oybGlhbjVIMVg2c2UxUVNhakww?oc=5\" target=\"_blank\">【札幌市】入園無料＆手ぶらで雪遊び！「滝野スノーワールド」が12月23日より冬期営業スタート。</a>  <font color=\"#6f6f6f\">ライブドアニュース</font>",
+        "rss_source": {
+          "name": "ライブドアニュース",
+          "url": "https://news.livedoor.com"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "環境アセスメント（環境影響評価）の総合情報 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE40QUNSUFJuTGc5VU1CNTNpRGhMQzc3c05abU9wa0xKR3R4R1RiWkplRXhqZndhcEVMUGF5QzNPXzFfMENFb0ROSll2RnFmUDRLY3ppSw?oc=5",
+        "published": "Mon, 07 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiVEFVX3lxTE40QUNSUFJuTGc5VU1CNTNpRGhMQzc3c05abU9wa0xKR3R4R1RiWkplRXhqZndhcEVMUGF5QzNPXzFfMENFb0ROSll2RnFmUDRLY3ppSw?oc=5\" target=\"_blank\">環境アセスメント（環境影響評価）の総合情報</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "28079fec58671f84881f096f",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616856+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616856+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616856+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "さっぽろ圏スマートアプリのご案内 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBpSTZYUXZQR3pBUGZ1TDR4U1lUbVh0S3VjXzQyakVleEdtcWNUekFOR19hOFBRcHExR21GVVpaVkc0YXM0UFlvRVBJYmRFUzBYcEEwc0NuSQ?oc=5",
+        "published": "Tue, 15 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTFBpSTZYUXZQR3pBUGZ1TDR4U1lUbVh0S3VjXzQyakVleEdtcWNUekFOR19hOFBRcHExR21GVVpaVkc0YXM0UFlvRVBJYmRFUzBYcEEwc0NuSQ?oc=5\" target=\"_blank\">さっぽろ圏スマートアプリのご案内</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "環境アセスメント（環境影響評価）の総合情報 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE40QUNSUFJuTGc5VU1CNTNpRGhMQzc3c05abU9wa0xKR3R4R1RiWkplRXhqZndhcEVMUGF5QzNPXzFfMENFb0ROSll2RnFmUDRLY3ppSw?oc=5",
+        "published": "Mon, 07 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiVEFVX3lxTE40QUNSUFJuTGc5VU1CNTNpRGhMQzc3c05abU9wa0xKR3R4R1RiWkplRXhqZndhcEVMUGF5QzNPXzFfMENFb0ROSll2RnFmUDRLY3ppSw?oc=5\" target=\"_blank\">環境アセスメント（環境影響評価）の総合情報</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "49f8fbbddbacafc7826c35ce",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616871+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616871+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616871+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【札幌市】入園無料＆手ぶらで雪遊び！「滝野スノーワールド」が12月23日より冬期営業スタート。 - ライブドアニュース",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9zX3BWTFNvbGZRTzdVdk1EcFg3cTlKazR1cjlUYVpLWEI3MTZVOUJWTzFYNUVlLWdhMVNRTWV3b1NSaHNxb0FxQ0c4Z2oybGlhbjVIMVg2c2UxUVNhakww?oc=5",
+        "published": "Thu, 17 Dec 2026 11:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiX0FVX3lxTE9zX3BWTFNvbGZRTzdVdk1EcFg3cTlKazR1cjlUYVpLWEI3MTZVOUJWTzFYNUVlLWdhMVNRTWV3b1NSaHNxb0FxQ0c4Z2oybGlhbjVIMVg2c2UxUVNhakww?oc=5\" target=\"_blank\">【札幌市】入園無料＆手ぶらで雪遊び！「滝野スノーワールド」が12月23日より冬期営業スタート。</a>  <font color=\"#6f6f6f\">ライブドアニュース</font>",
+        "rss_source": {
+          "name": "ライブドアニュース",
+          "url": "https://news.livedoor.com"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "バリアフリーチェックシステムの概要 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5KLWg5VURDV2ZWUW54WkpObWdFOVBCMExVbzk5REFEaEFWREpob1dCV3VnODMyYUc4MFFLTnVpT0tsWGUxUWl5cm1NeUN4eGdjQ1Vyb1Nn?oc=5",
+        "published": "Tue, 15 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE5KLWg5VURDV2ZWUW54WkpObWdFOVBCMExVbzk5REFEaEFWREpob1dCV3VnODMyYUc4MFFLTnVpT0tsWGUxUWl5cm1NeUN4eGdjQ1Vyb1Nn?oc=5\" target=\"_blank\">バリアフリーチェックシステムの概要</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "613aaf6f616f75738559facd",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616886+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616886+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616886+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【札幌市】入園無料＆手ぶらで雪遊び！「滝野スノーワールド」が12月23日より冬期営業スタート。 - ライブドアニュース",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9zX3BWTFNvbGZRTzdVdk1EcFg3cTlKazR1cjlUYVpLWEI3MTZVOUJWTzFYNUVlLWdhMVNRTWV3b1NSaHNxb0FxQ0c4Z2oybGlhbjVIMVg2c2UxUVNhakww?oc=5",
+        "published": "Thu, 17 Dec 2026 11:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiX0FVX3lxTE9zX3BWTFNvbGZRTzdVdk1EcFg3cTlKazR1cjlUYVpLWEI3MTZVOUJWTzFYNUVlLWdhMVNRTWV3b1NSaHNxb0FxQ0c4Z2oybGlhbjVIMVg2c2UxUVNhakww?oc=5\" target=\"_blank\">【札幌市】入園無料＆手ぶらで雪遊び！「滝野スノーワールド」が12月23日より冬期営業スタート。</a>  <font color=\"#6f6f6f\">ライブドアニュース</font>",
+        "rss_source": {
+          "name": "ライブドアニュース",
+          "url": "https://news.livedoor.com"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌市介護保険事業計画推進委員会の概要 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1nZENUN00teTJkRFptWlZGalVxQkF0SFVKLVNTTEhNeDN3R2lhOWJMaFM4Y1pzekVtWERabU9HbklqZG1VQlhDYmFmYW9OLUZKQW5ESmotcw?oc=5",
+        "published": "Tue, 01 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE1nZENUN00teTJkRFptWlZGalVxQkF0SFVKLVNTTEhNeDN3R2lhOWJMaFM4Y1pzekVtWERabU9HbklqZG1VQlhDYmFmYW9OLUZKQW5ESmotcw?oc=5\" target=\"_blank\">札幌市介護保険事業計画推進委員会の概要</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "bd03111b63ece7885f46836a",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616902+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616902+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616902+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【札幌市】入園無料＆手ぶらで雪遊び！「滝野スノーワールド」が12月23日より冬期営業スタート。 - ライブドアニュース",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9zX3BWTFNvbGZRTzdVdk1EcFg3cTlKazR1cjlUYVpLWEI3MTZVOUJWTzFYNUVlLWdhMVNRTWV3b1NSaHNxb0FxQ0c4Z2oybGlhbjVIMVg2c2UxUVNhakww?oc=5",
+        "published": "Thu, 17 Dec 2026 11:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiX0FVX3lxTE9zX3BWTFNvbGZRTzdVdk1EcFg3cTlKazR1cjlUYVpLWEI3MTZVOUJWTzFYNUVlLWdhMVNRTWV3b1NSaHNxb0FxQ0c4Z2oybGlhbjVIMVg2c2UxUVNhakww?oc=5\" target=\"_blank\">【札幌市】入園無料＆手ぶらで雪遊び！「滝野スノーワールド」が12月23日より冬期営業スタート。</a>  <font color=\"#6f6f6f\">ライブドアニュース</font>",
+        "rss_source": {
+          "name": "ライブドアニュース",
+          "url": "https://news.livedoor.com"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌市内の大学へのご支援（ご寄付）のお願い - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE96WWVJclU3MmpsLXBQSjBRM2VpM0hnMWdBYU1hZVFuVWRhbWtGNjRPM3V6cm1RdzhraW1kQmx3Q3dWRUpaeUVJRmlSUzBxdjh5d0F6VTJ0Yw?oc=5",
+        "published": "Tue, 01 Dec 2026 03:07:48 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE96WWVJclU3MmpsLXBQSjBRM2VpM0hnMWdBYU1hZVFuVWRhbWtGNjRPM3V6cm1RdzhraW1kQmx3Q3dWRUpaeUVJRmlSUzBxdjh5d0F6VTJ0Yw?oc=5\" target=\"_blank\">札幌市内の大学へのご支援（ご寄付）のお願い</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "9a3c7d4abf7f5a42fba821f6",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616916+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616916+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616916+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "巡業での対戦で一山本関に勝った札幌の中学3年が錣山部屋入門へ 相撲歴2年余りで体重約100キロから145キロに「大きな名前を背負うような力士になりたい」 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBpVlBBQjM2c215eGxadzFfd2Q4WkRIQ3cxSEg4bkdsZjB3QmNQcmgwTWx2YXRwaERuMEhzXy1FNERKVkthR1JlNUQ1MG5oNVNlNkd0LTlCOA?oc=5",
+        "published": "Thu, 17 Dec 2026 12:07:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTFBpVlBBQjM2c215eGxadzFfd2Q4WkRIQ3cxSEg4bkdsZjB3QmNQcmgwTWx2YXRwaERuMEhzXy1FNERKVkthR1JlNUQ1MG5oNVNlNkd0LTlCOA?oc=5\" target=\"_blank\">巡業での対戦で一山本関に勝った札幌の中学3年が錣山部屋入門へ 相撲歴2年余りで体重約100キロから145キロに「大きな名前を背負うような力士になりたい」</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【札幌市北区】12/18 最高5℃、冷えるタイミングがありそう、風が冷たく感じられそう、朝から昼間は雪や雨の予想【朝版】 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE05WG9LZV96bzMybjIyNUJQNTd5RmVzNHREWTNacjE0MFlRaWJTcUVJVEdlR3NtYWZQY0JzWWdxOFNOa2pvUU9nS1BMN21FMjJGMDI4SW9nRDNRWjJWenBGaC1Sa3lpa3g5MTdoZG0tMy1sV3gtNzI2WUJRMTVzdk0?oc=5",
+        "published": "Thu, 17 Dec 2026 20:40:06 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE05WG9LZV96bzMybjIyNUJQNTd5RmVzNHREWTNacjE0MFlRaWJTcUVJVEdlR3NtYWZQY0JzWWdxOFNOa2pvUU9nS1BMN21FMjJGMDI4SW9nRDNRWjJWenBGaC1Sa3lpa3g5MTdoZG0tMy1sV3gtNzI2WUJRMTVzdk0?oc=5\" target=\"_blank\">【札幌市北区】12/18 最高5℃、冷えるタイミングがありそう、風が冷たく感じられそう、朝から昼間は雪や雨の予想【朝版】</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "b36f97c8fef57304726863bd",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616935+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616935+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616935+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "羽田空港、「新千歳空港→札幌」のJRきっぷ券売機を設置。1タミ・2タミの保安検査通過後 - トラベル Watch",
+        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE53MkJwdE1PZ0p2bk9YUmJHQzhCZ2N5N3RkdWlVdlpIT1g5bGQwa3lNUjBGQjFOMmFHZE5oRkJ5WUhrUldFNFhCcGFrU2d5azBwdVJNekthVl8yejdwUzFpT0RtbENqTzl1?oc=5",
+        "published": "Tue, 15 Dec 2026 15:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiaEFVX3lxTE53MkJwdE1PZ0p2bk9YUmJHQzhCZ2N5N3RkdWlVdlpIT1g5bGQwa3lNUjBGQjFOMmFHZE5oRkJ5WUhrUldFNFhCcGFrU2d5azBwdVJNekthVl8yejdwUzFpT0RtbENqTzl1?oc=5\" target=\"_blank\">羽田空港、「新千歳空港→札幌」のJRきっぷ券売機を設置。1タミ・2タミの保安検査通過後</a>  <font color=\"#6f6f6f\">トラベル Watch</font>",
+        "rss_source": {
+          "name": "トラベル Watch",
+          "url": "https://travel.watch.impress.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "JR北海道が大雪対策で札幌駅「ポイント除雪」を4か所に集中 快速エアポートを優先運行へ 77億円投じるも作業員不足が課題 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9oQ05DZk5LT1ZLc3M2ZVIwdzVvbTBITlpoNE9HVkU1SVZsMWp5Z3hwek1OcWJXVmhWY3haZmI2N1NQSUJZN3ZxQTBCanh6eGkxY0t1ZzZNMFQ4ZU1lUWVZ?oc=5",
+        "published": "Wed, 16 Dec 2026 13:55:31 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiX0FVX3lxTE9oQ05DZk5LT1ZLc3M2ZVIwdzVvbTBITlpoNE9HVkU1SVZsMWp5Z3hwek1OcWJXVmhWY3haZmI2N1NQSUJZN3ZxQTBCanh6eGkxY0t1ZzZNMFQ4ZU1lUWVZ?oc=5\" target=\"_blank\">JR北海道が大雪対策で札幌駅「ポイント除雪」を4か所に集中 快速エアポートを優先運行へ 77億円投じるも作業員不足が課題</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "d3928af8bfdb6af9694507c9",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616954+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616954+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616954+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "国宝・松本城が札幌の冬を彩る！さっぽろ雪まつりに幅18メートルの大雪像が登場へ…のべ1400人が30日かけ制作！ - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8wbE11VVRzRUJoVFVJbUw0dzJCNml3Q2J0TEtVU2JMN3V3d0VobG5JXzNWU21FdmEta3dLMmRvU2tva3FBbnZGOG05NUUxLTFkRnNfcGN3UkZCdEZ0UTJDQjFGTlNJRTltdHc4RTVvVldYOXlwblNsZ1ZHVjZ0dFU?oc=5",
+        "published": "Thu, 17 Dec 2026 11:13:10 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8wbE11VVRzRUJoVFVJbUw0dzJCNml3Q2J0TEtVU2JMN3V3d0VobG5JXzNWU21FdmEta3dLMmRvU2tva3FBbnZGOG05NUUxLTFkRnNfcGN3UkZCdEZ0UTJDQjFGTlNJRTltdHc4RTVvVldYOXlwblNsZ1ZHVjZ0dFU?oc=5\" target=\"_blank\">国宝・松本城が札幌の冬を彩る！さっぽろ雪まつりに幅18メートルの大雪像が登場へ…のべ1400人が30日かけ制作！</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "新千歳—バンクーバー「愛される路線に」 18日就航、札幌で記念式典 - 47NEWS",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5QaFBaLWJmTkFGSHlwZTFTbzBKaXlwMHd1ZUt5TWJRVXpDdHc1UUpOdkMwMVotZkU2YUMyVllXSWVCTkZSUGVBbjY1Zw?oc=5",
+        "published": "Thu, 17 Dec 2026 12:17:11 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiS0FVX3lxTE5QaFBaLWJmTkFGSHlwZTFTbzBKaXlwMHd1ZUt5TWJRVXpDdHc1UUpOdkMwMVotZkU2YUMyVllXSWVCTkZSUGVBbjY1Zw?oc=5\" target=\"_blank\">新千歳—バンクーバー「愛される路線に」 18日就航、札幌で記念式典</a>  <font color=\"#6f6f6f\">47NEWS</font>",
+        "rss_source": {
+          "name": "47NEWS",
+          "url": "https://www.47news.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "2aa4dc747313b0baa9501c69",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616971+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616971+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616971+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "新千歳—バンクーバー「愛される路線に」 18日就航、札幌で記念式典 - 47NEWS",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5QaFBaLWJmTkFGSHlwZTFTbzBKaXlwMHd1ZUt5TWJRVXpDdHc1UUpOdkMwMVotZkU2YUMyVllXSWVCTkZSUGVBbjY1Zw?oc=5",
+        "published": "Thu, 17 Dec 2026 12:17:11 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiS0FVX3lxTE5QaFBaLWJmTkFGSHlwZTFTbzBKaXlwMHd1ZUt5TWJRVXpDdHc1UUpOdkMwMVotZkU2YUMyVllXSWVCTkZSUGVBbjY1Zw?oc=5\" target=\"_blank\">新千歳—バンクーバー「愛される路線に」 18日就航、札幌で記念式典</a>  <font color=\"#6f6f6f\">47NEWS</font>",
+        "rss_source": {
+          "name": "47NEWS",
+          "url": "https://www.47news.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【札幌市中央区】12/18 最高5℃、冷え込み、昼間は雪や雨、風もややある予想【朝版】 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE0yUWpJajI1Wm1oelEtWGtKMHF2eElrVXA5cDR3ZUM2V3MydWZpSkZVVEZnTjNpTXEzMmtlNEpsZDl5WDJONTNaRWx6c21lcWNmS2F4RTlBbm5mYWszUEw2aVRwUC01VVpocGQzNlV0QkFONjNidUpBVzJ1Z1oxcGM?oc=5",
+        "published": "Thu, 17 Dec 2026 20:39:58 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE0yUWpJajI1Wm1oelEtWGtKMHF2eElrVXA5cDR3ZUM2V3MydWZpSkZVVEZnTjNpTXEzMmtlNEpsZDl5WDJONTNaRWx6c21lcWNmS2F4RTlBbm5mYWszUEw2aVRwUC01VVpocGQzNlV0QkFONjNidUpBVzJ1Z1oxcGM?oc=5\" target=\"_blank\">【札幌市中央区】12/18 最高5℃、冷え込み、昼間は雪や雨、風もややある予想【朝版】</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "98d9b0fb54ed66b682e81293",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.616987+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.616987+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.616987+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "国宝・松本城が札幌の冬を彩る！さっぽろ雪まつりに幅18メートルの大雪像が登場へ…のべ1400人が30日かけ制作！ - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8wbE11VVRzRUJoVFVJbUw0dzJCNml3Q2J0TEtVU2JMN3V3d0VobG5JXzNWU21FdmEta3dLMmRvU2tva3FBbnZGOG05NUUxLTFkRnNfcGN3UkZCdEZ0UTJDQjFGTlNJRTltdHc4RTVvVldYOXlwblNsZ1ZHVjZ0dFU?oc=5",
+        "published": "Thu, 17 Dec 2026 11:13:10 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8wbE11VVRzRUJoVFVJbUw0dzJCNml3Q2J0TEtVU2JMN3V3d0VobG5JXzNWU21FdmEta3dLMmRvU2tva3FBbnZGOG05NUUxLTFkRnNfcGN3UkZCdEZ0UTJDQjFGTlNJRTltdHc4RTVvVldYOXlwblNsZ1ZHVjZ0dFU?oc=5\" target=\"_blank\">国宝・松本城が札幌の冬を彩る！さっぽろ雪まつりに幅18メートルの大雪像が登場へ…のべ1400人が30日かけ制作！</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "レンズが捉えた北海道の1年　札幌で報道写真展はじまる　道内を巡回 - ｄメニューニュース",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOUXMtZVlvak1PTjBLRFhTRUZXd3dYX3d3azRxY3ZkVU9JVGNGell2OFB2TDhYS0JVOG1IaXRtVm1XTjBHeHhQU2JMM2dhS1NUcnpWTzRRa0JYVEF3ZTdCS0tpTXdtVDJ0eWNEaFJTRmxCRmVVVWtTZ1ljRWRKaWVURnp3T2NVdUl5Tm85VEZrRUpGaVdiSTRjNdIBngFBVV95cUxPVnpUYUtoWXUyVGFITzZDZFUxOVQ2aTVLQmFGTXFDYzFNaF9VLVVzTm11Yy04cXFJSEpRakMwRGJiV3dlNk9yRzNzRG8wY3cxelhqNkw1UWJkU3FoUURnbzZmZmRoMklBX2tyTF9LTXIzMkx6bUFWMWRLeXRYZGcwdUV2MERILVRzSnBJcm02NDZCYVlJc3N6TTJvLUJEUQ?oc=5",
+        "published": "Thu, 17 Dec 2026 07:20:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMimAFBVV95cUxOUXMtZVlvak1PTjBLRFhTRUZXd3dYX3d3azRxY3ZkVU9JVGNGell2OFB2TDhYS0JVOG1IaXRtVm1XTjBHeHhQU2JMM2dhS1NUcnpWTzRRa0JYVEF3ZTdCS0tpTXdtVDJ0eWNEaFJTRmxCRmVVVWtTZ1ljRWRKaWVURnp3T2NVdUl5Tm85VEZrRUpGaVdiSTRjNdIBngFBVV95cUxPVnpUYUtoWXUyVGFITzZDZFUxOVQ2aTVLQmFGTXFDYzFNaF9VLVVzTm11Yy04cXFJSEpRakMwRGJiV3dlNk9yRzNzRG8wY3cxelhqNkw1UWJkU3FoUURnbzZmZmRoMklBX2tyTF9LTXIzMkx6bUFWMWRLeXRYZGcwdUV2MERILVRzSnBJcm02NDZCYVlJc3N6TTJvLUJEUQ?oc=5\" target=\"_blank\">レンズが捉えた北海道の1年　札幌で報道写真展はじまる　道内を巡回</a>  <font color=\"#6f6f6f\">ｄメニューニュース</font>",
+        "rss_source": {
+          "name": "ｄメニューニュース",
+          "url": "https://topics.smt.docomo.ne.jp"
+        },
+        "collection_role": "source_unconfirmed"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "bd64293463eb5629af36a244",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.617005+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.617005+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.617005+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "レンズが捉えた北海道の1年　札幌で報道写真展はじまる　道内を巡回 - ｄメニューニュース",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOUXMtZVlvak1PTjBLRFhTRUZXd3dYX3d3azRxY3ZkVU9JVGNGell2OFB2TDhYS0JVOG1IaXRtVm1XTjBHeHhQU2JMM2dhS1NUcnpWTzRRa0JYVEF3ZTdCS0tpTXdtVDJ0eWNEaFJTRmxCRmVVVWtTZ1ljRWRKaWVURnp3T2NVdUl5Tm85VEZrRUpGaVdiSTRjNdIBngFBVV95cUxPVnpUYUtoWXUyVGFITzZDZFUxOVQ2aTVLQmFGTXFDYzFNaF9VLVVzTm11Yy04cXFJSEpRakMwRGJiV3dlNk9yRzNzRG8wY3cxelhqNkw1UWJkU3FoUURnbzZmZmRoMklBX2tyTF9LTXIzMkx6bUFWMWRLeXRYZGcwdUV2MERILVRzSnBJcm02NDZCYVlJc3N6TTJvLUJEUQ?oc=5",
+        "published": "Thu, 17 Dec 2026 07:20:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMimAFBVV95cUxOUXMtZVlvak1PTjBLRFhTRUZXd3dYX3d3azRxY3ZkVU9JVGNGell2OFB2TDhYS0JVOG1IaXRtVm1XTjBHeHhQU2JMM2dhS1NUcnpWTzRRa0JYVEF3ZTdCS0tpTXdtVDJ0eWNEaFJTRmxCRmVVVWtTZ1ljRWRKaWVURnp3T2NVdUl5Tm85VEZrRUpGaVdiSTRjNdIBngFBVV95cUxPVnpUYUtoWXUyVGFITzZDZFUxOVQ2aTVLQmFGTXFDYzFNaF9VLVVzTm11Yy04cXFJSEpRakMwRGJiV3dlNk9yRzNzRG8wY3cxelhqNkw1UWJkU3FoUURnbzZmZmRoMklBX2tyTF9LTXIzMkx6bUFWMWRLeXRYZGcwdUV2MERILVRzSnBJcm02NDZCYVlJc3N6TTJvLUJEUQ?oc=5\" target=\"_blank\">レンズが捉えた北海道の1年　札幌で報道写真展はじまる　道内を巡回</a>  <font color=\"#6f6f6f\">ｄメニューニュース</font>",
+        "rss_source": {
+          "name": "ｄメニューニュース",
+          "url": "https://topics.smt.docomo.ne.jp"
+        },
+        "collection_role": "source_unconfirmed"
+      },
+      "article_b": {
+        "title": "札幌・宮の沢に製菓製パン機器の専門店「テンポスバスターズ」（みんなの経済新聞ネットワーク） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9QTUd3b1UzaTVXcmhiQi15aG9OOWVBVDhNNHVFOVRTMl9ua3BXSjRoMlR4Sld1R29QQXBZbm1qRWlVQXliUnZFZFQ1MHZEMnVQZjcwYUQ1VGlUUWc3SjNkV3F0anl4emxiNWZIVmdBRkhWUzd2N21jem9pd1lOZHc?oc=5",
+        "published": "Thu, 17 Dec 2026 14:18:14 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9QTUd3b1UzaTVXcmhiQi15aG9OOWVBVDhNNHVFOVRTMl9ua3BXSjRoMlR4Sld1R29QQXBZbm1qRWlVQXliUnZFZFQ1MHZEMnVQZjcwYUQ1VGlUUWc3SjNkV3F0anl4emxiNWZIVmdBRkhWUzd2N21jem9pd1lOZHc?oc=5\" target=\"_blank\">札幌・宮の沢に製菓製パン機器の専門店「テンポスバスターズ」（みんなの経済新聞ネットワーク）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "b78d5b84ff98a977b4df6de6",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.617024+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.617024+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.617024+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "国宝・松本城が札幌の冬を彩る！さっぽろ雪まつりに幅18メートルの大雪像が登場へ…のべ1400人が30日かけ制作！ - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8wbE11VVRzRUJoVFVJbUw0dzJCNml3Q2J0TEtVU2JMN3V3d0VobG5JXzNWU21FdmEta3dLMmRvU2tva3FBbnZGOG05NUUxLTFkRnNfcGN3UkZCdEZ0UTJDQjFGTlNJRTltdHc4RTVvVldYOXlwblNsZ1ZHVjZ0dFU?oc=5",
+        "published": "Thu, 17 Dec 2026 11:13:10 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8wbE11VVRzRUJoVFVJbUw0dzJCNml3Q2J0TEtVU2JMN3V3d0VobG5JXzNWU21FdmEta3dLMmRvU2tva3FBbnZGOG05NUUxLTFkRnNfcGN3UkZCdEZ0UTJDQjFGTlNJRTltdHc4RTVvVldYOXlwblNsZ1ZHVjZ0dFU?oc=5\" target=\"_blank\">国宝・松本城が札幌の冬を彩る！さっぽろ雪まつりに幅18メートルの大雪像が登場へ…のべ1400人が30日かけ制作！</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "来年2月のさっぽろ雪まつりの大雪像発表 「松本城」に巨大滑り台も [北海道] - 朝日新聞",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE43cFg1dTdNcVIxbm5LU1pDcDJHV0JDZ1pmVzFORFNoSHA4NnZlU2Z0U1J3cnpOQjNiUlVNNzdhS2ZoV243UHpfSWFoME1STkdUcjBZdnNkQzdoQU41ZFVxRnNaVnljM2M?oc=5",
+        "published": "Thu, 17 Dec 2026 10:08:14 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE43cFg1dTdNcVIxbm5LU1pDcDJHV0JDZ1pmVzFORFNoSHA4NnZlU2Z0U1J3cnpOQjNiUlVNNzdhS2ZoV243UHpfSWFoME1STkdUcjBZdnNkQzdoQU41ZFVxRnNaVnljM2M?oc=5\" target=\"_blank\">来年2月のさっぽろ雪まつりの大雪像発表 「松本城」に巨大滑り台も [北海道]</a>  <font color=\"#6f6f6f\">朝日新聞</font>",
+        "rss_source": {
+          "name": "朝日新聞",
+          "url": "https://www.asahi.com"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "afd5c20abb002cbcfc2ffe7c",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.617042+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.617042+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.617042+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "国宝・松本城が札幌の冬を彩る！さっぽろ雪まつりに幅18メートルの大雪像が登場へ…のべ1400人が30日かけ制作！ - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8wbE11VVRzRUJoVFVJbUw0dzJCNml3Q2J0TEtVU2JMN3V3d0VobG5JXzNWU21FdmEta3dLMmRvU2tva3FBbnZGOG05NUUxLTFkRnNfcGN3UkZCdEZ0UTJDQjFGTlNJRTltdHc4RTVvVldYOXlwblNsZ1ZHVjZ0dFU?oc=5",
+        "published": "Thu, 17 Dec 2026 11:13:10 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE8wbE11VVRzRUJoVFVJbUw0dzJCNml3Q2J0TEtVU2JMN3V3d0VobG5JXzNWU21FdmEta3dLMmRvU2tva3FBbnZGOG05NUUxLTFkRnNfcGN3UkZCdEZ0UTJDQjFGTlNJRTltdHc4RTVvVldYOXlwblNsZ1ZHVjZ0dFU?oc=5\" target=\"_blank\">国宝・松本城が札幌の冬を彩る！さっぽろ雪まつりに幅18メートルの大雪像が登場へ…のべ1400人が30日かけ制作！</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "悪質なカニの電話勧誘販売　札幌の2業者を処分 - ｄメニューニュース",
+        "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOa2F3cWhkV3piU1pSSTVGY1lPRFNfZlFIN2xmdUp1RDBlb1kxOExyY1JsZ3pDREZ0bWFpdHNBbkd0a0VDV1ZvbS14bWRYcFZhdGN1N2NocmZGcmFTMnhxVmJYUGd0NGVXN0xDeFMxVmJRQmgxQkdPUDA0ZzhiU3dkWXJpbXBpZUVua2fSAY8BQVVfeXFMT05xaXlfb0dLT2VqYnphY3I1ZjRkUXZfY0kyWWdkdEFDTTRBMkhOdWtBejgyRmpVYUktSk1KaWVhZ3dnYk1DSXNienViS2pvcG4tVUtJNkVGeDF5TVBPSGItVUpkd1hKa0owaXNGb09ZY3FqV2twOHFMQ3hVTDJxUGl3Y1Y0eFNxU1U0N1ZrUmM?oc=5",
+        "published": "Thu, 17 Dec 2026 08:01:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiigFBVV95cUxOa2F3cWhkV3piU1pSSTVGY1lPRFNfZlFIN2xmdUp1RDBlb1kxOExyY1JsZ3pDREZ0bWFpdHNBbkd0a0VDV1ZvbS14bWRYcFZhdGN1N2NocmZGcmFTMnhxVmJYUGd0NGVXN0xDeFMxVmJRQmgxQkdPUDA0ZzhiU3dkWXJpbXBpZUVua2fSAY8BQVVfeXFMT05xaXlfb0dLT2VqYnphY3I1ZjRkUXZfY0kyWWdkdEFDTTRBMkhOdWtBejgyRmpVYUktSk1KaWVhZ3dnYk1DSXNienViS2pvcG4tVUtJNkVGeDF5TVBPSGItVUpkd1hKa0owaXNGb09ZY3FqV2twOHFMQ3hVTDJxUGl3Y1Y0eFNxU1U0N1ZrUmM?oc=5\" target=\"_blank\">悪質なカニの電話勧誘販売　札幌の2業者を処分</a>  <font color=\"#6f6f6f\">ｄメニューニュース</font>",
+        "rss_source": {
+          "name": "ｄメニューニュース",
+          "url": "https://topics.smt.docomo.ne.jp"
+        },
+        "collection_role": "source_unconfirmed"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "53c18fec3b9007926e115938",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.617063+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.617063+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.617063+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌・宮の沢に製菓製パン機器の専門店「テンポスバスターズ」（みんなの経済新聞ネットワーク） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9QTUd3b1UzaTVXcmhiQi15aG9OOWVBVDhNNHVFOVRTMl9ua3BXSjRoMlR4Sld1R29QQXBZbm1qRWlVQXliUnZFZFQ1MHZEMnVQZjcwYUQ1VGlUUWc3SjNkV3F0anl4emxiNWZIVmdBRkhWUzd2N21jem9pd1lOZHc?oc=5",
+        "published": "Thu, 17 Dec 2026 14:18:14 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9QTUd3b1UzaTVXcmhiQi15aG9OOWVBVDhNNHVFOVRTMl9ua3BXSjRoMlR4Sld1R29QQXBZbm1qRWlVQXliUnZFZFQ1MHZEMnVQZjcwYUQ1VGlUUWc3SjNkV3F0anl4emxiNWZIVmdBRkhWUzd2N21jem9pd1lOZHc?oc=5\" target=\"_blank\">札幌・宮の沢に製菓製パン機器の専門店「テンポスバスターズ」（みんなの経済新聞ネットワーク）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "悪質なカニの電話勧誘販売　札幌の2業者を処分 - ｄメニューニュース",
+        "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOa2F3cWhkV3piU1pSSTVGY1lPRFNfZlFIN2xmdUp1RDBlb1kxOExyY1JsZ3pDREZ0bWFpdHNBbkd0a0VDV1ZvbS14bWRYcFZhdGN1N2NocmZGcmFTMnhxVmJYUGd0NGVXN0xDeFMxVmJRQmgxQkdPUDA0ZzhiU3dkWXJpbXBpZUVua2fSAY8BQVVfeXFMT05xaXlfb0dLT2VqYnphY3I1ZjRkUXZfY0kyWWdkdEFDTTRBMkhOdWtBejgyRmpVYUktSk1KaWVhZ3dnYk1DSXNienViS2pvcG4tVUtJNkVGeDF5TVBPSGItVUpkd1hKa0owaXNGb09ZY3FqV2twOHFMQ3hVTDJxUGl3Y1Y0eFNxU1U0N1ZrUmM?oc=5",
+        "published": "Thu, 17 Dec 2026 08:01:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiigFBVV95cUxOa2F3cWhkV3piU1pSSTVGY1lPRFNfZlFIN2xmdUp1RDBlb1kxOExyY1JsZ3pDREZ0bWFpdHNBbkd0a0VDV1ZvbS14bWRYcFZhdGN1N2NocmZGcmFTMnhxVmJYUGd0NGVXN0xDeFMxVmJRQmgxQkdPUDA0ZzhiU3dkWXJpbXBpZUVua2fSAY8BQVVfeXFMT05xaXlfb0dLT2VqYnphY3I1ZjRkUXZfY0kyWWdkdEFDTTRBMkhOdWtBejgyRmpVYUktSk1KaWVhZ3dnYk1DSXNienViS2pvcG4tVUtJNkVGeDF5TVBPSGItVUpkd1hKa0owaXNGb09ZY3FqV2twOHFMQ3hVTDJxUGl3Y1Y0eFNxU1U0N1ZrUmM?oc=5\" target=\"_blank\">悪質なカニの電話勧誘販売　札幌の2業者を処分</a>  <font color=\"#6f6f6f\">ｄメニューニュース</font>",
+        "rss_source": {
+          "name": "ｄメニューニュース",
+          "url": "https://topics.smt.docomo.ne.jp"
+        },
+        "collection_role": "source_unconfirmed"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "66e88e652a83bcd1a43dd621",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.617081+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.617081+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.617081+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "2026年の発生件数は435件 札幌で“火事多発”の理由 非常時に役立つグッズとは 北海道 【フカよみ】 - TVer",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5ucWt6NWdpeXZnRWg4Q2p1S3EwMklka3NOYTlHWUNYOERYUG4xLWppUDlTX0VFREhPSFRMLUEtVERWaFoxUUJrQVR5aw?oc=5",
+        "published": "Thu, 17 Dec 2026 16:04:27 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiS0FVX3lxTE5ucWt6NWdpeXZnRWg4Q2p1S3EwMklka3NOYTlHWUNYOERYUG4xLWppUDlTX0VFREhPSFRMLUEtVERWaFoxUUJrQVR5aw?oc=5\" target=\"_blank\">2026年の発生件数は435件 札幌で“火事多発”の理由 非常時に役立つグッズとは 北海道 【フカよみ】</a>  <font color=\"#6f6f6f\">TVer</font>",
+        "rss_source": {
+          "name": "TVer",
+          "url": "https://tver.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "「ちいぽけ」がさっぽろ雪まつりに ちいかわ、ハチワレ、うさぎの雪像や限定グッズ（コミックナタリー） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE42c3ZsN290QXF2al9wY3M2LVBOUEJEZnA2cV8tY0NMeGFxM0FJR0tGZzhmeFN2Njl3cHJYdm1DYU1na2FXRzZIY1lIVThPbkN4M05KWEs3OGx5ak1JY251cXdCcTVqc2o1d3BGS0NDdnFwSzVZS0djMkZMUWZaamM?oc=5",
+        "published": "Thu, 17 Dec 2026 07:08:10 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE42c3ZsN290QXF2al9wY3M2LVBOUEJEZnA2cV8tY0NMeGFxM0FJR0tGZzhmeFN2Njl3cHJYdm1DYU1na2FXRzZIY1lIVThPbkN4M05KWEs3OGx5ak1JY251cXdCcTVqc2o1d3BGS0NDdnFwSzVZS0djMkZMUWZaamM?oc=5\" target=\"_blank\">「ちいぽけ」がさっぽろ雪まつりに ちいかわ、ハチワレ、うさぎの雪像や限定グッズ（コミックナタリー）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "680ae2e120e7465c39b03379",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.617098+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.617098+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.617098+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌市内2ホテルで初の同時開催！無料で楽しめるホテルロビーアート展 『HAPPY SMILE ART in 三井ガーデンホテルズ』 - ニコニコニュース",
+        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE02dDYxS0NTMzJyN3EwOFl1WUNDMEVQYWZIa3hpQnVIOVVkN3gza1NjVlVabVE3YzA4eV9relVESjlIRmpjTXFkQTNWd1AzVnVLd3RWcmhqa2tyTGh5NW1JV3dRMER4RnpsS21XTm1ZZFBNN3hNVVhfZE9hZw?oc=5",
+        "published": "Thu, 17 Dec 2026 15:15:39 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMie0FVX3lxTE02dDYxS0NTMzJyN3EwOFl1WUNDMEVQYWZIa3hpQnVIOVVkN3gza1NjVlVabVE3YzA4eV9relVESjlIRmpjTXFkQTNWd1AzVnVLd3RWcmhqa2tyTGh5NW1JV3dRMER4RnpsS21XTm1ZZFBNN3hNVVhfZE9hZw?oc=5\" target=\"_blank\">札幌市内2ホテルで初の同時開催！無料で楽しめるホテルロビーアート展 『HAPPY SMILE ART in 三井ガーデンホテルズ』</a>  <font color=\"#6f6f6f\">ニコニコニュース</font>",
+        "rss_source": {
+          "name": "ニコニコニュース",
+          "url": "https://news.nicovideo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "おつまみを炙って楽しむ！テントの中でたき火と食事「非日常空間で英気を養って」札幌中心部のホテルでイベント - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1fUE0yclQ0ZkVZbURFcUhadkNZQlpmSE1GbXNZUlhTQ0NNd2FWMGJKY0JuWV9LZG00dnNOc2ZDdDVDUmlBNUIyOWpTaWRYYlVveGt1RzFTWWtxTGdWaF9RSWdoQ1EyNFdWeENtNFE1cjVGNmJqOEtvamMxNnBtTTQ?oc=5",
+        "published": "Wed, 16 Dec 2026 11:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE1fUE0yclQ0ZkVZbURFcUhadkNZQlpmSE1GbXNZUlhTQ0NNd2FWMGJKY0JuWV9LZG00dnNOc2ZDdDVDUmlBNUIyOWpTaWRYYlVveGt1RzFTWWtxTGdWaF9RSWdoQ1EyNFdWeENtNFE1cjVGNmJqOEtvamMxNnBtTTQ?oc=5\" target=\"_blank\">おつまみを炙って楽しむ！テントの中でたき火と食事「非日常空間で英気を養って」札幌中心部のホテルでイベント</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "531b8c86b4fee6f45ef7bda1",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.617121+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.617121+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.617121+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【札幌市中央区】12/18 最高5℃、冷え込み、昼間は雪や雨、風もややある予想【朝版】 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE0yUWpJajI1Wm1oelEtWGtKMHF2eElrVXA5cDR3ZUM2V3MydWZpSkZVVEZnTjNpTXEzMmtlNEpsZDl5WDJONTNaRWx6c21lcWNmS2F4RTlBbm5mYWszUEw2aVRwUC01VVpocGQzNlV0QkFONjNidUpBVzJ1Z1oxcGM?oc=5",
+        "published": "Thu, 17 Dec 2026 20:39:58 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE0yUWpJajI1Wm1oelEtWGtKMHF2eElrVXA5cDR3ZUM2V3MydWZpSkZVVEZnTjNpTXEzMmtlNEpsZDl5WDJONTNaRWx6c21lcWNmS2F4RTlBbm5mYWszUEw2aVRwUC01VVpocGQzNlV0QkFONjNidUpBVzJ1Z1oxcGM?oc=5\" target=\"_blank\">【札幌市中央区】12/18 最高5℃、冷え込み、昼間は雪や雨、風もややある予想【朝版】</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "【札幌市北区】12/18 最高5℃、冷えるタイミングがありそう、風が冷たく感じられそう、朝から昼間は雪や雨の予想【朝版】 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE05WG9LZV96bzMybjIyNUJQNTd5RmVzNHREWTNacjE0MFlRaWJTcUVJVEdlR3NtYWZQY0JzWWdxOFNOa2pvUU9nS1BMN21FMjJGMDI4SW9nRDNRWjJWenBGaC1Sa3lpa3g5MTdoZG0tMy1sV3gtNzI2WUJRMTVzdk0?oc=5",
+        "published": "Thu, 17 Dec 2026 20:40:06 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE05WG9LZV96bzMybjIyNUJQNTd5RmVzNHREWTNacjE0MFlRaWJTcUVJVEdlR3NtYWZQY0JzWWdxOFNOa2pvUU9nS1BMN21FMjJGMDI4SW9nRDNRWjJWenBGaC1Sa3lpa3g5MTdoZG0tMy1sV3gtNzI2WUJRMTVzdk0?oc=5\" target=\"_blank\">【札幌市北区】12/18 最高5℃、冷えるタイミングがありそう、風が冷たく感じられそう、朝から昼間は雪や雨の予想【朝版】</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "e3a3ba6d5555458b14787436",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.617138+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.617138+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.617138+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "部活関連費約36万円を横領 中学校教諭を懲戒免職 ウィンドブレーカー代など未払いで発覚 当初は「盗まれた」と虚偽説明 札幌市 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1oTVhvRGF6akpMX0ctbHhQYTJ3dHh3cVMwcW5TQkxoT1M5aERPTFUteWtEZjBOSGtxY0xTRXlZYVAwZ2dPcllEVlJVbXNQeFhHbDdrcWdtYzlfY0k0ZVYtTXhuNnZVbWdqZHFEdzJzOHo5TV80X2E1LXE5Q2hRc0E?oc=5",
+        "published": "Thu, 17 Dec 2026 21:29:51 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE1oTVhvRGF6akpMX0ctbHhQYTJ3dHh3cVMwcW5TQkxoT1M5aERPTFUteWtEZjBOSGtxY0xTRXlZYVAwZ2dPcllEVlJVbXNQeFhHbDdrcWdtYzlfY0k0ZVYtTXhuNnZVbWdqZHFEdzJzOHo5TV80X2E1LXE5Q2hRc0E?oc=5\" target=\"_blank\">部活関連費約36万円を横領 中学校教諭を懲戒免職 ウィンドブレーカー代など未払いで発覚 当初は「盗まれた」と虚偽説明 札幌市</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "「部活費を盗まれた」とウソ…札幌・琴似中バレー部顧問の男性教諭が約35万円を横領し懲戒免職 札幌市教育委員会 - ライブドアニュース",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE90aGRreE5NcG1rdWt4V3p1NllONFptOTYwY3VLd3hsaXNjYU1IendXYlV2eEdyREhNNzd3djdzdzR3d19XYVVGTDZROU1BbmYwN1U3VzFFZVFVWEY5MHN3?oc=5",
+        "published": "Thu, 17 Dec 2026 12:36:30 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiX0FVX3lxTE90aGRreE5NcG1rdWt4V3p1NllONFptOTYwY3VLd3hsaXNjYU1IendXYlV2eEdyREhNNzd3djdzdzR3d19XYVVGTDZROU1BbmYwN1U3VzFFZVFVWEY5MHN3?oc=5\" target=\"_blank\">「部活費を盗まれた」とウソ…札幌・琴似中バレー部顧問の男性教諭が約35万円を横領し懲戒免職 札幌市教育委員会</a>  <font color=\"#6f6f6f\">ライブドアニュース</font>",
+        "rss_source": {
+          "name": "ライブドアニュース",
+          "url": "https://news.livedoor.com"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "cc5ebb456fc1688553b144d4",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.617155+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.617155+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.617155+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "1年中、どこかでイベント 元気いっぱいの町 厚別西町内会連合会＜MYタウン厚別区＞ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5VOWlYTV9qa0RmVkN6Qm54c1dSOUtzMFJ2a1dXX2hJN3lvTHJQSTcxNWZJNzU3NUZod3hFVlpQRDR2X1F2SlEyd0FvdW1sQk5VVUdET1U2U29sdmpXNnBrRUFRUHg?oc=5",
+        "published": "Thu, 17 Dec 2026 21:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE5VOWlYTV9qa0RmVkN6Qm54c1dSOUtzMFJ2a1dXX2hJN3lvTHJQSTcxNWZJNzU3NUZod3hFVlpQRDR2X1F2SlEyd0FvdW1sQk5VVUdET1U2U29sdmpXNnBrRUFRUHg?oc=5\" target=\"_blank\">1年中、どこかでイベント 元気いっぱいの町 厚別西町内会連合会＜MYタウン厚別区＞</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "北海道内、18日警報級の暴風雪恐れ 交通機関の乱れ警戒 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5UcVljSnpNZnZKMXowa3oyYVduS25hbHFyYUNUUVVLTlNzZTEtQXJuMDd1b3J3OVQ3TVVzUmhJVVR0X3M5ZWlCZEt2OHc3cThuZXJPMC1veVZOdw?oc=5",
+        "published": "Thu, 17 Dec 2026 01:20:05 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5UcVljSnpNZnZKMXowa3oyYVduS25hbHFyYUNUUVVLTlNzZTEtQXJuMDd1b3J3OVQ3TVVzUmhJVVR0X3M5ZWlCZEt2OHc3cThuZXJPMC1veVZOdw?oc=5\" target=\"_blank\">北海道内、18日警報級の暴風雪恐れ 交通機関の乱れ警戒</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "fd46d96a97a16fdc44d51f0f",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.617170+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.617170+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.617170+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "バリアフリーチェックシステムの概要 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5KLWg5VURDV2ZWUW54WkpObWdFOVBCMExVbzk5REFEaEFWREpob1dCV3VnODMyYUc4MFFLTnVpT0tsWGUxUWl5cm1NeUN4eGdjQ1Vyb1Nn?oc=5",
+        "published": "Tue, 15 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE5KLWg5VURDV2ZWUW54WkpObWdFOVBCMExVbzk5REFEaEFWREpob1dCV3VnODMyYUc4MFFLTnVpT0tsWGUxUWl5cm1NeUN4eGdjQ1Vyb1Nn?oc=5\" target=\"_blank\">バリアフリーチェックシステムの概要</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌市介護保険事業計画推進委員会の概要 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1nZENUN00teTJkRFptWlZGalVxQkF0SFVKLVNTTEhNeDN3R2lhOWJMaFM4Y1pzekVtWERabU9HbklqZG1VQlhDYmFmYW9OLUZKQW5ESmotcw?oc=5",
+        "published": "Tue, 01 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE1nZENUN00teTJkRFptWlZGalVxQkF0SFVKLVNTTEhNeDN3R2lhOWJMaFM4Y1pzekVtWERabU9HbklqZG1VQlhDYmFmYW9OLUZKQW5ESmotcw?oc=5\" target=\"_blank\">札幌市介護保険事業計画推進委員会の概要</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "b97e86542df317ddb732fe5d",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.617187+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.617187+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.617187+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【札幌大学】2027年度一般選抜・大学入学共通テスト利用選抜を実施 ―― 1学群8専攻の併願定額制や得意科目を活かせる2教科受験、国公立大の合格発表後まで待てる入学手続きなど受験生を強力サポート - 大学プレスセンター",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE45MnEyTlppSUE5Wm01eXJBY3NELUVjamZWTXk5Zng4T2M2VGM3UGJLb0tFYkpvZGNGVnRyZGVvUk9oZzRtaU1RMnZmYlpTNlhabE1KSmR3?oc=5",
+        "published": "Thu, 17 Dec 2026 21:03:42 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE45MnEyTlppSUE5Wm01eXJBY3NELUVjamZWTXk5Zng4T2M2VGM3UGJLb0tFYkpvZGNGVnRyZGVvUk9oZzRtaU1RMnZmYlpTNlhabE1KSmR3?oc=5\" target=\"_blank\">【札幌大学】2027年度一般選抜・大学入学共通テスト利用選抜を実施 ―― 1学群8専攻の併願定額制や得意科目を活かせる2教科受験、国公立大の合格発表後まで待てる入学手続きなど受験生を強力サポート</a>  <font color=\"#6f6f6f\">大学プレスセンター</font>",
+        "rss_source": {
+          "name": "大学プレスセンター",
+          "url": "https://www.u-presscenter.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌市内の大学へのご支援（ご寄付）のお願い - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE96WWVJclU3MmpsLXBQSjBRM2VpM0hnMWdBYU1hZVFuVWRhbWtGNjRPM3V6cm1RdzhraW1kQmx3Q3dWRUpaeUVJRmlSUzBxdjh5d0F6VTJ0Yw?oc=5",
+        "published": "Tue, 01 Dec 2026 03:07:48 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE96WWVJclU3MmpsLXBQSjBRM2VpM0hnMWdBYU1hZVFuVWRhbWtGNjRPM3V6cm1RdzhraW1kQmx3Q3dWRUpaeUVJRmlSUzBxdjh5d0F6VTJ0Yw?oc=5\" target=\"_blank\">札幌市内の大学へのご支援（ご寄付）のお願い</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "3b5f0cb46f3f9475f4a07047",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:16.617203+00:00",
+    "first_seen_at": "2026-12-17T22:50:16.617203+00:00",
+    "last_seen_at": "2026-12-17T22:50:16.617203+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "group_merge",
+    "reason": "explicit_pair_conflict",
+    "payload": {
+      "groups": [
+        {
+          "event_name": "酒酔い運転でスピードを出しショベルローダーに“当て逃げ”した疑い 札幌市の56歳の男を逮捕 - HTB 北海道テレビ",
+          "articles": [
+            {
+              "title": "酒酔い運転でスピードを出しショベルローダーに“当て逃げ”した疑い 札幌市の56歳の男を逮捕 - HTB 北海道テレビ",
+              "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9QQmJjZU1XMU1IczgtRHVWMVVTbmU5SnpYSUJreDd3WUpxMy15djhDLVM4UkJWVzlaN2IyUEV3UTRDU29qSUhKTklQX0FWZkJac1NoblBNRkhSZw?oc=5",
+              "published": "Wed, 16 Dec 2026 14:28:00 GMT",
+              "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9QQmJjZU1XMU1IczgtRHVWMVVTbmU5SnpYSUJreDd3WUpxMy15djhDLVM4UkJWVzlaN2IyUEV3UTRDU29qSUhKTklQX0FWZkJac1NoblBNRkhSZw?oc=5\" target=\"_blank\">酒酔い運転でスピードを出しショベルローダーに“当て逃げ”した疑い 札幌市の56歳の男を逮捕</a>  <font color=\"#6f6f6f\">HTB 北海道テレビ</font>",
+              "rss_source": {
+                "name": "HTB 北海道テレビ",
+                "url": "https://www.htb.co.jp"
+              },
+              "collection_role": "primary"
+            }
+          ],
+          "article_count": 1
+        },
+        {
+          "event_name": "さっぽろ圏スマートアプリのご案内 - 札幌市",
+          "articles": [
+            {
+              "title": "さっぽろ圏スマートアプリのご案内 - 札幌市",
+              "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBpSTZYUXZQR3pBUGZ1TDR4U1lUbVh0S3VjXzQyakVleEdtcWNUekFOR19hOFBRcHExR21GVVpaVkc0YXM0UFlvRVBJYmRFUzBYcEEwc0NuSQ?oc=5",
+              "published": "Tue, 15 Dec 2026 08:00:00 GMT",
+              "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTFBpSTZYUXZQR3pBUGZ1TDR4U1lUbVh0S3VjXzQyakVleEdtcWNUekFOR19hOFBRcHExR21GVVpaVkc0YXM0UFlvRVBJYmRFUzBYcEEwc0NuSQ?oc=5\" target=\"_blank\">さっぽろ圏スマートアプリのご案内</a>  <font color=\"#6f6f6f\">札幌市</font>",
+              "rss_source": {
+                "name": "札幌市",
+                "url": "https://www.city.sapporo.jp"
+              },
+              "collection_role": "primary"
+            }
+          ],
+          "article_count": 1
+        }
+      ]
+    },
+    "review_id": "a96269e20fb7e4e1db59781f",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:17.969153+00:00",
+    "first_seen_at": "2026-12-17T22:50:17.969153+00:00",
+    "last_seen_at": "2026-12-17T22:50:17.969153+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "group_merge",
+    "reason": "explicit_pair_conflict",
+    "payload": {
+      "groups": [
+        {
+          "event_name": "酒酔い運転でスピードを出しショベルローダーに“当て逃げ”した疑い 札幌市の56歳の男を逮捕 - HTB 北海道テレビ",
+          "articles": [
+            {
+              "title": "酒酔い運転でスピードを出しショベルローダーに“当て逃げ”した疑い 札幌市の56歳の男を逮捕 - HTB 北海道テレビ",
+              "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9QQmJjZU1XMU1IczgtRHVWMVVTbmU5SnpYSUJreDd3WUpxMy15djhDLVM4UkJWVzlaN2IyUEV3UTRDU29qSUhKTklQX0FWZkJac1NoblBNRkhSZw?oc=5",
+              "published": "Wed, 16 Dec 2026 14:28:00 GMT",
+              "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9QQmJjZU1XMU1IczgtRHVWMVVTbmU5SnpYSUJreDd3WUpxMy15djhDLVM4UkJWVzlaN2IyUEV3UTRDU29qSUhKTklQX0FWZkJac1NoblBNRkhSZw?oc=5\" target=\"_blank\">酒酔い運転でスピードを出しショベルローダーに“当て逃げ”した疑い 札幌市の56歳の男を逮捕</a>  <font color=\"#6f6f6f\">HTB 北海道テレビ</font>",
+              "rss_source": {
+                "name": "HTB 北海道テレビ",
+                "url": "https://www.htb.co.jp"
+              },
+              "collection_role": "primary"
+            }
+          ],
+          "article_count": 1
+        },
+        {
+          "event_name": "環境アセスメント（環境影響評価）の総合情報 - 札幌市",
+          "articles": [
+            {
+              "title": "環境アセスメント（環境影響評価）の総合情報 - 札幌市",
+              "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE40QUNSUFJuTGc5VU1CNTNpRGhMQzc3c05abU9wa0xKR3R4R1RiWkplRXhqZndhcEVMUGF5QzNPXzFfMENFb0ROSll2RnFmUDRLY3ppSw?oc=5",
+              "published": "Mon, 07 Dec 2026 08:00:00 GMT",
+              "description": "<a href=\"https://news.google.com/rss/articles/CBMiVEFVX3lxTE40QUNSUFJuTGc5VU1CNTNpRGhMQzc3c05abU9wa0xKR3R4R1RiWkplRXhqZndhcEVMUGF5QzNPXzFfMENFb0ROSll2RnFmUDRLY3ppSw?oc=5\" target=\"_blank\">環境アセスメント（環境影響評価）の総合情報</a>  <font color=\"#6f6f6f\">札幌市</font>",
+              "rss_source": {
+                "name": "札幌市",
+                "url": "https://www.city.sapporo.jp"
+              },
+              "collection_role": "primary"
+            }
+          ],
+          "article_count": 1
+        }
+      ]
+    },
+    "review_id": "8ad2533b3081e5119e0774ac",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:17.969206+00:00",
+    "first_seen_at": "2026-12-17T22:50:17.969206+00:00",
+    "last_seen_at": "2026-12-17T22:50:17.969206+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "group_merge",
+    "reason": "explicit_pair_conflict",
+    "payload": {
+      "groups": [
+        {
+          "event_name": "酒酔い運転でスピードを出しショベルローダーに“当て逃げ”した疑い 札幌市の56歳の男を逮捕 - HTB 北海道テレビ",
+          "articles": [
+            {
+              "title": "酒酔い運転でスピードを出しショベルローダーに“当て逃げ”した疑い 札幌市の56歳の男を逮捕 - HTB 北海道テレビ",
+              "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9QQmJjZU1XMU1IczgtRHVWMVVTbmU5SnpYSUJreDd3WUpxMy15djhDLVM4UkJWVzlaN2IyUEV3UTRDU29qSUhKTklQX0FWZkJac1NoblBNRkhSZw?oc=5",
+              "published": "Wed, 16 Dec 2026 14:28:00 GMT",
+              "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9QQmJjZU1XMU1IczgtRHVWMVVTbmU5SnpYSUJreDd3WUpxMy15djhDLVM4UkJWVzlaN2IyUEV3UTRDU29qSUhKTklQX0FWZkJac1NoblBNRkhSZw?oc=5\" target=\"_blank\">酒酔い運転でスピードを出しショベルローダーに“当て逃げ”した疑い 札幌市の56歳の男を逮捕</a>  <font color=\"#6f6f6f\">HTB 北海道テレビ</font>",
+              "rss_source": {
+                "name": "HTB 北海道テレビ",
+                "url": "https://www.htb.co.jp"
+              },
+              "collection_role": "primary"
+            }
+          ],
+          "article_count": 1
+        },
+        {
+          "event_name": "滝野スノーワールドが12月23日より冬期営業スタート",
+          "articles": [
+            {
+              "title": "【札幌市】入園無料＆手ぶらで雪遊び！「滝野スノーワールド」が12月23日より冬期営業スタート。 - ライブドアニュース",
+              "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9zX3BWTFNvbGZRTzdVdk1EcFg3cTlKazR1cjlUYVpLWEI3MTZVOUJWTzFYNUVlLWdhMVNRTWV3b1NSaHNxb0FxQ0c4Z2oybGlhbjVIMVg2c2UxUVNhakww?oc=5",
+              "published": "Thu, 17 Dec 2026 11:00:00 GMT",
+              "description": "<a href=\"https://news.google.com/rss/articles/CBMiX0FVX3lxTE9zX3BWTFNvbGZRTzdVdk1EcFg3cTlKazR1cjlUYVpLWEI3MTZVOUJWTzFYNUVlLWdhMVNRTWV3b1NSaHNxb0FxQ0c4Z2oybGlhbjVIMVg2c2UxUVNhakww?oc=5\" target=\"_blank\">【札幌市】入園無料＆手ぶらで雪遊び！「滝野スノーワールド」が12月23日より冬期営業スタート。</a>  <font color=\"#6f6f6f\">ライブドアニュース</font>",
+              "rss_source": {
+                "name": "ライブドアニュース",
+                "url": "https://news.livedoor.com"
+              },
+              "collection_role": "primary"
+            },
+            {
+              "title": "【札幌市】入園無料＆手ぶらで雪遊び！「滝野スノーワールド」が12月23日より冬期営業スタート。 - Infoseek",
+              "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE93VV9oY1QxTGhzN1h0UXI0RDVQWk5JRWswdEE3TWNnbk52LV8wYkpRWDhiNGlQRm5SWHUxMDlWd3QwSWt5ZjM2NlBVaFVoT3VrakFoQllZUE1xRDJRTzJzdG1CWF9sSWE1?oc=5",
+              "published": "Thu, 17 Dec 2026 11:00:00 GMT",
+              "description": "<a href=\"https://news.google.com/rss/articles/CBMiaEFVX3lxTE93VV9oY1QxTGhzN1h0UXI0RDVQWk5JRWswdEE3TWNnbk52LV8wYkpRWDhiNGlQRm5SWHUxMDlWd3QwSWt5ZjM2NlBVaFVoT3VrakFoQllZUE1xRDJRTzJzdG1CWF9sSWE1?oc=5\" target=\"_blank\">【札幌市】入園無料＆手ぶらで雪遊び！「滝野スノーワールド」が12月23日より冬期営業スタート。</a>  <font color=\"#6f6f6f\">Infoseek</font>",
+              "rss_source": {
+                "name": "Infoseek",
+                "url": "https://news.infoseek.co.jp"
+              },
+              "collection_role": "primary"
+            }
+          ],
+          "article_count": 2
+        }
+      ]
+    },
+    "review_id": "3c5621bfde92873267a8c025",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:17.969237+00:00",
+    "first_seen_at": "2026-12-17T22:50:17.969237+00:00",
+    "last_seen_at": "2026-12-17T22:50:17.969237+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "event_attachment",
+    "reason": "uncertain_or_invalid_evidence",
+    "payload": {
+      "group": {
+        "event_name": "【露出男が闖入】朝の小学校が緊迫「不審な男が敷地内にいる。学校付近で下半身を露出したようだ」駆けつけた警察官が25歳\"酒酔い\"男を逮捕「記憶がないので説明のしようがない」＜北海道札幌市＞ - Yahoo!ニュース",
+        "article_count": 1,
+        "source_article_count": 1,
+        "category": "事件・事故",
+        "tracking_value": "medium",
+        "current_stage": "男が逮捕された段階",
+        "summary": "札幌市の小学校付近で不審な男が敷地内にいるとの通報があり、駆けつけた警察官が25歳の男を逮捕したと報じられています。男は酒に酔った状態で、下半身を露出したようだとされていますが、本人は記憶がないと話しているとされています。",
+        "latest": "25歳の酒酔いの男が逮捕されたことが報じられています。",
+        "next_watch": "今後、男の供述の確認や、事件としての詳しい経緯、処分や捜査の進展が報じられるかどうかに注目されます。",
+        "articles": [
+          {
+            "title": "【露出男が闖入】朝の小学校が緊迫「不審な男が敷地内にいる。学校付近で下半身を露出したようだ」駆けつけた警察官が25歳\"酒酔い\"男を逮捕「記憶がないので説明のしようがない」＜北海道札幌市＞ - Yahoo!ニュース",
+            "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5xZnlyMEdpcHh4Y3NWcnFRWV9nb3B1QXdWdVBuN1ZEZm1KUFpnSWJVc0FocUV0QzdpMEtqY3lDLVNhQ2lUZURLOXhKWWtLVDhFSnJMa1FZWmVhRHdLeXhueFoxREJYeEFSbWZXdVR3YVFyeVZ1ejlrb1RsdWV6c0k?oc=5",
+            "published": "Mon, 12 Oct 2026 20:50:01 GMT",
+            "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5xZnlyMEdpcHh4Y3NWcnFRWV9nb3B1QXdWdVBuN1ZEZm1KUFpnSWJVc0FocUV0QzdpMEtqY3lDLVNhQ2lUZURLOXhKWWtLVDhFSnJMa1FZWmVhRHdLeXhueFoxREJYeEFSbWZXdVR3YVFyeVZ1ejlrb1RsdWV6c0k?oc=5\" target=\"_blank\">【露出男が闖入】朝の小学校が緊迫「不審な男が敷地内にいる。学校付近で下半身を露出したようだ」駆けつけた警察官が25歳\"酒酔い\"男を逮捕「記憶がないので説明のしようがない」＜北海道札幌市＞</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+            "rss_source": {
+              "name": "Yahoo!ニュース",
+              "url": "https://news.yahoo.co.jp"
+            },
+            "collection_role": "supplementary",
+            "collection_reason": "original_unconfirmed_or_unavailable"
+          }
+        ]
+      }
+    },
+    "review_id": "7b34a46bfb561fb58564d215",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:34.221084+00:00",
+    "diagnostics": {
+      "target_event_id": "",
+      "target_event_name": null,
+      "target_source_urls": [],
+      "input_urls": [
+        "https://news.google.com/rss/articles/CBMif0FVX3lxTE5xZnlyMEdpcHh4Y3NWcnFRWV9nb3B1QXdWdVBuN1ZEZm1KUFpnSWJVc0FocUV0QzdpMEtqY3lDLVNhQ2lUZURLOXhKWWtLVDhFSnJMa1FZWmVhRHdLeXhueFoxREJYeEFSbWZXdVR3YVFyeVZ1ejlrb1RsdWV6c0k?oc=5"
+      ],
+      "ai_report": {
+        "relation": "uncertain",
+        "event_id": "",
+        "confidence": "low",
+        "multi_event": false,
+        "meaningful_change": false,
+        "current_stage": "",
+        "summary": "",
+        "latest": "",
+        "next_watch": "",
+        "completed": false,
+        "completion_quote": "",
+        "evidence_urls": [
+          "https://news.google.com/rss/articles/CBMif0FVX3lxTE5xZnlyMEdpcHh4Y3NWcnFRWV9nb3B1QXdWdVBuN1ZEZm1KUFpnSWJVc0FocUV0QzdpMEtqY3lDLVNhQ2lUZURLOXhKWWtLVDhFSnJMa1FZWmVhRHdLeXhueFoxREJYeEFSbWZXdVR3YVFyeVZ1ejlrb1RsdWV6c0k?oc=5"
+        ],
+        "identity_matches": [],
+        "event_identity": {
+          "value": "小学校に侵入した男",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5xZnlyMEdpcHh4Y3NWcnFRWV9nb3B1QXdWdVBuN1ZEZm1KUFpnSWJVc0FocUV0QzdpMEtqY3lDLVNhQ2lUZURLOXhKWWtLVDhFSnJMa1FZWmVhRHdLeXhueFoxREJYeEFSbWZXdVR3YVFyeVZ1ejlrb1RsdWV6c0k?oc=5",
+          "quote": "【露出男が闖入】朝の小学校が緊迫「不審な男が敷地内にいる。学校付近で下半身を露出したようだ」駆けつけた警察官が25歳\"酒酔い\"男を逮捕「記憶がないので説明のしようがない」＜北海道札幌市＞"
+        },
+        "progress_evidence": [],
+        "schedules": []
+      },
+      "raw_ai_response": null,
+      "http_status": null,
+      "api_error_code": null,
+      "triage_status": "manual_review",
+      "decision_attempts": 3
+    },
+    "first_seen_at": "2026-12-17T22:50:34.221084+00:00",
+    "last_seen_at": "2026-12-17T22:50:34.221084+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "event_attachment",
+    "reason": "event_name_unproved",
+    "payload": {
+      "group": {
+        "event_name": "オスのシカが中心部に出没「びっくり、初めて見た」１０月はシカの繁殖期…交通事故に注意 札幌市 - 日テレNEWS NNN",
+        "article_count": 1,
+        "source_article_count": 1,
+        "category": "事件・事故",
+        "tracking_value": "medium",
+        "current_stage": "シカの出没に注意喚起が出ている段階",
+        "summary": "札幌市中心部でオスのシカが出没したことが報じられており、10月はシカの繁殖期で交通事故への注意が呼びかけられています。",
+        "latest": "オスのシカが中心部に出没したことが確認され、交通事故への注意が促されています。",
+        "next_watch": "現時点で明確な次の動きは確認できません。今後は同様の出没が続くか、事故や人身被害が起きないかが注目点です。",
+        "articles": [
+          {
+            "title": "オスのシカが中心部に出没「びっくり、初めて見た」１０月はシカの繁殖期…交通事故に注意 札幌市 - 日テレNEWS NNN",
+            "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNX2drRlI0a0NvTVlaTVkxM3VnbXd3bGQ2SXNHRjN1UHN3OW1adEt0SVZ0N0dpSG50QmFwWmJmdmt3UWxWTlpyaGJPMk8yUnFKWGFkS1lUci1UR1FxSzRxTElsXzExNG1LcXdfZndfdFVXdnhRU2Jvc0FTRnBrYkNOQlRiVEp5MEU?oc=5",
+            "published": "Mon, 12 Oct 2026 08:11:01 GMT",
+            "description": "<a href=\"https://news.google.com/rss/articles/CBMihwFBVV95cUxNX2drRlI0a0NvTVlaTVkxM3VnbXd3bGQ2SXNHRjN1UHN3OW1adEt0SVZ0N0dpSG50QmFwWmJmdmt3UWxWTlpyaGJPMk8yUnFKWGFkS1lUci1UR1FxSzRxTElsXzExNG1LcXdfZndfdFVXdnhRU2Jvc0FTRnBrYkNOQlRiVEp5MEU?oc=5\" target=\"_blank\">オスのシカが中心部に出没「びっくり、初めて見た」１０月はシカの繁殖期…交通事故に注意 札幌市</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+            "rss_source": {
+              "name": "日テレNEWS NNN",
+              "url": "https://news.ntv.co.jp"
+            },
+            "collection_role": "primary"
+          }
+        ]
+      }
+    },
+    "review_id": "53a900f4376908e63414797d",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:34.221084+00:00",
+    "diagnostics": {
+      "target_event_id": "",
+      "target_event_name": null,
+      "target_source_urls": [],
+      "input_urls": [
+        "https://news.google.com/rss/articles/CBMihwFBVV95cUxNX2drRlI0a0NvTVlaTVkxM3VnbXd3bGQ2SXNHRjN1UHN3OW1adEt0SVZ0N0dpSG50QmFwWmJmdmt3UWxWTlpyaGJPMk8yUnFKWGFkS1lUci1UR1FxSzRxTElsXzExNG1LcXdfZndfdFVXdnhRU2Jvc0FTRnBrYkNOQlRiVEp5MEU?oc=5"
+      ],
+      "ai_report": {
+        "relation": "new_event",
+        "event_id": "",
+        "confidence": "high",
+        "multi_event": false,
+        "meaningful_change": false,
+        "current_stage": "",
+        "summary": "札幌市中心部でオスのシカが出没したことが報じられています。10月はシカの繁殖期として交通事故への注意も呼びかけています。",
+        "latest": "オスのシカが中心部に出没「びっくり、初めて見た」１０月はシカの繁殖期…交通事故に注意 札幌市",
+        "next_watch": "同じ場所での再出没や、捕獲・移送、交通への影響の有無。",
+        "completed": false,
+        "completion_quote": "",
+        "evidence_urls": [
+          "https://news.google.com/rss/articles/CBMihwFBVV95cUxNX2drRlI0a0NvTVlaTVkxM3VnbXd3bGQ2SXNHRjN1UHN3OW1adEt0SVZ0N0dpSG50QmFwWmJmdmt3UWxWTlpyaGJPMk8yUnFKWGFkS1lUci1UR1FxSzRxTElsXzExNG1LcXdfZndfdFVXdnhRU2Jvc0FTRnBrYkNOQlRiVEp5MEU?oc=5"
+        ],
+        "identity_matches": [],
+        "event_identity": {
+          "value": "札幌市中心部のシカ出没",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNX2drRlI0a0NvTVlaTVkxM3VnbXd3bGQ2SXNHRjN1UHN3OW1adEt0SVZ0N0dpSG50QmFwWmJmdmt3UWxWTlpyaGJPMk8yUnFKWGFkS1lUci1UR1FxSzRxTElsXzExNG1LcXdfZndfdFVXdnhRU2Jvc0FTRnBrYkNOQlRiVEp5MEU?oc=5",
+          "quote": "オスのシカが中心部に出没"
+        },
+        "progress_evidence": [],
+        "schedules": []
+      },
+      "raw_ai_response": null,
+      "http_status": null,
+      "api_error_code": null,
+      "triage_status": "manual_review",
+      "decision_attempts": 3
+    },
+    "first_seen_at": "2026-12-17T22:50:34.221084+00:00",
+    "last_seen_at": "2026-12-17T22:50:34.221084+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "backfill",
+    "reason": "search_identity_uncertain",
+    "payload": {
+      "event_id": "8402e218-cae2-418d-9d9b-77207ebd89f6",
+      "articles": [
+        {
+          "title": "火災で住宅2軒が全焼 近隣の病院 患者約150人が避難 岡山市 - テレ朝NEWS",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1rMzdvQ0R2THJsYmtlNXFCWWtrU21GWmdOaVlNMWl0cFhac1ppWWt0N21zbktXenVuUW5vYUxsYU5wSVhpU2hva3ZxTEo1d1FPYmRyakRtNG11b3VLOVFMTk9FVUtMTmgzX0VxVDNGNWtEQQ?oc=5",
+          "published": "Tue, 14 Oct 2025 07:00:00 GMT",
+          "description": "<a href=\"https://news.google.com/rss/articles/CBMickFVX3lxTE1rMzdvQ0R2THJsYmtlNXFCWWtrU21GWmdOaVlNMWl0cFhac1ppWWt0N21zbktXenVuUW5vYUxsYU5wSVhpU2hva3ZxTEo1d1FPYmRyakRtNG11b3VLOVFMTk9FVUtMTmgzX0VxVDNGNWtEQQ?oc=5\" target=\"_blank\">火災で住宅2軒が全焼 近隣の病院 患者約150人が避難 岡山市</a>  <font color=\"#6f6f6f\">テレ朝NEWS</font>",
+          "rss_source": {
+            "name": "テレ朝NEWS",
+            "url": "https://news.tv-asahi.co.jp"
+          },
+          "collection_role": "primary"
+        },
+        {
+          "title": "住宅と農機具小屋兼車庫の2棟を全焼 けが人はなし 19日 秋田・美郷町（2026年9月21日掲載）｜ABS NEWS NNN - 日テレNEWS NNN",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5vTHRkQUs4dmxKd2UxNWE1TXotazN2eWRicVlDUGJYcDZLZms1N3dMQnN1TEpIbERlV0U0LUs1YUlOYVpaNm40dXoxZU5lSkJJTmI2OE1WV2hGVWJmU3hUVWZ1MVpYV3VlVDAwcEZTWDBYSzJyTEhtNG91djRuSFE?oc=5",
+          "published": "Mon, 21 Sep 2026 07:00:00 GMT",
+          "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5vTHRkQUs4dmxKd2UxNWE1TXotazN2eWRicVlDUGJYcDZLZms1N3dMQnN1TEpIbERlV0U0LUs1YUlOYVpaNm40dXoxZU5lSkJJTmI2OE1WV2hGVWJmU3hUVWZ1MVpYV3VlVDAwcEZTWDBYSzJyTEhtNG91djRuSFE?oc=5\" target=\"_blank\">住宅と農機具小屋兼車庫の2棟を全焼 けが人はなし 19日 秋田・美郷町（2026年9月21日掲載）｜ABS NEWS NNN</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+          "rss_source": {
+            "name": "日テレNEWS NNN",
+            "url": "https://news.ntv.co.jp"
+          },
+          "collection_role": "primary"
+        }
+      ]
+    },
+    "review_id": "111032e842b3cfd04913fa04",
+    "schema_version": 2,
+    "observed_at": "2026-12-17T22:50:34.221084+00:00",
+    "diagnostics": {
+      "target_event_id": "8402e218-cae2-418d-9d9b-77207ebd89f6",
+      "target_event_name": "札幌市南区で木造2階建て住宅が激しく燃える 住人の90代夫婦は外出中で無事 車庫が火元の可能性 - HTB 北海道テレビ",
+      "ai_report": {
+        "confidence": "low",
+        "matches": [],
+        "evidence_urls": [],
+        "identity_matches": []
+      },
+      "raw_ai_response": null,
+      "http_status": null
+    },
+    "first_seen_at": "2026-12-17T22:50:34.221084+00:00",
+    "last_seen_at": "2026-12-17T22:50:34.221084+00:00",
     "observation_count": 1,
     "legacy_history_present": false
   }
