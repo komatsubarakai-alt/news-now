@@ -573249,7 +573249,7 @@
     },
     "review_id": "217ce90b6aec30e401c4e099",
     "schema_version": 2,
-    "observed_at": "2026-11-29T19:18:37.533074+00:00",
+    "observed_at": "2026-12-21T19:03:26.934977+00:00",
     "observation_history": [
       {
         "stage": "group_merge",
@@ -573268,11 +573268,29 @@
         "last_seen_at": "2026-11-28T20:58:19.414793+00:00",
         "observation_count": 1,
         "legacy_history_present": false
+      },
+      {
+        "stage": "group_merge",
+        "reason": "budget_deferred",
+        "payload": {
+          "remaining_from": [
+            0,
+            3
+          ],
+          "group_count": 32
+        },
+        "review_id": "217ce90b6aec30e401c4e099",
+        "schema_version": 2,
+        "observed_at": "2026-11-29T19:18:37.533074+00:00",
+        "first_seen_at": "2026-11-28T20:58:19.414793+00:00",
+        "last_seen_at": "2026-11-29T19:18:37.533074+00:00",
+        "observation_count": 2,
+        "legacy_history_present": false
       }
     ],
     "first_seen_at": "2026-11-28T20:58:19.414793+00:00",
-    "last_seen_at": "2026-11-29T19:18:37.533074+00:00",
-    "observation_count": 2,
+    "last_seen_at": "2026-12-21T19:03:26.934977+00:00",
+    "observation_count": 3,
     "legacy_history_present": false
   },
   {
@@ -681513,7 +681531,7 @@
     },
     "review_id": "4cae90f53809119ef1737457",
     "schema_version": 2,
-    "observed_at": "2026-12-19T21:24:19.464087+00:00",
+    "observed_at": "2026-12-21T19:03:43.464374+00:00",
     "diagnostics": {
       "target_event_id": "3d976e07-60c2-4d73-9240-b8e66fa3cdf9",
       "target_event_name": null,
@@ -681548,27 +681566,23 @@
                 "incoming_quote": "パートナーシップ排雪廃止し「公共排雪」に切り替えを提言 札幌市が主体の制度へ移行か…審議会"
               },
               {
-                "kind": "entity",
-                "value": "札幌市が主体",
-                "existing_quote": "札幌市が主体の制度へ移行か…審議会",
-                "incoming_quote": "札幌市が主体の制度へ移行か…審議会"
+                "kind": "detail",
+                "value": "札幌市が主体の制度へ移行か",
+                "existing_quote": "パートナーシップ排雪を廃止「公共排雪」に切り替えを提言 札幌市が主体の制度へ移行か…審議会",
+                "incoming_quote": "パートナーシップ排雪廃止し「公共排雪」に切り替えを提言 札幌市が主体の制度へ移行か…審議会"
               }
             ]
           }
         ],
-        "event_identity": {
-          "value": "パートナーシップ排雪を廃止し「公共排雪」に切り替える提言",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNVU5ZYV9sVEZmUWgxU1ZUSkhRWG1rRWJubXdSaV8zM2xYTEdzYWtNblpUVG5SaWFkb0VHaTZ2ZTc2UmxGbEctbThPc0s5a3ZhMDRCQ2JOOVoxbGFzSTBBMERLVkhTbEtqZkdzZlpxQ0phS0xncWwybnRrZHVlWWM0aFdnNGRWNTg?oc=5",
-          "quote": "パートナーシップ排雪廃止し「公共排雪」に切り替えを提言 札幌市が主体の制度へ移行か…審議会"
-        },
+        "event_identity": {},
         "progress_evidence": [],
         "schedules": []
       },
       "raw_ai_response": null,
       "http_status": null,
       "api_error_code": null,
-      "triage_status": "needs_evidence",
-      "decision_attempts": 2
+      "triage_status": "manual_review",
+      "decision_attempts": 3
     },
     "observation_history": [
       {
@@ -681645,11 +681659,105 @@
         "last_seen_at": "2026-12-14T15:43:57.103206+00:00",
         "observation_count": 1,
         "legacy_history_present": false
+      },
+      {
+        "stage": "event_attachment",
+        "reason": "uncertain_or_invalid_evidence",
+        "payload": {
+          "group": {
+            "event_name": "パートナーシップ排雪廃止し「公共排雪」に切り替えを提言 札幌市が主体の制度へ移行か…審議会 - Yahoo!ニュース",
+            "article_count": 1,
+            "source_article_count": 1,
+            "category": "政策・制度",
+            "tracking_value": "high",
+            "current_stage": "審議会が制度見直しを提言した段階",
+            "summary": "札幌市のパートナーシップ排雪を廃止し、「公共排雪」に切り替えるよう提言が出た。札幌市が主体となる制度へ移行するかが焦点になっている。",
+            "latest": "審議会が、パートナーシップ排雪の廃止と公共排雪への切り替えを提言した。",
+            "next_watch": "札幌市がこの提言を受けて制度変更の方針を示すかどうかに注目されます。",
+            "articles": [
+              {
+                "title": "パートナーシップ排雪廃止し「公共排雪」に切り替えを提言 札幌市が主体の制度へ移行か…審議会 - Yahoo!ニュース",
+                "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE0xZlpLZkRybGwxT0NKalZwYjRsT1VleXhpcm1iRTlkOWhuWGcyTU9VX2RleW82RUF1N19sSUNzX19YZGtGSDdEcjBXQ0VvOGhMVFZhVW5iZVM2bHE5ODBMLS04QmM5MjN5d2pTTnNOc3lOdnlKODFlOEJ6bHdIZFU?oc=5",
+                "published": "Tue, 13 Oct 2026 02:54:01 GMT",
+                "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE0xZlpLZkRybGwxT0NKalZwYjRsT1VleXhpcm1iRTlkOWhuWGcyTU9VX2RleW82RUF1N19sSUNzX19YZGtGSDdEcjBXQ0VvOGhMVFZhVW5iZVM2bHE5ODBMLS04QmM5MjN5d2pTTnNOc3lOdnlKODFlOEJ6bHdIZFU?oc=5\" target=\"_blank\">パートナーシップ排雪廃止し「公共排雪」に切り替えを提言 札幌市が主体の制度へ移行か…審議会</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+                "rss_source": {
+                  "name": "Yahoo!ニュース",
+                  "url": "https://news.yahoo.co.jp"
+                },
+                "collection_role": "supplementary",
+                "collection_reason": "original_unconfirmed_or_unavailable"
+              }
+            ]
+          }
+        },
+        "review_id": "4cae90f53809119ef1737457",
+        "schema_version": 2,
+        "observed_at": "2026-12-19T21:24:19.464087+00:00",
+        "diagnostics": {
+          "target_event_id": "3d976e07-60c2-4d73-9240-b8e66fa3cdf9",
+          "target_event_name": null,
+          "target_source_urls": [],
+          "input_urls": [
+            "https://news.google.com/rss/articles/CBMif0FVX3lxTE0xZlpLZkRybGwxT0NKalZwYjRsT1VleXhpcm1iRTlkOWhuWGcyTU9VX2RleW82RUF1N19sSUNzX19YZGtGSDdEcjBXQ0VvOGhMVFZhVW5iZVM2bHE5ODBMLS04QmM5MjN5d2pTTnNOc3lOdnlKODFlOEJ6bHdIZFU?oc=5"
+          ],
+          "ai_report": {
+            "relation": "same_event",
+            "event_id": "3d976e07-60c2-4d73-9240-b8e66fa3cdf9",
+            "confidence": "high",
+            "multi_event": false,
+            "meaningful_change": false,
+            "current_stage": "提言段階",
+            "summary": "札幌市の排雪制度について、パートナーシップ排雪を廃止し「公共排雪」に切り替える提言が審議会で示された段階。",
+            "latest": "パートナーシップ排雪廃止し「公共排雪」に切り替えを提言 札幌市が主体の制度へ移行か…審議会",
+            "next_watch": "",
+            "completed": false,
+            "completion_quote": "",
+            "evidence_urls": [
+              "https://news.google.com/rss/articles/CBMihwFBVV95cUxNVU5ZYV9sVEZmUWgxU1ZUSkhRWG1rRWJubXdSaV8zM2xYTEdzYWtNblpUVG5SaWFkb0VHaTZ2ZTc2UmxGbEctbThPc0s5a3ZhMDRCQ2JOOVoxbGFzSTBBMERLVkhTbEtqZkdzZlpxQ0phS0xncWwybnRrZHVlWWM0aFdnNGRWNTg?oc=5"
+            ],
+            "identity_matches": [
+              {
+                "incoming_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE0xZlpLZkRybGwxT0NKalZwYjRsT1VleXhpcm1iRTlkOWhuWGcyTU9VX2RleW82RUF1N19sSUNzX19YZGtGSDdEcjBXQ0VvOGhMVFZhVW5iZVM2bHE5ODBMLS04QmM5MjN5d2pTTnNOc3lOdnlKODFlOEJ6bHdIZFU?oc=5",
+                "existing_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNVU5ZYV9sVEZmUWgxU1ZUSkhRWG1rRWJubXdSaV8zM2xYTEdzYWtNblpUVG5SaWFkb0VHaTZ2ZTc2UmxGbEctbThPc0s5a3ZhMDRCQ2JOOVoxbGFzSTBBMERLVkhTbEtqZkdzZlpxQ0phS0xncWwybnRrZHVlWWM0aFdnNGRWNTg?oc=5",
+                "anchors": [
+                  {
+                    "kind": "case",
+                    "value": "パートナーシップ排雪を廃止「公共排雪」に切り替えを提言",
+                    "existing_quote": "パートナーシップ排雪を廃止「公共排雪」に切り替えを提言 札幌市が主体の制度へ移行か…審議会",
+                    "incoming_quote": "パートナーシップ排雪廃止し「公共排雪」に切り替えを提言 札幌市が主体の制度へ移行か…審議会"
+                  },
+                  {
+                    "kind": "entity",
+                    "value": "札幌市が主体",
+                    "existing_quote": "札幌市が主体の制度へ移行か…審議会",
+                    "incoming_quote": "札幌市が主体の制度へ移行か…審議会"
+                  }
+                ]
+              }
+            ],
+            "event_identity": {
+              "value": "パートナーシップ排雪を廃止し「公共排雪」に切り替える提言",
+              "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNVU5ZYV9sVEZmUWgxU1ZUSkhRWG1rRWJubXdSaV8zM2xYTEdzYWtNblpUVG5SaWFkb0VHaTZ2ZTc2UmxGbEctbThPc0s5a3ZhMDRCQ2JOOVoxbGFzSTBBMERLVkhTbEtqZkdzZlpxQ0phS0xncWwybnRrZHVlWWM0aFdnNGRWNTg?oc=5",
+              "quote": "パートナーシップ排雪廃止し「公共排雪」に切り替えを提言 札幌市が主体の制度へ移行か…審議会"
+            },
+            "progress_evidence": [],
+            "schedules": []
+          },
+          "raw_ai_response": null,
+          "http_status": null,
+          "api_error_code": null,
+          "triage_status": "needs_evidence",
+          "decision_attempts": 2
+        },
+        "first_seen_at": "2026-12-14T15:43:57.103206+00:00",
+        "last_seen_at": "2026-12-19T21:24:19.464087+00:00",
+        "observation_count": 2,
+        "legacy_history_present": false
       }
     ],
     "first_seen_at": "2026-12-14T15:43:57.103206+00:00",
-    "last_seen_at": "2026-12-19T21:24:19.464087+00:00",
-    "observation_count": 2,
+    "last_seen_at": "2026-12-21T19:03:43.464374+00:00",
+    "observation_count": 3,
     "legacy_history_present": false
   },
   {
@@ -725769,6 +725877,2944 @@
     },
     "first_seen_at": "2026-12-21T09:00:35.307771+00:00",
     "last_seen_at": "2026-12-21T09:00:35.307771+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMiZEFVX3lxTFBtVVZYUWtfT29SR3pMekVRSkJCSXBXb0ZKaVl5VlJsc1RRejJIbzNsQTEyVTFuNEVqaFozWHYtRE1Bd2ljMlJrWHpNbTNGRzFPNjFtOG1hSEw2cVVha0xvNUVyWms?oc=5",
+    "payload": {
+      "article_a": {
+        "title": "【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5",
+        "published": "Mon, 21 Dec 2026 12:15:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5\" target=\"_blank\">【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "ラッシュ時の地下鉄車内で10代女性に露出した下半身を…40代くらい茶系コート男が逃走中 不同意わいせつ事件として警察が捜査 札幌・東西線 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBtVVZYUWtfT29SR3pMekVRSkJCSXBXb0ZKaVl5VlJsc1RRejJIbzNsQTEyVTFuNEVqaFozWHYtRE1Bd2ljMlJrWHpNbTNGRzFPNjFtOG1hSEw2cVVha0xvNUVyWms?oc=5",
+        "published": "Mon, 21 Dec 2026 12:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTFBtVVZYUWtfT29SR3pMekVRSkJCSXBXb0ZKaVl5VlJsc1RRejJIbzNsQTEyVTFuNEVqaFozWHYtRE1Bd2ljMlJrWHpNbTNGRzFPNjFtOG1hSEw2cVVha0xvNUVyWms?oc=5\" target=\"_blank\">ラッシュ時の地下鉄車内で10代女性に露出した下半身を…40代くらい茶系コート男が逃走中 不同意わいせつ事件として警察が捜査 札幌・東西線</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"same_event\", \"event_name\": \"札幌・東西線の地下鉄車内で10代女性が下半身を露出した男に被害を受けた不同意わいせつ事件\", \"confidence\": \"high\", \"identity_matches\": [{\"incoming_url\": \"https://news.google.com/rss/articles/CBMiZEFVX3lxTFBtVVZYUWtfT29SR3pMekVRSkJCSXBXb0ZKaVl5VlJsc1RRejJIbzNsQTEyVTFuNEVqaFozWHYtRE1Bd2ljMlJrWHpNbTNGRzFPNjFtOG1hSEw2cVVha0xvNUVyWms?oc=5\", \"existing_url\": \"https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZkZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5\", \"anchors\": [{\"kind\": \"case\", \"value\": \"地下鉄車内で10代女性が被害に遭った不同意わいせつ事件\", \"existing_quote\": \"走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害\", \"incoming_quote\": \"ラッシュ時の地下鉄車内で10代女性に露出した下半身を…\"}, {\"kind\": \"entity\", \"value\": \"40代とみられる男\", \"existing_quote\": \"40代とみられる男が逃走中…\", \"incoming_quote\": \"40代くらい茶系コート男が逃走中\"}]}]}"
+    },
+    "review_id": "2a5090cafa2af2bb5d706a48",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.822737+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.822737+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.822737+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "identity_confidence",
+    "payload": {
+      "article_a": {
+        "title": "札幌の40代男性、970万円詐欺被害 偽警察官が遠隔操作アプリ通じ引き出す - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5IRkhxT2FvU1hSZ3hZUUZneTl4aXpJMm1pR3BoVjlPQnBXdk1OUkZSRnU3Y0dUNWFqcEwtWHI5bUhJRVR0STdLZkZjeE5pVWtueC1QUVI3a3FmUQ?oc=5",
+        "published": "Mon, 21 Dec 2026 12:51:41 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5IRkhxT2FvU1hSZ3hZUUZneTl4aXpJMm1pR3BoVjlPQnBXdk1OUkZSRnU3Y0dUNWFqcEwtWHI5bUhJRVR0STdLZkZjeE5pVWtueC1QUVI3a3FmUQ?oc=5\" target=\"_blank\">札幌の40代男性、970万円詐欺被害 偽警察官が遠隔操作アプリ通じ引き出す</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌の40代男性、870万円詐欺被害 偽警察官「逮捕前の保釈金として必要」 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9ZX0Y5U1lwU2Mtb1Y4c2VQaFVUQ1pmTjFHdEw4eDJBcTB6VDZ1c2F6Y1FreWk4eVB4bWRnNUNQNlJDbjVFemlFQ180UDFWRHFyb1E0eWs2TUZ5QQ?oc=5",
+        "published": "Mon, 21 Dec 2026 10:36:13 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9ZX0Y5U1lwU2Mtb1Y4c2VQaFVUQ1pmTjFHdEw4eDJBcTB6VDZ1c2F6Y1FreWk4eVB4bWRnNUNQNlJDbjVFemlFQ180UDFWRHFyb1E0eWs2TUZ5QQ?oc=5\" target=\"_blank\">札幌の40代男性、870万円詐欺被害 偽警察官「逮捕前の保釈金として必要」</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"same_event\", \"event_name\": \"札幌の40代男性の偽警察官による詐欺被害\", \"confidence\": \"medium\", \"identity_matches\": [{\"incoming_url\": \"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9ZX0Y5U1lwU2Mtb1Y4c2VQaFVUQ1pmTjFHdEw4eDJBcTB6VDZ1c2F6Y1FreWk4eVB4bWRnNUNQNlJDbjVFemlFQ180UDFWRHFyb1E0eWs2TUZ5QQ?oc=5\", \"existing_url\": \"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9IRkhxT2FvU1hSZ3hZUUZneTl4aXpJMm1pR3BoVjlPQnBXdk1OUkZSRnU3Y0dUNWFqcEwtWHI5bUhJRVR0STdLZkZjeE5pVWtueC1QUVI3a3FmUQ?oc=5\", \"anchors\": [{\"kind\": \"case\", \"value\": \"札幌の40代男性\", \"existing_quote\": \"札幌の40代男性、970万円詐欺被害 偽警察官が遠隔操作アプリ通じ引き出す\", \"incoming_quote\": \"札幌の40代男性、870万円詐欺被害 偽警察官「逮捕前の保釈金として必要」\"}, {\"kind\": \"detail\", \"value\": \"偽警察官\", \"existing_quote\": \"札幌の40代男性、970万円詐欺被害 偽警察官が遠隔操作アプリ通じ引き出す\", \"incoming_quote\": \"札幌の40代男性、870万円詐欺被害 偽警察官「逮捕前の保釈金として必要」\"}]}]}"
+    },
+    "review_id": "86281e37f51233820d39f483",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.822786+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.822786+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.822786+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMiV0FVX3lxTE9wNkJwX1JGN1ZvWmJJaEFxZGdSQ3JwcXZoU2UxYjJCUjFrY0dxRU5kUFhVeVJOb3U0UzhTWTkxNFMzUHQ0OTF2OUlDeW5IYVNuUlZYeEZDRQ?oc=5",
+    "payload": {
+      "article_a": {
+        "title": "公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ) - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5",
+        "published": "Mon, 21 Dec 2026 07:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5\" target=\"_blank\">公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ)</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9wNkJwX1JGN1ZvWmJJaEFxZGdSQ3JwcXZoU2UxYjJCUjFrY0dxRU5kUFhVeVJOb3U0UzhTWTkxNFMzUHQ0OTF2OUlDeW5IYVNuUlZYeEZDRQ?oc=5",
+        "published": "Mon, 21 Dec 2026 07:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE9wNkJwX1JGN1ZvWmJJaEFxZGdSQ3JwcXZoU2UxYjJCUjFrY0dxRU5kUFhVeVJOb3U0UzhTWTkxNFMzUHQ0OTF2OUlDeW5IYVNuUlZYeEZDRQ?oc=5\" target=\"_blank\">公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"same_event\", \"event_name\": \"公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ\", \"confidence\": \"high\", \"identity_matches\": [{\"incoming_url\": \"https://news.google.com/rss/articles/CBMiV0FVX3lxTE9wNkJwX1JGN1ZvWmJJaEFxZGdSQ3JwcXZoU2UxYjJCUjFrY0dxRU5kUFhVeVJOb3U0UzhTWTkxNFMzUHQ0OTF2OUlDeW5IYVNuUlZYeEZDRQ?oc=5\", \"existing_url\": \"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5\", \"anchors\": [{\"kind\": \"case\", \"value\": \"公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ\", \"existing_quote\": \"公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ\", \"incoming_quote\": \"公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ\"}, {\"kind\": \"entity\", \"value\": \"札幌市アイヌ施策推進委員会\", \"existing_quote\": \"札幌市アイヌ施策推進委員会が最終報告案を大筋了承\", \"incoming_quote\": \"札幌市アイヌ施策推進委員会が最終報告案を大筋了承\"}]}]}"
+    },
+    "review_id": "cd5e90f6b99c9def4bb909fb",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.823640+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.823640+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.823640+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌の40代男性、970万円詐欺被害 偽警察官が遠隔操作アプリ通じ引き出す - 47NEWS",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9XUUs0OC1FX3BRNHlKTTdGTjFmejh4bGdJNkRmZkxKeW5jdFRXWFh2M2Z4SDdkb2ZCMDE1SnFOM2RBei1kYUUxVTFEYw?oc=5",
+        "published": "Mon, 21 Dec 2026 12:51:41 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiS0FVX3lxTE9XUUs0OC1FX3BRNHlKTTdGTjFmejh4bGdJNkRmZkxKeW5jdFRXWFh2M2Z4SDdkb2ZCMDE1SnFOM2RBei1kYUUxVTFEYw?oc=5\" target=\"_blank\">札幌の40代男性、970万円詐欺被害 偽警察官が遠隔操作アプリ通じ引き出す</a>  <font color=\"#6f6f6f\">47NEWS</font>",
+        "rss_source": {
+          "name": "47NEWS",
+          "url": "https://www.47news.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌の40代男性、870万円詐欺被害 偽警察官「逮捕前の保釈金として必要」 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9ZX0Y5U1lwU2Mtb1Y4c2VQaFVUQ1pmTjFHdEw4eDJBcTB6VDZ1c2F6Y1FreWk4eVB4bWRnNUNQNlJDbjVFemlFQ180UDFWRHFyb1E0eWs2TUZ5QQ?oc=5",
+        "published": "Mon, 21 Dec 2026 10:36:13 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9ZX0Y5U1lwU2Mtb1Y4c2VQaFVUQ1pmTjFHdEw4eDJBcTB6VDZ1c2F6Y1FreWk4eVB4bWRnNUNQNlJDbjVFemlFQ180UDFWRHFyb1E0eWs2TUZ5QQ?oc=5\" target=\"_blank\">札幌の40代男性、870万円詐欺被害 偽警察官「逮捕前の保釈金として必要」</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "41650061a596cab792eeb970",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.823667+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.823667+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.823667+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌の40代男性、970万円詐欺被害 偽警察官が遠隔操作アプリ通じ引き出す - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5IRkhxT2FvU1hSZ3hZUUZneTl4aXpJMm1pR3BoVjlPQnBXdk1OUkZSRnU3Y0dUNWFqcEwtWHI5bUhJRVR0STdLZkZjeE5pVWtueC1QUVI3a3FmUQ?oc=5",
+        "published": "Mon, 21 Dec 2026 12:51:41 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5IRkhxT2FvU1hSZ3hZUUZneTl4aXpJMm1pR3BoVjlPQnBXdk1OUkZSRnU3Y0dUNWFqcEwtWHI5bUhJRVR0STdLZkZjeE5pVWtueC1QUVI3a3FmUQ?oc=5\" target=\"_blank\">札幌の40代男性、970万円詐欺被害 偽警察官が遠隔操作アプリ通じ引き出す</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "不同意わいせつ疑いの室蘭市職員、不起訴 札幌地検 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1rQXFBdWFwV1lyaE9aeWI4aG9GcUdUZG8wX3JLS2Flc1RnYTl4clI3cndDbHdIbHEzS2NEaHZwY1V0LUZoRVRQUkJxblB1MFppU1JkR0VaUUJOZw?oc=5",
+        "published": "Mon, 21 Dec 2026 10:04:42 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE1rQXFBdWFwV1lyaE9aeWI4aG9GcUdUZG8wX3JLS2Flc1RnYTl4clI3cndDbHdIbHEzS2NEaHZwY1V0LUZoRVRQUkJxblB1MFppU1JkR0VaUUJOZw?oc=5\" target=\"_blank\">不同意わいせつ疑いの室蘭市職員、不起訴 札幌地検</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "09f81b32a838434a5d5bb40f",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.823685+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.823685+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.823685+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "不同意わいせつ疑いの室蘭市職員、不起訴 札幌地検 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1rQXFBdWFwV1lyaE9aeWI4aG9GcUdUZG8wX3JLS2Flc1RnYTl4clI3cndDbHdIbHEzS2NEaHZwY1V0LUZoRVRQUkJxblB1MFppU1JkR0VaUUJOZw?oc=5",
+        "published": "Mon, 21 Dec 2026 10:04:42 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE1rQXFBdWFwV1lyaE9aeWI4aG9GcUdUZG8wX3JLS2Flc1RnYTl4clI3cndDbHdIbHEzS2NEaHZwY1V0LUZoRVRQUkJxblB1MFppU1JkR0VaUUJOZw?oc=5\" target=\"_blank\">不同意わいせつ疑いの室蘭市職員、不起訴 札幌地検</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【独自】市街化調整区域の札幌市有地、違法建築物153棟 うち49棟撤去へ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xOEVZSzAyQU9OTmZmUmJYbV9EUUp4RUgyNzJqSDJuSS1CdFBzQkp6NUpJWW84YkpsMlZSUDJReHYzZ3hRTHhpNklISlBtclZ6OUJRWkY1S28wUQ?oc=5",
+        "published": "Mon, 21 Dec 2026 12:03:17 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xOEVZSzAyQU9OTmZmUmJYbV9EUUp4RUgyNzJqSDJuSS1CdFBzQkp6NUpJWW84YkpsMlZSUDJReHYzZ3hRTHhpNklISlBtclZ6OUJRWkY1S28wUQ?oc=5\" target=\"_blank\">【独自】市街化調整区域の札幌市有地、違法建築物153棟 うち49棟撤去へ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "efdd468ff7a4140b547bb4c5",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.823701+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.823701+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.823701+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "大泉洋、札幌ロケ秘話…異例待遇を明かす 「許可がおりない」場所次々OK｜ORICON NEWS｜Web東奥 - 東奥日報社",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1iVTZYbk9wb3RJdVZxRFJOMFZ3VEtVZmRVRE1wRlhXVnpmalpLOFI5cXVoTnA2RVZId2JlU01Oc19HZXU3OFltWnNKQzJsQzgwUEVTYUcxZ3o?oc=5",
+        "published": "Mon, 21 Dec 2026 10:06:21 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWEFVX3lxTE1iVTZYbk9wb3RJdVZxRFJOMFZ3VEtVZmRVRE1wRlhXVnpmalpLOFI5cXVoTnA2RVZId2JlU01Oc19HZXU3OFltWnNKQzJsQzgwUEVTYUcxZ3o?oc=5\" target=\"_blank\">大泉洋、札幌ロケ秘話…異例待遇を明かす 「許可がおりない」場所次々OK｜ORICON NEWS｜Web東奥</a>  <font color=\"#6f6f6f\">東奥日報社</font>",
+        "rss_source": {
+          "name": "東奥日報社",
+          "url": "https://www.toonippo.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "大泉洋、札幌ロケ秘話…異例待遇を明かす 「許可がおりない」場所次々OK（オリコン） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9adjZYWmxVUnUwT1pPTDlkSkpwRjdNRmM5Vl80alpORDNXLVNDbGpmTFZxRjZUTHZLb1lPSWFPZnVqR3pkR09ZajRzRUdhMzB5ZExzbFplUm5wck44RkRjejc5clQxVEppSGN4c1JnMXFHUFYzTTdjLXVtRFNIU1U?oc=5",
+        "published": "Mon, 21 Dec 2026 13:10:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9adjZYWmxVUnUwT1pPTDlkSkpwRjdNRmM5Vl80alpORDNXLVNDbGpmTFZxRjZUTHZLb1lPSWFPZnVqR3pkR09ZajRzRUdhMzB5ZExzbFplUm5wck44RkRjejc5clQxVEppSGN4c1JnMXFHUFYzTTdjLXVtRFNIU1U?oc=5\" target=\"_blank\">大泉洋、札幌ロケ秘話…異例待遇を明かす 「許可がおりない」場所次々OK（オリコン）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "2bc4f12a3ff3e5ce3fbfea77",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.823719+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.823719+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.823719+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "不同意わいせつ疑いの室蘭市職員、不起訴 札幌地検 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1rQXFBdWFwV1lyaE9aeWI4aG9GcUdUZG8wX3JLS2Flc1RnYTl4clI3cndDbHdIbHEzS2NEaHZwY1V0LUZoRVRQUkJxblB1MFppU1JkR0VaUUJOZw?oc=5",
+        "published": "Mon, 21 Dec 2026 10:04:42 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE1rQXFBdWFwV1lyaE9aeWI4aG9GcUdUZG8wX3JLS2Flc1RnYTl4clI3cndDbHdIbHEzS2NEaHZwY1V0LUZoRVRQUkJxblB1MFppU1JkR0VaUUJOZw?oc=5\" target=\"_blank\">不同意わいせつ疑いの室蘭市職員、不起訴 札幌地検</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "アイヌ民族差別展示の防止策、札幌市推進委が指針素案了承 1月市長に答申 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1HSHNEalpBejJpRHpPd2J0d3BQb2xjdnE3V3NxcVptMGptLXUxcVEwU2RVNjFmZUdVbGdRR3hjNmVmUWZ2clc3ZlVEd3I5eURCcUxRSEVmUzVhZw?oc=5",
+        "published": "Mon, 21 Dec 2026 10:45:20 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE1HSHNEalpBejJpRHpPd2J0d3BQb2xjdnE3V3NxcVptMGptLXUxcVEwU2RVNjFmZUdVbGdRR3hjNmVmUWZ2clc3ZlVEd3I5eURCcUxRSEVmUzVhZw?oc=5\" target=\"_blank\">アイヌ民族差別展示の防止策、札幌市推進委が指針素案了承 1月市長に答申</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "c7271deba0d85e3c242fecb5",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.823736+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.823736+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.823736+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "不同意わいせつ疑いの室蘭市職員、不起訴 札幌地検 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1rQXFBdWFwV1lyaE9aeWI4aG9GcUdUZG8wX3JLS2Flc1RnYTl4clI3cndDbHdIbHEzS2NEaHZwY1V0LUZoRVRQUkJxblB1MFppU1JkR0VaUUJOZw?oc=5",
+        "published": "Mon, 21 Dec 2026 10:04:42 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE1rQXFBdWFwV1lyaE9aeWI4aG9GcUdUZG8wX3JLS2Flc1RnYTl4clI3cndDbHdIbHEzS2NEaHZwY1V0LUZoRVRQUkJxblB1MFppU1JkR0VaUUJOZw?oc=5\" target=\"_blank\">不同意わいせつ疑いの室蘭市職員、不起訴 札幌地検</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌の40代男性、870万円詐欺被害 偽警察官「逮捕前の保釈金として必要」 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9ZX0Y5U1lwU2Mtb1Y4c2VQaFVUQ1pmTjFHdEw4eDJBcTB6VDZ1c2F6Y1FreWk4eVB4bWRnNUNQNlJDbjVFemlFQ180UDFWRHFyb1E0eWs2TUZ5QQ?oc=5",
+        "published": "Mon, 21 Dec 2026 10:36:13 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE9ZX0Y5U1lwU2Mtb1Y4c2VQaFVUQ1pmTjFHdEw4eDJBcTB6VDZ1c2F6Y1FreWk4eVB4bWRnNUNQNlJDbjVFemlFQ180UDFWRHFyb1E0eWs2TUZ5QQ?oc=5\" target=\"_blank\">札幌の40代男性、870万円詐欺被害 偽警察官「逮捕前の保釈金として必要」</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "db9f570fb8f3b747f3139489",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.823752+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.823752+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.823752+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌の40代男性、970万円詐欺被害 偽警察官が遠隔操作アプリ通じ引き出す - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5IRkhxT2FvU1hSZ3hZUUZneTl4aXpJMm1pR3BoVjlPQnBXdk1OUkZSRnU3Y0dUNWFqcEwtWHI5bUhJRVR0STdLZkZjeE5pVWtueC1QUVI3a3FmUQ?oc=5",
+        "published": "Mon, 21 Dec 2026 12:51:41 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5IRkhxT2FvU1hSZ3hZUUZneTl4aXpJMm1pR3BoVjlPQnBXdk1OUkZSRnU3Y0dUNWFqcEwtWHI5bUhJRVR0STdLZkZjeE5pVWtueC1QUVI3a3FmUQ?oc=5\" target=\"_blank\">札幌の40代男性、970万円詐欺被害 偽警察官が遠隔操作アプリ通じ引き出す</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【独自】市街化調整区域の札幌市有地、違法建築物153棟 うち49棟撤去へ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xOEVZSzAyQU9OTmZmUmJYbV9EUUp4RUgyNzJqSDJuSS1CdFBzQkp6NUpJWW84YkpsMlZSUDJReHYzZ3hRTHhpNklISlBtclZ6OUJRWkY1S28wUQ?oc=5",
+        "published": "Mon, 21 Dec 2026 12:03:17 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xOEVZSzAyQU9OTmZmUmJYbV9EUUp4RUgyNzJqSDJuSS1CdFBzQkp6NUpJWW84YkpsMlZSUDJReHYzZ3hRTHhpNklISlBtclZ6OUJRWkY1S28wUQ?oc=5\" target=\"_blank\">【独自】市街化調整区域の札幌市有地、違法建築物153棟 うち49棟撤去へ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "15e8cfc12ea3a9775c2ee68a",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.823767+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.823767+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.823767+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ) - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5",
+        "published": "Mon, 21 Dec 2026 07:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5\" target=\"_blank\">公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ)</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "2027年春の札幌市長選 伴良隆氏、入澤拓也氏、荒井優氏ら準備進める 共産党も候補擁立考え 候補予定者の顔ぶれがほぼ固まる - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE4tbHJNVnZjTnNLa2FUYjZicndvT1h4MS1VcnhZVmVEUXRTb2t0dWNDdC01T3I0WW5LeUtJNi1lNjQzTkZ0cGduSnJaR0pRNWVwNnlkaUJScw?oc=5",
+        "published": "Mon, 21 Dec 2026 09:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE4tbHJNVnZjTnNLa2FUYjZicndvT1h4MS1VcnhZVmVEUXRTb2t0dWNDdC01T3I0WW5LeUtJNi1lNjQzTkZ0cGduSnJaR0pRNWVwNnlkaUJScw?oc=5\" target=\"_blank\">2027年春の札幌市長選 伴良隆氏、入澤拓也氏、荒井優氏ら準備進める 共産党も候補擁立考え 候補予定者の顔ぶれがほぼ固まる</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "b742780b2672754e50230ecb",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.823785+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.823785+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.823785+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【独自】市街化調整区域の札幌市有地、違法建築物153棟 うち49棟撤去へ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xOEVZSzAyQU9OTmZmUmJYbV9EUUp4RUgyNzJqSDJuSS1CdFBzQkp6NUpJWW84YkpsMlZSUDJReHYzZ3hRTHhpNklISlBtclZ6OUJRWkY1S28wUQ?oc=5",
+        "published": "Mon, 21 Dec 2026 12:03:17 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xOEVZSzAyQU9OTmZmUmJYbV9EUUp4RUgyNzJqSDJuSS1CdFBzQkp6NUpJWW84YkpsMlZSUDJReHYzZ3hRTHhpNklISlBtclZ6OUJRWkY1S28wUQ?oc=5\" target=\"_blank\">【独自】市街化調整区域の札幌市有地、違法建築物153棟 うち49棟撤去へ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "アイヌ民族差別展示の防止策、札幌市推進委が指針素案了承 1月市長に答申 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1HSHNEalpBejJpRHpPd2J0d3BQb2xjdnE3V3NxcVptMGptLXUxcVEwU2RVNjFmZUdVbGdRR3hjNmVmUWZ2clc3ZlVEd3I5eURCcUxRSEVmUzVhZw?oc=5",
+        "published": "Mon, 21 Dec 2026 10:45:20 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE1HSHNEalpBejJpRHpPd2J0d3BQb2xjdnE3V3NxcVptMGptLXUxcVEwU2RVNjFmZUdVbGdRR3hjNmVmUWZ2clc3ZlVEd3I5eURCcUxRSEVmUzVhZw?oc=5\" target=\"_blank\">アイヌ民族差別展示の防止策、札幌市推進委が指針素案了承 1月市長に答申</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "232d98988c08c8fdfaf9c2de",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.823801+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.823801+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.823801+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌の40代男性、970万円詐欺被害 偽警察官が遠隔操作アプリ通じ引き出す - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5IRkhxT2FvU1hSZ3hZUUZneTl4aXpJMm1pR3BoVjlPQnBXdk1OUkZSRnU3Y0dUNWFqcEwtWHI5bUhJRVR0STdLZkZjeE5pVWtueC1QUVI3a3FmUQ?oc=5",
+        "published": "Mon, 21 Dec 2026 12:51:41 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5IRkhxT2FvU1hSZ3hZUUZneTl4aXpJMm1pR3BoVjlPQnBXdk1OUkZSRnU3Y0dUNWFqcEwtWHI5bUhJRVR0STdLZkZjeE5pVWtueC1QUVI3a3FmUQ?oc=5\" target=\"_blank\">札幌の40代男性、970万円詐欺被害 偽警察官が遠隔操作アプリ通じ引き出す</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "アイヌ民族差別展示の防止策、札幌市推進委が指針素案了承 1月市長に答申 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1HSHNEalpBejJpRHpPd2J0d3BQb2xjdnE3V3NxcVptMGptLXUxcVEwU2RVNjFmZUdVbGdRR3hjNmVmUWZ2clc3ZlVEd3I5eURCcUxRSEVmUzVhZw?oc=5",
+        "published": "Mon, 21 Dec 2026 10:45:20 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE1HSHNEalpBejJpRHpPd2J0d3BQb2xjdnE3V3NxcVptMGptLXUxcVEwU2RVNjFmZUdVbGdRR3hjNmVmUWZ2clc3ZlVEd3I5eURCcUxRSEVmUzVhZw?oc=5\" target=\"_blank\">アイヌ民族差別展示の防止策、札幌市推進委が指針素案了承 1月市長に答申</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "d7e7656933a2f50fc05703a6",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.823815+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.823815+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.823815+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌の40代男性、970万円詐欺被害 偽警察官が遠隔操作アプリ通じ引き出す - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5IRkhxT2FvU1hSZ3hZUUZneTl4aXpJMm1pR3BoVjlPQnBXdk1OUkZSRnU3Y0dUNWFqcEwtWHI5bUhJRVR0STdLZkZjeE5pVWtueC1QUVI3a3FmUQ?oc=5",
+        "published": "Mon, 21 Dec 2026 12:51:41 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5IRkhxT2FvU1hSZ3hZUUZneTl4aXpJMm1pR3BoVjlPQnBXdk1OUkZSRnU3Y0dUNWFqcEwtWHI5bUhJRVR0STdLZkZjeE5pVWtueC1QUVI3a3FmUQ?oc=5\" target=\"_blank\">札幌の40代男性、970万円詐欺被害 偽警察官が遠隔操作アプリ通じ引き出す</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "「ひきこもり」のシンポジウム １月２３日に札幌で 経験者３人も登壇 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1rcVJUVmNxNEtTTVljVmtfaGlncFRmV24yZmpEaEZJR0FtQWR4ZzdrcjNpSjhxYWM5RTJmZkNteS1yNGN5UXhKMG1WSVN6bWJmcS1xYUtaTVQ3dw?oc=5",
+        "published": "Mon, 21 Dec 2026 09:18:20 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE1rcVJUVmNxNEtTTVljVmtfaGlncFRmV24yZmpEaEZJR0FtQWR4ZzdrcjNpSjhxYWM5RTJmZkNteS1yNGN5UXhKMG1WSVN6bWJmcS1xYUtaTVQ3dw?oc=5\" target=\"_blank\">「ひきこもり」のシンポジウム １月２３日に札幌で 経験者３人も登壇</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "862f00d1908fde637d6fbe91",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.823831+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.823831+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.823831+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9wNkJwX1JGN1ZvWmJJaEFxZGdSQ3JwcXZoU2UxYjJCUjFrY0dxRU5kUFhVeVJOb3U0UzhTWTkxNFMzUHQ0OTF2OUlDeW5IYVNuUlZYeEZDRQ?oc=5",
+        "published": "Mon, 21 Dec 2026 07:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE9wNkJwX1JGN1ZvWmJJaEFxZGdSQ3JwcXZoU2UxYjJCUjFrY0dxRU5kUFhVeVJOb3U0UzhTWTkxNFMzUHQ0OTF2OUlDeW5IYVNuUlZYeEZDRQ?oc=5\" target=\"_blank\">公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "2027年春の札幌市長選 伴良隆氏、入澤拓也氏、荒井優氏ら準備進める 共産党も候補擁立考え 候補予定者の顔ぶれがほぼ固まる - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE4tbHJNVnZjTnNLa2FUYjZicndvT1h4MS1VcnhZVmVEUXRTb2t0dWNDdC01T3I0WW5LeUtJNi1lNjQzTkZ0cGduSnJaR0pRNWVwNnlkaUJScw?oc=5",
+        "published": "Mon, 21 Dec 2026 09:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE4tbHJNVnZjTnNLa2FUYjZicndvT1h4MS1VcnhZVmVEUXRTb2t0dWNDdC01T3I0WW5LeUtJNi1lNjQzTkZ0cGduSnJaR0pRNWVwNnlkaUJScw?oc=5\" target=\"_blank\">2027年春の札幌市長選 伴良隆氏、入澤拓也氏、荒井優氏ら準備進める 共産党も候補擁立考え 候補予定者の顔ぶれがほぼ固まる</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "20661e2f288405d88bcbade4",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.823862+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.823862+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.823862+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "不同意わいせつ疑いの室蘭市職員、不起訴 札幌地検 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1rQXFBdWFwV1lyaE9aeWI4aG9GcUdUZG8wX3JLS2Flc1RnYTl4clI3cndDbHdIbHEzS2NEaHZwY1V0LUZoRVRQUkJxblB1MFppU1JkR0VaUUJOZw?oc=5",
+        "published": "Mon, 21 Dec 2026 10:04:42 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE1rQXFBdWFwV1lyaE9aeWI4aG9GcUdUZG8wX3JLS2Flc1RnYTl4clI3cndDbHdIbHEzS2NEaHZwY1V0LUZoRVRQUkJxblB1MFppU1JkR0VaUUJOZw?oc=5\" target=\"_blank\">不同意わいせつ疑いの室蘭市職員、不起訴 札幌地検</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "「ひきこもり」のシンポジウム １月２３日に札幌で 経験者３人も登壇 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1rcVJUVmNxNEtTTVljVmtfaGlncFRmV24yZmpEaEZJR0FtQWR4ZzdrcjNpSjhxYWM5RTJmZkNteS1yNGN5UXhKMG1WSVN6bWJmcS1xYUtaTVQ3dw?oc=5",
+        "published": "Mon, 21 Dec 2026 09:18:20 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE1rcVJUVmNxNEtTTVljVmtfaGlncFRmV24yZmpEaEZJR0FtQWR4ZzdrcjNpSjhxYWM5RTJmZkNteS1yNGN5UXhKMG1WSVN6bWJmcS1xYUtaTVQ3dw?oc=5\" target=\"_blank\">「ひきこもり」のシンポジウム １月２３日に札幌で 経験者３人も登壇</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "29fc629a16934dcb20c3e63c",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.823878+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.823878+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.823878+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【独自】市街化調整区域の札幌市有地、違法建築物153棟 うち49棟撤去へ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xOEVZSzAyQU9OTmZmUmJYbV9EUUp4RUgyNzJqSDJuSS1CdFBzQkp6NUpJWW84YkpsMlZSUDJReHYzZ3hRTHhpNklISlBtclZ6OUJRWkY1S28wUQ?oc=5",
+        "published": "Mon, 21 Dec 2026 12:03:17 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xOEVZSzAyQU9OTmZmUmJYbV9EUUp4RUgyNzJqSDJuSS1CdFBzQkp6NUpJWW84YkpsMlZSUDJReHYzZ3hRTHhpNklISlBtclZ6OUJRWkY1S28wUQ?oc=5\" target=\"_blank\">【独自】市街化調整区域の札幌市有地、違法建築物153棟 うち49棟撤去へ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "「ひきこもり」のシンポジウム １月２３日に札幌で 経験者３人も登壇 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1rcVJUVmNxNEtTTVljVmtfaGlncFRmV24yZmpEaEZJR0FtQWR4ZzdrcjNpSjhxYWM5RTJmZkNteS1yNGN5UXhKMG1WSVN6bWJmcS1xYUtaTVQ3dw?oc=5",
+        "published": "Mon, 21 Dec 2026 09:18:20 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE1rcVJUVmNxNEtTTVljVmtfaGlncFRmV24yZmpEaEZJR0FtQWR4ZzdrcjNpSjhxYWM5RTJmZkNteS1yNGN5UXhKMG1WSVN6bWJmcS1xYUtaTVQ3dw?oc=5\" target=\"_blank\">「ひきこもり」のシンポジウム １月２３日に札幌で 経験者３人も登壇</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "a1fba9966b2069fe45f06821",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.823895+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.823895+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.823895+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌の40代男性、970万円詐欺被害 偽警察官が遠隔操作アプリ通じ引き出す - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5IRkhxT2FvU1hSZ3hZUUZneTl4aXpJMm1pR3BoVjlPQnBXdk1OUkZSRnU3Y0dUNWFqcEwtWHI5bUhJRVR0STdLZkZjeE5pVWtueC1QUVI3a3FmUQ?oc=5",
+        "published": "Mon, 21 Dec 2026 12:51:41 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5IRkhxT2FvU1hSZ3hZUUZneTl4aXpJMm1pR3BoVjlPQnBXdk1OUkZSRnU3Y0dUNWFqcEwtWHI5bUhJRVR0STdLZkZjeE5pVWtueC1QUVI3a3FmUQ?oc=5\" target=\"_blank\">札幌の40代男性、970万円詐欺被害 偽警察官が遠隔操作アプリ通じ引き出す</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌（１２月２２日付）おくやみ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE50b1o3UG9IODhzUHBCQnVIeWg4YktkQ3BVbXdHM2dGTEQ4cm9tUHd3RXBNQXp2Y3h5bzhrNkZMS2ZpTDY3VFVNT1FldlRTb2Iwa3RBXzhkcmdXZw?oc=5",
+        "published": "Mon, 21 Dec 2026 11:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE50b1o3UG9IODhzUHBCQnVIeWg4YktkQ3BVbXdHM2dGTEQ4cm9tUHd3RXBNQXp2Y3h5bzhrNkZMS2ZpTDY3VFVNT1FldlRTb2Iwa3RBXzhkcmdXZw?oc=5\" target=\"_blank\">札幌（１２月２２日付）おくやみ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "7297a6f7570f0b9df6299f61",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.823910+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.823910+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.823910+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ) - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5",
+        "published": "Mon, 21 Dec 2026 07:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5\" target=\"_blank\">公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ)</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "北海道のニュース - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBoYTVENUk4U0tMVkNxYklkNWxCdDJnRGxSMDlzMnp3eXVwQ20tNG1TRXlZcl9uMERhNlltRUJjR19vdXdNV2F0SnozLXR2a3J2SWY2Mm03RWFyVW5MclpyQ0hqYngzaGc?oc=5",
+        "published": "Mon, 21 Dec 2026 09:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBoYTVENUk4U0tMVkNxYklkNWxCdDJnRGxSMDlzMnp3eXVwQ20tNG1TRXlZcl9uMERhNlltRUJjR19vdXdNV2F0SnozLXR2a3J2SWY2Mm03RWFyVW5MclpyQ0hqYngzaGc?oc=5\" target=\"_blank\">北海道のニュース</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "f9b1344f9b177c1475785de7",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.823925+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.823925+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.823925+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "不同意わいせつ疑いの室蘭市職員、不起訴 札幌地検 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1rQXFBdWFwV1lyaE9aeWI4aG9GcUdUZG8wX3JLS2Flc1RnYTl4clI3cndDbHdIbHEzS2NEaHZwY1V0LUZoRVRQUkJxblB1MFppU1JkR0VaUUJOZw?oc=5",
+        "published": "Mon, 21 Dec 2026 10:04:42 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE1rQXFBdWFwV1lyaE9aeWI4aG9GcUdUZG8wX3JLS2Flc1RnYTl4clI3cndDbHdIbHEzS2NEaHZwY1V0LUZoRVRQUkJxblB1MFppU1JkR0VaUUJOZw?oc=5\" target=\"_blank\">不同意わいせつ疑いの室蘭市職員、不起訴 札幌地検</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌（１２月２２日付）おくやみ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE50b1o3UG9IODhzUHBCQnVIeWg4YktkQ3BVbXdHM2dGTEQ4cm9tUHd3RXBNQXp2Y3h5bzhrNkZMS2ZpTDY3VFVNT1FldlRTb2Iwa3RBXzhkcmdXZw?oc=5",
+        "published": "Mon, 21 Dec 2026 11:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE50b1o3UG9IODhzUHBCQnVIeWg4YktkQ3BVbXdHM2dGTEQ4cm9tUHd3RXBNQXp2Y3h5bzhrNkZMS2ZpTDY3VFVNT1FldlRTb2Iwa3RBXzhkcmdXZw?oc=5\" target=\"_blank\">札幌（１２月２２日付）おくやみ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "382f0accd644f03686c0e270",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.823939+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.823939+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.823939+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【独自】市街化調整区域の札幌市有地、違法建築物153棟 うち49棟撤去へ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xOEVZSzAyQU9OTmZmUmJYbV9EUUp4RUgyNzJqSDJuSS1CdFBzQkp6NUpJWW84YkpsMlZSUDJReHYzZ3hRTHhpNklISlBtclZ6OUJRWkY1S28wUQ?oc=5",
+        "published": "Mon, 21 Dec 2026 12:03:17 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xOEVZSzAyQU9OTmZmUmJYbV9EUUp4RUgyNzJqSDJuSS1CdFBzQkp6NUpJWW84YkpsMlZSUDJReHYzZ3hRTHhpNklISlBtclZ6OUJRWkY1S28wUQ?oc=5\" target=\"_blank\">【独自】市街化調整区域の札幌市有地、違法建築物153棟 うち49棟撤去へ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌（１２月２２日付）おくやみ - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE50b1o3UG9IODhzUHBCQnVIeWg4YktkQ3BVbXdHM2dGTEQ4cm9tUHd3RXBNQXp2Y3h5bzhrNkZMS2ZpTDY3VFVNT1FldlRTb2Iwa3RBXzhkcmdXZw?oc=5",
+        "published": "Mon, 21 Dec 2026 11:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE50b1o3UG9IODhzUHBCQnVIeWg4YktkQ3BVbXdHM2dGTEQ4cm9tUHd3RXBNQXp2Y3h5bzhrNkZMS2ZpTDY3VFVNT1FldlRTb2Iwa3RBXzhkcmdXZw?oc=5\" target=\"_blank\">札幌（１２月２２日付）おくやみ</a>  <font color=\"#6f6f6f\">北海道新聞デジタル</font>",
+        "rss_source": {
+          "name": "北海道新聞デジタル",
+          "url": "https://www.hokkaido-np.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "21aba74f105cc0bb15ba09e8",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.823953+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.823953+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.823953+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5",
+        "published": "Mon, 21 Dec 2026 12:15:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5\" target=\"_blank\">【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "【菅井さんの天気予報 21日(月)】大都会に朝から行列…お目当ては北海道の〇〇で子どもたちも大喜び！札幌の大晦日までの最新予報も - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4tY3plVVJoSXNQeXo1NkpVdWg3eW10amdPVWk1OTVkRkxPcDN6SDJOZjJQMm1aekxhRi1vYVc2bWgxZjQ2V09RUkFXWmZFbEF1QjAtR3gtakdHenBDT19uU0lFY09xc2hfVGJWUkJqZWRJc1BFOFdzaTFDelE0S2s?oc=5",
+        "published": "Mon, 21 Dec 2026 09:00:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE4tY3plVVJoSXNQeXo1NkpVdWg3eW10amdPVWk1OTVkRkxPcDN6SDJOZjJQMm1aekxhRi1vYVc2bWgxZjQ2V09RUkFXWmZFbEF1QjAtR3gtakdHenBDT19uU0lFY09xc2hfVGJWUkJqZWRJc1BFOFdzaTFDelE0S2s?oc=5\" target=\"_blank\">【菅井さんの天気予報 21日(月)】大都会に朝から行列…お目当ては北海道の〇〇で子どもたちも大喜び！札幌の大晦日までの最新予報も</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "5570ff82e45b58858c1f8bd2",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.823972+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.823972+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.823972+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5",
+        "published": "Mon, 21 Dec 2026 12:15:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5\" target=\"_blank\">【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "北海道陸別町でマイナス27.1度 今季全国最低を更新 熱湯が一瞬で凍る「お湯花火」も 札幌でもマイナス9.9度とこの冬一番の寒さ - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9CZW4zY3RaNUNTMnVaSVAxbmFXUl9nMnpUNDNDeHVBRWc4czBsRmVmN21OWjhSckQtbW82NEM0TENHMHJEQjhKamh1SXVJZ1V0bHdwUWx4MEhoYklrcG1BTWEzLXo2MjVrYUV0ZmVHU2lvdUxDTFBOMjh1RkRhWUU?oc=5",
+        "published": "Mon, 21 Dec 2026 03:30:33 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9CZW4zY3RaNUNTMnVaSVAxbmFXUl9nMnpUNDNDeHVBRWc4czBsRmVmN21OWjhSckQtbW82NEM0TENHMHJEQjhKamh1SXVJZ1V0bHdwUWx4MEhoYklrcG1BTWEzLXo2MjVrYUV0ZmVHU2lvdUxDTFBOMjh1RkRhWUU?oc=5\" target=\"_blank\">北海道陸別町でマイナス27.1度 今季全国最低を更新 熱湯が一瞬で凍る「お湯花火」も 札幌でもマイナス9.9度とこの冬一番の寒さ</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "573028d4bce97ac991ff90e0",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.823988+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.823988+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.823988+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ) - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5",
+        "published": "Mon, 21 Dec 2026 07:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5\" target=\"_blank\">公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ)</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "ラッシュ時の地下鉄車内で10代女性に露出した下半身を…40代くらい茶系コート男が逃走中 不同意わいせつ事件として警察が捜査 札幌・東西線 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBtVVZYUWtfT29SR3pMekVRSkJCSXBXb0ZKaVl5VlJsc1RRejJIbzNsQTEyVTFuNEVqaFozWHYtRE1Bd2ljMlJrWHpNbTNGRzFPNjFtOG1hSEw2cVVha0xvNUVyWms?oc=5",
+        "published": "Mon, 21 Dec 2026 12:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTFBtVVZYUWtfT29SR3pMekVRSkJCSXBXb0ZKaVl5VlJsc1RRejJIbzNsQTEyVTFuNEVqaFozWHYtRE1Bd2ljMlJrWHpNbTNGRzFPNjFtOG1hSEw2cVVha0xvNUVyWms?oc=5\" target=\"_blank\">ラッシュ時の地下鉄車内で10代女性に露出した下半身を…40代くらい茶系コート男が逃走中 不同意わいせつ事件として警察が捜査 札幌・東西線</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "3ea8f8bc66d312d542d04df5",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824004+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824004+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824004+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "ラッシュ時の地下鉄車内で10代女性に露出した下半身を…40代くらい茶系コート男が逃走中 不同意わいせつ事件として警察が捜査 札幌・東西線 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBtVVZYUWtfT29SR3pMekVRSkJCSXBXb0ZKaVl5VlJsc1RRejJIbzNsQTEyVTFuNEVqaFozWHYtRE1Bd2ljMlJrWHpNbTNGRzFPNjFtOG1hSEw2cVVha0xvNUVyWms?oc=5",
+        "published": "Mon, 21 Dec 2026 12:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTFBtVVZYUWtfT29SR3pMekVRSkJCSXBXb0ZKaVl5VlJsc1RRejJIbzNsQTEyVTFuNEVqaFozWHYtRE1Bd2ljMlJrWHpNbTNGRzFPNjFtOG1hSEw2cVVha0xvNUVyWms?oc=5\" target=\"_blank\">ラッシュ時の地下鉄車内で10代女性に露出した下半身を…40代くらい茶系コート男が逃走中 不同意わいせつ事件として警察が捜査 札幌・東西線</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9wNkJwX1JGN1ZvWmJJaEFxZGdSQ3JwcXZoU2UxYjJCUjFrY0dxRU5kUFhVeVJOb3U0UzhTWTkxNFMzUHQ0OTF2OUlDeW5IYVNuUlZYeEZDRQ?oc=5",
+        "published": "Mon, 21 Dec 2026 07:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE9wNkJwX1JGN1ZvWmJJaEFxZGdSQ3JwcXZoU2UxYjJCUjFrY0dxRU5kUFhVeVJOb3U0UzhTWTkxNFMzUHQ0OTF2OUlDeW5IYVNuUlZYeEZDRQ?oc=5\" target=\"_blank\">公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "8b1917f4e710c795af8e1ea3",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824021+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824021+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824021+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5",
+        "published": "Mon, 21 Dec 2026 12:15:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5\" target=\"_blank\">【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "雪対策に過去最大286億円 札幌市が東京で技術を募る（FINDERS） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB5dFF3ZGhWVU45RE5LbkRzdFRUQzE3c1hfTEk5NHdaZHA2Z1c1bTc2Rm9wc0VCbjRCQ1M3Q21ZV0M0YjBYYWZFZ283Wl90bmhpazZOU1VvMDVReWNpcUhXVWdTM2xVZ2VoWU0wRm9Iemg3WHo5eWVLZ1UyVndLQlU?oc=5",
+        "published": "Mon, 21 Dec 2020 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFB5dFF3ZGhWVU45RE5LbkRzdFRUQzE3c1hfTEk5NHdaZHA2Z1c1bTc2Rm9wc0VCbjRCQ1M3Q21ZV0M0YjBYYWZFZ283Wl90bmhpazZOU1VvMDVReWNpcUhXVWdTM2xVZ2VoWU0wRm9Iemg3WHo5eWVLZ1UyVndLQlU?oc=5\" target=\"_blank\">雪対策に過去最大286億円 札幌市が東京で技術を募る（FINDERS）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "72a868cecb2a19462913eb6c",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824039+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824039+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824039+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【菅井さんの天気予報 21日(月)】大都会に朝から行列…お目当ては北海道の〇〇で子どもたちも大喜び！札幌の大晦日までの最新予報も - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4tY3plVVJoSXNQeXo1NkpVdWg3eW10amdPVWk1OTVkRkxPcDN6SDJOZjJQMm1aekxhRi1vYVc2bWgxZjQ2V09RUkFXWmZFbEF1QjAtR3gtakdHenBDT19uU0lFY09xc2hfVGJWUkJqZWRJc1BFOFdzaTFDelE0S2s?oc=5",
+        "published": "Mon, 21 Dec 2026 09:00:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE4tY3plVVJoSXNQeXo1NkpVdWg3eW10amdPVWk1OTVkRkxPcDN6SDJOZjJQMm1aekxhRi1vYVc2bWgxZjQ2V09RUkFXWmZFbEF1QjAtR3gtakdHenBDT19uU0lFY09xc2hfVGJWUkJqZWRJc1BFOFdzaTFDelE0S2s?oc=5\" target=\"_blank\">【菅井さんの天気予報 21日(月)】大都会に朝から行列…お目当ては北海道の〇〇で子どもたちも大喜び！札幌の大晦日までの最新予報も</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "北海道陸別町でマイナス27.1度 今季全国最低を更新 熱湯が一瞬で凍る「お湯花火」も 札幌でもマイナス9.9度とこの冬一番の寒さ - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9CZW4zY3RaNUNTMnVaSVAxbmFXUl9nMnpUNDNDeHVBRWc4czBsRmVmN21OWjhSckQtbW82NEM0TENHMHJEQjhKamh1SXVJZ1V0bHdwUWx4MEhoYklrcG1BTWEzLXo2MjVrYUV0ZmVHU2lvdUxDTFBOMjh1RkRhWUU?oc=5",
+        "published": "Mon, 21 Dec 2026 03:30:33 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9CZW4zY3RaNUNTMnVaSVAxbmFXUl9nMnpUNDNDeHVBRWc4czBsRmVmN21OWjhSckQtbW82NEM0TENHMHJEQjhKamh1SXVJZ1V0bHdwUWx4MEhoYklrcG1BTWEzLXo2MjVrYUV0ZmVHU2lvdUxDTFBOMjh1RkRhWUU?oc=5\" target=\"_blank\">北海道陸別町でマイナス27.1度 今季全国最低を更新 熱湯が一瞬で凍る「お湯花火」も 札幌でもマイナス9.9度とこの冬一番の寒さ</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "9f3d6b3e8919619c22b03c68",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824055+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824055+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824055+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5",
+        "published": "Mon, 21 Dec 2026 12:15:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5\" target=\"_blank\">【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "大泉洋、札幌ロケ秘話…異例待遇を明かす 「許可がおりない」場所次々OK（オリコン） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9adjZYWmxVUnUwT1pPTDlkSkpwRjdNRmM5Vl80alpORDNXLVNDbGpmTFZxRjZUTHZLb1lPSWFPZnVqR3pkR09ZajRzRUdhMzB5ZExzbFplUm5wck44RkRjejc5clQxVEppSGN4c1JnMXFHUFYzTTdjLXVtRFNIU1U?oc=5",
+        "published": "Mon, 21 Dec 2026 13:10:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9adjZYWmxVUnUwT1pPTDlkSkpwRjdNRmM5Vl80alpORDNXLVNDbGpmTFZxRjZUTHZLb1lPSWFPZnVqR3pkR09ZajRzRUdhMzB5ZExzbFplUm5wck44RkRjejc5clQxVEppSGN4c1JnMXFHUFYzTTdjLXVtRFNIU1U?oc=5\" target=\"_blank\">大泉洋、札幌ロケ秘話…異例待遇を明かす 「許可がおりない」場所次々OK（オリコン）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "85edf7e42cddc6b587af7ecd",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824071+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824071+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824071+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5",
+        "published": "Mon, 21 Dec 2026 12:15:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5\" target=\"_blank\">【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "駐車場で車7台が絡む事故 運転の80代男性「アクセルを強く踏みすぎた」札幌市手稲区 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9NUmZqcG50QmxZZWhsOTVYM3ZNdVJuWDkyeHl1ZUI1a2dpMkJ0VFdUNzh2UGRTdjRkT2sxc3Z6aXN4WklSaE15d2MzRWFSa1poUzN0WGtSRVEtaUxlN3UzRWFrdHdqMHNpZnItcFEtVDdjS0p4SW4tVnd2bzBiMW8?oc=5",
+        "published": "Sun, 20 Dec 2026 02:28:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9NUmZqcG50QmxZZWhsOTVYM3ZNdVJuWDkyeHl1ZUI1a2dpMkJ0VFdUNzh2UGRTdjRkT2sxc3Z6aXN4WklSaE15d2MzRWFSa1poUzN0WGtSRVEtaUxlN3UzRWFrdHdqMHNpZnItcFEtVDdjS0p4SW4tVnd2bzBiMW8?oc=5\" target=\"_blank\">駐車場で車7台が絡む事故 運転の80代男性「アクセルを強く踏みすぎた」札幌市手稲区</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "60aedc7d3ea26a3c931c5c17",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824089+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824089+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824089+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5",
+        "published": "Mon, 21 Dec 2026 12:15:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5\" target=\"_blank\">【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "大丸札幌店でルタオのクリスマスケーキ販売イベント 3日間、小型8種（みんなの経済新聞ネットワーク） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5vbDNJSDNQYkFDejQ2eGRNaFU5NzBPajVnakJFTzdpa2JYQ1hJOE91cUVEbjZINDh5ZnNwdndlWkVmeE1KQ1BDQXdWendjakJJQWNOZTIzcnVnd0pZOWFOempzZV9zejhCTlV1dWdIOVd2Sld5ZzluaGRGVFQ3b2M?oc=5",
+        "published": "Mon, 21 Dec 2026 14:21:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5vbDNJSDNQYkFDejQ2eGRNaFU5NzBPajVnakJFTzdpa2JYQ1hJOE91cUVEbjZINDh5ZnNwdndlWkVmeE1KQ1BDQXdWendjakJJQWNOZTIzcnVnd0pZOWFOempzZV9zejhCTlV1dWdIOVd2Sld5ZzluaGRGVFQ3b2M?oc=5\" target=\"_blank\">大丸札幌店でルタオのクリスマスケーキ販売イベント 3日間、小型8種（みんなの経済新聞ネットワーク）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "d8b1072263a503bae2e40422",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824105+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824105+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824105+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【菅井さんの天気予報 21日(月)】大都会に朝から行列…お目当ては北海道の〇〇で子どもたちも大喜び！札幌の大晦日までの最新予報も - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4tY3plVVJoSXNQeXo1NkpVdWg3eW10amdPVWk1OTVkRkxPcDN6SDJOZjJQMm1aekxhRi1vYVc2bWgxZjQ2V09RUkFXWmZFbEF1QjAtR3gtakdHenBDT19uU0lFY09xc2hfVGJWUkJqZWRJc1BFOFdzaTFDelE0S2s?oc=5",
+        "published": "Mon, 21 Dec 2026 09:00:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE4tY3plVVJoSXNQeXo1NkpVdWg3eW10amdPVWk1OTVkRkxPcDN6SDJOZjJQMm1aekxhRi1vYVc2bWgxZjQ2V09RUkFXWmZFbEF1QjAtR3gtakdHenBDT19uU0lFY09xc2hfVGJWUkJqZWRJc1BFOFdzaTFDelE0S2s?oc=5\" target=\"_blank\">【菅井さんの天気予報 21日(月)】大都会に朝から行列…お目当ては北海道の〇〇で子どもたちも大喜び！札幌の大晦日までの最新予報も</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "雪対策に過去最大286億円 札幌市が東京で技術を募る（FINDERS） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB5dFF3ZGhWVU45RE5LbkRzdFRUQzE3c1hfTEk5NHdaZHA2Z1c1bTc2Rm9wc0VCbjRCQ1M3Q21ZV0M0YjBYYWZFZ283Wl90bmhpazZOU1VvMDVReWNpcUhXVWdTM2xVZ2VoWU0wRm9Iemg3WHo5eWVLZ1UyVndLQlU?oc=5",
+        "published": "Mon, 21 Dec 2020 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFB5dFF3ZGhWVU45RE5LbkRzdFRUQzE3c1hfTEk5NHdaZHA2Z1c1bTc2Rm9wc0VCbjRCQ1M3Q21ZV0M0YjBYYWZFZ283Wl90bmhpazZOU1VvMDVReWNpcUhXVWdTM2xVZ2VoWU0wRm9Iemg3WHo5eWVLZ1UyVndLQlU?oc=5\" target=\"_blank\">雪対策に過去最大286億円 札幌市が東京で技術を募る（FINDERS）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "3a3a2b431346e9f726e14957",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824121+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824121+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824121+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "ラッシュ時の地下鉄車内で10代女性に露出した下半身を…40代くらい茶系コート男が逃走中 不同意わいせつ事件として警察が捜査 札幌・東西線 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBtVVZYUWtfT29SR3pMekVRSkJCSXBXb0ZKaVl5VlJsc1RRejJIbzNsQTEyVTFuNEVqaFozWHYtRE1Bd2ljMlJrWHpNbTNGRzFPNjFtOG1hSEw2cVVha0xvNUVyWms?oc=5",
+        "published": "Mon, 21 Dec 2026 12:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTFBtVVZYUWtfT29SR3pMekVRSkJCSXBXb0ZKaVl5VlJsc1RRejJIbzNsQTEyVTFuNEVqaFozWHYtRE1Bd2ljMlJrWHpNbTNGRzFPNjFtOG1hSEw2cVVha0xvNUVyWms?oc=5\" target=\"_blank\">ラッシュ時の地下鉄車内で10代女性に露出した下半身を…40代くらい茶系コート男が逃走中 不同意わいせつ事件として警察が捜査 札幌・東西線</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "北海道のニュース - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBoYTVENUk4U0tMVkNxYklkNWxCdDJnRGxSMDlzMnp3eXVwQ20tNG1TRXlZcl9uMERhNlltRUJjR19vdXdNV2F0SnozLXR2a3J2SWY2Mm03RWFyVW5MclpyQ0hqYngzaGc?oc=5",
+        "published": "Mon, 21 Dec 2026 09:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBoYTVENUk4U0tMVkNxYklkNWxCdDJnRGxSMDlzMnp3eXVwQ20tNG1TRXlZcl9uMERhNlltRUJjR19vdXdNV2F0SnozLXR2a3J2SWY2Mm03RWFyVW5MclpyQ0hqYngzaGc?oc=5\" target=\"_blank\">北海道のニュース</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "39190f781b3527acfbd38257",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824135+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824135+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824135+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "ラッシュ時の地下鉄車内で10代女性に露出した下半身を…40代くらい茶系コート男が逃走中 不同意わいせつ事件として警察が捜査 札幌・東西線 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBtVVZYUWtfT29SR3pMekVRSkJCSXBXb0ZKaVl5VlJsc1RRejJIbzNsQTEyVTFuNEVqaFozWHYtRE1Bd2ljMlJrWHpNbTNGRzFPNjFtOG1hSEw2cVVha0xvNUVyWms?oc=5",
+        "published": "Mon, 21 Dec 2026 12:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTFBtVVZYUWtfT29SR3pMekVRSkJCSXBXb0ZKaVl5VlJsc1RRejJIbzNsQTEyVTFuNEVqaFozWHYtRE1Bd2ljMlJrWHpNbTNGRzFPNjFtOG1hSEw2cVVha0xvNUVyWms?oc=5\" target=\"_blank\">ラッシュ時の地下鉄車内で10代女性に露出した下半身を…40代くらい茶系コート男が逃走中 不同意わいせつ事件として警察が捜査 札幌・東西線</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "2027年春の札幌市長選 伴良隆氏、入澤拓也氏、荒井優氏ら準備進める 共産党も候補擁立考え 候補予定者の顔ぶれがほぼ固まる - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE4tbHJNVnZjTnNLa2FUYjZicndvT1h4MS1VcnhZVmVEUXRTb2t0dWNDdC01T3I0WW5LeUtJNi1lNjQzTkZ0cGduSnJaR0pRNWVwNnlkaUJScw?oc=5",
+        "published": "Mon, 21 Dec 2026 09:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE4tbHJNVnZjTnNLa2FUYjZicndvT1h4MS1VcnhZVmVEUXRTb2t0dWNDdC01T3I0WW5LeUtJNi1lNjQzTkZ0cGduSnJaR0pRNWVwNnlkaUJScw?oc=5\" target=\"_blank\">2027年春の札幌市長選 伴良隆氏、入澤拓也氏、荒井優氏ら準備進める 共産党も候補擁立考え 候補予定者の顔ぶれがほぼ固まる</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "7d956902b82245a83fd071da",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824150+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824150+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824150+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5",
+        "published": "Mon, 21 Dec 2026 12:15:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5\" target=\"_blank\">【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "【アイヌ民族への差別的展示受け】公共施設の利用制限を含むガイドライン、最終報告書を1月上旬に市長への答申へ_2026年度中の決定・2027年度運用を目指す＜北海道札幌市 - FNNプライムオンライン",
+        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5PTFhCNFBqMjQzM29IU2lFYy1ZZXllYkJXQzdqZzlxbXlGTFNOWXl2NnloNkdYWTZNQ1BWbEJMWmlmQ1h1Tm1tNEpSZER1QQ?oc=5",
+        "published": "Mon, 21 Dec 2026 11:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiTkFVX3lxTE5PTFhCNFBqMjQzM29IU2lFYy1ZZXllYkJXQzdqZzlxbXlGTFNOWXl2NnloNkdYWTZNQ1BWbEJMWmlmQ1h1Tm1tNEpSZER1QQ?oc=5\" target=\"_blank\">【アイヌ民族への差別的展示受け】公共施設の利用制限を含むガイドライン、最終報告書を1月上旬に市長への答申へ_2026年度中の決定・2027年度運用を目指す＜北海道札幌市</a>  <font color=\"#6f6f6f\">FNNプライムオンライン</font>",
+        "rss_source": {
+          "name": "FNNプライムオンライン",
+          "url": "https://www.fnn.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "1765f049a92e5b06a0194955",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824166+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824166+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824166+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "北海道陸別町でマイナス27.1度 今季全国最低を更新 熱湯が一瞬で凍る「お湯花火」も 札幌でもマイナス9.9度とこの冬一番の寒さ - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9CZW4zY3RaNUNTMnVaSVAxbmFXUl9nMnpUNDNDeHVBRWc4czBsRmVmN21OWjhSckQtbW82NEM0TENHMHJEQjhKamh1SXVJZ1V0bHdwUWx4MEhoYklrcG1BTWEzLXo2MjVrYUV0ZmVHU2lvdUxDTFBOMjh1RkRhWUU?oc=5",
+        "published": "Mon, 21 Dec 2026 03:30:33 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9CZW4zY3RaNUNTMnVaSVAxbmFXUl9nMnpUNDNDeHVBRWc4czBsRmVmN21OWjhSckQtbW82NEM0TENHMHJEQjhKamh1SXVJZ1V0bHdwUWx4MEhoYklrcG1BTWEzLXo2MjVrYUV0ZmVHU2lvdUxDTFBOMjh1RkRhWUU?oc=5\" target=\"_blank\">北海道陸別町でマイナス27.1度 今季全国最低を更新 熱湯が一瞬で凍る「お湯花火」も 札幌でもマイナス9.9度とこの冬一番の寒さ</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "雪対策に過去最大286億円 札幌市が東京で技術を募る（FINDERS） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB5dFF3ZGhWVU45RE5LbkRzdFRUQzE3c1hfTEk5NHdaZHA2Z1c1bTc2Rm9wc0VCbjRCQ1M3Q21ZV0M0YjBYYWZFZ283Wl90bmhpazZOU1VvMDVReWNpcUhXVWdTM2xVZ2VoWU0wRm9Iemg3WHo5eWVLZ1UyVndLQlU?oc=5",
+        "published": "Mon, 21 Dec 2020 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFB5dFF3ZGhWVU45RE5LbkRzdFRUQzE3c1hfTEk5NHdaZHA2Z1c1bTc2Rm9wc0VCbjRCQ1M3Q21ZV0M0YjBYYWZFZ283Wl90bmhpazZOU1VvMDVReWNpcUhXVWdTM2xVZ2VoWU0wRm9Iemg3WHo5eWVLZ1UyVndLQlU?oc=5\" target=\"_blank\">雪対策に過去最大286億円 札幌市が東京で技術を募る（FINDERS）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "54b52f61eb893b5c493f0637",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824185+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824185+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824185+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "ラッシュ時の地下鉄車内で10代女性に露出した下半身を…40代くらい茶系コート男が逃走中 不同意わいせつ事件として警察が捜査 札幌・東西線 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBtVVZYUWtfT29SR3pMekVRSkJCSXBXb0ZKaVl5VlJsc1RRejJIbzNsQTEyVTFuNEVqaFozWHYtRE1Bd2ljMlJrWHpNbTNGRzFPNjFtOG1hSEw2cVVha0xvNUVyWms?oc=5",
+        "published": "Mon, 21 Dec 2026 12:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTFBtVVZYUWtfT29SR3pMekVRSkJCSXBXb0ZKaVl5VlJsc1RRejJIbzNsQTEyVTFuNEVqaFozWHYtRE1Bd2ljMlJrWHpNbTNGRzFPNjFtOG1hSEw2cVVha0xvNUVyWms?oc=5\" target=\"_blank\">ラッシュ時の地下鉄車内で10代女性に露出した下半身を…40代くらい茶系コート男が逃走中 不同意わいせつ事件として警察が捜査 札幌・東西線</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "北海道日本海側で“10年に一度レベル”の大雪のおそれ 早期天候情報を発表 札幌管区気象台 - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNbkptOUMzZk82c1ZvbWVnSk5ORFY0ZTBicVBLdzVSYWh3dFV0YUxfTVZaakZNdmVlS2hJNWpKR2x1X3RGaS1HUDZreDZ0NnFwT21qd3RyWTMxc2paX2VOdGQ3Wk1Kckc1bzRDZW10U2l2Skt6Ui1URGdpeUEtbmZyaFR1Mng2WHc?oc=5",
+        "published": "Mon, 21 Dec 2026 10:17:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMihwFBVV95cUxNbkptOUMzZk82c1ZvbWVnSk5ORFY0ZTBicVBLdzVSYWh3dFV0YUxfTVZaakZNdmVlS2hJNWpKR2x1X3RGaS1HUDZreDZ0NnFwT21qd3RyWTMxc2paX2VOdGQ3Wk1Kckc1bzRDZW10U2l2Skt6Ui1URGdpeUEtbmZyaFR1Mng2WHc?oc=5\" target=\"_blank\">北海道日本海側で“10年に一度レベル”の大雪のおそれ 早期天候情報を発表 札幌管区気象台</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+        "rss_source": {
+          "name": "日テレNEWS NNN",
+          "url": "https://news.ntv.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "b4660d64b1603acc388e949e",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824203+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824203+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824203+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5",
+        "published": "Mon, 21 Dec 2026 12:15:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5\" target=\"_blank\">【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "道央道で観光バス火災 富良野発札幌行きに43人乗車、けが人なし 走行中に白煙 - 産経ニュース",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4zOW5iZy04RkRJTWg5eEFkeWZxTFNlSWtCQUpldW03WENqRDRCX2sxckVSVFZSb2pZNXpWYzFPOXQ4SjI5aGVpY2R6MzdzOXlYcEd6cG1CQWh2eVNpaHdfcnpVcFlWa21hRTFhdHUxV3V4QjJkU0E?oc=5",
+        "published": "Sun, 20 Dec 2026 10:58:23 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMidkFVX3lxTE4zOW5iZy04RkRJTWg5eEFkeWZxTFNlSWtCQUpldW03WENqRDRCX2sxckVSVFZSb2pZNXpWYzFPOXQ4SjI5aGVpY2R6MzdzOXlYcEd6cG1CQWh2eVNpaHdfcnpVcFlWa21hRTFhdHUxV3V4QjJkU0E?oc=5\" target=\"_blank\">道央道で観光バス火災 富良野発札幌行きに43人乗車、けが人なし 走行中に白煙</a>  <font color=\"#6f6f6f\">産経ニュース</font>",
+        "rss_source": {
+          "name": "産経ニュース",
+          "url": "https://www.sankei.com"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "4b17f01ab60cd2ad26dbd4a0",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824218+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824218+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824218+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "ラッシュ時の地下鉄車内で10代女性に露出した下半身を…40代くらい茶系コート男が逃走中 不同意わいせつ事件として警察が捜査 札幌・東西線 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBtVVZYUWtfT29SR3pMekVRSkJCSXBXb0ZKaVl5VlJsc1RRejJIbzNsQTEyVTFuNEVqaFozWHYtRE1Bd2ljMlJrWHpNbTNGRzFPNjFtOG1hSEw2cVVha0xvNUVyWms?oc=5",
+        "published": "Mon, 21 Dec 2026 12:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTFBtVVZYUWtfT29SR3pMekVRSkJCSXBXb0ZKaVl5VlJsc1RRejJIbzNsQTEyVTFuNEVqaFozWHYtRE1Bd2ljMlJrWHpNbTNGRzFPNjFtOG1hSEw2cVVha0xvNUVyWms?oc=5\" target=\"_blank\">ラッシュ時の地下鉄車内で10代女性に露出した下半身を…40代くらい茶系コート男が逃走中 不同意わいせつ事件として警察が捜査 札幌・東西線</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "大泉洋、札幌ロケ秘話…異例待遇を明かす 「許可がおりない」場所次々OK｜ORICON NEWS｜Web東奥 - 東奥日報社",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1iVTZYbk9wb3RJdVZxRFJOMFZ3VEtVZmRVRE1wRlhXVnpmalpLOFI5cXVoTnA2RVZId2JlU01Oc19HZXU3OFltWnNKQzJsQzgwUEVTYUcxZ3o?oc=5",
+        "published": "Mon, 21 Dec 2026 10:06:21 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWEFVX3lxTE1iVTZYbk9wb3RJdVZxRFJOMFZ3VEtVZmRVRE1wRlhXVnpmalpLOFI5cXVoTnA2RVZId2JlU01Oc19HZXU3OFltWnNKQzJsQzgwUEVTYUcxZ3o?oc=5\" target=\"_blank\">大泉洋、札幌ロケ秘話…異例待遇を明かす 「許可がおりない」場所次々OK｜ORICON NEWS｜Web東奥</a>  <font color=\"#6f6f6f\">東奥日報社</font>",
+        "rss_source": {
+          "name": "東奥日報社",
+          "url": "https://www.toonippo.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "9fe7e5daf6a50bf0be23fdd1",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824233+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824233+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824233+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【菅井さんの天気予報 21日(月)】大都会に朝から行列…お目当ては北海道の〇〇で子どもたちも大喜び！札幌の大晦日までの最新予報も - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4tY3plVVJoSXNQeXo1NkpVdWg3eW10amdPVWk1OTVkRkxPcDN6SDJOZjJQMm1aekxhRi1vYVc2bWgxZjQ2V09RUkFXWmZFbEF1QjAtR3gtakdHenBDT19uU0lFY09xc2hfVGJWUkJqZWRJc1BFOFdzaTFDelE0S2s?oc=5",
+        "published": "Mon, 21 Dec 2026 09:00:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE4tY3plVVJoSXNQeXo1NkpVdWg3eW10amdPVWk1OTVkRkxPcDN6SDJOZjJQMm1aekxhRi1vYVc2bWgxZjQ2V09RUkFXWmZFbEF1QjAtR3gtakdHenBDT19uU0lFY09xc2hfVGJWUkJqZWRJc1BFOFdzaTFDelE0S2s?oc=5\" target=\"_blank\">【菅井さんの天気予報 21日(月)】大都会に朝から行列…お目当ては北海道の〇〇で子どもたちも大喜び！札幌の大晦日までの最新予報も</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "大泉洋、札幌ロケ秘話…異例待遇を明かす 「許可がおりない」場所次々OK（オリコン） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9adjZYWmxVUnUwT1pPTDlkSkpwRjdNRmM5Vl80alpORDNXLVNDbGpmTFZxRjZUTHZLb1lPSWFPZnVqR3pkR09ZajRzRUdhMzB5ZExzbFplUm5wck44RkRjejc5clQxVEppSGN4c1JnMXFHUFYzTTdjLXVtRFNIU1U?oc=5",
+        "published": "Mon, 21 Dec 2026 13:10:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9adjZYWmxVUnUwT1pPTDlkSkpwRjdNRmM5Vl80alpORDNXLVNDbGpmTFZxRjZUTHZLb1lPSWFPZnVqR3pkR09ZajRzRUdhMzB5ZExzbFplUm5wck44RkRjejc5clQxVEppSGN4c1JnMXFHUFYzTTdjLXVtRFNIU1U?oc=5\" target=\"_blank\">大泉洋、札幌ロケ秘話…異例待遇を明かす 「許可がおりない」場所次々OK（オリコン）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "df5172059b5c16ccc51d6fa7",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824248+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824248+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824248+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "道央道で観光バス火災 富良野発札幌行きに43人乗車、けが人なし 走行中に白煙 - 産経ニュース",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4zOW5iZy04RkRJTWg5eEFkeWZxTFNlSWtCQUpldW03WENqRDRCX2sxckVSVFZSb2pZNXpWYzFPOXQ4SjI5aGVpY2R6MzdzOXlYcEd6cG1CQWh2eVNpaHdfcnpVcFlWa21hRTFhdHUxV3V4QjJkU0E?oc=5",
+        "published": "Sun, 20 Dec 2026 10:58:23 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMidkFVX3lxTE4zOW5iZy04RkRJTWg5eEFkeWZxTFNlSWtCQUpldW03WENqRDRCX2sxckVSVFZSb2pZNXpWYzFPOXQ4SjI5aGVpY2R6MzdzOXlYcEd6cG1CQWh2eVNpaHdfcnpVcFlWa21hRTFhdHUxV3V4QjJkU0E?oc=5\" target=\"_blank\">道央道で観光バス火災 富良野発札幌行きに43人乗車、けが人なし 走行中に白煙</a>  <font color=\"#6f6f6f\">産経ニュース</font>",
+        "rss_source": {
+          "name": "産経ニュース",
+          "url": "https://www.sankei.com"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ) - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5",
+        "published": "Mon, 21 Dec 2026 07:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5\" target=\"_blank\">公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ)</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "142268f81c62d87334980dd2",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824263+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824263+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824263+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "道央道で観光バス火災 富良野発札幌行きに43人乗車、けが人なし 走行中に白煙 - 産経ニュース",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4zOW5iZy04RkRJTWg5eEFkeWZxTFNlSWtCQUpldW03WENqRDRCX2sxckVSVFZSb2pZNXpWYzFPOXQ4SjI5aGVpY2R6MzdzOXlYcEd6cG1CQWh2eVNpaHdfcnpVcFlWa21hRTFhdHUxV3V4QjJkU0E?oc=5",
+        "published": "Sun, 20 Dec 2026 10:58:23 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMidkFVX3lxTE4zOW5iZy04RkRJTWg5eEFkeWZxTFNlSWtCQUpldW03WENqRDRCX2sxckVSVFZSb2pZNXpWYzFPOXQ4SjI5aGVpY2R6MzdzOXlYcEd6cG1CQWh2eVNpaHdfcnpVcFlWa21hRTFhdHUxV3V4QjJkU0E?oc=5\" target=\"_blank\">道央道で観光バス火災 富良野発札幌行きに43人乗車、けが人なし 走行中に白煙</a>  <font color=\"#6f6f6f\">産経ニュース</font>",
+        "rss_source": {
+          "name": "産経ニュース",
+          "url": "https://www.sankei.com"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【菅井さんの天気予報 21日(月)】大都会に朝から行列…お目当ては北海道の〇〇で子どもたちも大喜び！札幌の大晦日までの最新予報も - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4tY3plVVJoSXNQeXo1NkpVdWg3eW10amdPVWk1OTVkRkxPcDN6SDJOZjJQMm1aekxhRi1vYVc2bWgxZjQ2V09RUkFXWmZFbEF1QjAtR3gtakdHenBDT19uU0lFY09xc2hfVGJWUkJqZWRJc1BFOFdzaTFDelE0S2s?oc=5",
+        "published": "Mon, 21 Dec 2026 09:00:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE4tY3plVVJoSXNQeXo1NkpVdWg3eW10amdPVWk1OTVkRkxPcDN6SDJOZjJQMm1aekxhRi1vYVc2bWgxZjQ2V09RUkFXWmZFbEF1QjAtR3gtakdHenBDT19uU0lFY09xc2hfVGJWUkJqZWRJc1BFOFdzaTFDelE0S2s?oc=5\" target=\"_blank\">【菅井さんの天気予報 21日(月)】大都会に朝から行列…お目当ては北海道の〇〇で子どもたちも大喜び！札幌の大晦日までの最新予報も</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "6096d12e552d5745d8ea3144",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824279+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824279+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824279+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5",
+        "published": "Mon, 21 Dec 2026 12:15:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5\" target=\"_blank\">【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "札幌の40代男性、970万円詐欺被害 偽警察官が遠隔操作アプリ通じ引き出す - 47NEWS",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9XUUs0OC1FX3BRNHlKTTdGTjFmejh4bGdJNkRmZkxKeW5jdFRXWFh2M2Z4SDdkb2ZCMDE1SnFOM2RBei1kYUUxVTFEYw?oc=5",
+        "published": "Mon, 21 Dec 2026 12:51:41 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiS0FVX3lxTE9XUUs0OC1FX3BRNHlKTTdGTjFmejh4bGdJNkRmZkxKeW5jdFRXWFh2M2Z4SDdkb2ZCMDE1SnFOM2RBei1kYUUxVTFEYw?oc=5\" target=\"_blank\">札幌の40代男性、970万円詐欺被害 偽警察官が遠隔操作アプリ通じ引き出す</a>  <font color=\"#6f6f6f\">47NEWS</font>",
+        "rss_source": {
+          "name": "47NEWS",
+          "url": "https://www.47news.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "288b00e8c0169bb16dddd09c",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824295+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824295+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824295+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【菅井さんの天気予報 21日(月)】大都会に朝から行列…お目当ては北海道の〇〇で子どもたちも大喜び！札幌の大晦日までの最新予報も - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4tY3plVVJoSXNQeXo1NkpVdWg3eW10amdPVWk1OTVkRkxPcDN6SDJOZjJQMm1aekxhRi1vYVc2bWgxZjQ2V09RUkFXWmZFbEF1QjAtR3gtakdHenBDT19uU0lFY09xc2hfVGJWUkJqZWRJc1BFOFdzaTFDelE0S2s?oc=5",
+        "published": "Mon, 21 Dec 2026 09:00:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE4tY3plVVJoSXNQeXo1NkpVdWg3eW10amdPVWk1OTVkRkxPcDN6SDJOZjJQMm1aekxhRi1vYVc2bWgxZjQ2V09RUkFXWmZFbEF1QjAtR3gtakdHenBDT19uU0lFY09xc2hfVGJWUkJqZWRJc1BFOFdzaTFDelE0S2s?oc=5\" target=\"_blank\">【菅井さんの天気予報 21日(月)】大都会に朝から行列…お目当ては北海道の〇〇で子どもたちも大喜び！札幌の大晦日までの最新予報も</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "駐車場で車7台が絡む事故 運転の80代男性「アクセルを強く踏みすぎた」札幌市手稲区 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9NUmZqcG50QmxZZWhsOTVYM3ZNdVJuWDkyeHl1ZUI1a2dpMkJ0VFdUNzh2UGRTdjRkT2sxc3Z6aXN4WklSaE15d2MzRWFSa1poUzN0WGtSRVEtaUxlN3UzRWFrdHdqMHNpZnItcFEtVDdjS0p4SW4tVnd2bzBiMW8?oc=5",
+        "published": "Sun, 20 Dec 2026 02:28:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9NUmZqcG50QmxZZWhsOTVYM3ZNdVJuWDkyeHl1ZUI1a2dpMkJ0VFdUNzh2UGRTdjRkT2sxc3Z6aXN4WklSaE15d2MzRWFSa1poUzN0WGtSRVEtaUxlN3UzRWFrdHdqMHNpZnItcFEtVDdjS0p4SW4tVnd2bzBiMW8?oc=5\" target=\"_blank\">駐車場で車7台が絡む事故 運転の80代男性「アクセルを強く踏みすぎた」札幌市手稲区</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "e218655a121a8843aec3ea51",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824311+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824311+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824311+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5",
+        "published": "Mon, 21 Dec 2026 12:15:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5\" target=\"_blank\">【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "【札幌のお土産おすすめ4選】チーズやワインなど、北海道の食文化を楽しむ通なお土産 - ｄメニューニュース",
+        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFA3UnNrcnYwQWhlNWE1MC1jbGhjLThzVUJKaEV6YUxOU05abWUwbm14N1pqdmUzQ1FUVkFCWURpYTZHZWw1YkY0WkVCZkxqQVFzaDM4RFVvamhKWGpWZ3pNY1hEbVJMaUxZMzZCTWFMbFZKd9IBd0FVX3lxTE9mSWhBSmRCY3RfcWN2OHJKWmNWNlVyTWVjWVJhSHFYbjlEYnpUWlFuTTlOYXoyaFBHS2hOUjdRZEhvTTFxMnNtY0xhUWg2R0QxOHJXU2laSXh2VU50MW52cjNMLXA1YkhqTkd0cFpURG5XMzFZREZF?oc=5",
+        "published": "Mon, 21 Dec 2026 12:20:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMickFVX3lxTFA3UnNrcnYwQWhlNWE1MC1jbGhjLThzVUJKaEV6YUxOU05abWUwbm14N1pqdmUzQ1FUVkFCWURpYTZHZWw1YkY0WkVCZkxqQVFzaDM4RFVvamhKWGpWZ3pNY1hEbVJMaUxZMzZCTWFMbFZKd9IBd0FVX3lxTE9mSWhBSmRCY3RfcWN2OHJKWmNWNlVyTWVjWVJhSHFYbjlEYnpUWlFuTTlOYXoyaFBHS2hOUjdRZEhvTTFxMnNtY0xhUWg2R0QxOHJXU2laSXh2VU50MW52cjNMLXA1YkhqTkd0cFpURG5XMzFZREZF?oc=5\" target=\"_blank\">【札幌のお土産おすすめ4選】チーズやワインなど、北海道の食文化を楽しむ通なお土産</a>  <font color=\"#6f6f6f\">ｄメニューニュース</font>",
+        "rss_source": {
+          "name": "ｄメニューニュース",
+          "url": "https://topics.smt.docomo.ne.jp"
+        },
+        "collection_role": "source_unconfirmed"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "87b2955ffc0e2ae7589711f6",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824327+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824327+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824327+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "道央道で観光バス火災 富良野発札幌行きに43人乗車、けが人なし 走行中に白煙 - 産経ニュース",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4zOW5iZy04RkRJTWg5eEFkeWZxTFNlSWtCQUpldW03WENqRDRCX2sxckVSVFZSb2pZNXpWYzFPOXQ4SjI5aGVpY2R6MzdzOXlYcEd6cG1CQWh2eVNpaHdfcnpVcFlWa21hRTFhdHUxV3V4QjJkU0E?oc=5",
+        "published": "Sun, 20 Dec 2026 10:58:23 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMidkFVX3lxTE4zOW5iZy04RkRJTWg5eEFkeWZxTFNlSWtCQUpldW03WENqRDRCX2sxckVSVFZSb2pZNXpWYzFPOXQ4SjI5aGVpY2R6MzdzOXlYcEd6cG1CQWh2eVNpaHdfcnpVcFlWa21hRTFhdHUxV3V4QjJkU0E?oc=5\" target=\"_blank\">道央道で観光バス火災 富良野発札幌行きに43人乗車、けが人なし 走行中に白煙</a>  <font color=\"#6f6f6f\">産経ニュース</font>",
+        "rss_source": {
+          "name": "産経ニュース",
+          "url": "https://www.sankei.com"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【札幌のお土産おすすめ4選】チーズやワインなど、北海道の食文化を楽しむ通なお土産 - ｄメニューニュース",
+        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFA3UnNrcnYwQWhlNWE1MC1jbGhjLThzVUJKaEV6YUxOU05abWUwbm14N1pqdmUzQ1FUVkFCWURpYTZHZWw1YkY0WkVCZkxqQVFzaDM4RFVvamhKWGpWZ3pNY1hEbVJMaUxZMzZCTWFMbFZKd9IBd0FVX3lxTE9mSWhBSmRCY3RfcWN2OHJKWmNWNlVyTWVjWVJhSHFYbjlEYnpUWlFuTTlOYXoyaFBHS2hOUjdRZEhvTTFxMnNtY0xhUWg2R0QxOHJXU2laSXh2VU50MW52cjNMLXA1YkhqTkd0cFpURG5XMzFZREZF?oc=5",
+        "published": "Mon, 21 Dec 2026 12:20:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMickFVX3lxTFA3UnNrcnYwQWhlNWE1MC1jbGhjLThzVUJKaEV6YUxOU05abWUwbm14N1pqdmUzQ1FUVkFCWURpYTZHZWw1YkY0WkVCZkxqQVFzaDM4RFVvamhKWGpWZ3pNY1hEbVJMaUxZMzZCTWFMbFZKd9IBd0FVX3lxTE9mSWhBSmRCY3RfcWN2OHJKWmNWNlVyTWVjWVJhSHFYbjlEYnpUWlFuTTlOYXoyaFBHS2hOUjdRZEhvTTFxMnNtY0xhUWg2R0QxOHJXU2laSXh2VU50MW52cjNMLXA1YkhqTkd0cFpURG5XMzFZREZF?oc=5\" target=\"_blank\">【札幌のお土産おすすめ4選】チーズやワインなど、北海道の食文化を楽しむ通なお土産</a>  <font color=\"#6f6f6f\">ｄメニューニュース</font>",
+        "rss_source": {
+          "name": "ｄメニューニュース",
+          "url": "https://topics.smt.docomo.ne.jp"
+        },
+        "collection_role": "source_unconfirmed"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "90526b8882e7824dd4467a6d",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824345+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824345+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824345+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "北海道陸別町でマイナス27.1度 今季全国最低を更新 熱湯が一瞬で凍る「お湯花火」も 札幌でもマイナス9.9度とこの冬一番の寒さ - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9CZW4zY3RaNUNTMnVaSVAxbmFXUl9nMnpUNDNDeHVBRWc4czBsRmVmN21OWjhSckQtbW82NEM0TENHMHJEQjhKamh1SXVJZ1V0bHdwUWx4MEhoYklrcG1BTWEzLXo2MjVrYUV0ZmVHU2lvdUxDTFBOMjh1RkRhWUU?oc=5",
+        "published": "Mon, 21 Dec 2026 03:30:33 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9CZW4zY3RaNUNTMnVaSVAxbmFXUl9nMnpUNDNDeHVBRWc4czBsRmVmN21OWjhSckQtbW82NEM0TENHMHJEQjhKamh1SXVJZ1V0bHdwUWx4MEhoYklrcG1BTWEzLXo2MjVrYUV0ZmVHU2lvdUxDTFBOMjh1RkRhWUU?oc=5\" target=\"_blank\">北海道陸別町でマイナス27.1度 今季全国最低を更新 熱湯が一瞬で凍る「お湯花火」も 札幌でもマイナス9.9度とこの冬一番の寒さ</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "駐車場で車7台が絡む事故 運転の80代男性「アクセルを強く踏みすぎた」札幌市手稲区 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9NUmZqcG50QmxZZWhsOTVYM3ZNdVJuWDkyeHl1ZUI1a2dpMkJ0VFdUNzh2UGRTdjRkT2sxc3Z6aXN4WklSaE15d2MzRWFSa1poUzN0WGtSRVEtaUxlN3UzRWFrdHdqMHNpZnItcFEtVDdjS0p4SW4tVnd2bzBiMW8?oc=5",
+        "published": "Sun, 20 Dec 2026 02:28:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9NUmZqcG50QmxZZWhsOTVYM3ZNdVJuWDkyeHl1ZUI1a2dpMkJ0VFdUNzh2UGRTdjRkT2sxc3Z6aXN4WklSaE15d2MzRWFSa1poUzN0WGtSRVEtaUxlN3UzRWFrdHdqMHNpZnItcFEtVDdjS0p4SW4tVnd2bzBiMW8?oc=5\" target=\"_blank\">駐車場で車7台が絡む事故 運転の80代男性「アクセルを強く踏みすぎた」札幌市手稲区</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "b65fee0fe14a09ade13ad0ef",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824362+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824362+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824362+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【菅井さんの天気予報 21日(月)】大都会に朝から行列…お目当ては北海道の〇〇で子どもたちも大喜び！札幌の大晦日までの最新予報も - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4tY3plVVJoSXNQeXo1NkpVdWg3eW10amdPVWk1OTVkRkxPcDN6SDJOZjJQMm1aekxhRi1vYVc2bWgxZjQ2V09RUkFXWmZFbEF1QjAtR3gtakdHenBDT19uU0lFY09xc2hfVGJWUkJqZWRJc1BFOFdzaTFDelE0S2s?oc=5",
+        "published": "Mon, 21 Dec 2026 09:00:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE4tY3plVVJoSXNQeXo1NkpVdWg3eW10amdPVWk1OTVkRkxPcDN6SDJOZjJQMm1aekxhRi1vYVc2bWgxZjQ2V09RUkFXWmZFbEF1QjAtR3gtakdHenBDT19uU0lFY09xc2hfVGJWUkJqZWRJc1BFOFdzaTFDelE0S2s?oc=5\" target=\"_blank\">【菅井さんの天気予報 21日(月)】大都会に朝から行列…お目当ては北海道の〇〇で子どもたちも大喜び！札幌の大晦日までの最新予報も</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "大丸札幌店でルタオのクリスマスケーキ販売イベント 3日間、小型8種（みんなの経済新聞ネットワーク） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5vbDNJSDNQYkFDejQ2eGRNaFU5NzBPajVnakJFTzdpa2JYQ1hJOE91cUVEbjZINDh5ZnNwdndlWkVmeE1KQ1BDQXdWendjakJJQWNOZTIzcnVnd0pZOWFOempzZV9zejhCTlV1dWdIOVd2Sld5ZzluaGRGVFQ3b2M?oc=5",
+        "published": "Mon, 21 Dec 2026 14:21:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5vbDNJSDNQYkFDejQ2eGRNaFU5NzBPajVnakJFTzdpa2JYQ1hJOE91cUVEbjZINDh5ZnNwdndlWkVmeE1KQ1BDQXdWendjakJJQWNOZTIzcnVnd0pZOWFOempzZV9zejhCTlV1dWdIOVd2Sld5ZzluaGRGVFQ3b2M?oc=5\" target=\"_blank\">大丸札幌店でルタオのクリスマスケーキ販売イベント 3日間、小型8種（みんなの経済新聞ネットワーク）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "cc081eba743596d12f0bceea",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824377+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824377+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824377+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "北海道陸別町でマイナス27.1度 今季全国最低を更新 熱湯が一瞬で凍る「お湯花火」も 札幌でもマイナス9.9度とこの冬一番の寒さ - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9CZW4zY3RaNUNTMnVaSVAxbmFXUl9nMnpUNDNDeHVBRWc4czBsRmVmN21OWjhSckQtbW82NEM0TENHMHJEQjhKamh1SXVJZ1V0bHdwUWx4MEhoYklrcG1BTWEzLXo2MjVrYUV0ZmVHU2lvdUxDTFBOMjh1RkRhWUU?oc=5",
+        "published": "Mon, 21 Dec 2026 03:30:33 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9CZW4zY3RaNUNTMnVaSVAxbmFXUl9nMnpUNDNDeHVBRWc4czBsRmVmN21OWjhSckQtbW82NEM0TENHMHJEQjhKamh1SXVJZ1V0bHdwUWx4MEhoYklrcG1BTWEzLXo2MjVrYUV0ZmVHU2lvdUxDTFBOMjh1RkRhWUU?oc=5\" target=\"_blank\">北海道陸別町でマイナス27.1度 今季全国最低を更新 熱湯が一瞬で凍る「お湯花火」も 札幌でもマイナス9.9度とこの冬一番の寒さ</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "大丸札幌店でルタオのクリスマスケーキ販売イベント 3日間、小型8種（みんなの経済新聞ネットワーク） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5vbDNJSDNQYkFDejQ2eGRNaFU5NzBPajVnakJFTzdpa2JYQ1hJOE91cUVEbjZINDh5ZnNwdndlWkVmeE1KQ1BDQXdWendjakJJQWNOZTIzcnVnd0pZOWFOempzZV9zejhCTlV1dWdIOVd2Sld5ZzluaGRGVFQ3b2M?oc=5",
+        "published": "Mon, 21 Dec 2026 14:21:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5vbDNJSDNQYkFDejQ2eGRNaFU5NzBPajVnakJFTzdpa2JYQ1hJOE91cUVEbjZINDh5ZnNwdndlWkVmeE1KQ1BDQXdWendjakJJQWNOZTIzcnVnd0pZOWFOempzZV9zejhCTlV1dWdIOVd2Sld5ZzluaGRGVFQ3b2M?oc=5\" target=\"_blank\">大丸札幌店でルタオのクリスマスケーキ販売イベント 3日間、小型8種（みんなの経済新聞ネットワーク）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "add8615ef7e06ed8e56210af",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824395+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824395+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824395+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9wNkJwX1JGN1ZvWmJJaEFxZGdSQ3JwcXZoU2UxYjJCUjFrY0dxRU5kUFhVeVJOb3U0UzhTWTkxNFMzUHQ0OTF2OUlDeW5IYVNuUlZYeEZDRQ?oc=5",
+        "published": "Mon, 21 Dec 2026 07:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE9wNkJwX1JGN1ZvWmJJaEFxZGdSQ3JwcXZoU2UxYjJCUjFrY0dxRU5kUFhVeVJOb3U0UzhTWTkxNFMzUHQ0OTF2OUlDeW5IYVNuUlZYeEZDRQ?oc=5\" target=\"_blank\">公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "北海道のニュース - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBoYTVENUk4U0tMVkNxYklkNWxCdDJnRGxSMDlzMnp3eXVwQ20tNG1TRXlZcl9uMERhNlltRUJjR19vdXdNV2F0SnozLXR2a3J2SWY2Mm03RWFyVW5MclpyQ0hqYngzaGc?oc=5",
+        "published": "Mon, 21 Dec 2026 09:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBoYTVENUk4U0tMVkNxYklkNWxCdDJnRGxSMDlzMnp3eXVwQ20tNG1TRXlZcl9uMERhNlltRUJjR19vdXdNV2F0SnozLXR2a3J2SWY2Mm03RWFyVW5MclpyQ0hqYngzaGc?oc=5\" target=\"_blank\">北海道のニュース</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "921d91a250a1e937f4579832",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824409+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824409+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824409+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "興奮と熱狂の向こうにあるもの～札幌ドームのeスポーツから考えたまちづくり（札幌市議会議員・中央区） - 選挙ドットコム",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1kY01xcnZHWjlxakYyV2M1d3FGVF9yU0lVQ0s4UmNUQzlobnE4czhVYl9yY2hoSmlnOVJma1VGbzN0ZHoyeXJGV185b2NxZ0lkVmlZSmc0MEo2N0ZsbXc?oc=5",
+        "published": "Sun, 20 Dec 2026 12:55:13 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiXkFVX3lxTE1kY01xcnZHWjlxakYyV2M1d3FGVF9yU0lVQ0s4UmNUQzlobnE4czhVYl9yY2hoSmlnOVJma1VGbzN0ZHoyeXJGV185b2NxZ0lkVmlZSmc0MEo2N0ZsbXc?oc=5\" target=\"_blank\">興奮と熱狂の向こうにあるもの～札幌ドームのeスポーツから考えたまちづくり（札幌市議会議員・中央区）</a>  <font color=\"#6f6f6f\">選挙ドットコム</font>",
+        "rss_source": {
+          "name": "選挙ドットコム",
+          "url": "https://go2senkyo.com"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【副首都札幌へ〜北海道の強みを最大限に活かしたエリアごとの拠点化を！】12/21(月)、市電「... - 選挙ドットコム",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBHUThVVjN6SURiSG43TFVCRjI5bE51cUVFYmxmeHRvc05BOUJsZDJlMER1RWIzRzVEZFBHWWFKOExZLUZtZDJzMXp0YVR2VVNmV21SbzRXWjlFUHQ3NVBn?oc=5",
+        "published": "Mon, 21 Dec 2026 03:45:54 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiX0FVX3lxTFBHUThVVjN6SURiSG43TFVCRjI5bE51cUVFYmxmeHRvc05BOUJsZDJlMER1RWIzRzVEZFBHWWFKOExZLUZtZDJzMXp0YVR2VVNmV21SbzRXWjlFUHQ3NVBn?oc=5\" target=\"_blank\">【副首都札幌へ〜北海道の強みを最大限に活かしたエリアごとの拠点化を！】12/21(月)、市電「...</a>  <font color=\"#6f6f6f\">選挙ドットコム</font>",
+        "rss_source": {
+          "name": "選挙ドットコム",
+          "url": "https://go2senkyo.com"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "1fcc0b938948872730666cf8",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824424+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824424+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824424+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ) - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5",
+        "published": "Mon, 21 Dec 2026 07:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5\" target=\"_blank\">公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ)</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【アイヌ民族への差別的展示受け】公共施設の利用制限を含むガイドライン、最終報告書を1月上旬に市長への答申へ_2026年度中の決定・2027年度運用を目指す＜北海道札幌市 - FNNプライムオンライン",
+        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5PTFhCNFBqMjQzM29IU2lFYy1ZZXllYkJXQzdqZzlxbXlGTFNOWXl2NnloNkdYWTZNQ1BWbEJMWmlmQ1h1Tm1tNEpSZER1QQ?oc=5",
+        "published": "Mon, 21 Dec 2026 11:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiTkFVX3lxTE5PTFhCNFBqMjQzM29IU2lFYy1ZZXllYkJXQzdqZzlxbXlGTFNOWXl2NnloNkdYWTZNQ1BWbEJMWmlmQ1h1Tm1tNEpSZER1QQ?oc=5\" target=\"_blank\">【アイヌ民族への差別的展示受け】公共施設の利用制限を含むガイドライン、最終報告書を1月上旬に市長への答申へ_2026年度中の決定・2027年度運用を目指す＜北海道札幌市</a>  <font color=\"#6f6f6f\">FNNプライムオンライン</font>",
+        "rss_source": {
+          "name": "FNNプライムオンライン",
+          "url": "https://www.fnn.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "15959dddfe6326cd16db50f5",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824439+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824439+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824439+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【アイヌ民族への差別的展示受け】公共施設の利用制限を含むガイドライン、最終報告書を1月上旬に市長への答申へ_2026年度中の決定・2027年度運用を目指す＜北海道札幌市 - FNNプライムオンライン",
+        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5PTFhCNFBqMjQzM29IU2lFYy1ZZXllYkJXQzdqZzlxbXlGTFNOWXl2NnloNkdYWTZNQ1BWbEJMWmlmQ1h1Tm1tNEpSZER1QQ?oc=5",
+        "published": "Mon, 21 Dec 2026 11:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiTkFVX3lxTE5PTFhCNFBqMjQzM29IU2lFYy1ZZXllYkJXQzdqZzlxbXlGTFNOWXl2NnloNkdYWTZNQ1BWbEJMWmlmQ1h1Tm1tNEpSZER1QQ?oc=5\" target=\"_blank\">【アイヌ民族への差別的展示受け】公共施設の利用制限を含むガイドライン、最終報告書を1月上旬に市長への答申へ_2026年度中の決定・2027年度運用を目指す＜北海道札幌市</a>  <font color=\"#6f6f6f\">FNNプライムオンライン</font>",
+        "rss_source": {
+          "name": "FNNプライムオンライン",
+          "url": "https://www.fnn.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9wNkJwX1JGN1ZvWmJJaEFxZGdSQ3JwcXZoU2UxYjJCUjFrY0dxRU5kUFhVeVJOb3U0UzhTWTkxNFMzUHQ0OTF2OUlDeW5IYVNuUlZYeEZDRQ?oc=5",
+        "published": "Mon, 21 Dec 2026 07:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE9wNkJwX1JGN1ZvWmJJaEFxZGdSQ3JwcXZoU2UxYjJCUjFrY0dxRU5kUFhVeVJOb3U0UzhTWTkxNFMzUHQ0OTF2OUlDeW5IYVNuUlZYeEZDRQ?oc=5\" target=\"_blank\">公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "207259d0d5eb89139de86015",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824453+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824453+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824453+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ) - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5",
+        "published": "Mon, 21 Dec 2026 07:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5\" target=\"_blank\">公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ)</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "北海道日本海側で“10年に一度レベル”の大雪のおそれ 早期天候情報を発表 札幌管区気象台 - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNbkptOUMzZk82c1ZvbWVnSk5ORFY0ZTBicVBLdzVSYWh3dFV0YUxfTVZaakZNdmVlS2hJNWpKR2x1X3RGaS1HUDZreDZ0NnFwT21qd3RyWTMxc2paX2VOdGQ3Wk1Kckc1bzRDZW10U2l2Skt6Ui1URGdpeUEtbmZyaFR1Mng2WHc?oc=5",
+        "published": "Mon, 21 Dec 2026 10:17:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMihwFBVV95cUxNbkptOUMzZk82c1ZvbWVnSk5ORFY0ZTBicVBLdzVSYWh3dFV0YUxfTVZaakZNdmVlS2hJNWpKR2x1X3RGaS1HUDZreDZ0NnFwT21qd3RyWTMxc2paX2VOdGQ3Wk1Kckc1bzRDZW10U2l2Skt6Ui1URGdpeUEtbmZyaFR1Mng2WHc?oc=5\" target=\"_blank\">北海道日本海側で“10年に一度レベル”の大雪のおそれ 早期天候情報を発表 札幌管区気象台</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+        "rss_source": {
+          "name": "日テレNEWS NNN",
+          "url": "https://news.ntv.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "9e0edf00765abe46f2405c3d",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824468+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824468+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824468+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "大泉洋、札幌ロケ秘話…異例待遇を明かす 「許可がおりない」場所次々OK｜ORICON NEWS｜Web東奥 - 東奥日報社",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1iVTZYbk9wb3RJdVZxRFJOMFZ3VEtVZmRVRE1wRlhXVnpmalpLOFI5cXVoTnA2RVZId2JlU01Oc19HZXU3OFltWnNKQzJsQzgwUEVTYUcxZ3o?oc=5",
+        "published": "Mon, 21 Dec 2026 10:06:21 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWEFVX3lxTE1iVTZYbk9wb3RJdVZxRFJOMFZ3VEtVZmRVRE1wRlhXVnpmalpLOFI5cXVoTnA2RVZId2JlU01Oc19HZXU3OFltWnNKQzJsQzgwUEVTYUcxZ3o?oc=5\" target=\"_blank\">大泉洋、札幌ロケ秘話…異例待遇を明かす 「許可がおりない」場所次々OK｜ORICON NEWS｜Web東奥</a>  <font color=\"#6f6f6f\">東奥日報社</font>",
+        "rss_source": {
+          "name": "東奥日報社",
+          "url": "https://www.toonippo.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "北海道日本海側で“10年に一度レベル”の大雪のおそれ 早期天候情報を発表 札幌管区気象台 - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNbkptOUMzZk82c1ZvbWVnSk5ORFY0ZTBicVBLdzVSYWh3dFV0YUxfTVZaakZNdmVlS2hJNWpKR2x1X3RGaS1HUDZreDZ0NnFwT21qd3RyWTMxc2paX2VOdGQ3Wk1Kckc1bzRDZW10U2l2Skt6Ui1URGdpeUEtbmZyaFR1Mng2WHc?oc=5",
+        "published": "Mon, 21 Dec 2026 10:17:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMihwFBVV95cUxNbkptOUMzZk82c1ZvbWVnSk5ORFY0ZTBicVBLdzVSYWh3dFV0YUxfTVZaakZNdmVlS2hJNWpKR2x1X3RGaS1HUDZreDZ0NnFwT21qd3RyWTMxc2paX2VOdGQ3Wk1Kckc1bzRDZW10U2l2Skt6Ui1URGdpeUEtbmZyaFR1Mng2WHc?oc=5\" target=\"_blank\">北海道日本海側で“10年に一度レベル”の大雪のおそれ 早期天候情報を発表 札幌管区気象台</a>  <font color=\"#6f6f6f\">日テレNEWS NNN</font>",
+        "rss_source": {
+          "name": "日テレNEWS NNN",
+          "url": "https://news.ntv.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "997ef4c706e774c57b85b12f",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824485+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824485+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824485+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ) - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5",
+        "published": "Mon, 21 Dec 2026 07:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5\" target=\"_blank\">公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ)</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌駅前に『リージャス札幌駅西口ビジネスセンター』が2027年2月オープン予定！ - 札幌速報",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9VTVNwclVkWlpZamhUejgySzFVcnRGMmZvOVRQMTlzR2pJSjBjZk93R1hld2hFR2N0NF9WZ2xiUllVY1Myd1pWejN5OERhaHpfUlFLTUg3emJyVDhfd2RvSEVR?oc=5",
+        "published": "Mon, 21 Dec 2026 12:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiYkFVX3lxTE9VTVNwclVkWlpZamhUejgySzFVcnRGMmZvOVRQMTlzR2pJSjBjZk93R1hld2hFR2N0NF9WZ2xiUllVY1Myd1pWejN5OERhaHpfUlFLTUg3emJyVDhfd2RvSEVR?oc=5\" target=\"_blank\">札幌駅前に『リージャス札幌駅西口ビジネスセンター』が2027年2月オープン予定！</a>  <font color=\"#6f6f6f\">札幌速報</font>",
+        "rss_source": {
+          "name": "札幌速報",
+          "url": "https://sapporo-sokuho.com"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "aa3ac4e30fb8a7a3bf2b5b5e",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824502+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824502+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824502+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌駅前に『リージャス札幌駅西口ビジネスセンター』が2027年2月オープン予定！ - 札幌速報",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9VTVNwclVkWlpZamhUejgySzFVcnRGMmZvOVRQMTlzR2pJSjBjZk93R1hld2hFR2N0NF9WZ2xiUllVY1Myd1pWejN5OERhaHpfUlFLTUg3emJyVDhfd2RvSEVR?oc=5",
+        "published": "Mon, 21 Dec 2026 12:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiYkFVX3lxTE9VTVNwclVkWlpZamhUejgySzFVcnRGMmZvOVRQMTlzR2pJSjBjZk93R1hld2hFR2N0NF9WZ2xiUllVY1Myd1pWejN5OERhaHpfUlFLTUg3emJyVDhfd2RvSEVR?oc=5\" target=\"_blank\">札幌駅前に『リージャス札幌駅西口ビジネスセンター』が2027年2月オープン予定！</a>  <font color=\"#6f6f6f\">札幌速報</font>",
+        "rss_source": {
+          "name": "札幌速報",
+          "url": "https://sapporo-sokuho.com"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【アイヌ民族への差別的展示受け】公共施設の利用制限を含むガイドライン、最終報告書を1月上旬に市長への答申へ_2026年度中の決定・2027年度運用を目指す＜北海道札幌市 - FNNプライムオンライン",
+        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5PTFhCNFBqMjQzM29IU2lFYy1ZZXllYkJXQzdqZzlxbXlGTFNOWXl2NnloNkdYWTZNQ1BWbEJMWmlmQ1h1Tm1tNEpSZER1QQ?oc=5",
+        "published": "Mon, 21 Dec 2026 11:30:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiTkFVX3lxTE5PTFhCNFBqMjQzM29IU2lFYy1ZZXllYkJXQzdqZzlxbXlGTFNOWXl2NnloNkdYWTZNQ1BWbEJMWmlmQ1h1Tm1tNEpSZER1QQ?oc=5\" target=\"_blank\">【アイヌ民族への差別的展示受け】公共施設の利用制限を含むガイドライン、最終報告書を1月上旬に市長への答申へ_2026年度中の決定・2027年度運用を目指す＜北海道札幌市</a>  <font color=\"#6f6f6f\">FNNプライムオンライン</font>",
+        "rss_source": {
+          "name": "FNNプライムオンライン",
+          "url": "https://www.fnn.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "99e4924828e2f65a65cbbb06",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824516+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824516+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824516+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "札幌駅前に『リージャス札幌駅西口ビジネスセンター』が2027年2月オープン予定！ - 札幌速報",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9VTVNwclVkWlpZamhUejgySzFVcnRGMmZvOVRQMTlzR2pJSjBjZk93R1hld2hFR2N0NF9WZ2xiUllVY1Myd1pWejN5OERhaHpfUlFLTUg3emJyVDhfd2RvSEVR?oc=5",
+        "published": "Mon, 21 Dec 2026 12:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiYkFVX3lxTE9VTVNwclVkWlpZamhUejgySzFVcnRGMmZvOVRQMTlzR2pJSjBjZk93R1hld2hFR2N0NF9WZ2xiUllVY1Myd1pWejN5OERhaHpfUlFLTUg3emJyVDhfd2RvSEVR?oc=5\" target=\"_blank\">札幌駅前に『リージャス札幌駅西口ビジネスセンター』が2027年2月オープン予定！</a>  <font color=\"#6f6f6f\">札幌速報</font>",
+        "rss_source": {
+          "name": "札幌速報",
+          "url": "https://sapporo-sokuho.com"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9wNkJwX1JGN1ZvWmJJaEFxZGdSQ3JwcXZoU2UxYjJCUjFrY0dxRU5kUFhVeVJOb3U0UzhTWTkxNFMzUHQ0OTF2OUlDeW5IYVNuUlZYeEZDRQ?oc=5",
+        "published": "Mon, 21 Dec 2026 07:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE9wNkJwX1JGN1ZvWmJJaEFxZGdSQ3JwcXZoU2UxYjJCUjFrY0dxRU5kUFhVeVJOb3U0UzhTWTkxNFMzUHQ0OTF2OUlDeW5IYVNuUlZYeEZDRQ?oc=5\" target=\"_blank\">公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "259bc00f422d3463bc98459c",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824532+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824532+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824532+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ) - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5",
+        "published": "Mon, 21 Dec 2026 07:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5\" target=\"_blank\">公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ)</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "大泉洋、札幌ロケ秘話…異例待遇を明かす 「許可がおりない」場所次々OK｜ORICON NEWS｜Web東奥 - 東奥日報社",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1iVTZYbk9wb3RJdVZxRFJOMFZ3VEtVZmRVRE1wRlhXVnpmalpLOFI5cXVoTnA2RVZId2JlU01Oc19HZXU3OFltWnNKQzJsQzgwUEVTYUcxZ3o?oc=5",
+        "published": "Mon, 21 Dec 2026 10:06:21 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiWEFVX3lxTE1iVTZYbk9wb3RJdVZxRFJOMFZ3VEtVZmRVRE1wRlhXVnpmalpLOFI5cXVoTnA2RVZId2JlU01Oc19HZXU3OFltWnNKQzJsQzgwUEVTYUcxZ3o?oc=5\" target=\"_blank\">大泉洋、札幌ロケ秘話…異例待遇を明かす 「許可がおりない」場所次々OK｜ORICON NEWS｜Web東奥</a>  <font color=\"#6f6f6f\">東奥日報社</font>",
+        "rss_source": {
+          "name": "東奥日報社",
+          "url": "https://www.toonippo.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "bde4ba2f47bdb9e75dbae5e1",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824546+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824546+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824546+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ) - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5",
+        "published": "Mon, 21 Dec 2026 07:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5\" target=\"_blank\">公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ)</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "【札幌のお土産おすすめ4選】チーズやワインなど、北海道の食文化を楽しむ通なお土産 - ｄメニューニュース",
+        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFA3UnNrcnYwQWhlNWE1MC1jbGhjLThzVUJKaEV6YUxOU05abWUwbm14N1pqdmUzQ1FUVkFCWURpYTZHZWw1YkY0WkVCZkxqQVFzaDM4RFVvamhKWGpWZ3pNY1hEbVJMaUxZMzZCTWFMbFZKd9IBd0FVX3lxTE9mSWhBSmRCY3RfcWN2OHJKWmNWNlVyTWVjWVJhSHFYbjlEYnpUWlFuTTlOYXoyaFBHS2hOUjdRZEhvTTFxMnNtY0xhUWg2R0QxOHJXU2laSXh2VU50MW52cjNMLXA1YkhqTkd0cFpURG5XMzFZREZF?oc=5",
+        "published": "Mon, 21 Dec 2026 12:20:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMickFVX3lxTFA3UnNrcnYwQWhlNWE1MC1jbGhjLThzVUJKaEV6YUxOU05abWUwbm14N1pqdmUzQ1FUVkFCWURpYTZHZWw1YkY0WkVCZkxqQVFzaDM4RFVvamhKWGpWZ3pNY1hEbVJMaUxZMzZCTWFMbFZKd9IBd0FVX3lxTE9mSWhBSmRCY3RfcWN2OHJKWmNWNlVyTWVjWVJhSHFYbjlEYnpUWlFuTTlOYXoyaFBHS2hOUjdRZEhvTTFxMnNtY0xhUWg2R0QxOHJXU2laSXh2VU50MW52cjNMLXA1YkhqTkd0cFpURG5XMzFZREZF?oc=5\" target=\"_blank\">【札幌のお土産おすすめ4選】チーズやワインなど、北海道の食文化を楽しむ通なお土産</a>  <font color=\"#6f6f6f\">ｄメニューニュース</font>",
+        "rss_source": {
+          "name": "ｄメニューニュース",
+          "url": "https://topics.smt.docomo.ne.jp"
+        },
+        "collection_role": "source_unconfirmed"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "f3ab17ee392425da5f1952fc",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824562+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824562+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824562+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ) - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5",
+        "published": "Mon, 21 Dec 2026 07:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5\" target=\"_blank\">公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ)</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌市交通資料館 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9Yd3dPMGVBcDNFeEpTc204VnhHekU0Q3VaXzZJTEdoLWY0YXBlcVhsTkJMSEx0cUFzY1B3ZUp2V1ZMOWdrZnBFZ1RYTm1nM0c0dUJtWEwxTmlnQUk?oc=5",
+        "published": "Fri, 18 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiW0FVX3lxTE9Yd3dPMGVBcDNFeEpTc204VnhHekU0Q3VaXzZJTEdoLWY0YXBlcVhsTkJMSEx0cUFzY1B3ZUp2V1ZMOWdrZnBFZ1RYTm1nM0c0dUJtWEwxTmlnQUk?oc=5\" target=\"_blank\">札幌市交通資料館</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "374c149e3a02f4739a2a99d5",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824576+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824576+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824576+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "雪対策に過去最大286億円 札幌市が東京で技術を募る（FINDERS） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB5dFF3ZGhWVU45RE5LbkRzdFRUQzE3c1hfTEk5NHdaZHA2Z1c1bTc2Rm9wc0VCbjRCQ1M3Q21ZV0M0YjBYYWZFZ283Wl90bmhpazZOU1VvMDVReWNpcUhXVWdTM2xVZ2VoWU0wRm9Iemg3WHo5eWVLZ1UyVndLQlU?oc=5",
+        "published": "Mon, 21 Dec 2020 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFB5dFF3ZGhWVU45RE5LbkRzdFRUQzE3c1hfTEk5NHdaZHA2Z1c1bTc2Rm9wc0VCbjRCQ1M3Q21ZV0M0YjBYYWZFZ283Wl90bmhpazZOU1VvMDVReWNpcUhXVWdTM2xVZ2VoWU0wRm9Iemg3WHo5eWVLZ1UyVndLQlU?oc=5\" target=\"_blank\">雪対策に過去最大286億円 札幌市が東京で技術を募る（FINDERS）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "札幌市交通資料館 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9Yd3dPMGVBcDNFeEpTc204VnhHekU0Q3VaXzZJTEdoLWY0YXBlcVhsTkJMSEx0cUFzY1B3ZUp2V1ZMOWdrZnBFZ1RYTm1nM0c0dUJtWEwxTmlnQUk?oc=5",
+        "published": "Fri, 18 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiW0FVX3lxTE9Yd3dPMGVBcDNFeEpTc204VnhHekU0Q3VaXzZJTEdoLWY0YXBlcVhsTkJMSEx0cUFzY1B3ZUp2V1ZMOWdrZnBFZ1RYTm1nM0c0dUJtWEwxTmlnQUk?oc=5\" target=\"_blank\">札幌市交通資料館</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "479946eecaceb8d0de4dc5ac",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824596+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824596+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824596+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9wNkJwX1JGN1ZvWmJJaEFxZGdSQ3JwcXZoU2UxYjJCUjFrY0dxRU5kUFhVeVJOb3U0UzhTWTkxNFMzUHQ0OTF2OUlDeW5IYVNuUlZYeEZDRQ?oc=5",
+        "published": "Mon, 21 Dec 2026 07:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE9wNkJwX1JGN1ZvWmJJaEFxZGdSQ3JwcXZoU2UxYjJCUjFrY0dxRU5kUFhVeVJOb3U0UzhTWTkxNFMzUHQ0OTF2OUlDeW5IYVNuUlZYeEZDRQ?oc=5\" target=\"_blank\">公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌市交通資料館 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9Yd3dPMGVBcDNFeEpTc204VnhHekU0Q3VaXzZJTEdoLWY0YXBlcVhsTkJMSEx0cUFzY1B3ZUp2V1ZMOWdrZnBFZ1RYTm1nM0c0dUJtWEwxTmlnQUk?oc=5",
+        "published": "Fri, 18 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiW0FVX3lxTE9Yd3dPMGVBcDNFeEpTc204VnhHekU0Q3VaXzZJTEdoLWY0YXBlcVhsTkJMSEx0cUFzY1B3ZUp2V1ZMOWdrZnBFZ1RYTm1nM0c0dUJtWEwxTmlnQUk?oc=5\" target=\"_blank\">札幌市交通資料館</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "6b8372fbf196c933b9dad4d2",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824610+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824610+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824610+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ) - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5",
+        "published": "Mon, 21 Dec 2026 07:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5\" target=\"_blank\">公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ)</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "譲渡可能猫情報 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBtUWJqVmYyRmxJUHpaTzRfbWFFWG9DS3BxaUJHRW1aM0hhQ3ZEa29iZzJRd1FvV2JSR3ljcExFNlgxcnhENkphaGkwLWVwRDBtSFF0eE1n?oc=5",
+        "published": "Sat, 19 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTFBtUWJqVmYyRmxJUHpaTzRfbWFFWG9DS3BxaUJHRW1aM0hhQ3ZEa29iZzJRd1FvV2JSR3ljcExFNlgxcnhENkphaGkwLWVwRDBtSFF0eE1n?oc=5\" target=\"_blank\">譲渡可能猫情報</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "71d4dff477638ebc063fecce",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824626+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824626+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824626+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "雪対策に過去最大286億円 札幌市が東京で技術を募る（FINDERS） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB5dFF3ZGhWVU45RE5LbkRzdFRUQzE3c1hfTEk5NHdaZHA2Z1c1bTc2Rm9wc0VCbjRCQ1M3Q21ZV0M0YjBYYWZFZ283Wl90bmhpazZOU1VvMDVReWNpcUhXVWdTM2xVZ2VoWU0wRm9Iemg3WHo5eWVLZ1UyVndLQlU?oc=5",
+        "published": "Mon, 21 Dec 2020 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFB5dFF3ZGhWVU45RE5LbkRzdFRUQzE3c1hfTEk5NHdaZHA2Z1c1bTc2Rm9wc0VCbjRCQ1M3Q21ZV0M0YjBYYWZFZ283Wl90bmhpazZOU1VvMDVReWNpcUhXVWdTM2xVZ2VoWU0wRm9Iemg3WHo5eWVLZ1UyVndLQlU?oc=5\" target=\"_blank\">雪対策に過去最大286億円 札幌市が東京で技術を募る（FINDERS）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "譲渡可能猫情報 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBtUWJqVmYyRmxJUHpaTzRfbWFFWG9DS3BxaUJHRW1aM0hhQ3ZEa29iZzJRd1FvV2JSR3ljcExFNlgxcnhENkphaGkwLWVwRDBtSFF0eE1n?oc=5",
+        "published": "Sat, 19 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTFBtUWJqVmYyRmxJUHpaTzRfbWFFWG9DS3BxaUJHRW1aM0hhQ3ZEa29iZzJRd1FvV2JSR3ljcExFNlgxcnhENkphaGkwLWVwRDBtSFF0eE1n?oc=5\" target=\"_blank\">譲渡可能猫情報</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "421b956a689263fd48c67657",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824640+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824640+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824640+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9wNkJwX1JGN1ZvWmJJaEFxZGdSQ3JwcXZoU2UxYjJCUjFrY0dxRU5kUFhVeVJOb3U0UzhTWTkxNFMzUHQ0OTF2OUlDeW5IYVNuUlZYeEZDRQ?oc=5",
+        "published": "Mon, 21 Dec 2026 07:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE9wNkJwX1JGN1ZvWmJJaEFxZGdSQ3JwcXZoU2UxYjJCUjFrY0dxRU5kUFhVeVJOb3U0UzhTWTkxNFMzUHQ0OTF2OUlDeW5IYVNuUlZYeEZDRQ?oc=5\" target=\"_blank\">公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "譲渡可能猫情報 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBtUWJqVmYyRmxJUHpaTzRfbWFFWG9DS3BxaUJHRW1aM0hhQ3ZEa29iZzJRd1FvV2JSR3ljcExFNlgxcnhENkphaGkwLWVwRDBtSFF0eE1n?oc=5",
+        "published": "Sat, 19 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTFBtUWJqVmYyRmxJUHpaTzRfbWFFWG9DS3BxaUJHRW1aM0hhQ3ZEa29iZzJRd1FvV2JSR3ljcExFNlgxcnhENkphaGkwLWVwRDBtSFF0eE1n?oc=5\" target=\"_blank\">譲渡可能猫情報</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "3ec630ad2d0838d039642b32",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824654+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824654+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824654+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ) - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5",
+        "published": "Mon, 21 Dec 2026 07:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05SHl1RFpUd0JVbFVtODZtU1lsTDM1UlJvX3JaM2taWEx6M1lRTl9MejVwZmZqRHZIODh4cXhxM3l5X1JTMFBJVjJfaWoxYVU0bk51aTVGWDh5OW9MdUhyamhSUGJUR3c?oc=5\" target=\"_blank\">公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ | 北海道のニュース｜HBC北海道放送 (1ページ)</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌市気候変動対策行動計画 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5BcXRBRjl2d3R1RWtYZjRZa0tpWWJyWXhzX2UySThONlZISFlpZFpkLXNyc21GNm53OEdBSE52cEJSQ3pkcUlvVGJ6NnpwNTBqRGY1dklXUQ?oc=5",
+        "published": "Tue, 08 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE5BcXRBRjl2d3R1RWtYZjRZa0tpWWJyWXhzX2UySThONlZISFlpZFpkLXNyc21GNm53OEdBSE52cEJSQ3pkcUlvVGJ6NnpwNTBqRGY1dklXUQ?oc=5\" target=\"_blank\">札幌市気候変動対策行動計画</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "842e6a335e58a6e535fa4fe8",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824668+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824668+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824668+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "雪対策に過去最大286億円 札幌市が東京で技術を募る（FINDERS） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB5dFF3ZGhWVU45RE5LbkRzdFRUQzE3c1hfTEk5NHdaZHA2Z1c1bTc2Rm9wc0VCbjRCQ1M3Q21ZV0M0YjBYYWZFZ283Wl90bmhpazZOU1VvMDVReWNpcUhXVWdTM2xVZ2VoWU0wRm9Iemg3WHo5eWVLZ1UyVndLQlU?oc=5",
+        "published": "Mon, 21 Dec 2020 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFB5dFF3ZGhWVU45RE5LbkRzdFRUQzE3c1hfTEk5NHdaZHA2Z1c1bTc2Rm9wc0VCbjRCQ1M3Q21ZV0M0YjBYYWZFZ283Wl90bmhpazZOU1VvMDVReWNpcUhXVWdTM2xVZ2VoWU0wRm9Iemg3WHo5eWVLZ1UyVndLQlU?oc=5\" target=\"_blank\">雪対策に過去最大286億円 札幌市が東京で技術を募る（FINDERS）</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "札幌市気候変動対策行動計画 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5BcXRBRjl2d3R1RWtYZjRZa0tpWWJyWXhzX2UySThONlZISFlpZFpkLXNyc21GNm53OEdBSE52cEJSQ3pkcUlvVGJ6NnpwNTBqRGY1dklXUQ?oc=5",
+        "published": "Tue, 08 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE5BcXRBRjl2d3R1RWtYZjRZa0tpWWJyWXhzX2UySThONlZISFlpZFpkLXNyc21GNm53OEdBSE52cEJSQ3pkcUlvVGJ6NnpwNTBqRGY1dklXUQ?oc=5\" target=\"_blank\">札幌市気候変動対策行動計画</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "049c4ce260907fe4d6144a59",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824684+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824684+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824684+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9wNkJwX1JGN1ZvWmJJaEFxZGdSQ3JwcXZoU2UxYjJCUjFrY0dxRU5kUFhVeVJOb3U0UzhTWTkxNFMzUHQ0OTF2OUlDeW5IYVNuUlZYeEZDRQ?oc=5",
+        "published": "Mon, 21 Dec 2026 07:45:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE9wNkJwX1JGN1ZvWmJJaEFxZGdSQ3JwcXZoU2UxYjJCUjFrY0dxRU5kUFhVeVJOb3U0UzhTWTkxNFMzUHQ0OTF2OUlDeW5IYVNuUlZYeEZDRQ?oc=5\" target=\"_blank\">公共施設利用の制限基準を明記 札幌市アイヌ施策推進委員会が最終報告案を大筋了承 2027年4月運用へ</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+        "rss_source": {
+          "name": "TBS NEWS DIG",
+          "url": "https://newsdig.tbs.co.jp"
+        },
+        "collection_role": "primary"
+      },
+      "article_b": {
+        "title": "札幌市気候変動対策行動計画 - 札幌市",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5BcXRBRjl2d3R1RWtYZjRZa0tpWWJyWXhzX2UySThONlZISFlpZFpkLXNyc21GNm53OEdBSE52cEJSQ3pkcUlvVGJ6NnpwNTBqRGY1dklXUQ?oc=5",
+        "published": "Tue, 08 Dec 2026 08:00:00 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTE5BcXRBRjl2d3R1RWtYZjRZa0tpWWJyWXhzX2UySThONlZISFlpZFpkLXNyc21GNm53OEdBSE52cEJSQ3pkcUlvVGJ6NnpwNTBqRGY1dklXUQ?oc=5\" target=\"_blank\">札幌市気候変動対策行動計画</a>  <font color=\"#6f6f6f\">札幌市</font>",
+        "rss_source": {
+          "name": "札幌市",
+          "url": "https://www.city.sapporo.jp"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "2757ca703c6892e9384e71f2",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824699+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824699+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824699+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【菅井さんの天気予報 21日(月)】大都会に朝から行列…お目当ては北海道の〇〇で子どもたちも大喜び！札幌の大晦日までの最新予報も - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4tY3plVVJoSXNQeXo1NkpVdWg3eW10amdPVWk1OTVkRkxPcDN6SDJOZjJQMm1aekxhRi1vYVc2bWgxZjQ2V09RUkFXWmZFbEF1QjAtR3gtakdHenBDT19uU0lFY09xc2hfVGJWUkJqZWRJc1BFOFdzaTFDelE0S2s?oc=5",
+        "published": "Mon, 21 Dec 2026 09:00:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE4tY3plVVJoSXNQeXo1NkpVdWg3eW10amdPVWk1OTVkRkxPcDN6SDJOZjJQMm1aekxhRi1vYVc2bWgxZjQ2V09RUkFXWmZFbEF1QjAtR3gtakdHenBDT19uU0lFY09xc2hfVGJWUkJqZWRJc1BFOFdzaTFDelE0S2s?oc=5\" target=\"_blank\">【菅井さんの天気予報 21日(月)】大都会に朝から行列…お目当ては北海道の〇〇で子どもたちも大喜び！札幌の大晦日までの最新予報も</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "興奮と熱狂の向こうにあるもの～札幌ドームのeスポーツから考えたまちづくり（札幌市議会議員・中央区） - 選挙ドットコム",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1kY01xcnZHWjlxakYyV2M1d3FGVF9yU0lVQ0s4UmNUQzlobnE4czhVYl9yY2hoSmlnOVJma1VGbzN0ZHoyeXJGV185b2NxZ0lkVmlZSmc0MEo2N0ZsbXc?oc=5",
+        "published": "Sun, 20 Dec 2026 12:55:13 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiXkFVX3lxTE1kY01xcnZHWjlxakYyV2M1d3FGVF9yU0lVQ0s4UmNUQzlobnE4czhVYl9yY2hoSmlnOVJma1VGbzN0ZHoyeXJGV185b2NxZ0lkVmlZSmc0MEo2N0ZsbXc?oc=5\" target=\"_blank\">興奮と熱狂の向こうにあるもの～札幌ドームのeスポーツから考えたまちづくり（札幌市議会議員・中央区）</a>  <font color=\"#6f6f6f\">選挙ドットコム</font>",
+        "rss_source": {
+          "name": "選挙ドットコム",
+          "url": "https://go2senkyo.com"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "533ce6b6f8ea2f689f58ac05",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824714+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824714+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824714+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "article_grouping",
+    "reason": "uncertain_pair",
+    "payload": {
+      "article_a": {
+        "title": "【菅井さんの天気予報 21日(月)】大都会に朝から行列…お目当ては北海道の〇〇で子どもたちも大喜び！札幌の大晦日までの最新予報も - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4tY3plVVJoSXNQeXo1NkpVdWg3eW10amdPVWk1OTVkRkxPcDN6SDJOZjJQMm1aekxhRi1vYVc2bWgxZjQ2V09RUkFXWmZFbEF1QjAtR3gtakdHenBDT19uU0lFY09xc2hfVGJWUkJqZWRJc1BFOFdzaTFDelE0S2s?oc=5",
+        "published": "Mon, 21 Dec 2026 09:00:01 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE4tY3plVVJoSXNQeXo1NkpVdWg3eW10amdPVWk1OTVkRkxPcDN6SDJOZjJQMm1aekxhRi1vYVc2bWgxZjQ2V09RUkFXWmZFbEF1QjAtR3gtakdHenBDT19uU0lFY09xc2hfVGJWUkJqZWRJc1BFOFdzaTFDelE0S2s?oc=5\" target=\"_blank\">【菅井さんの天気予報 21日(月)】大都会に朝から行列…お目当ては北海道の〇〇で子どもたちも大喜び！札幌の大晦日までの最新予報も</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+        "rss_source": {
+          "name": "Yahoo!ニュース",
+          "url": "https://news.yahoo.co.jp"
+        },
+        "collection_role": "supplementary",
+        "collection_reason": "original_unconfirmed_or_unavailable"
+      },
+      "article_b": {
+        "title": "【副首都札幌へ〜北海道の強みを最大限に活かしたエリアごとの拠点化を！】12/21(月)、市電「... - 選挙ドットコム",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBHUThVVjN6SURiSG43TFVCRjI5bE51cUVFYmxmeHRvc05BOUJsZDJlMER1RWIzRzVEZFBHWWFKOExZLUZtZDJzMXp0YVR2VVNmV21SbzRXWjlFUHQ3NVBn?oc=5",
+        "published": "Mon, 21 Dec 2026 03:45:54 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMiX0FVX3lxTFBHUThVVjN6SURiSG43TFVCRjI5bE51cUVFYmxmeHRvc05BOUJsZDJlMER1RWIzRzVEZFBHWWFKOExZLUZtZDJzMXp0YVR2VVNmV21SbzRXWjlFUHQ3NVBn?oc=5\" target=\"_blank\">【副首都札幌へ〜北海道の強みを最大限に活かしたエリアごとの拠点化を！】12/21(月)、市電「...</a>  <font color=\"#6f6f6f\">選挙ドットコム</font>",
+        "rss_source": {
+          "name": "選挙ドットコム",
+          "url": "https://go2senkyo.com"
+        },
+        "collection_role": "primary"
+      },
+      "ai_result": "{\"relation\": \"uncertain\", \"confidence\": \"low\", \"reason\": \"stage_budget_deferred\"}"
+    },
+    "review_id": "33e53783160e2c47e2bd2ae3",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:19.824729+00:00",
+    "first_seen_at": "2026-12-21T19:03:19.824729+00:00",
+    "last_seen_at": "2026-12-21T19:03:19.824729+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "group_merge",
+    "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMiZEFVX3lxTFBtVVZYUWtfT29SR3pMekVRSkJCSXBXb0ZKaVl5VlJsc1RRejJIbzNsQTEyVTFuNEVqaFozWHYtRE1Bd2ljMlJrWHpNbTNGRzFPNjFtOG1hSEw2cVVha0xvNUVyWms?oc=5",
+    "payload": {
+      "groups": [
+        {
+          "event_name": "【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉 - Yahoo!ニュース",
+          "articles": [
+            {
+              "title": "【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉 - Yahoo!ニュース",
+              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5",
+              "published": "Mon, 21 Dec 2026 12:15:01 GMT",
+              "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE5QMEt1a183RmlpbUtZQnhSMlQ2SDBIX3ZDd215bXdJcHJjb05tbGdsaEd3cmFKclRfem82OThVRE5WN0c3NFlhR1J0SWpXUkctd19mMlVJMzRtZGZGem16SzlKMzZ0bWx6NFdpZkVWaXZiak9MMFp0NjZVaHNEaEk?oc=5\" target=\"_blank\">【地下鉄にワイセツ男】走行中の地下鉄車内で10代女性が下半身を露出した男に陰部を押しつけられる被害…40代とみられる男が逃走中…不同意わいせつ容疑で行方追う〈北海道札幌市〉</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+              "rss_source": {
+                "name": "Yahoo!ニュース",
+                "url": "https://news.yahoo.co.jp"
+              },
+              "collection_role": "supplementary",
+              "collection_reason": "original_unconfirmed_or_unavailable"
+            }
+          ],
+          "article_count": 1
+        },
+        {
+          "event_name": "ラッシュ時の地下鉄車内で10代女性に露出した下半身を…40代くらい茶系コート男が逃走中 不同意わいせつ事件として警察が捜査 札幌・東西線 - TBS NEWS DIG",
+          "articles": [
+            {
+              "title": "ラッシュ時の地下鉄車内で10代女性に露出した下半身を…40代くらい茶系コート男が逃走中 不同意わいせつ事件として警察が捜査 札幌・東西線 - TBS NEWS DIG",
+              "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBtVVZYUWtfT29SR3pMekVRSkJCSXBXb0ZKaVl5VlJsc1RRejJIbzNsQTEyVTFuNEVqaFozWHYtRE1Bd2ljMlJrWHpNbTNGRzFPNjFtOG1hSEw2cVVha0xvNUVyWms?oc=5",
+              "published": "Mon, 21 Dec 2026 12:00:00 GMT",
+              "description": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTFBtVVZYUWtfT29SR3pMekVRSkJCSXBXb0ZKaVl5VlJsc1RRejJIbzNsQTEyVTFuNEVqaFozWHYtRE1Bd2ljMlJrWHpNbTNGRzFPNjFtOG1hSEw2cVVha0xvNUVyWms?oc=5\" target=\"_blank\">ラッシュ時の地下鉄車内で10代女性に露出した下半身を…40代くらい茶系コート男が逃走中 不同意わいせつ事件として警察が捜査 札幌・東西線</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+              "rss_source": {
+                "name": "TBS NEWS DIG",
+                "url": "https://newsdig.tbs.co.jp"
+              },
+              "collection_role": "primary"
+            }
+          ],
+          "article_count": 1
+        }
+      ]
+    },
+    "review_id": "ac75e4372f35737980be7209",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:26.011719+00:00",
+    "first_seen_at": "2026-12-21T19:03:26.011719+00:00",
+    "last_seen_at": "2026-12-21T19:03:26.011719+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "event_attachment",
+    "reason": "multiple_independent_events",
+    "payload": {
+      "group": {
+        "event_name": "行政システム障害 札幌・豊平区役所で電話不通も復旧 バッテリー故障が原因 函館市「ANSINメール」停止中 - Yahoo!ニュース",
+        "article_count": 1,
+        "source_article_count": 1,
+        "category": "地域・インフラ",
+        "tracking_value": "medium",
+        "current_stage": "一部復旧済み・一部停止中",
+        "summary": "札幌・豊平区役所で発生した電話不通は復旧した一方、函館市の「ANSINメール」は停止中と報じられています。記事タイトルからは、行政システム障害の原因がバッテリー故障であることが示されています。",
+        "latest": "豊平区役所の電話不通は復旧済みだが、函館市の「ANSINメール」は停止中。",
+        "next_watch": "函館市の「ANSINメール」がいつ復旧するか、障害の影響範囲や再発防止策が示されるかに注目します。",
+        "articles": [
+          {
+            "title": "行政システム障害 札幌・豊平区役所で電話不通も復旧 バッテリー故障が原因 函館市「ANSINメール」停止中 - Yahoo!ニュース",
+            "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE0tcHVfa1AyYWkzWFMxS1h4QU9wNlRDUEtZeklKT05LWEFzMUFMR2E4UzhDQkhmalhnbUZjeENzRlJPUG0wcjk4MVhhYWxZZjExd3BGVkpKVmYzQklOY2llX3ZWYlFZdTNPRlR4YkxPazR2Y3NhMDdLSXJBVWlEM1U?oc=5",
+            "published": "Tue, 13 Oct 2026 08:29:11 GMT",
+            "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE0tcHVfa1AyYWkzWFMxS1h4QU9wNlRDUEtZeklKT05LWEFzMUFMR2E4UzhDQkhmalhnbUZjeENzRlJPUG0wcjk4MVhhYWxZZjExd3BGVkpKVmYzQklOY2llX3ZWYlFZdTNPRlR4YkxPazR2Y3NhMDdLSXJBVWlEM1U?oc=5\" target=\"_blank\">行政システム障害 札幌・豊平区役所で電話不通も復旧 バッテリー故障が原因 函館市「ANSINメール」停止中</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+            "rss_source": {
+              "name": "Yahoo!ニュース",
+              "url": "https://news.yahoo.co.jp"
+            },
+            "collection_role": "supplementary",
+            "collection_reason": "original_unconfirmed_or_unavailable"
+          }
+        ]
+      }
+    },
+    "review_id": "a31370ccfc5615b9db0fa5a3",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:43.464374+00:00",
+    "diagnostics": {
+      "target_event_id": "",
+      "target_event_name": null,
+      "target_source_urls": [],
+      "input_urls": [
+        "https://news.google.com/rss/articles/CBMif0FVX3lxTE0tcHVfa1AyYWkzWFMxS1h4QU9wNlRDUEtZeklKT05LWEFzMUFMR2E4UzhDQkhmalhnbUZjeENzRlJPUG0wcjk4MVhhYWxZZjExd3BGVkpKVmYzQklOY2llX3ZWYlFZdTNPRlR4YkxPazR2Y3NhMDdLSXJBVWlEM1U?oc=5"
+      ],
+      "ai_report": {
+        "relation": "new_event",
+        "event_id": "",
+        "confidence": "high",
+        "multi_event": true,
+        "meaningful_change": false,
+        "current_stage": "",
+        "summary": "札幌・豊平区役所で電話不通が復旧し、函館市の「ANSINメール」は停止中とされている。",
+        "latest": "行政システム障害 札幌・豊平区役所で電話不通も復旧 バッテリー故障が原因 函館市「ANSINメール」停止中",
+        "next_watch": "",
+        "completed": false,
+        "completion_quote": "",
+        "evidence_urls": [
+          "https://news.google.com/rss/articles/CBMif0FVX3lxTE0tcHVfa1AyYWkzWFMxS1h4QU9wNlRDUEtZeklKT05LWEFzMUFMR2E4UzhDQkhmalhnbUZjeENzRlJPUG0wcjk4MVhhYWxZZjExd3BGVkpKVmYzQklOY2llX3ZWYlFZdTNPRlR4YkxPazR2Y3NhMDdLSXJBVWlEM1U?oc=5"
+        ],
+        "identity_matches": [],
+        "event_identity": {
+          "value": "札幌・豊平区役所で電話不通も復旧",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE0tcHVfa1AyYWkzWFMxS1h4QU9wNlRDUEtZeklKT05LWEFzMUFMR2E4UzhDQkhmalhnbUZjeENzRlJPUG0wcjk4MVhhYWxZZjExd3BGVkpKVmYzQklOY2llX3ZWYlFZdTNPRlR4YkxPazR2Y3NhMDdLSXJBVWlEM1U?oc=5",
+          "quote": "行政システム障害 札幌・豊平区役所で電話不通も復旧"
+        },
+        "progress_evidence": [],
+        "schedules": []
+      },
+      "raw_ai_response": null,
+      "http_status": null,
+      "api_error_code": null,
+      "triage_status": "manual_review",
+      "decision_attempts": 3
+    },
+    "first_seen_at": "2026-12-21T19:03:43.464374+00:00",
+    "last_seen_at": "2026-12-21T19:03:43.464374+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "event_attachment",
+    "reason": "article_identity_unproved:https://news.google.com/rss/articles/CBMif0FVX3lxTFBFdkpNeXJhQ2t1U0JlUkEwQ1c0cGRZdnBBTVc4Z0Juc0JKOGNVc3NRV0RwOGJUTy1feDV6YXBpX09LQWsxcW5KSXFiODBfLW1uSnRmMHNKYXNxNTd5WWZqN0JabmYwLUZGNnFXMnd6VmtqVnNXblJJYnV1RDRKU3M?oc=5",
+    "payload": {
+      "group": {
+        "event_name": "自転車がワンボックス車の下敷きに 10代女性が一時はさまれる 救出時は意識ありで病院搬送 札幌市北区 - Yahoo!ニュース",
+        "article_count": 1,
+        "source_article_count": 1,
+        "category": "事件・事故",
+        "tracking_value": "medium",
+        "current_stage": "救出・搬送済み",
+        "summary": "札幌市北区で、自転車に乗っていた10代女性がワンボックス車の下敷きになり、一時はさまれました。救出時は意識があり、病院へ搬送されています。",
+        "latest": "救出時に意識がある状態で病院搬送されたことまでが確認できます。",
+        "next_watch": "現時点で明確な次の動きは確認できません。今後、けがの程度や事故原因の続報が出るかどうかが注目点です。",
+        "articles": [
+          {
+            "title": "自転車がワンボックス車の下敷きに 10代女性が一時はさまれる 救出時は意識ありで病院搬送 札幌市北区 - Yahoo!ニュース",
+            "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBFdkpNeXJhQ2t1U0JlUkEwQ1c0cGRZdnBBTVc4Z0Juc0JKOGNVc3NRV0RwOGJUTy1feDV6YXBpX09LQWsxcW5KSXFiODBfLW1uSnRmMHNKYXNxNTd5WWZqN0JabmYwLUZGNnFXMnd6VmtqVnNXblJJYnV1RDRKU3M?oc=5",
+            "published": "Tue, 13 Oct 2026 00:33:17 GMT",
+            "description": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTFBFdkpNeXJhQ2t1U0JlUkEwQ1c0cGRZdnBBTVc4Z0Juc0JKOGNVc3NRV0RwOGJUTy1feDV6YXBpX09LQWsxcW5KSXFiODBfLW1uSnRmMHNKYXNxNTd5WWZqN0JabmYwLUZGNnFXMnd6VmtqVnNXblJJYnV1RDRKU3M?oc=5\" target=\"_blank\">自転車がワンボックス車の下敷きに 10代女性が一時はさまれる 救出時は意識ありで病院搬送 札幌市北区</a>  <font color=\"#6f6f6f\">Yahoo!ニュース</font>",
+            "rss_source": {
+              "name": "Yahoo!ニュース",
+              "url": "https://news.yahoo.co.jp"
+            },
+            "collection_role": "supplementary",
+            "collection_reason": "original_unconfirmed_or_unavailable"
+          }
+        ]
+      }
+    },
+    "review_id": "95cc797c063e234cf96abcc7",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:43.464374+00:00",
+    "diagnostics": {
+      "target_event_id": "e090c8ec-0654-4677-bbdb-a0c73843f2e3",
+      "target_event_name": "自転車とワンボックス車の衝突事故 10代女性が車体の下敷きに 消防が救出し意識あり病院搬送 札幌市北区 - TBS NEWS DIG",
+      "target_source_urls": [
+        "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1lS0kyeHNPbWhrRTJ4bzltOUN5LUFPU0tLTEJuUUMwblNraVFVakd0MDluZ3hrdjdVSkJ5M2I5YXR0bUpQY05hOXl3MmtIcG11Nm96NUp1UjN4RG5fSHVMVk1sOXQ?oc=5"
+      ],
+      "input_urls": [
+        "https://news.google.com/rss/articles/CBMif0FVX3lxTFBFdkpNeXJhQ2t1U0JlUkEwQ1c0cGRZdnBBTVc4Z0Juc0JKOGNVc3NRV0RwOGJUTy1feDV6YXBpX09LQWsxcW5KSXFiODBfLW1uSnRmMHNKYXNxNTd5WWZqN0JabmYwLUZGNnFXMnd6VmtqVnNXblJJYnV1RDRKU3M?oc=5"
+      ],
+      "ai_report": {
+        "relation": "same_event",
+        "event_id": "e090c8ec-0654-4677-bbdb-a0c73843f2e3",
+        "confidence": "high",
+        "multi_event": false,
+        "meaningful_change": false,
+        "current_stage": "事故発生",
+        "summary": "札幌市北区で、自転車とワンボックス車の衝突事故が起き、10代女性が車体の下敷きになったが、消防が救出して意識ありで病院搬送された。",
+        "latest": "自転車がワンボックス車の下敷きに 10代女性が一時はさまれる 救出時は意識ありで病院搬送 札幌市北区",
+        "next_watch": "",
+        "completed": false,
+        "completion_quote": "",
+        "evidence_urls": [
+          "https://news.google.com/rss/articles/CBMif0FVX3lxTFBFdkpNeXJhQ2t1U0JlUkEwQ1c0cGRZdnBBTVc4Z0Juc0JKOGNVc3NRV0RwOGJUTy1feDV6YXBpX09LQWsxcW5KSXFiODBfLW1uSnRmMHNKYXNxNTd5WWZqN0JabmYwLUZGNnFXMnd6VmtqVnNXblJJYnV1RDRKU3M?oc=5"
+        ],
+        "identity_matches": [
+          {
+            "incoming_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBFdkpNeXJhQ2t1U0JlUkEwQ1c0cGRZdnBBTVc4Z0Juc0JKOGNVc3NRV0RwOGJUTy1feDV6YXBpX09LQWsxcW5KSXFiODBfLW1uSnRmMHNKYXNxNTd5WWZqN0JabmYwLUZGNnFXMnd6VmtqVnNXblJJYnV1RDRKU3M?oc=5",
+            "existing_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1lS0kyeHNPbWhrRTJ4bzltOUN5LUFPU0tLTEJuUUMwblNraVFVakd0MDluZ3hrdjdVSkJ5M2I5YXR0bUpQY05hOXl3MmtIcG11Nm96NUp1UjN4RG5fSHVMVk1sOXQ?oc=5",
+            "anchors": [
+              {
+                "kind": "case",
+                "value": "札幌市北区",
+                "existing_quote": "札幌市北区",
+                "incoming_quote": "札幌市北区"
+              },
+              {
+                "kind": "detail",
+                "value": "10代女性",
+                "existing_quote": "10代女性",
+                "incoming_quote": "10代女性"
+              }
+            ]
+          }
+        ],
+        "event_identity": {
+          "value": "札幌市北区",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBFdkpNeXJhQ2t1U0JlUkEwQ1c0cGRZdnBBTVc4Z0Juc0JKOGNVc3NRV0RwOGJUTy1feDV6YXBpX09LQWsxcW5KSXFiODBfLW1uSnRmMHNKYXNxNTd5WWZqN0JabmYwLUZGNnFXMnd6VmtqVnNXblJJYnV1RDRKU3M?oc=5",
+          "quote": "自転車がワンボックス車の下敷きに 10代女性が一時はさまれる 救出時は意識ありで病院搬送 札幌市北区"
+        },
+        "progress_evidence": [],
+        "schedules": []
+      },
+      "raw_ai_response": null,
+      "http_status": null,
+      "api_error_code": null,
+      "triage_status": "needs_evidence",
+      "decision_attempts": 2
+    },
+    "first_seen_at": "2026-12-21T19:03:43.464374+00:00",
+    "last_seen_at": "2026-12-21T19:03:43.464374+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "event_attachment",
+    "reason": "uncertain_or_invalid_evidence",
+    "payload": {
+      "group": {
+        "event_name": "行政システム障害　札幌・豊平区役所で電話不通も復旧　バッテリー故障が原因　函館市「ANSINメール」停止中 - ｄメニューニュース",
+        "article_count": 1,
+        "source_article_count": 1,
+        "category": "地域・インフラ",
+        "tracking_value": "medium",
+        "current_stage": "一部復旧・一部停止中",
+        "summary": "札幌・豊平区役所では電話不通が発生したが復旧した。一方、函館市の「ANSINメール」は停止中とされている。",
+        "latest": "札幌・豊平区役所の電話不通は復旧したが、函館市の「ANSINメール」は停止中。",
+        "next_watch": "函館市の「ANSINメール」が再開するかどうか。現時点で明確な次の動きは確認できません。",
+        "articles": [
+          {
+            "title": "行政システム障害　札幌・豊平区役所で電話不通も復旧　バッテリー故障が原因　函館市「ANSINメール」停止中 - ｄメニューニュース",
+            "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9qUEpMeGRleUI3Q2tOWWM4bWxMWlRqbThRUUlkYzZxQmZaTWdjOFNYN09mZl9hQUQ4NzJsOFo4a0Zoa1ByWHZGUWwxbFJlNkEyT0d4LUEtU1ZSdi12eHNUMzlMcWpsSlBhaXoxbF9Ua9IBdEFVX3lxTFB3YzI0M25OM2RkYTdURFR1VVo0eUxyMlU0VFMwcTQyYUZ6WUtwelIxNHZaVnBGWTFTbjdONXR4QmR3WEM3MDFPc2pXQ3dTanRFX1lkMXBIOEc0SUJrc1hweEVycTRDUHBUTHA1RTJSWlJpbmZN?oc=5",
+            "published": "Tue, 13 Oct 2026 08:28:00 GMT",
+            "description": "<a href=\"https://news.google.com/rss/articles/CBMib0FVX3lxTE9qUEpMeGRleUI3Q2tOWWM4bWxMWlRqbThRUUlkYzZxQmZaTWdjOFNYN09mZl9hQUQ4NzJsOFo4a0Zoa1ByWHZGUWwxbFJlNkEyT0d4LUEtU1ZSdi12eHNUMzlMcWpsSlBhaXoxbF9Ua9IBdEFVX3lxTFB3YzI0M25OM2RkYTdURFR1VVo0eUxyMlU0VFMwcTQyYUZ6WUtwelIxNHZaVnBGWTFTbjdONXR4QmR3WEM3MDFPc2pXQ3dTanRFX1lkMXBIOEc0SUJrc1hweEVycTRDUHBUTHA1RTJSWlJpbmZN?oc=5\" target=\"_blank\">行政システム障害　札幌・豊平区役所で電話不通も復旧　バッテリー故障が原因　函館市「ANSINメール」停止中</a>  <font color=\"#6f6f6f\">ｄメニューニュース</font>",
+            "rss_source": {
+              "name": "ｄメニューニュース",
+              "url": "https://topics.smt.docomo.ne.jp"
+            },
+            "collection_role": "source_unconfirmed"
+          }
+        ]
+      }
+    },
+    "review_id": "e686eacac36d13c0834feb8b",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:43.464374+00:00",
+    "diagnostics": {
+      "target_event_id": "",
+      "target_event_name": null,
+      "target_source_urls": [],
+      "input_urls": [
+        "https://news.google.com/rss/articles/CBMib0FVX3lxTE9qUEpMeGRleUI3Q2tOWWM4bWxMWlRqbThRUUlkYzZxQmZaTWdjOFNYN09mZl9hQUQ4NzJsOFo4a0Zoa1ByWHZGUWwxbFJlNkEyT0d4LUEtU1ZSdi12eHNUMzlMcWpsSlBhaXoxbF9Ua9IBdEFVX3lxTFB3YzI0M25OM2RkYTdURFR1VVo0eUxyMlU0VFMwcTQyYUZ6WUtwelIxNHZaVnBGWTFTbjdONXR4QmR3WEM3MDFPc2pXQ3dTanRFX1lkMXBIOEc0SUJrc1hweEVycTRDUHBUTHA1RTJSWlJpbmZN?oc=5"
+      ],
+      "ai_report": {
+        "relation": "new_event",
+        "event_id": "",
+        "confidence": "medium",
+        "multi_event": true,
+        "meaningful_change": false,
+        "current_stage": "札幌・豊平区役所の電話不通は復旧済みで、函館市の「ANSINメール」は停止中",
+        "summary": "札幌・豊平区役所で電話が不通になったが復旧した一方、函館市の「ANSINメール」は停止中と報じられている。",
+        "latest": "行政システム障害　札幌・豊平区役所で電話不通も復旧　バッテリー故障が原因　函館市「ANSINメール」停止中",
+        "next_watch": "函館市「ANSINメール」の復旧状況と、障害原因や影響範囲の続報",
+        "completed": false,
+        "completion_quote": "",
+        "evidence_urls": [
+          "https://news.google.com/rss/articles/CBMib0FVX3lxTE9qUEpMeGRleUI3Q2tOWWM4bWxMWlRqbThRUUlkYzZxQmZaTWdjOFNYN09mZl9hQUQ4NzJsOFo4a0Zoa1ByWHZGUWwxbFJlNkEyT0d4LUEtU1ZSdi12eHNUMzlMcWpsSlBhaXoxbF9Ua9IBdEFVX3lxTFB3YzI0M25OM2RkYTdURFR1VVo0eUxyMlU0VFMwcTQyYUZ6WUtwelIxNHZaVnBGWTFTbjdONXR4QmR3WEM3MDFPc2pXQ3dTanRFX1lkMXBIOEc0SUJrc1hweEVycTRDUHBUTHA1RTJSWlJpbmZN?oc=5"
+        ],
+        "identity_matches": [],
+        "event_identity": {
+          "value": "札幌・豊平区役所で電話不通も復旧",
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9qUEpMeGRleUI3Q2tOWWM4bWxMWlRqbThRUUlkYzZxQmZaTWdjOFNYN09mZl9hQUQ4NzJsOFo4a0Zoa1ByWHZGUWwxbFJlNkEyT0d4LUEtU1ZSdi12eHNUMzlMcWpsSlBhaXoxbF9Ua9IBdEFVX3lxTFB3YzI0M25OM2RkYTdURFR1VVo0eUxyMlU0VFMwcTQyYUZ6WUtwelIxNHZaVnBGWTFTbjdONXR4QmR3WEM3MDFPc2pXQ3dTanRFX1lkMXBIOEc0SUJrc1hweEVycTRDUHBUTHA1RTJSWlJpbmZN?oc=5",
+          "quote": "行政システム障害　札幌・豊平区役所で電話不通も復旧　バッテリー故障が原因　函館市「ANSINメール」停止中"
+        },
+        "progress_evidence": [],
+        "schedules": []
+      },
+      "raw_ai_response": null,
+      "http_status": null,
+      "api_error_code": null,
+      "triage_status": "needs_evidence",
+      "decision_attempts": 1
+    },
+    "first_seen_at": "2026-12-21T19:03:43.464374+00:00",
+    "last_seen_at": "2026-12-21T19:03:43.464374+00:00",
+    "observation_count": 1,
+    "legacy_history_present": false
+  },
+  {
+    "stage": "backfill",
+    "reason": "search_identity_uncertain",
+    "payload": {
+      "event_id": "e090c8ec-0654-4677-bbdb-a0c73843f2e3",
+      "articles": [
+        {
+          "title": "「“創成館が代表で良かった”という試合を」甲子園出場の創成館高校で野球部壮行式【長崎】 - TBS NEWS DIG",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE52cFJrS05IR3RCMWprTGhfeGRDNjIzellFWk1yaWRjX1N6Ukl3VmN6dkRoV3NkMmxfT3FRdHhYV2tYOEgzVUdrNjFxaHg2ajVZSVRrdU1R?oc=5",
+          "published": "Mon, 31 Jul 2023 07:00:00 GMT",
+          "description": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE52cFJrS05IR3RCMWprTGhfeGRDNjIzellFWk1yaWRjX1N6Ukl3VmN6dkRoV3NkMmxfT3FRdHhYV2tYOEgzVUdrNjFxaHg2ajVZSVRrdU1R?oc=5\" target=\"_blank\">「“創成館が代表で良かった”という試合を」甲子園出場の創成館高校で野球部壮行式【長崎】</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+          "rss_source": {
+            "name": "TBS NEWS DIG",
+            "url": "https://newsdig.tbs.co.jp"
+          },
+          "collection_role": "primary"
+        },
+        {
+          "title": "揺れ始めてから「６秒」で土砂が家を飲み込んだ…携帯を握ったまま発見された女子高生 地震による土砂災害を語り継ぐ被災者 - TBS NEWS DIG",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBQcXRlOUNfZTlYNFkyczN6cXkyUF8zeTk3MGhXY2ROQXdFU2V1X2FVeGhsWDlvVTZveFBoT2psb1NUaVJxZGNlVUVFR0RydWlIcUpVbTRwdWFHdW44STZ1OHBTUnd4UQ?oc=5",
+          "published": "Wed, 06 Sep 2023 07:00:00 GMT",
+          "description": "<a href=\"https://news.google.com/rss/articles/CBMiZkFVX3lxTFBQcXRlOUNfZTlYNFkyczN6cXkyUF8zeTk3MGhXY2ROQXdFU2V1X2FVeGhsWDlvVTZveFBoT2psb1NUaVJxZGNlVUVFR0RydWlIcUpVbTRwdWFHdW44STZ1OHBTUnd4UQ?oc=5\" target=\"_blank\">揺れ始めてから「６秒」で土砂が家を飲み込んだ…携帯を握ったまま発見された女子高生 地震による土砂災害を語り継ぐ被災者</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+          "rss_source": {
+            "name": "TBS NEWS DIG",
+            "url": "https://newsdig.tbs.co.jp"
+          },
+          "collection_role": "primary"
+        },
+        {
+          "title": "車と自転車が衝突 80代女性が意識不明 - テレ朝NEWS",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBHMWtacmVRTnJaNW8xeExwY1c3aGl2bVNxMUcxRnVBMTJZOXVxS09VTW9TYUlzWERudGhuTzllbFZ6V1pJV3doel9HSTF4Mm4ydjRid0UwU1RUVVZDc0g1dDdGNkhKWlNOZmtMLVNlWHNIUQ?oc=5",
+          "published": "Thu, 07 May 2026 07:00:00 GMT",
+          "description": "<a href=\"https://news.google.com/rss/articles/CBMickFVX3lxTFBHMWtacmVRTnJaNW8xeExwY1c3aGl2bVNxMUcxRnVBMTJZOXVxS09VTW9TYUlzWERudGhuTzllbFZ6V1pJV3doel9HSTF4Mm4ydjRid0UwU1RUVVZDc0g1dDdGNkhKWlNOZmtMLVNlWHNIUQ?oc=5\" target=\"_blank\">車と自転車が衝突 80代女性が意識不明</a>  <font color=\"#6f6f6f\">テレ朝NEWS</font>",
+          "rss_source": {
+            "name": "テレ朝NEWS",
+            "url": "https://news.tv-asahi.co.jp"
+          },
+          "collection_role": "primary"
+        },
+        {
+          "title": "コンビニの壁に車が突っ込む…札幌・北区 店員と買い物客が巻き込まれけが 運転の男性は体調不良訴える - TBS NEWS DIG",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1kWHhRalp4NURHeTZPTFp3b1oxTGVWRnhQTklNMHZ1dzlyTEp5dVFDZU1TanVEZE11SnlmWmYweE1PZmpmQUcwUDRXNlhIWTFwV1B2SW9NLW1PY1hoUFkwRVpLRWlnaHc?oc=5",
+          "published": "Wed, 08 Jul 2026 07:00:00 GMT",
+          "description": "<a href=\"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1kWHhRalp4NURHeTZPTFp3b1oxTGVWRnhQTklNMHZ1dzlyTEp5dVFDZU1TanVEZE11SnlmWmYweE1PZmpmQUcwUDRXNlhIWTFwV1B2SW9NLW1PY1hoUFkwRVpLRWlnaHc?oc=5\" target=\"_blank\">コンビニの壁に車が突っ込む…札幌・北区 店員と買い物客が巻き込まれけが 運転の男性は体調不良訴える</a>  <font color=\"#6f6f6f\">TBS NEWS DIG</font>",
+          "rss_source": {
+            "name": "TBS NEWS DIG",
+            "url": "https://newsdig.tbs.co.jp"
+          },
+          "collection_role": "primary"
+        },
+        {
+          "title": "御堂筋で車が歩道に乗り上げビルに衝突 運転の男性死亡 大阪市 - テレ朝NEWS",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBJTXdjY2puV0NxdEdROGVjeEZHTm80Rks4WVR0VG1mdFMxOVVRUXRLRlVNMDNQQnJlNWVOYUNvcXZNdDVQYktpNXlRSUs0b1RJRzU0V251OGluUGN6OGJhY1NFbUJBTGpWRVhweEI3UFB6QQ?oc=5",
+          "published": "Thu, 10 Sep 2026 07:00:00 GMT",
+          "description": "<a href=\"https://news.google.com/rss/articles/CBMickFVX3lxTFBJTXdjY2puV0NxdEdROGVjeEZHTm80Rks4WVR0VG1mdFMxOVVRUXRLRlVNMDNQQnJlNWVOYUNvcXZNdDVQYktpNXlRSUs0b1RJRzU0V251OGluUGN6OGJhY1NFbUJBTGpWRVhweEI3UFB6QQ?oc=5\" target=\"_blank\">御堂筋で車が歩道に乗り上げビルに衝突 運転の男性死亡 大阪市</a>  <font color=\"#6f6f6f\">テレ朝NEWS</font>",
+          "rss_source": {
+            "name": "テレ朝NEWS",
+            "url": "https://news.tv-asahi.co.jp"
+          },
+          "collection_role": "primary"
+        }
+      ]
+    },
+    "review_id": "b4355c1fc3fc8df8af2e557b",
+    "schema_version": 2,
+    "observed_at": "2026-12-21T19:03:43.464374+00:00",
+    "diagnostics": {
+      "target_event_id": "e090c8ec-0654-4677-bbdb-a0c73843f2e3",
+      "target_event_name": "自転車とワンボックス車の衝突事故 10代女性が車体の下敷きに 消防が救出し意識あり病院搬送 札幌市北区 - TBS NEWS DIG",
+      "ai_report": {
+        "confidence": "low",
+        "matches": [],
+        "evidence_urls": [],
+        "identity_matches": []
+      },
+      "raw_ai_response": null,
+      "http_status": null
+    },
+    "first_seen_at": "2026-12-21T19:03:43.464374+00:00",
+    "last_seen_at": "2026-12-21T19:03:43.464374+00:00",
     "observation_count": 1,
     "legacy_history_present": false
   }
