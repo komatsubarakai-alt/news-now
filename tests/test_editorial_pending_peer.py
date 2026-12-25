@@ -1,7 +1,7 @@
 import copy,json,sys,tempfile,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'editorial_v4'))
-from pending_peer import PendingPeers
+from pending_peer import PendingPeers, _candidate, _egov_pair_hint
 from classifier_v4 import proof_candidates
 from ai_cost_control import BudgetExceeded
 
@@ -73,6 +73,32 @@ class Tests(unittest.TestCase):
             key="x"+str(i);self.bodies[key]=q(key,21);self.db[key]=row(key,self.bodies[key])
         self.assertEqual(self.peers.resolve("a",A)["reason"],"")
         self.assertEqual(len(self.calls),11)
+    def test_verified_egov_different_subjects_do_not_call_ai(self):
+        def egov(key,case,subject,feed="egov_list"):
+            a=q(key,23,subject+"の一部を改正する省令案に関する御意見の募集について")
+            a.update(feed=feed,source_url=f"https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id={case}&Mode=0",
+                body=f"案件番号 {case} 定めようとする命令などの題名 {subject}の一部を改正する省令 根拠法令条項 架空法 行政手続法に基づく手続か")
+            return a
+        a=egov("a","123456789","架空市の水道設備基準法")
+        b=egov("b","987654321","海洋養殖事業者保護法")
+        self.assertIs(_egov_pair_hint(a,b),False)
+        self.assertFalse(_candidate(a,b))
+        self.bodies={"a":a,"b":b};self.db={k:row(k,v) for k,v in self.bodies.items()}
+        self.assertEqual(self.make().resolve("a",A)["reason"],"")
+        self.assertEqual(self.calls,[])
+        same=egov("c","123456789","異なる表現の資料",feed="egov_result")
+        self.assertTrue(_candidate(a,same))
+        related=egov("d","987654321","架空市の水道設備基準法")
+        self.assertIsNone(_egov_pair_hint(a,related))
+        self.assertTrue(_candidate(a,related))
+        missing=dict(b,body="案件番号 987654321 行政手続法に基づく手続か")
+        self.assertIsNone(_egov_pair_hint(a,missing))
+        multi=dict(b,body=b["body"]+" 関連案件番号 123456789")
+        self.assertIsNone(_egov_pair_hint(a,multi))
+        forged=dict(b,source_url="https://example.test/fake?id=987654321")
+        self.assertIsNone(_egov_pair_hint(a,forged))
+        self.assertIsNone(_egov_pair_hint(a,dict(b,feed="unrelated")))
+        self.assertTrue(_candidate(a,dict(b,source_refs=["x"],source_url=a["source_url"])))
     def test_cache_invalidated_when_body_changes(self):
         self.verdict="different"
         self.peers.resolve("a",A)
