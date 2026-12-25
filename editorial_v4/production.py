@@ -725,6 +725,58 @@ def operator_verified_policy(state,db,events,public,outbox,now,decisions=_OPERAT
   count+=1
  return count
 
+# Human-reviewed official PDFs (both full proposal editions and opening dates,
+# retrieved from "公募時の画面" on the results pages on 2026-12-26).
+# They establish the same named amended instrument, not just title similarity.
+_REVISED_EGOV_PROOF={
+ 'prior_opening_pdf':('https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000326236','55ba8addd105677beebc961b0bacc9ae5a4bbc70713ad3020f679a606ee3bd4b'),
+ 'prior_proposal_pdf':('https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000326237','9e9b6f7738453a78d93a8d7d0d728e7d523fd2d8bf50d6e95de9373721b2526f'),
+ 'revised_proposal_pdf':('https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000326524','0d4fc50d1c9d46512e3593eca6ce314b4625101ecc3d74a12ac7d414cfc4a1e0'),
+ 'revised_opening_pdf':('https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000326523','a1a0fdb80647531c08fa9a2ff6f64851ed482a84bc02dab77be4d481a73c9e84'),
+ 'finding':'10月29日と11月12日の法務省の同名改正政令案。両公式概要の主要本文が一致し、後者には著作権法施行令が追加されている。先行結果は修正案の募集を開始したため旧案を定めないと明記。意見が修正原因だったとは断定しない。'}
+def operator_verified_revised_egov(state,db,events,public,outbox,now):
+ # Exact manual judgment authorized by operator. Fail closed for edited,
+ # already-published, or uncorroborated bodies. This is a historical source
+ # attachment and correction of current summary, not a fabricated progress date.
+ from pending_peer import _egov_case
+ audit=_exact_audit(state,2,'classification',run=_FIFTH_RUN)
+ if not audit:return 0
+ q0,reply=audit;raw=reply.get(q0.get('id'));key=payload_id(q0);q=body(state,key)
+ if not raw or not q or not _egov_case(q) or _egov_case(q)[0]!='300090078' or any(q.get(k)!=q0.get(k) for k in ('source_url','body','rss_title','feed','date')):return 0
+ group=[v for v in db.values() if v.get('body_key')==key]
+ if not group or any(v.get('state')!='review' or v.get('reason') not in ('retry_format','tracking_uncertain','tracking_case_mismatch','prior_case_missing') or v.get('raw_answer')!=raw or v.get('event_id') or v.get('editorial_correction') or v.get('previous_event_id') for v in group):return 0
+ eid='a99705a7-78fb-56e1-b617-aa896536d1f6';oldkey='954303e5e3aa31a2e860483b22e2aa4aa73dd888d381f695864bf09b839e017d';prior=body(state,oldkey)
+ if not prior or not _egov_case(prior) or _egov_case(prior)[0]!='300090077':return 0
+ required=('案の公示日 2026年10月29日','結果の公示日 2026年12月23日','提出意見数 3','新たに修正案を立案し意見募集を開始したことに伴い、命令等を定めないこととした。')
+ current=('案の公示日 2026年11月12日','結果の公示日 2026年12月23日','提出意見数 9','「（命令等をさだめないもの）」は誤記である。')
+ if any(t not in prior['body'] for t in required) or any(t not in q['body'] for t in current):return 0
+ if '命令等の公布日' in q['body'] or prior['rss_title']!=q['rss_title']:return 0
+ old=next((e for e in events if e['event_id']==eid),None);visible=next((e for e in public if e['event_id']==eid),None);path=state/'tracking'/(eid+'.json');priv=load(path,None);o=outbox.get(eid,{})
+ if not old or not visible or not priv or o.get('status') in ('conflict','withdrawn_editorial'):return 0
+ for e in (old,visible,priv):
+  if e.get('publication_status')=='held' or e.get('merged_into') or e.get('category')!='政策・制度' or [a.get('verified_body_key') for a in e.get('articles',[])]!=[oldkey] or e.get('current_stage')!='意見募集結果公表・命令等を定めないことの公表':return 0
+ if any(any(a.get('url')==q['source_url'] for a in e.get('articles',[])) for e in events):return 0
+ a=event_article(q);prev=event_article(prior)
+ if excluded(a,load_corrections()):return 0
+ identity='刑事訴訟法等の一部を改正する法律の施行に伴う関係政令の整備及び経過措置に関する政令案';office='法務省刑事局刑事法制管理官法制企画第三係'
+ if not all(t in x['body'] for x in (q,prior) for t in (identity,office)):return 0
+ report={'relation':'same_event','event_id':eid,'confidence':'high','multi_event':False,'meaningful_change':False,'completed':False,'completion_quote':'','evidence_urls':[a['url'],prev['url']], 'identity_matches':[{'incoming_url':a['url'],'existing_url':prev['url'],'anchors':[{'kind':'case','value':identity,'existing_quote':identity,'incoming_quote':identity},{'kind':'entity','value':office,'existing_quote':office,'incoming_quote':office}]}],'schedules':[],'progress_evidence':[]}
+ e=copy.deepcopy(priv);e['articles']=[prev]
+ try:
+  before_count=e.get('progress_count',0);apply_report(e,[a],report,now,initial=False)
+  if len(e['articles'])!=2 or e.get('progress_count',0)!=before_count:return 0
+  fields={'current_stage':'修正案の意見募集結果公表','summary':'法務省は、10月29日に意見募集した政令案について、修正案の新たな募集を開始したため旧案を定めないとした。著作権法施行令の改正を加えた11月12日からの募集も12月23日に結果が公示された。提出意見は先行3件、修正案9件だった。','latest':'修正案の意見募集結果が12月23日に公示され、提出意見は9件。公布日や提出意見を踏まえた修正の有無は結果本文に明示されていない。','next_watch':'関連政令の公布・施行に関する公式発表を確認する。'}
+  before_fields={k:e.get(k) for k in fields};e.update(fields,updated_at=now.isoformat())
+  e['v1_enriched']=True;pub=public_event(e);pub.pop('editorial_audit_history',None);pub.pop('operator_manual_evidence',None)
+  validate_saved_update(old,pub)
+  if publication_issues(pub):return 0
+ except UpdateHeld:return 0
+ e.setdefault('editorial_audit_history',[]).append({'run':_FIFTH_RUN,'sequence':3,'at':now.isoformat(),'before':before_fields,'official_source_audit':copy.deepcopy(_REVISED_EGOV_PROOF),'prior_verified_body_key':oldkey,'new_verified_body_key':key,'decision':'operator_verified_existing_case_historical_attachment'})
+ baseline=o.get('base_digest') if o.get('status')=='prepared' else _hash(old);outbox[eid]={'base_digest':baseline,'event':pub,'status':'prepared'};atomic_save(path,e)
+ events[events.index(old)]=pub;public[public.index(visible)]=pub
+ for v in group:v.update(state='accepted',event_id=eid,reason='operator_verified_revised_egov',operator_review={'decision':'official_revision_continuation','at':now.isoformat(),'prior_body_key':oldkey,'source_audit':copy.deepcopy(_REVISED_EGOV_PROOF)})
+ return 1
+
 def legacy_operator_publications(state,db,events,public,outbox,now):
  # Manual sources are finite, verified with the normal source adapter.
  # Existing Google relay rows are never retransmitted or treated as bodies.
@@ -844,7 +896,8 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
   atomic_save(state/'queue.json',db);atomic_save(state/'publication_outbox.json',outbox);persist()
   if audited_visible:atomic_save('events.json',events);atomic_save('public_events.json',public)
  corrected+=audited_visible+audited_classification
- operator_published=operator_verified_policy(state,db,events,public,outbox,now)
+ operator_revised=operator_verified_revised_egov(state,db,events,public,outbox,now)
+ operator_published=operator_verified_policy(state,db,events,public,outbox,now)+operator_revised
  if operator_published:
   atomic_save(state/'queue.json',db);atomic_save(state/'publication_outbox.json',outbox);persist()
   atomic_save('events.json',events);atomic_save('public_events.json',public)
@@ -922,7 +975,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
     large_review+=1
  jma_stats['large_verified_review']=large_review
  atomic_save(state/'queue.json',db);atomic_save(state/'body_fingerprints.json',fingerprints);atomic_save(state/'publication_outbox.json',outbox);persist()  # Save every verified full body and machine outbox before any AI cost.
- stats={'mode':'collect' if collect else 'operator_only' if operator_fetch else 'ai_only','feed_counts':{k:sum(r['feed']==k for r in rows) for k in AUTO_KEYS} if collect else {},'failed_feeds':{k:reader.failure_reason.get(REGISTRY[k][1],'unknown') for k in failed},'parse_failed':[x['feed'] for x in issues],'verified_this_run':len(result['payload']),'ai_classified':0,'published_updates':recovered_updates,'audit_corrected_answers':corrected,'audit_withdrawn_public_events':withdrawn,'audit_repaired_public_events':audited_visible,'audit_repaired_classifications':audited_classification,'fifth_audit_repaired_public':fifth_visible,'fifth_audit_quake_requeued':fifth_rows,'operator_verified_publications':operator_published,'legacy_operator_manual_review':operator_legacy_stats,'legacy_operator_source_added':manual_added,'legacy_operator_publication_updates':operator_legacy_published,'legacy_migration':legacy,'jma_system':jma_stats,'jma_pairing':jma_pair_stats,'jma_machine_publication':machine_stats,'jma_collection_requests':120-reader.jma_left if collect and hasattr(reader,'jma_left') else 0,'general_collection_requests':120-reader.other_left if collect and hasattr(reader,'other_left') else 0,'jma_ai_classified':0,'jma_ai_attempted':0,'jma_ai_calls':0}
+ stats={'mode':'collect' if collect else 'operator_only' if operator_fetch else 'ai_only','feed_counts':{k:sum(r['feed']==k for r in rows) for k in AUTO_KEYS} if collect else {},'failed_feeds':{k:reader.failure_reason.get(REGISTRY[k][1],'unknown') for k in failed},'parse_failed':[x['feed'] for x in issues],'verified_this_run':len(result['payload']),'ai_classified':0,'published_updates':recovered_updates,'audit_corrected_answers':corrected,'audit_withdrawn_public_events':withdrawn,'audit_repaired_public_events':audited_visible,'audit_repaired_classifications':audited_classification,'fifth_audit_repaired_public':fifth_visible,'fifth_audit_quake_requeued':fifth_rows,'operator_verified_publications':operator_published,'operator_verified_revision_updates':operator_revised,'legacy_operator_manual_review':operator_legacy_stats,'legacy_operator_source_added':manual_added,'legacy_operator_publication_updates':operator_legacy_published,'legacy_migration':legacy,'jma_system':jma_stats,'jma_pairing':jma_pair_stats,'jma_machine_publication':machine_stats,'jma_collection_requests':120-reader.jma_left if collect and hasattr(reader,'jma_left') else 0,'general_collection_requests':120-reader.other_left if collect and hasattr(reader,'other_left') else 0,'jma_ai_classified':0,'jma_ai_attempted':0,'jma_ai_calls':0}
  policy_revision=hashlib.sha256((c.SINGLE_PROMPT+c.PAIR_PROMPT+IDENTITY_RULES+'peer-review-v1-compact-tracking-evidence-and-jma-id').encode()).hexdigest()
  body_loader=lambda key:body(state,key)
  stats['review_retries']={'scheduled':0}
