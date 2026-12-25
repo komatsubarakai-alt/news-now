@@ -118,6 +118,18 @@ def accept_pair(v,a,b,pr):
     if v['relation']=='unknown':return not (v['earlier_id'] or v['later_id'])
     return v['relation'] in ('changed','unchanged','context') and {v['earlier_id'],v['later_id']}=={a['id'],b['id']}
 
+
+# Ordering IDs are irrelevant to an explicit, independently evidenced negative
+# decision. Never change a positive or ambiguous identity decision, and never
+# accept unknown IDs, an inconsistent relation, or invalid evidence.
+def normalize_negative_pair(v,a,b,pr):
+    if accept_pair(v,a,b,pr):return v
+    if not isinstance(v,dict) or v.get('same_event')!='no' or v.get('relation')!='different':return None
+    if not v.get('evidence_a') or not v.get('evidence_b'):return None
+    if not all(isinstance(v.get(k),str) and v[k] in ('',a['id'],b['id']) for k in ('earlier_id','later_id')):return None
+    fixed=dict(v,earlier_id='',later_id='')
+    return fixed if accept_pair(fixed,a,b,pr) else None
+
 class BudgetStop(Exception):pass
 def trial(p,records,key,call=http_api):
     s={'status':'completed','total':len(p),'published':0,'api_sends':0,'tok_sends':0,'sent':0,'valid':0,'answered':0,'unknown':0,'input_tokens':0,'output_tokens':0,'comparison_calls':0,'comparisons_valid':0}
