@@ -577,6 +577,54 @@ def fourth_audit_corrections(state,db,events,public,outbox,now):
   v['jma_system']['parser_version']=4
  return count,1
 
+# Dot's source-by-source editorial adjudication of the exact two official
+# held policy notices. This is not an override of the existing proof gate.
+_OPERATOR_POLICY_DECISIONS=(
+ ('69fa66195033a8aa218827b36c5bfda3cd95d06be676e96c300819372fe56348','198026202','event_name_unproved',
+  ('提出意見数 73','結果の公示日 2026年12月23日','原子力規制委員会に付議し、決定する予定です。'),
+  '原子炉等規制法等における許認可制度等',
+  '意見募集結果公表・決定待ち',
+  '原子炉等規制法等の許認可制度と国内保障措置制度の見直し概要案について、12月23日に意見募集結果が公示された。提出意見は73件。見直し概要は今後、原子力規制委員会に付議し決定する予定と公示されている。',
+  '原子力規制委員会による付議と決定の有無を確認する。'),
+ ('859029033ac0bd3c35567c1935128549b1a6adc4d5aaeece1c570fe8f20fb33c','495260323','unresolved',
+  ('令和８年政令第398号','結果の公示日 2026年12月23日','命令等の公布日 2026年12月23日','意見公募手続を実施いたしませんでした。'),
+  '介護保険の国庫負担金の算定等に関する政令',
+  '意見公募省略・公布済み',
+  '介護保険の国庫負担金の算定等に関する政令の改正（令和8年政令第398号）が12月23日に公布された。行政手続法第39条第4項第2号に該当するため、意見公募を行わなかったことが同日に公示された。',
+  '改正政令の適用・実施に関する追加の公式情報を確認する。'),
+)
+
+def operator_verified_policy(state,db,events,public,outbox,now,decisions=_OPERATOR_POLICY_DECISIONS):
+ from pending_peer import _egov_case
+ count=0
+ for key,case,reason,proof,identity,stage,summary,watch in decisions:
+  group=[v for v in db.values() if v.get('body_key')==key]
+  if not group or any(v.get('state')!='review' or v.get('reason')!=reason or v.get('event_id') or v.get('editorial_correction') for v in group):continue
+  q=body(state,key)
+  if not q or q.get('feed')!='egov_result' or not _egov_case(q) or _egov_case(q)[0]!=case or any(t not in q['body'] for t in proof) or identity not in q['rss_title'] or identity not in q['body']:continue
+  a=event_article(q)
+  # The exact same case/title/subject may not be forked, including held cases.
+  if any(identity in e.get('event_name','') or any(x.get('url')==a['url'] or ('id='+case+'&') in x.get('url','') for x in e.get('articles',[])) for e in events):continue
+  if excluded(a,load_corrections()):continue
+  eid=str(uuid.uuid5(uuid.NAMESPACE_URL,'news-now:'+key))
+  e={'event_id':eid,'event_name':q['rss_title'],'category':'政策・制度','tracking_value':'medium','created_at':now.isoformat(),'articles':[]}
+  report={'relation':'new_event','confidence':'high','multi_event':False,'event_id':'','meaningful_change':False,'current_stage':stage,'summary':summary,'latest':summary,'next_watch':watch,'completed':False,'completion_quote':'','evidence_urls':[a['url']],'identity_matches':[],'event_identity':{'value':identity,'url':a['url'],'quote':identity},'progress_evidence':[],'schedules':[]}
+  if egov_promulgation_guard(q,report,now):continue
+  try:
+   apply_report(e,[a],report,now,initial=True);e['v1_enriched']=True
+   validate_saved_update(None,e);pub=public_event(e)
+   if publication_issues(pub):continue
+  except UpdateHeld:continue
+  if eid in outbox:continue
+  outbox[eid]={'base_digest':_hash(None),'event':pub,'status':'prepared'}
+  path=state/'tracking'/(eid+'.json');path.parent.mkdir(exist_ok=True,parents=True);atomic_save(path,e)
+  events.append(pub);public.append(pub)
+  for v in group:
+   v['operator_review']={'at':now.isoformat(),'decision':'source_verified_new_case','previous_reason':reason,'source_body_key':key,'official_case':case}
+   v.update(state='accepted',event_id=eid,reason='operator_source_verified')
+  count+=1
+ return count
+
 def advance_dormancy(events,public,outbox,now):
  # Reuse the established 180-day rule and schedule protection. Do not run
  # general migration against unrelated public data, or revive held/merged cases.
@@ -619,6 +667,11 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
   atomic_save(state/'queue.json',db);atomic_save(state/'publication_outbox.json',outbox);persist()
   if audited_visible:atomic_save('events.json',events);atomic_save('public_events.json',public)
  corrected+=audited_visible+audited_classification
+ operator_published=operator_verified_policy(state,db,events,public,outbox,now)
+ if operator_published:
+  atomic_save(state/'queue.json',db);atomic_save(state/'publication_outbox.json',outbox);persist()
+  atomic_save('events.json',events);atomic_save('public_events.json',public)
+ recovered_updates+=operator_published
  legacy=migrate_legacy(state,db,now)
  rows=[];failed=[];issues=[];result={'payload':[]};jma_prefiltered=0
  if collect:
@@ -674,7 +727,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
     large_review+=1
  jma_stats['large_verified_review']=large_review
  atomic_save(state/'queue.json',db);atomic_save(state/'body_fingerprints.json',fingerprints);atomic_save(state/'publication_outbox.json',outbox);persist()  # Save every verified full body and machine outbox before any AI cost.
- stats={'mode':'collect' if collect else 'ai_only','feed_counts':{k:sum(r['feed']==k for r in rows) for k in AUTO_KEYS} if collect else {},'failed_feeds':{k:reader.failure_reason.get(REGISTRY[k][1],'unknown') for k in failed},'parse_failed':[x['feed'] for x in issues],'verified_this_run':len(result['payload']),'ai_classified':0,'published_updates':recovered_updates,'audit_corrected_answers':corrected,'audit_withdrawn_public_events':withdrawn,'audit_repaired_public_events':audited_visible,'audit_repaired_classifications':audited_classification,'legacy_migration':legacy,'jma_system':jma_stats,'jma_machine_publication':machine_stats,'jma_collection_requests':120-reader.jma_left if collect and hasattr(reader,'jma_left') else 0,'general_collection_requests':120-reader.other_left if collect and hasattr(reader,'other_left') else 0,'jma_ai_classified':0,'jma_ai_attempted':0,'jma_ai_calls':0}
+ stats={'mode':'collect' if collect else 'ai_only','feed_counts':{k:sum(r['feed']==k for r in rows) for k in AUTO_KEYS} if collect else {},'failed_feeds':{k:reader.failure_reason.get(REGISTRY[k][1],'unknown') for k in failed},'parse_failed':[x['feed'] for x in issues],'verified_this_run':len(result['payload']),'ai_classified':0,'published_updates':recovered_updates,'audit_corrected_answers':corrected,'audit_withdrawn_public_events':withdrawn,'audit_repaired_public_events':audited_visible,'audit_repaired_classifications':audited_classification,'operator_verified_publications':operator_published,'legacy_migration':legacy,'jma_system':jma_stats,'jma_machine_publication':machine_stats,'jma_collection_requests':120-reader.jma_left if collect and hasattr(reader,'jma_left') else 0,'general_collection_requests':120-reader.other_left if collect and hasattr(reader,'other_left') else 0,'jma_ai_classified':0,'jma_ai_attempted':0,'jma_ai_calls':0}
  policy_revision=hashlib.sha256((c.SINGLE_PROMPT+c.PAIR_PROMPT+IDENTITY_RULES+'peer-review-v1').encode()).hexdigest()
  body_loader=lambda key:body(state,key)
  stats['review_retries']={'scheduled':0}

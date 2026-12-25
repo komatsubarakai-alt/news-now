@@ -155,6 +155,19 @@ class Tests(unittest.TestCase):
             self.assertEqual(db['protected'],protected)
             self.assertEqual(j.triage(state,db,p.body,now=NOW)['reduced'],0)
 
+    def test_explicit_operator_advisory_keeps_previous_correction(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            state=Path(d);q=make_q(status='解除');key=p.archive(state,q)
+            prior=row(q,key);prior.update(state='review',reason='jma_warning_release_not_new',editorial_correction='old-audit',previous_event_id='withdrawn')
+            db={'x':prior}
+            with patch.object(j,'OPERATOR_ADVISORY_KEYS',{key}):
+                self.assertEqual(j.triage(state,db,p.body,now=NOW)['reduced'],1)
+            self.assertEqual(prior['state'],'jma_system_tracked')
+            self.assertEqual(prior['editorial_correction'],'old-audit')
+            self.assertEqual(prior['previous_event_id'],'withdrawn')
+            self.assertEqual(prior['operator_review']['decision'],'official_advisory_private')
+
     def test_machine_earthquake_exact_event_id_and_publication_guard(self):
         from datetime import datetime,timezone
         def quake(idx=1,mag='2.6',maxint='1',report='2026-12-25T17:11:00+09:00',eid='20261225170909',origin='2026-12-25T17:09:00+09:00',area='熊本県天草・芦北地方',info='発表'):
