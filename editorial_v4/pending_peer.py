@@ -2,6 +2,9 @@
 import copy
 import hashlib
 import json
+import re
+import unicodedata
+from urllib.parse import urlsplit, parse_qs
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -16,11 +19,56 @@ _ELIGIBLE = {"ready", "classified", "review", "accepted"}
 def _digest(obj):
     return hashlib.sha256(json.dumps(obj,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()).hexdigest()
 
+# e-Gov publishes a stable consultation identifier in the verified detail URL
+# and its body. Distinct official consultations with disjoint specific legal
+# subjects are not plausible peer candidates merely because the common
+# public-comment boilerplate is long. Retain all ambiguous, same-subject,
+# same-ID and cross-provider candidates for the existing AI full-body gate.
+def _egov_case(q):
+    if q.get("feed") not in ("egov_list","egov_result") or q.get("body_kind")!="publisher_article_body":
+        return None
+    try:
+        u=urlsplit(q.get("source_url",""))
+        params=parse_qs(u.query)
+    except (ValueError,TypeError):
+        return None
+    ids=params.get("id",[])
+    if (u.scheme,u.netloc,u.path)!=("https","public-comment.e-gov.go.jp","/servlet/Public") or len(ids)!=1:
+        return None
+    if params.get("CLASSNAME") not in (["PCMMSTDETAIL"],["PCM1040"]) or not re.fullmatch(r"[0-9]{9}",ids[0]):
+        return None
+    body=q.get("body","")
+    if re.findall(r"案件番号\s*([0-9]+)",body)!=[ids[0]]:
+        return None
+    title=re.search(r"定めようとする命令などの題名\s+(.+?)\s+(?:根拠法令条項|行政手続法に基づく手続か)",body)
+    if not title:return ids[0],None
+    subject=unicodedata.normalize("NFKC",title[1])
+    # Remove standard amendment wording, gazette numbering and purely
+    # syntactic glue, preserving the named instruments and substantive topic.
+    subject=re.sub(r"\([^)]*(?:令和|平成|昭和)[^)]*第[^)]*号[^)]*\)"," ",subject)
+    generic=("の一部を改正する","に関する法律","法律施行規則","法律施行令","施行規則","施行令",
+             "内閣府令","厚生労働省令","デジタル庁令","総務省令","省令","政令","告示","命令",
+             "に規定する","を定める","に関する","及び","について","案")
+    for token in generic:subject=subject.replace(token," ")
+    chunks=re.findall(r"[一-龯ぁ-んァ-ヶーa-zA-Z0-9]+",subject)
+    grams={chunk[i:i+4] for chunk in chunks for i in range(len(chunk)-3)}
+    # Short or absent names are insufficient to exclude a candidate.
+    return ids[0],grams if len(grams)>=2 else None
+
+def _egov_pair_hint(a,b):
+    left,right=_egov_case(a),_egov_case(b)
+    if left is None or right is None:return None
+    if left[0]==right[0]:return True
+    if left[1] is not None and right[1] is not None and not left[1]&right[1]:return False
+    return None
+
 def _candidate(a,b):
     # URL identity is only a retrieval hint. All matched pairs still need
     # independently validated body evidence, never heading-only merging.
     if a.get("source_url") and a.get("source_url") == b.get("source_url"): return True
     if set(a.get("source_refs", ())) & set(b.get("source_refs", ())): return True
+    hint=_egov_pair_hint(a,b)
+    if hint is not None:return hint
     # Original verified isolation heuristics (XML excluded from generic title match).
     if a.get("body_kind") == b.get("body_kind") == "official_xml": return False
     try:
