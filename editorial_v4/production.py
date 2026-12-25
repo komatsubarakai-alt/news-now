@@ -95,6 +95,23 @@ def compare_full(q,old,ask_fn):
  fixed=c.normalize_negative_pair(res,old,q,pr)
  if fixed is None:raise ValueError('pair_format_or_evidence_invalid')
  return fixed
+def egov_opening_schema(url):
+ # An initial official consultation has no existing target; strict JSON
+ # prevents invented schedule statuses and wrong keys without forcing certainty.
+ def st(vals=None):return {'type':'string',**({'enum':vals} if vals is not None else {})}
+ def obj(fields):return {'type':'object','properties':fields,'required':list(fields),'additionalProperties':False}
+ def arr(items):return {'type':'array','items':items}
+ b={'type':'boolean'}
+ anchor=obj({'kind':st(['case','entity','detail']),'value':st(),'existing_quote':st(),'incoming_quote':st()})
+ fields={'relation':st(['new_event','uncertain']),'event_id':st(['']),'confidence':st(['high','medium','low']),
+  'multi_event':b,'meaningful_change':b,'current_stage':st(),'summary':st(),'latest':st(),'next_watch':st(),
+  'completed':b,'completion_quote':st(),'evidence_urls':arr(st([url])),
+  'identity_matches':arr(obj({'incoming_url':st([url]),'existing_url':st(),'anchors':arr(anchor)})),
+  'event_identity':obj({'value':st(),'url':st(['',url]),'quote':st()}),
+  'progress_evidence':arr(obj({'url':st([url]),'quote':st()})),
+  'schedules':arr(obj({'label':st(),'quote':st(),'source_url':st([url]),'status':st(['scheduled','completed','cancelled'])}))}
+ return {'type':'json_schema','name':'egov_opening_tracking','strict':True,'schema':obj(fields)}
+
 def edit_report(q,answer,full_events,ask_fn):
  # Existing tracking proof contract, now full source bodies and fixed v4 category.
  # Do not make another category decision or offer unverified cases as proof.
@@ -107,6 +124,9 @@ def edit_report(q,answer,full_events,ask_fn):
  # is no existing event to match. Confidence still depends on the evidence.
  if q.get('feed') in ('egov_list','egov_result') and answer['route']=='new_candidate' and not full_events:
   instructions+='\n公式の意見公募の開始が本文に明記され、同一案件の既存候補がなく、名称・事実・出典が明確なら、既存案件がないこと自体を低確度の理由にしない。新規案件のidentity_matchesは空配列でよい。予定はタイトル内に明示されたものだけ。各要素は指定されたlabel、quote、source_url、statusを必ず含み、該当しなければschedulesを空配列にする。推測で確度や掲載可否を上げない。'
+  if q.get('feed')=='egov_list':
+   instructions+='\n判定を区別する。明示された単一の正式な公募開始・固有の案件名を確認でき、既存候補なしならrelation=new_event、event_id=""、identity_matches=[]とする。confidenceはその事実と名称の証明の強さだけで判断する。根拠が十分ならhigh、矛盾や曖昧さがあればuncertain/low。タイトルに日付を伴う予定の明示がなければ、本文の受付開始・締切日時をschedulesに入れない。schedules=[]を返す。本文で確認できる日時は事実として要約や今後の確認事項に記述してよいが、予定欄に入れない。statusはscheduled/completed/cancelledのみ。形式例のuncertain/lowは初期値の指定ではない。'
+   return ask_fn({'model':c.entry.MODEL,'instructions':instructions,'input':dump(context),'text':{'format':egov_opening_schema(article['url'])}})
  return ask_fn({'model':c.entry.MODEL,'instructions':instructions,'input':dump(context)})
 def update_candidate(q,a,events,state,ask_fn,now,*,required_event_id="",verified_peer_keys=()):
  a,_=guard_new_candidate(q,a)
@@ -265,6 +285,37 @@ def requeue_audited_egov_tracking(state,db):
   v.pop('reason',None)
  return 1
 
+def requeue_second_egov_tracking_audit(state,db):
+ # Independently reviewed two actual tracking replies, not arbitrary low
+ # confidence answers. Exact original source + run/sequence guard; retain raw.
+ from pending_peer import _egov_case
+ run='51832096427-1'; count=0
+ for seq,case in ((1,'141000253'),(5,'155260735')):
+  files=list((state/'ai_audit'/run).glob(f'{seq:04d}-*.json'))
+  if len(files)!=1:continue
+  r=load(files[0],{})
+  if (r.get('run_id'),r.get('attempt'),r.get('sequence'),r.get('stage'))!=('51832096427','1',seq,'tracking'):continue
+  try:
+   i=json.loads(r['request']['input']);a=json.loads(next(x['text'] for o in r['response']['output'] for x in o.get('content',[]) if x.get('type')=='output_text'))
+   article=i['current_article'];url=article['url'];title=article['title']
+  except (KeyError,ValueError,TypeError,StopIteration):continue
+  if (i.get('existing_events')!=[] or i.get('route')!='new_candidate' or i.get('category')!='政策・制度'
+      or a.get('relation')!='uncertain' or a.get('confidence')!='low' or not a.get('schedules')
+      or not all(isinstance(x,dict) and x.get('quote') and x['quote'] not in title for x in a['schedules'])):continue
+  keys={v.get('body_key') for v in db.values() if v.get('row',{}).get('url')==url and v.get('body_key')}
+  for key in keys:
+   group=[v for v in db.values() if v.get('body_key')==key]
+   if any(v.get('tracking_audit_repair_v2') or v.get('editorial_correction') or v.get('previous_event_id')
+       or v.get('event_id') or v.get('state')!='review' or v.get('reason')!='tracking_uncertain'
+       or v.get('answer',{}).get('route')!='new_candidate' or v.get('answer',{}).get('category')!='政策・制度' for v in group):continue
+   q=body(state,key)
+   if not q or not _egov_case(q) or _egov_case(q)[0]!=case or article!=source_full(event_article(q)):continue
+   for v in group:
+    v['tracking_audit_repair_v2']={'run':run,'sequence':seq,'previous_reason':v['reason']}
+    v['state']='classified';v.pop('reason',None)
+   count+=1
+ return count
+
 def advance_dormancy(events,public,outbox,now):
  # Reuse the established 180-day rule and schedule protection. Do not run
  # general migration against unrelated public data, or revive held/merged cases.
@@ -347,7 +398,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  stats['review_retries']={'scheduled':0}
  peers=PendingPeers(state,db,body,compare_full,ask_fn,persist=persist)
  stats['pair_audit_repair']=peers.repair_audited_negatives()
- stats['tracking_audit_requeue']=requeue_audited_egov_tracking(state,db)
+ stats['tracking_audit_requeue']=requeue_audited_egov_tracking(state,db)+requeue_second_egov_tracking_audit(state,db)
  if stats['tracking_audit_requeue']:
   atomic_save(state/'queue.json',db);persist()
  if allow_ai:

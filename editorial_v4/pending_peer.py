@@ -41,8 +41,18 @@ def _egov_case(q):
     if re.findall(r"案件番号\s*([0-9]+)",body)!=[ids[0]]:
         return None
     title=re.search(r"定めようとする命令などの題名\s+(.+?)\s+(?:根拠法令条項|行政手続法に基づく手続か)",body)
-    if not title:return ids[0],None
-    subject=unicodedata.normalize("NFKC",title[1])
+    if title and title[1].strip() not in ("－","-","—",""):
+        named=title[1]
+    else:
+        # Some result notices explicitly omit the legal-name field but lead
+        # with an exact quoted instrument name in the verified original text.
+        # Only use this narrow official structure, not a general RSS headline.
+        rss=q.get("rss_title","")
+        quoted=re.match(r'^「([^」]{12,})」(?:に関する|に対する|について)',rss)
+        if q.get("feed")!="egov_result" or not quoted or not body.startswith(rss+" "):
+            return ids[0],None
+        named=quoted[1]
+    subject=unicodedata.normalize("NFKC",named)
     # Remove standard amendment wording, gazette numbering and purely
     # syntactic glue, preserving the named instruments and substantive topic.
     subject=re.sub(r"\([^)]*(?:令和|平成|昭和)[^)]*第[^)]*号[^)]*\)"," ",subject)
