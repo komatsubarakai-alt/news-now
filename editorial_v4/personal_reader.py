@@ -116,3 +116,34 @@ def read_registered_feeds(keys,reader):
   if r:results[k]=r['data']
   else:failed.append(k)
  return results,failed
+
+class DedicatedJMAReader(PersonalReader):
+    """Separate weather and other body request budgets in one guarded transport.
+
+    The original 120-request cap remains for general sources. JMA gets its
+    own 120 requests (including RSS/robots/retry) and one second between
+    starts. Robots, per-host Retry-After, and redirects are inherited.
+    """
+    JMA_HOST='www.data.jma.go.jp'
+    def __init__(self,*,live=False,opener=None,sleep=time.sleep,clock=time.monotonic):
+        super().__init__(max_requests=240,live=live,opener=opener,sleep=sleep)
+        self.jma_left=120;self.other_left=120;self._jma_last=None;self._clock=clock
+    def _request(self,url,limit):
+        p=urlsplit(url);weather=p.netloc==self.JMA_HOST
+        bucket='jma_left' if weather else 'other_left'
+        if self.left<=0 or getattr(self,bucket)<=0 or p.scheme!='https' or p.netloc not in HOSTS or p.fragment:return 0,{},b''
+        if weather:
+            now=self._clock()
+            if self._jma_last is not None:
+                delay=1-(now-self._jma_last)
+                if delay>0:self.sleep(delay)
+            self._jma_last=self._clock()
+        setattr(self,bucket,getattr(self,bucket)-1)
+        return super()._request(url,limit)
+    def __call__(self,url):
+        if url in self.cache:return self.cache[url]
+        bucket='jma_left' if urlsplit(url).netloc==self.JMA_HOST else 'other_left'
+        if getattr(self,bucket)<=0:
+            self.failure_reason[url]='request_budget_exhausted'
+            return None
+        return super().__call__(url)
