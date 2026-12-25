@@ -1,0 +1,106 @@
+name: NewsNow Independent AI Worker
+
+concurrency:
+  group: sapporo-news-collector
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+on:
+  workflow_dispatch:
+    inputs:
+      paid_run:
+        description: "有料AIを実際に実行（承認済みの場合のみ）"
+        type: boolean
+        default: false
+      resume_after_topup:
+        description: "チャージ後にAPI停止を解除（予算はリセットしません）"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "41 * * * *"
+
+env:
+  AI_DAILY_USD_LIMIT: "1.00"
+  AI_MONTHLY_USD_LIMIT: "30.00"
+  AI_DAILY_CALL_LIMIT: "200"
+  AI_INTERVAL_HOURS: "1"
+  AI_RUN_CALL_LIMIT: "24"
+  AI_MAX_OUTPUT_TOKENS: "1200"
+  PAIR_CALL_LIMIT: "4"
+  MERGE_CALL_LIMIT: "2"
+  STATUS_GROUP_LIMIT: "4"
+  TRACKING_CALL_LIMIT: "8"
+  AI_TRACKING_DAILY_RESERVED_USD: "0.10"
+  AI_TRACKING_DAILY_RESERVED_CALLS: "16"
+  AI_TRACKING_RUN_RESERVED_CALLS: "4"
+
+jobs:
+  process:
+    # Recurring paid operation remains explicitly disabled until the operator starts it.
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.NEWSNOW_AI_HOURLY_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    environment: news-now-state-storage
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+
+      - name: Install verified source parsing dependencies
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: --no-deps lxml==6.1.1 pypdf==6.21.4
+
+      - name: Test tracking engine
+        env:
+          AI_TRACKING_DAILY_RESERVED_USD: "0"
+          AI_TRACKING_DAILY_RESERVED_CALLS: "0"
+          AI_TRACKING_RUN_RESERVED_CALLS: "0"
+        run: python -m unittest discover -s tests -v
+
+      - name: Use existing scoped private state App
+        id: app
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1
+        with:
+          app-id: '6102928'
+          private-key: ${{ secrets.NEWS_NOW_STATE_APP_PRIVATE_KEY }}
+          owner: komatsubarakai-alt
+          permission-contents: write
+          permission-metadata: read
+          skip-token-revoke: false
+
+      - name: Check AI processing interval
+        id: ai_gate
+        if: (github.event_name == 'schedule' && vars.NEWSNOW_AI_HOURLY_ENABLED == 'true') || (github.event_name == 'workflow_dispatch' && inputs.paid_run)
+        env:
+          AI_RESUME_AFTER_TOPUP: ${{ github.event_name == 'workflow_dispatch' && inputs.resume_after_topup && 'true' || 'false' }}
+        run: python ai_cost_control.py
+
+      - name: Process saved verified articles independently (no RSS)
+        env:
+          NEWS_NOW_STATE_TOKEN: ${{ steps.app.outputs.token }}
+          NEWSNOW_MODE: ai_only
+          NEWSNOW_AI_ENABLED: ${{ steps.ai_gate.outputs.enabled }}
+          OPENAI_API_KEY: ${{ steps.ai_gate.outputs.enabled == 'true' && secrets.OPENAI_API_KEY || '' }}
+          AI_PROCESSING_STAGE: tracking
+        run: python -B editorial_v4/production.py
+
+      - name: Save only public projection and existing budget
+        if: always() && steps.app.outcome == 'success' && (steps.ai_gate.outcome == 'success' || steps.ai_gate.outcome == 'skipped')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ai_budget.json
+          for state_file in editorial_health.json editorial_ai_health.json tracking_health.json events.json public_events.json; do
+            if [ -f "$state_file" ]; then
+              git add "$state_file"
+            fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "Update NewsNow verified news"
+            git pull --rebase origin main
+            git push
+          fi
