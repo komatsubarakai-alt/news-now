@@ -411,9 +411,25 @@ def earthquake_variant_fact(q):
     if set(text_values)!=allowed:return None
     return f
 
+def earthquake_revision_fact(q):
+    """Official revision of an observed hypocenter, not an independent quake."""
+    if not q or q.get('feed')!='jma_eqvol' or product(q.get('feed'),q.get('source_url'))!='VXSE61' or q.get('rss_title')!='顕著な地震の震源要素更新のお知らせ':return None
+    rr=roots(q)
+    if len(rr)!=1:return None
+    r=rr[0];c,h,b=(child(r,x) for x in ('Control','Head','Body'))
+    if any(x is None for x in (c,h,b)) or val(c,'Status')!='通常' or val(c,'Title')!=q['rss_title'] or val(h,'Title')!=q['rss_title'] or val(h,'InfoType')!='発表' or val(h,'InfoKind')!='震源要素更新のお知らせ':return None
+    eid=val(h,'EventID');stamp=val(h,'ReportDateTime');e=child(b,'Earthquake')
+    if e is None or sum(local(x)=='Earthquake' for x in b)!=1 or not re.fullmatch(r'\d{14}',eid):return None
+    origin=val(e,'OriginTime');hyp=child(e,'Hypocenter');area=child(hyp,'Area') if hyp is not None else None;m=child(e,'Magnitude')
+    if area is None or m is None:return None
+    name,ac,mag=val(area,'Name'),val(area,'Code'),(m.text or '').strip()
+    if not name or not ac.isdigit() or not re.fullmatch(r'\d(?:\.\d)?|10(?:\.0)?',mag) or m.get('type')!='Mj':return None
+    if not time_of(origin) or not time_of(stamp) or time_of(origin)>time_of(stamp) or not time_of(q.get('date')) or abs((time_of(q['date'])-time_of(stamp)).total_seconds())>180:return None
+    return {'event_id':eid,'origin':origin,'area':name,'area_code':ac,'magnitude':mag,'report_at':stamp}
+
 def earthquake_identity(q):
     if not q:return None
-    f=earthquake_fact(q) or earthquake_bulletin_fact(q) or earthquake_variant_fact(q)
+    f=earthquake_fact(q) or earthquake_bulletin_fact(q) or earthquake_variant_fact(q) or earthquake_revision_fact(q)
     return f['event_id'] if f else None
 
 def track_key(f):

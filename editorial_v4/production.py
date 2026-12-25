@@ -15,7 +15,7 @@ from api import dump
 from production_ai import ask
 from ai_audit import ResponseJournal
 from jma_warning_guard import guard_new_candidate
-from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, earthquake_bulletin_fact, earthquake_variant_fact, earthquake_identity, warning_facts, warning_downward_transition, historical_threshold_notice, warning_secondary_expansion, track_key as jma_track_key, FEEDS as JMA_FEEDS
+from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, earthquake_bulletin_fact, earthquake_variant_fact, earthquake_revision_fact, earthquake_identity, warning_facts, warning_downward_transition, historical_threshold_notice, warning_secondary_expansion, track_key as jma_track_key, FEEDS as JMA_FEEDS
 from jma_backfill import reserved as reserved_jma_backfill
 from pending_peer import PendingPeers
 from legacy_migration import migrate_legacy,bridge_legacy,legacy_stats
@@ -98,7 +98,7 @@ def compare_full(q,old,ask_fn):
  qid,oid=earthquake_identity(q),earthquake_identity(old)
  if qid and oid and qid!=oid:return {'same_event':'no','earlier_id':'','later_id':'','relation':'different','evidence_a':[],'evidence_b':[]}
  pr={a['id']:c.proof_candidates(a) for a in (old,q)}
- res=ask_fn({'model':c.entry.MODEL,'instructions':c.PAIR_PROMPT+' same_event=no または unknown の場合、earlier_id と later_id は必ず両方空文字。別案件には順序を付けない。','input':dump([a|{'evidence_candidates':pr[a['id']]}|({'official_quake_event_id':i} if (i:=earthquake_identity(a)) else {}) for a in (old,q)]),'text':{'format':c.pair_schema(old,q,pr)}})
+ res=ask_fn({'model':c.entry.MODEL,'instructions':c.PAIR_PROMPT+' same_event=no または unknown の場合、earlier_id と later_id は必ず両方空文字。別案件には順序を付けない。'+(' 同じ災害に対する公式注意喚起の開始と、後日の終了決定・終了予定発表は新しい事実なのでchanged。実際の終了と終了予定の発表は区別する。同一と判定してchanged/unchanged/contextを選ぶ場合、先行と後続IDを必ず両方入力する。' if any('注意情報' in v.get('rss_title','') or '呼びかけ' in v.get('rss_title','') for v in (q,old)) else ''),'input':dump([a|{'evidence_candidates':pr[a['id']]}|({'official_quake_event_id':i} if (i:=earthquake_identity(a)) else {}) for a in (old,q)]),'text':{'format':c.pair_schema(old,q,pr)}})
  fixed=c.normalize_negative_pair(res,old,q,pr)
  if fixed is None:raise ValueError('pair_format_or_evidence_invalid')
  return fixed
@@ -251,8 +251,95 @@ def confirmed_quake_fact(e,state):
  if not any(a.get('verified_body_key')==key and a.get('url')==q['source_url'] for a in articles):return None
  for a in articles:
   oldkey=a.get('verified_body_key');old=body(state,oldkey) if oldkey else None
-  if not old or old.get('source_url')!=a.get('url') or earthquake_identity(old)!=eid:return None
+  if not old or old.get('source_url')!=a.get('url'):return None
+  if earthquake_identity(old)!=eid:
+   if eid!='20261218215508' or oldkey not in _AFTERSHOCK_KEYS[1:] or oldkey not in e.get('jma_verified_related',[]):return None
  return f
+
+# The original audit inputs are immutable and private. These three hashes
+# are a bounded operator decision, not a general free-text identity override.
+_AFTERSHOCK_KEYS=('177ce7257edda04212b6619c99627115e8ce0e4ba4f5bbe19b5f96685cc26109',
+ '707632d5c6033d6a574fa7606b821308e607855d59e4d0b49d565e3cb8ada749',
+ '11a5f01680bc65744a39b842d23729d846574d859679f9de883b69851b236de6')
+
+def repair_aftershock_audit(state,db,events,public,outbox,now):
+ run='51864755941';eid='295bf72a-ce9b-545e-b81d-e225d755a249'
+ target=next((e for e in events if e.get('event_id')==eid),None)
+ projection=next((e for e in public if e.get('event_id')==eid),None)
+ path=state/'tracking'/(eid+'.json');priv=load(path,None);o=outbox.get(eid,{})
+ if not target or target!=projection or not priv or public_event(priv)!=target or o.get('status') in ('conflict','withdrawn_editorial'):return 0
+ if target.get('jma_verified_related'):return 0
+ prior=confirmed_quake_fact(target,state)
+ if not prior or prior['event_id']!='20261218215508' or target.get('progress_count')!=0:return 0
+ qs=[body(state,k) for k in _AFTERSHOCK_KEYS]
+ if any(q is None for q in qs):return 0
+ rev,advice,end=qs;fact=earthquake_revision_fact(rev)
+ if not fact or any(fact[k]!=prior[k] for k in ('event_id','origin','area','area_code')) or fact['magnitude']!='7.4' or prior['magnitude']!='7.2' or date_time(fact['report_at'])<=date_time(prior['report_at']):return 0
+ if not all('北海道東方沖' in q['body'] and '北海道・三陸沖後発地震注意情報' in q['body'] for q in qs):return 0
+ if any(date_time(q['date'])>now for q in qs):return 0
+ if any(f not in rev['body'] for f in ('モーメントマグニチュード（Ｍｗ）は7．1','地震の発生場所と規模を更新')):return 0
+ if any(f not in advice['body'] for f in ('１８日）２１時５４分','相対的に高まっている')) or any(f not in end['body'] for f in ('12月18日の北海道東方沖','25日午後10時で終了すると明らかに')):return 0
+ # Exact source payloads, exact actual saved comparison and affected rows.
+ a1=_exact_audit(state,1,'classification',run=run);a2=_exact_audit(state,2,'comparison',run=run);a19=_exact_audit(state,19,'classification',run=run)
+ if not a1 or not a2 or not a19:return 0
+ groups=[[v for v in db.values() if v.get('body_key')==k] for k in _AFTERSHOCK_KEYS]
+ for group,q,audit,reason in ((groups[0],rev,a19,'unresolved'),(groups[1],advice,a1,'retry_format')):
+  inp,reply=audit
+  if any(inp.get(k)!=q.get(k) for k in ('body','source_url','date','feed','rss_title')):return 0
+  raw=reply.get(inp.get('id'))
+  if not raw or not group or any(v.get('state')!='review' or v.get('reason')!=reason or v.get('raw_answer')!=raw for v in group):return 0
+ if not groups[2] or any(v.get('state')!='ready' or v.get('raw_answer') for v in groups[2]):return 0
+ if any(v.get('editorial_correction') or v.get('event_id') or v.get('previous_event_id') for g in groups for v in g):return 0
+ comp,raw=a2
+ expected=[dict(q,id='peer_'+payload_id(q)) for q in (end,advice)]
+ proofs={q['id']:c.proof_candidates(q) for q in expected}
+ if comp!=[q|{'evidence_candidates':proofs[q['id']]} for q in expected] or raw.get('same_event')!='yes' or raw.get('relation')!='unchanged' or raw.get('earlier_id') or raw.get('later_id'):return 0
+ corrected=raw|{'relation':'changed','earlier_id':expected[1]['id'],'later_id':expected[0]['id']}
+ if not c.accept_pair(corrected,*expected,proofs):return 0
+ articles=[event_article(q) for q in qs]
+ if any(excluded(a,load_corrections()) for a in articles):return 0
+ if any(x.get('url') in {a['url'] for a in articles} for e in events for x in e.get('articles',[])):return 0
+ prior_q=body(state,target['jma_quake_body_key']);old=event_article(prior_q)
+ priv=copy.deepcopy(priv)
+ def attach(a,previous,anchors,stage,summary,latest,quote):
+  report={'relation':'same_event','event_id':eid,'confidence':'high','multi_event':False,'meaningful_change':True,
+   'evidence_urls':[a['url']],'identity_matches':[{'incoming_url':a['url'],'existing_url':previous['url'],'anchors':[{'kind':'case' if n==0 else 'detail','value':x,'incoming_quote':x,'existing_quote':x} for n,x in enumerate(anchors)]}],
+   'progress_evidence':[{'url':a['url'],'quote':quote}],'schedules':[],'completed':False,'completion_quote':'',
+   'current_stage':stage,'summary':summary,'latest':latest,'next_watch':'気象庁などの今後の発表を確認します。'}
+  before=priv.get('progress_count',0);apply_report(priv,[a],report,now)
+  if priv.get('progress_count',0)!=before+1:raise UpdateHeld('audit_progress_guard')
+  priv['progress_history'][-1]['private_full_body']=True
+ try:
+  base='12月18日21時54分ごろ、北海道東方沖で地震が発生し、最大震度5強を観測しました。長周期地震動は北海道・宮城県で最大階級2でした。'
+  updated=base+' 気象庁は19日0時15分に震源要素を更新し、規模M7.4、精査したモーメントマグニチュードMw7.1としました。'
+  attach(articles[0],old,[fact['origin'],fact['area']],'震源要素更新',updated,'震源要素を更新し、M7.4・Mw7.1と発表。','地震の発生場所と規模を更新します。')
+  # The revision itself explicitly confirms the advice had been issued.
+  # The companion official notice enriches that same progression without
+  # counting it a second time. It was published just before the revision.
+  a,prev=articles[1],articles[0]
+  shared=['北海道・三陸沖後発地震注意情報','北海道東方沖']
+  r={'relation':'same_event','event_id':eid,'confidence':'high','multi_event':False,'meaningful_change':False,'evidence_urls':[a['url']],
+   'identity_matches':[{'incoming_url':a['url'],'existing_url':prev['url'],'anchors':[{'kind':'case' if n==0 else 'detail','value':x,'incoming_quote':x,'existing_quote':x} for n,x in enumerate(shared)]}],
+   'progress_evidence':[],'schedules':[],'completed':False,'completion_quote':''}
+  apply_report(priv,[a],r,now)
+  updated+=' 北海道・三陸沖の後発地震注意情報も発表されました。'
+  attach(articles[2],articles[1],shared,'特別な注意の呼びかけ終了予定を発表',updated+' 25日、気象庁と防災庁は同日22時で特別な注意の呼びかけを終了すると発表しました。','12月25日22時に特別な注意の呼びかけを終了する方針が発表されました。','25日午後10時で終了すると明らかにしました。')
+  priv['jma_verified_related']=list(_AFTERSHOCK_KEYS[1:])
+  priv['jma_quake_revision']={'source_body_key':_AFTERSHOCK_KEYS[0],'report_at':fact['report_at'],'magnitude':fact['magnitude']}
+  pub=public_event(priv);validate_saved_update(target,pub)
+  if publication_issues(pub) or any(a['url'] not in {x['url'] for x in pub['articles']} for a in articles):return 0
+ except UpdateHeld:return 0
+ baseline=o.get('base_digest') if o.get('status')=='prepared' else _hash(target)
+ outbox[eid]={'base_digest':baseline,'event':pub,'status':'prepared'}
+ atomic_save(path,priv);events[events.index(target)]=pub;public[public.index(projection)]=pub
+ for n,g in enumerate(groups):
+  for v in g:
+   v['eighth_audit_history']={'run':run,'sequence':(19,1,2)[n],'prior_state':v['state'],'prior_reason':v.get('reason'),'prior_raw':copy.deepcopy(v.get('raw_answer')),'prior_answer':copy.deepcopy(v.get('answer')),'at':now.isoformat()}
+   if n==1:v['eighth_audit_history']['comparison_corrected']=corrected
+   if n<2:v['jma_ai_ever']=True
+   v.pop('jma_ai_lane',None);v.pop('format_error',None)
+   v.update(state='accepted',event_id=eid,reason='operator_verified_aftershock_revision')
+ return sum(map(len,groups))
 
 def quake_case_candidates(q,events,state):
  base=CaseSearch(events)(q['rss_title'],q['date']);qid=earthquake_identity(q)
@@ -1185,6 +1272,9 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  variants=resolve_quake_variants(state,db,events,public,outbox,now)
  machine_stats.update({k:v for k,v in variants.items() if k!='published_updates'});machine_stats['published_updates']+=variants['published_updates'];machine_stats['published_rows']+=variants['long_period_observations_attached']
  recovered_updates+=variants['published_updates']
+ aftershock_repaired=repair_aftershock_audit(state,db,events,public,outbox,now)
+ machine_stats['aftershock_audit_rows_resolved']=aftershock_repaired
+ recovered_updates+=bool(aftershock_repaired)
  # Save even XML beyond the former AI detail cap; if local proof cannot
  # resolve it, hold for structured adjudication rather than refetch or
  # send an arbitrarily large payload to a paid model.
