@@ -1,6 +1,7 @@
 {
+  "mode": "collect",
   "feed_counts": {
-    "jma_extra": 5004,
+    "jma_extra": 5019,
     "jma_eqvol": 353,
     "fdma_disaster": 15,
     "fdma_press": 15,
@@ -21,24 +22,61 @@
   },
   "failed_feeds": {},
   "parse_failed": [],
-  "verified_this_run": 87,
+  "verified_this_run": 75,
   "ai_classified": 0,
   "published_updates": 0,
-  "audit_corrected_answers": 4,
-  "audit_withdrawn_public_events": 1,
+  "audit_corrected_answers": 0,
+  "audit_withdrawn_public_events": 0,
+  "legacy_migration": {
+    "legacy_unique_articles": 6353,
+    "legacy_states": {
+      "legacy_held": 6353
+    },
+    "legacy_held": 6353,
+    "legacy_evidence_linked": 0,
+    "legacy_google_held": 6353,
+    "legacy_oldest_wait_at": "2026-10-09T19:37:21.457421+00:00",
+    "legacy_stage_counts": {
+      "collection": {
+        "groups": 0,
+        "unique_articles": 0
+      },
+      "status_generation": {
+        "groups": 6197,
+        "unique_articles": 6286
+      },
+      "tracking": {
+        "groups": 67,
+        "unique_articles": 67
+      }
+    },
+    "legacy_original_groups": {
+      "news_inbox.json": 0,
+      "status_pending.json": 6197,
+      "tracking_pending.json": 112
+    },
+    "linked_this_run": 0
+  },
+  "review_retries": {
+    "scheduled": 0
+  },
+  "dormancy_updates": 0,
   "ai_responses_archived": 0,
   "queue": {
     "review": 8,
-    "waiting_body": 6205,
+    "waiting_body": 6267,
     "accepted": 1,
     "excluded": 8,
-    "ready": 320
+    "ready": 395,
+    "legacy_held": 6353
   },
   "event_count": 61,
   "public_count": 56,
-  "last_run_at": "2026-12-25T10:03:10.244021+00:00",
+  "last_run_at": "2026-12-25T12:09:18.884833+00:00",
   "egov_ingress": {
     "status": "ok",
     "imported": 0
-  }
+  },
+  "run_id": "51782618108",
+  "ai_enabled": false
 }
