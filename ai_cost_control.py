@@ -226,14 +226,17 @@ def response(prompt, model=MODEL, allow_network=True, *, pilot=None, group_id=No
 
 
 def should_run():
-    """Claim one AI run every six hours, independently of hourly RSS collection."""
+    """Claim one AI run per configured interval, independently of RSS collection."""
+    interval_hours = int(os.environ.get("AI_INTERVAL_HOURS", "6"))
+    if interval_hours <= 0:
+        raise BudgetExceeded("invalid_ai_interval")
     with ledger() as state:
         at = now()
         if os.environ.get('AI_RESUME_AFTER_TOPUP') == 'true':
             state.pop('billing_blocked', None)
             state.pop('last_ai_run_at', None)
         last = state.get('last_ai_run_at')
-        if state.get('billing_blocked') or (last and at - datetime.fromisoformat(last) < timedelta(hours=6)):
+        if state.get('billing_blocked') or (last and at - datetime.fromisoformat(last) < timedelta(hours=interval_hours)):
             return False
         state['last_ai_run_at'] = at.isoformat()
         return True
