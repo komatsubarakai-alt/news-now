@@ -6,7 +6,7 @@ from datetime import datetime,timezone
 # Invoked as python editorial_v4/production.py; reuse root budget and tracking.
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 from personal_sources import REGISTRY
-from personal_reader import PersonalReader,read_registered_feeds
+from personal_reader import PersonalReader,DedicatedJMAReader,read_registered_feeds
 from personal_pipeline import collect_snapshot,prepare_personal,_hash
 from private_snapshot import read_snapshot
 import classifier_v4 as c
@@ -15,6 +15,7 @@ from api import dump
 from production_ai import ask
 from ai_audit import ResponseJournal
 from jma_warning_guard import guard_new_candidate
+from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, FEEDS as JMA_FEEDS
 from pending_peer import PendingPeers
 from legacy_migration import migrate_legacy,bridge_legacy,legacy_stats
 from review_retry import prepare_review_retries,mark_review,retry_payload
@@ -395,7 +396,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
   if withdrawn:atomic_save('events.json',events);atomic_save('public_events.json',public)
  recovered_updates=apply_outbox(events,public,outbox)
  legacy=migrate_legacy(state,db,now)
- rows=[];failed=[];issues=[];result={'payload':[]}
+ rows=[];failed=[];issues=[];result={'payload':[]};jma_prefiltered=0
  if collect:
   if reader is None:raise ValueError('collector_requires_reader')
   data,failed=read_registered_feeds(AUTO_KEYS,reader);rows,issues=collect_snapshot(data);merge_rows(db,rows,stamp)
@@ -407,7 +408,8 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
     if q['feed'] not in ('egov_list','egov_result'):raise ValueError('egov_import_scope')
     key=payload_id(q);archive(state,q)
     db.setdefault('import:'+key,{'row':{'feed':q['feed'],'url':q['source_url'],'title':q['rss_title'],'date':q['date']},'first_seen_at':stamp,'state':'ready','body_key':key,'attempts':0})
-  order=pending_order(db)[:reader.left];selected=[db[k]['row'] for k in order]
+  jma_prefiltered=prefilter_routines(db,stamp)
+  order=separate_body_order(db,pending_order(db),reader.left,jma_limit=getattr(reader,"jma_left",None),other_limit=getattr(reader,"other_left",None));selected=[db[k]['row'] for k in order]
   result=prepare_personal(selected,reader,events,max_items=max(len(selected),1),archive_dir=state/'snapshots')
   for k in order:db[k]['attempts']+=1
   for q in result['payload']:
@@ -430,10 +432,11 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  for v in db.values():
   prior=by_body.get(v.get('body_key'))
   if v['state']=='ready' and prior:
-   for k in ('state','answer','raw_answer','event_id','reason'):
+   for k in ('state','answer','raw_answer','event_id','reason','jma_system','jma_ai_lane'):
     if k in prior:v[k]=copy.deepcopy(prior[k])
+ jma_stats=jma_triage(state,db,body,now=stamp,prefiltered=jma_prefiltered)
  atomic_save(state/'queue.json',db);atomic_save(state/'body_fingerprints.json',fingerprints);persist()  # Save every verified full body before any AI cost.
- stats={'mode':'collect' if collect else 'ai_only','feed_counts':{k:sum(r['feed']==k for r in rows) for k in AUTO_KEYS} if collect else {},'failed_feeds':{k:reader.failure_reason.get(REGISTRY[k][1],'unknown') for k in failed},'parse_failed':[x['feed'] for x in issues],'verified_this_run':len(result['payload']),'ai_classified':0,'published_updates':recovered_updates,'audit_corrected_answers':corrected,'audit_withdrawn_public_events':withdrawn,'legacy_migration':legacy}
+ stats={'mode':'collect' if collect else 'ai_only','feed_counts':{k:sum(r['feed']==k for r in rows) for k in AUTO_KEYS} if collect else {},'failed_feeds':{k:reader.failure_reason.get(REGISTRY[k][1],'unknown') for k in failed},'parse_failed':[x['feed'] for x in issues],'verified_this_run':len(result['payload']),'ai_classified':0,'published_updates':recovered_updates,'audit_corrected_answers':corrected,'audit_withdrawn_public_events':withdrawn,'legacy_migration':legacy,'jma_system':jma_stats,'jma_collection_requests':120-reader.jma_left if collect and hasattr(reader,'jma_left') else 0,'general_collection_requests':120-reader.other_left if collect and hasattr(reader,'other_left') else 0,'jma_ai_classified':0,'jma_ai_attempted':0,'jma_ai_calls':0}
  policy_revision=hashlib.sha256((c.SINGLE_PROMPT+c.PAIR_PROMPT+IDENTITY_RULES+'peer-review-v1').encode()).hexdigest()
  body_loader=lambda key:body(state,key)
  stats['review_retries']={'scheduled':0}
@@ -448,14 +451,18 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
   def hold(group,q,reason):
    mark_review(group,q,db,events,outbox,body_loader=body_loader,now=now,policy_revision=policy_revision,reason=reason)
   processed=set()
-  for key,item in sorted(db.items(),key=peers.order_key):
+  for key,item in separate_ai_order(db,peers.order_key):
    if item['state'] not in ('ready','classified') or not item.get('body_key') or item['body_key'] in processed:continue
    keybody=item['body_key'];processed.add(keybody);q=body(state,keybody)
    if q is None:raise ValueError('private_body_missing')
    group=[v for v in db.values() if v.get('body_key')==keybody]
+   is_jma=q.get('feed') in JMA_FEEDS
+   before_journal=journal.sequence
+   if is_jma:stats['jma_ai_attempted']+=1
    try:
     if item['state']=='ready':
      raw,a=classify(retry_payload(q,events),ask_fn);stats['ai_classified']+=1
+     if is_jma:stats['jma_ai_classified']+=1
      for v in group:v.update(state='classified',raw_answer=raw,answer=a)
      atomic_save(state/'queue.json',db);persist()
     else:a=item['answer']
@@ -504,6 +511,8 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
    except Exception as exc:
     # Unknown provider/accounting failure: stop, retain queue+budget reservations.
     stats['processing_stopped']=type(exc).__name__;break
+   finally:
+    if is_jma:stats['jma_ai_calls']+=journal.sequence-before_journal
  stats['dormancy_updates']=advance_dormancy(events,public,outbox,now)
  atomic_save(state/'queue.json',db);atomic_save(state/'publication_outbox.json',outbox)
  # Stage public files only after private durable save. Existing public data
@@ -529,7 +538,7 @@ if __name__=='__main__':
   cert,key=ensure_key(state);save()
   print('EGOV-INGRESS-CERT '+__import__('base64').b64encode(cert.read_bytes()).decode(),flush=True)
   incoming=import_branch(state,cert,key);save()
-  result=run(state,reader=PersonalReader(max_requests=120,live=True),collect=True,allow_ai=False,persist=save)
+  result=run(state,reader=DedicatedJMAReader(live=True),collect=True,allow_ai=False,persist=save)
  else:
   # No RSS read, HTTP body fetch or e-Gov import is performed here.
   result=run(state,collect=False,allow_ai=os.environ.get('NEWSNOW_AI_ENABLED')=='true',persist=save)

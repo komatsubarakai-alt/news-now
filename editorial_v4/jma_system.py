@@ -1,0 +1,224 @@
+"""Dedicated, deterministic JMA intake lane. No AI, network, or publication.
+
+The official message ID distinguishes fixed forecast products; verified XML
+provides warning status, region and warning type. Ambiguous, severe changes,
+corrections/cancellations, and observed disaster reports keep the AI route.
+Original queue rows and immutable verified bodies remain retrievable.
+"""
+from collections import Counter,defaultdict
+from hashlib import sha256
+from urllib.parse import urlsplit
+import json,re,unicodedata
+from jma_edition import decode_compact,local,child,val
+from source_first import time_of
+from tracking_v1 import atomic_save
+
+FEEDS={'jma_extra','jma_eqvol'}
+WAITING={'waiting_body','ready','classified','review'}
+# JMA official product catalogue: fixed ash forecast (VFVO53) vs eruption
+# immediate/detailed forecasts VFVO54/55. Early weather prediction VPAW51:
+# JMA technical bulletin 499. Neither product reports a new actual disaster.
+ROUTINE={'VFVO53':'降灰予報（定時）','VPAW51':'早期天候情報'}
+WARN_CODES={'VPWW53','VPWW54','VPWW55','VPWW56','VPWW57','VPWW58','VPWW59','VPWW60','VPWW61'}
+STATUSES={'発表','継続','解除','発表警報・注意報はなし'}
+NO_WARNING='発表警報・注意報はなし'
+
+def product(feed,url):
+    if feed not in FEEDS or not isinstance(url,str):return None
+    try:u=urlsplit(url)
+    except ValueError:return None
+    if (u.scheme,u.netloc)!=('https','www.data.jma.go.jp') or u.query or u.fragment:return None
+    m=re.fullmatch(r'/developer/xml/data/(\d{14})_(\d+)_([A-Z]{4}\d{2})_(\d+)\.xml',u.path)
+    return m[3] if m else None
+
+def routine_row(row):
+    code=product(row.get('feed'),row.get('url'))
+    # Two independent official metadata fields, not a free-text guess.
+    return row.get('publisher')=='気象庁' and code in ROUTINE and row.get('title')==ROUTINE[code] and time_of(row.get('date')) is not None
+
+def roots(q):
+    if q.get('body_kind')!='official_xml' or q.get('publisher')!='気象庁':return []
+    blocks=re.findall(r'名前表=.*?\nXML=[^\n]+',q.get('body',''))
+    try:return [decode_compact(x) for x in blocks]
+    except (ValueError,IndexError,TypeError,KeyError):return []
+
+def forecast_body(q):
+    code=product(q.get('feed'),q.get('source_url'))
+    if code not in ROUTINE or q.get('rss_title')!=ROUTINE[code]:return False
+    rr=roots(q)
+    return bool(rr) and all((c:=child(r,'Control')) is not None and (h:=child(r,'Head')) is not None and val(c,'Title')==ROUTINE[code] and val(c,'Status')=='通常' and val(h,'InfoType')=='発表' for r in rr)
+
+def phenomenon(name):
+    # A level/category change must stay in the same exact region/phenomenon
+    # timeline. Different hazards and regions never share the same key.
+    n=unicodedata.normalize('NFKC',name)
+    n=re.sub(r'^レベル[1-5][ 　]*','',n)
+    return re.sub(r'(特別警報|危険警報|警報|注意報)(?=の|[（(]|$)','',n).strip() or n
+
+def warning_facts(q):
+    if q.get('feed')!='jma_extra' or product(q.get('feed'),q.get('source_url')) not in WARN_CODES:return None
+    rr=roots(q)
+    if not rr:return None
+    facts=[];unknown=False
+    for r in rr:
+        c,h,b=(child(r,x) for x in ('Control','Head','Body'))
+        if any(x is None for x in (c,h,b)) or val(c,'Status')!='通常' or val(h,'InfoType')!='発表':return None
+        if not val(c,'Title').startswith(('気象警報・注意報','気象特別警報・警報・注意報')):return None
+        office=val(c,'PublishingOffice');stamp=val(h,'ReportDateTime')
+        if not office or not time_of(stamp):return None
+        warnings=[w for w in b if local(w)=='Warning']
+        if not warnings:return None
+        for w in warnings:
+            typ=w.get('type','')
+            if not typ:return None
+            for item in w:
+                if local(item)!='Item':return None
+                area=child(item,'Area')
+                if area is None:return None
+                region,code=val(area,'Name'),val(area,'Code')
+                if not region or not code or not code.isdigit():return None
+                kinds=[k for k in item if local(k)=='Kind']
+                if not kinds:return None
+                for k in kinds:
+                    name,status,kcode=(val(k,x) for x in ('Name','Status','Code'))
+                    if not name or not status or status not in STATUSES:return None
+                    if status==NO_WARNING:
+                        # Explicit no-warning is archived as source fact; never
+                        # infer a release or overwrite earlier individual alerts.
+                        if kcode and not kcode.isdigit():return None
+                    elif not kcode or not kcode.isdigit() or not re.search(r'警報|注意報',name):return None
+                    facts.append({'office':office,'report_at':stamp,'area_type':typ,'area_code':code,'area':region,'kind':name,'kind_code':kcode,'phenomenon':phenomenon(name),'status':status,'change_status':val(item,'ChangeStatus')})
+    if not facts:return None
+    unique={json.dumps(v,sort_keys=True,ensure_ascii=False):v for v in facts}
+    facts=list(unique.values())
+    # An item with official change indicator but no explicit change anywhere
+    # may be a new or changed format: keep AI rather than silently drop it.
+    changes=any(f['status'] in ('発表','解除') for f in facts)
+    unknown=not changes and any('変化有' in f['change_status'] for f in facts)
+    # Serious warning issue/release retained for AI; routine advisory changes
+    # are recorded by exact area, phenomenon, kind and original report time.
+    serious=any(f['status'] in ('発表','解除') and '警報' in f['kind'] and '注意報' not in f['kind'] for f in facts)
+    return facts,'ai' if unknown or serious else 'system'
+
+def track_key(f):
+    # Scope is area-code scheme and phenomenon; do not merge administrative
+    # aggregate levels or unrelated hazards. The history preserves separate
+    # Kind/Code, report timestamps and source evidence, including reissues.
+    return sha256(json.dumps([f['office'],f['area_type'],f['area_code'],f['phenomenon']],ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+
+def waiting_hit(db):
+    return sum(v.get('state') in WAITING for v in db.values())
+def jma_waiting(db):
+    return sum(v.get('state') in WAITING and v.get('row',{}).get('feed') in FEEDS for v in db.values())
+
+def prefilter_routines(db,now):
+    count=0
+    # Type-only forecast exclusion is not a claim of verified full text.
+    for row in db.values():
+        if row.get('state')=='waiting_body' and not row.get('body_key') and routine_row(row.get('row',{})):
+            row.update(state='jma_routine',reason='jma_official_forecast_type',jma_system={'mode':'official_feed_type_only','at':now})
+            count+=1
+    return count
+
+def triage(state,db,body,*,now,prefiltered=0):
+    stats=Counter()
+    stats['waiting_before']=waiting_hit(db)+prefiltered
+    stats['jma_waiting_before']=jma_waiting(db)+prefiltered
+    stats['routine_feed_only']=prefiltered+prefilter_routines(db,now)
+    groups=defaultdict(list)
+    for row in db.values():
+        if row.get('state')=='ready' and row.get('body_key') and row.get('row',{}).get('feed') in FEEDS:
+            groups[row['body_key']].append(row)
+    # Append-only per verified body; replays cannot overwrite a prior archived
+    # record. A small private index references immutable per-body records.
+    path=state/'jma_system_index.json'
+    index=json.loads(path.read_text()) if path.exists() else {}
+    if not isinstance(index,dict):raise ValueError('jma_system_index_invalid')
+    records=state/'jma_system_records';records.mkdir(parents=True,exist_ok=True)
+    for key,group in groups.items():
+        q=body(state,key)
+        if q is None:raise ValueError('jma_private_body_missing')
+        if key in index:
+            recpath=records/(key+'.json')
+            if not recpath.exists():raise ValueError('jma_system_record_missing')
+            rec=json.loads(recpath.read_text())
+            if rec.get('body_key')!=key:raise ValueError('jma_system_record_invalid')
+        else:
+            outcome=warning_facts(q)
+            if forecast_body(q):rec={'mode':'routine_full','facts':[]}
+            elif outcome:
+                facts,mode=outcome
+                for f in facts:f['track_key']=track_key(f)
+                rec={'mode':'warning_system' if mode=='system' else 'warning_ai','facts':facts}
+            else:rec={'mode':'ai','facts':[]}
+            rec.update(body_key=key,source_url=q['source_url'],source_refs=q.get('source_refs',[q['source_url']]),feed=q['feed'],article_date=q['date'],recorded_at=now)
+            atomic_save(records/(key+'.json'),rec)
+            index[key]={'mode':rec['mode'],'track_keys':sorted({f['track_key'] for f in rec['facts']})}
+            stats['new_verified_bodies']+=1
+        mode=rec['mode']
+        for row in group:
+            # Never touch already published, manually corrected, or held rows.
+            row['jma_system']={'mode':mode,'body_key':key,'at':rec['recorded_at']}
+            if mode in ('routine_full','warning_system'):
+                row.update(state='jma_routine' if mode=='routine_full' else 'jma_system_tracked',reason='jma_'+mode)
+                stats[mode]+=1
+            else:
+                row['jma_ai_lane']=True
+                stats['ai_candidates']+=1
+    atomic_save(path,index)
+    stats['jma_waiting_after']=jma_waiting(db)
+    stats['waiting_after']=waiting_hit(db)
+    stats['reduced']=stats['waiting_before']-stats['waiting_after']
+    tracks=defaultdict(list)
+    for key,rec in index.items():
+        for track in rec.get('track_keys',[]):tracks[track].append(key)
+    atomic_save(state/'jma_tracks.json',{k:sorted(v) for k,v in tracks.items()})
+    stats['tracked_case_keys']=len(tracks)
+    stats['cumulative_routine']=sum(v.get('state')=='jma_routine' for v in db.values())
+    stats['cumulative_system_tracked']=sum(v.get('state')=='jma_system_tracked' for v in db.values())
+    return dict(stats)
+
+def separate_body_order(db,order,limit,*,jma_limit=None,other_limit=None):
+    # Honor configured per-source and total reader request limits. Separate quotas prevent
+    # JMA backfill and general-news collection from starving one another.
+    if limit<=0:return []
+    weather=[k for k in order if db[k].get('row',{}).get('feed') in FEEDS]
+    other=[k for k in order if db[k].get('row',{}).get('feed') not in FEEDS]
+    # Prefer actual/changed-disaster product families within the weather lane,
+    # with an old-backlog slot as well as fresh entries at the same retry tier.
+    def jkey(k):
+        row=db[k]['row'];kind=product(row.get('feed'),row.get('url'))
+        urgent=row.get('feed')=='jma_eqvol' or kind not in WARN_CODES
+        return db[k].get('attempts',0),not urgent
+    weather.sort(key=jkey)
+    # Within equal retry/urgency tiers, alternate newest and oldest rows.
+    tiers=defaultdict(list)
+    for k in weather:tiers[jkey(k)].append(k)
+    weather=[]
+    for tier in sorted(tiers):
+        pool=tiers[tier];lo=0;hi=len(pool)-1
+        while lo<=hi:
+            weather.append(pool[lo]);lo+=1
+            if lo<=hi:weather.append(pool[hi]);hi-=1
+    if jma_limit is not None and other_limit is not None:
+        take_w=min(len(weather),jma_limit,limit)
+        take_o=min(len(other),other_limit,limit-take_w)
+    else:
+        take_w=min(len(weather),(limit*2+2)//3)
+        take_o=min(len(other),limit-take_w);take_w=min(len(weather),limit-take_o)
+    # Preserve retry fairness; body requests cannot exceed either source
+    # cap or total cap. One guarded transport and the existing feeds.
+    return weather[:take_w]+other[:take_o]
+
+def separate_ai_order(db,keyfn):
+    # One eligible JMA candidate, followed by two ordinary ones. All still
+    # share the existing production AI request/budget gate; no second billing
+    # counter. Only one per body is actually processed by production.
+    items=sorted(db.items(),key=keyfn)
+    w=[x for x in items if x[1].get('row',{}).get('feed') in FEEDS and x[1].get('state') in ('ready','classified')]
+    o=[x for x in items if x[1].get('row',{}).get('feed') not in FEEDS and x[1].get('state') in ('ready','classified')]
+    result=[]
+    for i in range(max(len(w),(len(o)+1)//2)):
+        if i<len(w):result.append(w[i])
+        result.extend(o[i*2:i*2+2])
+    return result
