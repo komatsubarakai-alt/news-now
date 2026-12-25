@@ -30,6 +30,7 @@ def warning_statuses(q):
     return statuses
 
 RELEASE = {"解除"}
+DOWNGRADE = {"警報から注意報"}
 CONTINUED = {"継続"}
 ISSUED = {"発表"}
 
@@ -37,15 +38,19 @@ def guard_new_candidate(q, answer):
     if answer.get("route") != "new_candidate":
         return answer, None
     statuses = warning_statuses(q)
-    if not statuses.intersection(RELEASE | CONTINUED):
+    if not statuses.intersection(RELEASE | CONTINUED | DOWNGRADE):
         return answer, None
     # A whole bulletin can contain a newly issued subtype AND a previously
     # existing advisory. Without a separately proven target do not claim it
     # describes one new incident. Do not turn a real release into exclusion.
-    if statuses.intersection(ISSUED) or statuses - (RELEASE | CONTINUED):
+    if statuses.intersection(ISSUED) or statuses - (RELEASE | CONTINUED | DOWNGRADE):
         return dict(answer, route="unresolved", source="missing_fact",
                     link="none", progress="unknown", case_id="",
                     reason="発表・継続・解除等が混在。新規案件の対象を特定できない。"), "jma_warning_mixed_state"
+    if statuses.intersection(DOWNGRADE):
+        return dict(answer, route="continuation_candidate", source="sufficient",
+                    link="prior_missing", progress="changed", case_id="",
+                    reason="公式電文は警報から注意報への移行。既存警報の状態更新であって新規発生ではない。"), "jma_warning_downgrade_not_new"
     if statuses.intersection(RELEASE):
         return dict(answer, route="continuation_candidate", source="sufficient",
                     link="prior_missing", progress="changed", case_id="",
