@@ -177,7 +177,7 @@ def update_candidate(q,a,events,state,ask_fn,now,*,required_event_id="",verified
  if excluded(article,load_corrections()):return None,'editorial_exclusion'
  candidates=quake_case_candidates(q,events,state)
  # Include same URL even when date/title changes; never silently fork an edition.
- ids={v['id'] for v in candidates}|{e['event_id'] for e in events if any(s['url']==article['url'] for s in e.get('articles',[]))}
+ ids={v['id'] for v in candidates}|{e['event_id'] for e in events if not e.get('merged_into') and any(s['url']==article['url'] for s in e.get('articles',[]))}
  if required_event_id:ids.add(required_event_id)
  targets=[e for e in events if e['event_id'] in ids and e.get('publication_status')!='held' and not e.get('merged_into')]
  if any(e['event_id'] in ids and e.get('publication_status')=='held' for e in events):return None,'held_existing_case'
@@ -953,6 +953,9 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
   # Do not wait for network collection/AI to make a verified correction.
   if withdrawn:atomic_save('events.json',events);atomic_save('public_events.json',public)
  recovered_updates=apply_outbox(events,public,outbox)
+ legacy_duplicate_merged=legacy_operator.reconcile_public_duplicates(state,events,public,outbox,stamp) if manual_legacy else 0
+ if legacy_duplicate_merged:
+  atomic_save(state/'publication_outbox.json',outbox);persist();atomic_save('events.json',events);atomic_save('public_events.json',public)
  audited_visible,audited_classification=fourth_audit_corrections(state,db,events,public,outbox,now)
  fifth_visible,fifth_rows=fifth_audit_corrections(state,db,events,public,outbox,now)
  audited_visible+=fifth_visible;audited_classification+=fifth_rows
@@ -1042,7 +1045,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
     large_review+=1
  jma_stats['large_verified_review']=large_review
  atomic_save(state/'queue.json',db);atomic_save(state/'body_fingerprints.json',fingerprints);atomic_save(state/'publication_outbox.json',outbox);persist()  # Save every verified full body and machine outbox before any AI cost.
- stats={'mode':'collect' if collect else 'operator_only' if operator_fetch else 'ai_only','feed_counts':{k:sum(r['feed']==k for r in rows) for k in AUTO_KEYS} if collect else {},'failed_feeds':{k:reader.failure_reason.get(REGISTRY[k][1],'unknown') for k in failed},'parse_failed':[x['feed'] for x in issues],'verified_this_run':len(result['payload']),'ai_classified':0,'published_updates':recovered_updates,'audit_corrected_answers':corrected,'audit_withdrawn_public_events':withdrawn,'audit_repaired_public_events':audited_visible,'audit_repaired_classifications':audited_classification,'fifth_audit_repaired_public':fifth_visible,'fifth_audit_quake_requeued':fifth_rows,'operator_verified_publications':operator_published,'operator_verified_revision_updates':operator_revised,'legacy_operator_manual_review':operator_legacy_stats,'legacy_operator_source_added':manual_added,'legacy_operator_publication_updates':operator_legacy_published,'legacy_migration':legacy,'jma_system':jma_stats,'jma_pairing':jma_pair_stats,'jma_machine_publication':machine_stats,'jma_collection_requests':120-reader.jma_left if collect and hasattr(reader,'jma_left') else 0,'general_collection_requests':120-reader.other_left if collect and hasattr(reader,'other_left') else 0,'jma_ai_classified':0,'jma_ai_attempted':0,'jma_ai_calls':0}
+ stats={'mode':'collect' if collect else 'operator_only' if operator_fetch else 'ai_only','feed_counts':{k:sum(r['feed']==k for r in rows) for k in AUTO_KEYS} if collect else {},'failed_feeds':{k:reader.failure_reason.get(REGISTRY[k][1],'unknown') for k in failed},'parse_failed':[x['feed'] for x in issues],'verified_this_run':len(result['payload']),'ai_classified':0,'published_updates':recovered_updates,'audit_corrected_answers':corrected,'audit_withdrawn_public_events':withdrawn,'audit_repaired_public_events':audited_visible,'audit_repaired_classifications':audited_classification,'fifth_audit_repaired_public':fifth_visible,'fifth_audit_quake_requeued':fifth_rows,'operator_verified_publications':operator_published,'operator_verified_revision_updates':operator_revised,'legacy_operator_manual_review':operator_legacy_stats,'legacy_operator_duplicates_merged':legacy_duplicate_merged,'legacy_operator_source_added':manual_added,'legacy_operator_publication_updates':operator_legacy_published,'legacy_migration':legacy,'jma_system':jma_stats,'jma_pairing':jma_pair_stats,'jma_machine_publication':machine_stats,'jma_collection_requests':120-reader.jma_left if collect and hasattr(reader,'jma_left') else 0,'general_collection_requests':120-reader.other_left if collect and hasattr(reader,'other_left') else 0,'jma_ai_classified':0,'jma_ai_attempted':0,'jma_ai_calls':0}
  policy_revision=hashlib.sha256((c.SINGLE_PROMPT+c.PAIR_PROMPT+IDENTITY_RULES+'peer-review-v1-compact-tracking-evidence-and-jma-id').encode()).hexdigest()
  body_loader=lambda key:body(state,key)
  stats['review_retries']={'scheduled':0}
@@ -1124,7 +1127,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  # Stage public files only after private durable save. Existing public data
  # unchanged unless an individual verified update passes the existing guard.
  persist()
- if stats['published_updates'] or stats['dormancy_updates']:
+ if stats['published_updates'] or stats['dormancy_updates'] or legacy_duplicate_merged:
   atomic_save('events.json',events);atomic_save('public_events.json',public)
  legacy.update(legacy_stats(db))
  stats['ai_responses_archived']=journal.sequence

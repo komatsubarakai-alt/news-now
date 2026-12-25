@@ -56,8 +56,8 @@ def _protected(group):
 def _candidate_rows(q,events):
  search=CaseSearch(events)
  hits={v['id']:v for v in search(q['rss_title'],q['date'])}
- return [e for e in events if e['event_id'] in hits or
-         any(a.get('url')==q['source_url'] for a in e.get('articles',[]))]
+ return [e for e in events if not e.get('merged_into') and (e['event_id'] in hits or
+         any(a.get('url')==q['source_url'] for a in e.get('articles',[])))]
 
 def _peer_keys(group):
  keys=set()
