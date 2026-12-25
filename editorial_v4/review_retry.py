@@ -21,7 +21,7 @@ EVIDENCE_HOLDS = {'prior_case_missing','prior_verified_body_missing',
                   'publication_outbox_conflict','unresolved',
                   'pending_peer_wait','pending_peer_ambiguous',
                   'pending_peer_unresolved','held_existing_case',
-                  'jma_warning_release_not_new','jma_warning_mixed_state',
+                  'jma_warning_release_not_new','jma_warning_mixed_state','jma_known_later_transition',
                   # Existing tracking proof guard failures: reconsider only
                   # after changed full-body evidence or adjudication policy.
                   'uncertain_or_invalid_evidence','uncertain_relation',

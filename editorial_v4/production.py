@@ -15,7 +15,7 @@ from api import dump
 from production_ai import ask
 from ai_audit import ResponseJournal
 from jma_warning_guard import guard_new_candidate
-from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, earthquake_bulletin_fact, earthquake_identity, warning_facts, FEEDS as JMA_FEEDS
+from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, earthquake_bulletin_fact, earthquake_identity, warning_facts, warning_downward_transition, track_key as jma_track_key, FEEDS as JMA_FEEDS
 from jma_backfill import reserved as reserved_jma_backfill
 from pending_peer import PendingPeers
 from legacy_migration import migrate_legacy,bridge_legacy,legacy_stats
@@ -171,6 +171,7 @@ def egov_promulgation_guard(q,reply,now):
 
 def update_candidate(q,a,events,state,ask_fn,now,*,required_event_id="",verified_peer_keys=()):
  a,_=guard_new_candidate(q,a)
+ if known_later_warning_transition(q,state):return None,'jma_known_later_transition'
  if a['route']=='unresolved':return None,'jma_warning_mixed_state'
  article=event_article(q)
  if excluded(article,load_corrections()):return None,'editorial_exclusion'
@@ -392,6 +393,69 @@ def archive_confirmed_quake_bulletins(state,db,events,now):
    v.update(state='jma_system_tracked',reason='jma_exact_earlier_bulletin_archived',jma_bulletin_case={'event_id':e['event_id'],'official_event_id':f['event_id'],'detailed_body_key':e['jma_quake_body_key'],'at':now.isoformat()})
    n+=1
  return n
+
+# Precise official status-only archive: a warning downgrade/release is not a
+# new disaster. Preserve the complete official transition and avoid paying for
+# a guess at a nonexistent public case. Relevant published cases stay queued.
+def archive_unlinked_warning_transitions(state,db,events,now):
+ groups={}
+ for v in db.values():
+  if (v.get('body_key') and v.get('row',{}).get('feed')=='jma_extra' and v.get('jma_system',{}).get('mode')=='warning_ai' and
+      (v.get('state')=='ready' or v.get('state')=='review' and v.get('reason') in ('jma_large_verified_body_needs_structured_adjudication','prior_case_missing','jma_warning_release_not_new','jma_warning_downgrade_not_new'))):groups.setdefault(v['body_key'],[]).append(v)
+ if not groups:return {'archived':0,'public_case_held':0}
+ # Derive keys from actual retained official XML, never from titles alone.
+ official=[];unknown=[];generic=[];weather=re.compile(r'警報|注意報|大雨|豪雨|洪水|大雪|暴風|高波|波浪|竜巻|土砂災害|高潮|冠水|浸水|落雷|強風|台風')
+ for e in events:
+  if e.get('category')!='災害' or e.get('merged_into'):continue
+  for a in e.get('articles',[]):
+   stamp=date_time(a.get('published'));u=a.get('url','');key=a.get('verified_body_key')
+   if not stamp:continue
+   if 'www.data.jma.go.jp/developer/xml/data/' in u and re.search(r'_VPWW(?:53|54|55|56|57|58|59|60|61)_',u):
+    old=body(state,key) if key else None;result=warning_facts(old) if old and old.get('source_url')==u else None
+    if result:official.append((e['event_id'],stamp,{jma_track_key(f) for f in result[0] if f['phenomenon']},u))
+    else:unknown.append((e['event_id'],stamp,u))
+   elif weather.search(e.get('event_name','')+' '+a.get('title','')) and 'インフルエンザ' not in e.get('event_name',''):
+    generic.append((e['event_id'],stamp,u))
+ result={'archived':0,'public_case_held':0}
+ by_key={}
+ for v in db.values():
+  if v.get('body_key'):by_key.setdefault(v['body_key'],[]).append(v)
+ for key,group in groups.items():
+  if len(group)!=len(by_key[key]) or any(v.get('event_id') or v.get('editorial_correction') or v.get('previous_event_id') for v in group):continue
+  q=body(state,key);detail=warning_downward_transition(q) if q else None
+  if not detail:continue
+  stamp=max(date_time(f['report_at']) for f in detail['changes']);keys=set(detail['track_keys']);u=q['source_url']
+  if stamp>now:continue
+  # A possible related public case is never silently closed by this private
+  # route. Keep it available for source-specific tracking/update.
+  matching={eid for eid,t,k,src in official if src==u or k.intersection(keys) and abs((t-stamp).total_seconds())<=7*86400}
+  matching|={eid for eid,t,src in unknown if src==u or abs((t-stamp).total_seconds())<=7*86400}
+  matching|={eid for eid,t,src in generic if src==u or abs((t-stamp).total_seconds())<=3*86400}
+  if matching:
+   result['public_case_held']+=len(group);continue
+  record={'body_key':key,'report_at':stamp.isoformat(),'track_keys':detail['track_keys'],'public_case_matches':[], 'decision':'official_downward_transition_private','checked_at':now.isoformat()}
+  # Retain exact prior model output, queue clock, original source and its
+  # complete parser facts in the existing append-only JMA system records.
+  for v in group:
+   if v.get('jma_ai_lane') or v.get('raw_answer'):v['jma_ai_ever']=True
+   v.pop('jma_ai_lane',None)
+   v.update(state='jma_system_tracked',reason='jma_warning_downward_transition_private',jma_warning_transition=copy.deepcopy(record));result['archived']+=1
+ return result
+
+def known_later_warning_transition(q,state):
+ # If an earlier issuance is processed after a verified private downward
+ # transition, do not publish a stale active-warning claim. Keep it for
+ # explicit lifecycle reconciliation rather than invent a new case.
+ result=warning_facts(q)
+ if not result:return False
+ issues=[f for f in result[0] if f['status']=='発表' and '警報' in f['kind'] and '注意報' not in f['kind']]
+ if not issues:return False
+ current={jma_track_key(f):date_time(f['report_at']) for f in issues}
+ for v in load(state/'queue.json',{}).values():
+  t=v.get('jma_warning_transition') or {};stamp=date_time(t.get('report_at'))
+  if not stamp or t.get('decision')!='official_downward_transition_private':continue
+  if any(k in current and current[k]<stamp and (stamp-current[k]).total_seconds()<=7*86400 for k in t.get('track_keys',[])):return True
+ return False
 
 def apply_outbox(events,public,outbox):
  applied=0
@@ -960,6 +1024,9 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
     if k in prior:v[k]=copy.deepcopy(prior[k])
  jma_pair_stats=jma_pair_ready(state,db,body,archive)
  jma_stats=jma_triage(state,db,body,now=stamp,prefiltered=jma_prefiltered)
+ downward=archive_unlinked_warning_transitions(state,db,events,now)
+ jma_stats['warning_transition_private']=downward['archived'];jma_stats['warning_transition_public_case_held']=downward['public_case_held']
+ jma_stats['waiting_after']-=downward['archived'];jma_stats['jma_waiting_after']-=downward['archived'];jma_stats['reduced']+=downward['archived'];jma_stats['cumulative_system_tracked']+=downward['archived']
  machine_stats=machine_quake_publications(state,db,events,public,outbox,now)
  recovered_updates+=machine_stats['published_updates']
  machine_stats['earlier_bulletins_archived']=archive_confirmed_quake_bulletins(state,db,events,now)

@@ -187,6 +187,34 @@ def warning_facts(q):
     serious=any(f['status']==DOWNGRADE or (f['status'] in ('発表','解除') and '警報' in f['kind'] and '注意報' not in f['kind']) for f in facts)
     return facts,'ai' if unknown or serious else 'system'
 
+# The source is a warning status report, not proof of new disaster damage.
+# Only explicit downward transitions with no newly issued kind are eligible.
+_TRANSITION_IMPACT=re.compile(r'被害が発生|被害が出|被害を確認|冠水した|冠水して|浸水した|浸水して|地震が発生|竜巻が発生|土砂災害が発生|負傷者|けが人|死者|避難指示が発令')
+def warning_downward_transition(q):
+    result=warning_facts(q)
+    if not result:return None
+    facts,mode=result
+    if mode!='ai' or any(f['status']=='発表' for f in facts):return None
+    changes=[f for f in facts if f['status']==DOWNGRADE or f['status']=='解除' and '警報' in f['kind'] and '注意報' not in f['kind']]
+    if not changes:return None
+    # Reject any warning-kind change that isn't accounted for by an explicit
+    # status in that exact office/geographical level/code group.
+    groups=defaultdict(list)
+    for f in facts:groups[(f['office'],f['report_at'],f['area_type'],f['area_code'])].append(f)
+    for g in groups.values():
+        if any('変化有' in f['change_status'] and f['change_status']!=QUANTITY_ONLY for f in g) and not any(f['status'] in ('解除',DOWNGRADE) for f in g):return None
+    for r in roots(q):
+        b=child(r,'Body')
+        if b is None or any(local(n) not in ('Warning','Notice','MeteorologicalInfos') for n in b):return None
+        for n in b:
+            if local(n)!='Notice':continue
+            t=unicodedata.normalize('NFKC',(n.text or '').strip())
+            if len(n) or t and not re.fullmatch(r'\[危険警報・氾濫特別警報の発表状況\]\s*なし(?:\s*\[お知らせ\]\s*なし)?',t):return None
+        if any(local(n)=='MeteorologicalInfos' and not (n.get('type') or '').startswith('量的予想時系列') for n in b):return None
+        if any(local(n) in ('Observation','Actual','Observed') for n in b.iter()):return None
+        if any(_TRANSITION_IMPACT.search((n.text or '').strip()) for n in r.iter() if local(n)=='Text'):return None
+    return {'facts':facts,'changes':changes,'track_keys':sorted({track_key(f) for f in changes})}
+
 def earthquake_fact(q):
     # Only observed, ordinary, complete VXSE53, not predictions, tsunami
     # bulletins, distant-quake formats, corrections or cancellations.
