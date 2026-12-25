@@ -2,7 +2,7 @@
 only through existing identity/publication guards. No legacy RSS-only AI."""
 import sys,os,json,hashlib,copy,uuid,re,unicodedata
 from pathlib import Path
-from datetime import datetime,timezone
+from datetime import datetime,timezone,timedelta
 # Invoked as python editorial_v4/production.py; reuse root budget and tracking.
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 from personal_sources import REGISTRY
@@ -15,7 +15,7 @@ from api import dump
 from production_ai import ask
 from ai_audit import ResponseJournal
 from jma_warning_guard import guard_new_candidate
-from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, FEEDS as JMA_FEEDS
+from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, FEEDS as JMA_FEEDS
 from jma_backfill import reserved as reserved_jma_backfill
 from pending_peer import PendingPeers
 from legacy_migration import migrate_legacy,bridge_legacy,legacy_stats
@@ -197,6 +197,116 @@ def update_candidate(q,a,events,state,ask_fn,now,*,required_event_id="",verified
   if publication_issues(sanitized):return None,'publication_guard_held'
   return (e,sanitized),'accepted'
  except UpdateHeld as exc:return None,str(exc).split(':',1)[0]
+def _jma_quake_label(f):
+ origin=date_time(f['origin']).astimezone(timezone(timedelta(hours=9)))
+ return f"{f['area']}を震源とする地震（{origin.month}月{origin.day}日{origin.hour}:{origin.minute:02d}）"
+
+def _jma_quake_summary(f):
+ origin=date_time(f['origin']).astimezone(timezone(timedelta(hours=9)))
+ inten={'5-':'5弱','5+':'5強','6-':'6弱','6+':'6強'}.get(f['max_intensity'],f['max_intensity'])
+ return f"気象庁によると、{origin.month}月{origin.day}日{origin.hour}時{origin.minute:02d}分ごろ、{f['area']}を震源とする地震が発生しました。規模はM{f['magnitude']}、観測された最大震度は{inten}です。"
+
+def machine_quake_candidate(q,events,state,now):
+ f=earthquake_fact(q)
+ if not f or date_time(f['report_at'])>now:return None,'jma_quake_proof_missing'
+ a=event_article(q);name=_jma_quake_label(f)
+ if excluded(a,load_corrections()):return None,'editorial_exclusion'
+ expected=str(uuid.uuid5(uuid.NAMESPACE_URL,'news-now:jma-quake:'+f['event_id']))
+ prior=[e for e in events if e.get('jma_quake_id')==f['event_id'] or e.get('event_id')==expected]
+ if len(prior)>1:return None,'jma_quake_duplicate_id'
+ target=prior[0] if prior else None
+ # Never fork a known source or a recent manually/AI-tracked quake whose
+ # exact official identity has not yet been established.
+ for e in events:
+  if e is target:continue
+  if any(x.get('url')==a['url'] for x in e.get('articles',[])):return None,'jma_quake_existing_source'
+  if e.get('category')=='災害' and '地震' in e.get('event_name',''):
+   recent=any((d:=date_time(x.get('published'))) and abs((d-date_time(f['origin'])).total_seconds())<=86400 for x in e.get('articles',[]))
+   broad=re.match(r'^(北海道|東京都|大阪府|京都府|.{2,3}県)',f['area'])
+   if recent and (f['area'] in e.get('event_name','') or broad and broad[1] in e.get('event_name','')):return None,'jma_quake_possible_prior'
+   if recent:
+    for old in e.get('articles',[]):
+     key=old.get('verified_body_key')
+     if not key or 'data.jma.go.jp' not in old.get('url',''):continue
+     oldq=body(state,key)
+     oldf=earthquake_fact(oldq) if oldq else None
+     if oldf and oldf['event_id']==f['event_id']:return None,'jma_quake_existing_source_case'
+ report={'relation':'new_event' if target is None else 'same_event','confidence':'high','multi_event':False,
+  'event_id':target['event_id'] if target else '', 'meaningful_change':False,'current_stage':'地震観測','summary':_jma_quake_summary(f),
+  'latest':_jma_quake_summary(f),'next_watch':'気象庁による震源・震度などの更新を確認します。','completed':False,'completion_quote':'',
+  'evidence_urls':[a['url']],'identity_matches':[],'event_identity':{'value':f['area'],'url':a['url'],'quote':f['area']},'progress_evidence':[],'schedules':[]}
+ if target is None:
+  e={'event_id':expected,'event_name':name,'category':'災害','tracking_value':'medium','created_at':date_time(f['origin']).isoformat(),'articles':[]}
+ else:
+  if target.get('publication_status')=='held' or target.get('merged_into') or target.get('category')!='災害' or target.get('jma_quake_id')!=f['event_id'] or target.get('event_id')!=expected:return None,'jma_quake_existing_protected'
+  prev_key=target.get('jma_quake_body_key');prevq=body(state,prev_key) if prev_key else None
+  prev=earthquake_fact(prevq) if prevq else None
+  if not prev or date_time(target.get('jma_quake_report_at')) is None or any(prev[x]!=f[x] for x in ('event_id','origin','area','area_code')):return None,'jma_quake_identity_changed'
+  prior_article=event_article(prevq)
+  e=copy.deepcopy(target)
+  for old in e.get('articles',[]):
+   oq=body(state,old.get('verified_body_key')) if old.get('verified_body_key') else None
+   if oq and oq['source_url']==old.get('url'):old['description']=oq['body']
+  if prior_article['url'] not in {x['url'] for x in e.get('articles',[])}:return None,'jma_quake_prior_missing'
+  report['identity_matches']=[{'incoming_url':a['url'],'existing_url':prior_article['url'],'anchors':[
+   {'kind':'case','value':f['origin'],'incoming_quote':f['origin'],'existing_quote':prev['origin']},
+   {'kind':'detail','value':f['area'],'incoming_quote':f['area'],'existing_quote':prev['area']}]}]
+  newer=date_time(f['report_at'])>date_time(prev['report_at'])
+  changed=any(f[k]!=prev[k] for k in ('magnitude','max_intensity'))
+  if newer and changed:
+   report['meaningful_change']=True;report['current_stage']='観測情報更新'
+   # A continuous exact substring containing the new structured value. It
+   # remains private; the public projection carries only the source URL.
+   value=f['magnitude'] if f['magnitude']!=prev['magnitude'] else f['max_intensity']
+   needle=json.dumps(value,ensure_ascii=False);where=a['description'].find(needle)
+   if where<0:return None,'jma_quake_progress_quote_missing'
+   quote=a['description'][max(0,where-5):where+len(needle)]
+   report['progress_evidence']=[{'url':a['url'],'quote':quote}]
+ try:
+  apply_report(e,[a],report,now,initial=target is None)
+  if target and report['meaningful_change'] and (e.get('progress_count',0)<=target.get('progress_count',0) or e.get('summary')!=report['summary']):return None,'jma_quake_progress_guard_held'
+  if target is None or date_time(f['report_at'])>date_time(target.get('jma_quake_report_at')):
+   e['jma_quake_id']=f['event_id'];e['jma_quake_report_at']=f['report_at'];e['jma_quake_body_key']=payload_id(q)
+  if target and e.get('progress_history') and e['progress_history'][-1].get('at')==now.isoformat():e['progress_history'][-1]['private_full_body']=True
+  e['v1_enriched']=True
+  validate_saved_update(target,e)
+  pub=public_event(e)
+  if publication_issues(pub):return None,'publication_guard_held'
+  return (e,pub),'accepted'
+ except UpdateHeld as ex:return None,str(ex).split(':',1)[0]
+
+def machine_quake_publications(state,db,events,public,outbox,now):
+ groups={}
+ for v in db.values():
+  if v.get('state')=='ready' and v.get('jma_system',{}).get('mode')=='earthquake_machine_candidate' and v.get('body_key'):
+   groups.setdefault(v['body_key'],[]).append(v)
+ stats={'published_updates':0,'published_rows':0,'ai_fallback_rows':0}
+ for key in sorted(groups,key=lambda k:groups[k][0]['row']['date']):
+  group=groups[key]
+  # Never modify an existing held/accepted/manual correction of this body.
+  if any(v.get('state')!='ready' or v.get('editorial_correction') or v.get('previous_event_id') for v in db.values() if v.get('body_key')==key):continue
+  q=body(state,key)
+  if any(v.get('answer') or v.get('raw_answer') for v in group):out,reason=None,'jma_quake_prior_ai_answer'
+  else:out,reason=machine_quake_candidate(q,events,state,now) if q else (None,'jma_private_body_missing')
+  if out:
+   priv,pub=out;before=next((e for e in events if e['event_id']==pub['event_id']),None);eid=pub['event_id'];saved=outbox.get(eid,{})
+   if saved.get('status') in ('conflict','withdrawn_editorial'):out=None;reason='publication_outbox_conflict'
+  if not out:
+   for v in group:v.update(jma_ai_lane=True,jma_ai_ever=True,jma_machine_hold_reason=reason)
+   stats['ai_fallback_rows']+=len(group);continue
+  baseline=saved.get('base_digest') if saved.get('status')=='prepared' else _hash(before)
+  outbox[eid]={'base_digest':baseline,'event':pub,'status':'prepared'}
+  if before is None:events.append(pub)
+  else:events[events.index(before)]=pub
+  public[:]=[v for v in public if v['event_id']!=eid]+[pub]
+  d=state/'tracking';d.mkdir(exist_ok=True,parents=True);atomic_save(d/(eid+'.json'),priv)
+  for v in group:
+   v.update(state='accepted',event_id=eid,jma_system_publication=True,reason='jma_verified_earthquake_machine')
+   if v.get('jma_ai_lane'):v['jma_ai_ever']=True
+   v.pop('jma_ai_lane',None)
+  stats['published_updates']+=1;stats['published_rows']+=len(group)
+ return stats
+
 def apply_outbox(events,public,outbox):
  applied=0
  for k,item in outbox.items():
@@ -437,6 +547,8 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
    for k in ('state','answer','raw_answer','event_id','reason','jma_system','jma_ai_lane','jma_ai_ever','jma_system_publication'):
     if k in prior:v[k]=copy.deepcopy(prior[k])
  jma_stats=jma_triage(state,db,body,now=stamp,prefiltered=jma_prefiltered)
+ machine_stats=machine_quake_publications(state,db,events,public,outbox,now)
+ recovered_updates+=machine_stats['published_updates']
  # Save even XML beyond the former AI detail cap; if local proof cannot
  # resolve it, hold for structured adjudication rather than refetch or
  # send an arbitrarily large payload to a paid model.
@@ -448,8 +560,8 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
     v.update(state='review',reason='jma_large_verified_body_needs_structured_adjudication')
     large_review+=1
  jma_stats['large_verified_review']=large_review
- atomic_save(state/'queue.json',db);atomic_save(state/'body_fingerprints.json',fingerprints);persist()  # Save every verified full body before any AI cost.
- stats={'mode':'collect' if collect else 'ai_only','feed_counts':{k:sum(r['feed']==k for r in rows) for k in AUTO_KEYS} if collect else {},'failed_feeds':{k:reader.failure_reason.get(REGISTRY[k][1],'unknown') for k in failed},'parse_failed':[x['feed'] for x in issues],'verified_this_run':len(result['payload']),'ai_classified':0,'published_updates':recovered_updates,'audit_corrected_answers':corrected,'audit_withdrawn_public_events':withdrawn,'legacy_migration':legacy,'jma_system':jma_stats,'jma_collection_requests':120-reader.jma_left if collect and hasattr(reader,'jma_left') else 0,'general_collection_requests':120-reader.other_left if collect and hasattr(reader,'other_left') else 0,'jma_ai_classified':0,'jma_ai_attempted':0,'jma_ai_calls':0}
+ atomic_save(state/'queue.json',db);atomic_save(state/'body_fingerprints.json',fingerprints);atomic_save(state/'publication_outbox.json',outbox);persist()  # Save every verified full body and machine outbox before any AI cost.
+ stats={'mode':'collect' if collect else 'ai_only','feed_counts':{k:sum(r['feed']==k for r in rows) for k in AUTO_KEYS} if collect else {},'failed_feeds':{k:reader.failure_reason.get(REGISTRY[k][1],'unknown') for k in failed},'parse_failed':[x['feed'] for x in issues],'verified_this_run':len(result['payload']),'ai_classified':0,'published_updates':recovered_updates,'audit_corrected_answers':corrected,'audit_withdrawn_public_events':withdrawn,'legacy_migration':legacy,'jma_system':jma_stats,'jma_machine_publication':machine_stats,'jma_collection_requests':120-reader.jma_left if collect and hasattr(reader,'jma_left') else 0,'general_collection_requests':120-reader.other_left if collect and hasattr(reader,'other_left') else 0,'jma_ai_classified':0,'jma_ai_attempted':0,'jma_ai_calls':0}
  policy_revision=hashlib.sha256((c.SINGLE_PROMPT+c.PAIR_PROMPT+IDENTITY_RULES+'peer-review-v1').encode()).hexdigest()
  body_loader=lambda key:body(state,key)
  stats['review_retries']={'scheduled':0}
