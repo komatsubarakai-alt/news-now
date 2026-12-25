@@ -62,3 +62,18 @@ class OperatorLegacyTests(unittest.TestCase):
                 self.assertEqual(l.reconcile_public_duplicates(st,e,v,out,now,plan),0)
                 altered=copy.deepcopy(base);altered[1]['event_name']='異なる版'
                 self.assertEqual(l.reconcile_public_duplicates(st,altered,copy.deepcopy(altered),{},now,plan),0)
+
+    def test_unapproved_cross_category_merge_is_not_inferred(self):
+        with tempfile.TemporaryDirectory() as d:
+            st=Path(d)
+            a={'event_id':'case-a','event_name':'同一候補','category':'地域・インフラ','articles':[{'url':'https://example.test/a'}]}
+            b={'event_id':'case-b','event_name':'同一候補','category':'事件・事故','articles':[{'url':'https://example.test/b'}]}
+            base=[a,b]; e=copy.deepcopy(base);v=copy.deepcopy(base);o={}
+            plan=[('case-a','case-b',l._hash(a),l._hash(b),[],[],'verified')]
+            with patch('merge_safety.validate_saved_update'),patch('publication_safety.publication_issues',return_value=[]):
+                self.assertEqual(l.reconcile_public_duplicates(st,e,v,o,'now',plan),0)
+                self.assertEqual(v,base)
+                with patch.object(l,'_LEGACY_CATEGORY_OVERRIDE',('case-a','case-b',l._hash(a),l._hash(b),a['category'],b['category'])):
+                    self.assertEqual(l.reconcile_public_duplicates(st,e,v,o,'now',plan),1)
+                    self.assertEqual(v[0]['category'],'地域・インフラ')
+                    self.assertEqual(e[1]['category'],'事件・事故')
