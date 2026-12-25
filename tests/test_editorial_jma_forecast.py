@@ -53,3 +53,15 @@ class ForecastOnly(unittest.TestCase):
             self.assertEqual(r['forecast_explanation'],1)
             self.assertEqual(db['a']['state'],'jma_routine')
             self.assertEqual(p.body(state,key),q)
+    def test_wind_forecast_table_is_not_actual_observation(self):
+        from xml.etree import ElementTree as ET
+        for v in ('50','51'):
+            x=forecast(v);r=j.roots(x)[0];b=j.child(r,'Body')
+            if v=='50':
+                t=j.child(j.child(b,'Comment'),'Text')
+                t.text+='\n［風の予想］\n２５日から２６日にかけて予想される最大風速（最大瞬間風速）\n沿岸海上 ２０メートル （３０メートル）'
+            else:
+                m=ET.SubElement(b,'MeteorologicalInfos',{'type':'予想'});mi=ET.SubElement(m,'MeteorologicalInfo');ET.SubElement(mi,'Type').text='風の予想';t=ET.SubElement(mi,'Text');t.text='予想される最大風速（最大瞬間風速）'
+            x['body']=compact_xml(ET.tostring(r,encoding='unicode'));self.assertTrue(j.forecast_explanation_only(x))
+            for unsafe in ('実際に最大風速３０メートルを観測しました。','暴風警報を発表しました。','冠水して交通障害が発生しました。'):
+                original=t.text;t.text+='\n'+unsafe;x['body']=compact_xml(ET.tostring(r,encoding='unicode'));self.assertFalse(j.forecast_explanation_only(x));t.text=original

@@ -24,7 +24,7 @@ DOWNGRADE='警報から注意報'
 QUANTITY_ONLY='警報・注意報種別に変化無、量的予想事項等に変化有'
 STATUSES={'発表','継続','解除','発表警報・注意報はなし',DOWNGRADE}
 NO_WARNING='発表警報・注意報はなし'
-PARSER_VERSION=8
+PARSER_VERSION=9
 # Seven exact original records manually reviewed against official XML; each
 # contains only advisory states and no serious warning issuance/downgrade.
 OPERATOR_ADVISORY_KEYS={
@@ -81,10 +81,12 @@ _TABLE=re.compile(r'^[^0-9。]{1,50}\s+[0-9]+(?:\.[0-9]+)?\s*(?:センチ|ミリ
 # forecast bulletin's own termination is not an observed disaster ending or
 # warning cancellation; no actual warning release may pass this rule.
 _FORECAST_LABEL=re.compile(r'^(?:[0-9]{1,2}日に)?予想される波の高さ$')
+_WIND_FORECAST_LABEL=re.compile(r'^(?:(?:[0-9]{1,2}日に|[0-9]{1,2}日から[0-9]{1,2}日にかけて))?予想される最大風速\(最大瞬間風速\)$')
+_WIND_FORECAST_TABLE=re.compile(r'^[^0-9。]{1,50}\s+[0-9]+(?:\.[0-9]+)?\s*メートル(?:毎秒|/秒)?\s*\([0-9]+(?:\.[0-9]+)?\s*メートル(?:毎秒|/秒)?\)$')
 _FORECAST_RISK_END=re.compile(r'^(?:[^。]{1,24}では、)?(?:落雷や竜巻などの激しい突風|落雷|竜巻などの激しい突風|大雪|高波|大雨)のおそれはなくなりました$')
 _FORECAST_HANDOVER=re.compile(r'^この情報は「[^」]{1,90}気象(?:解説)?情報[^」]{0,60}」を引き継ぐものです$')
 def _forecast_only_clause(x):
-    return bool(_FUTURE_END.search(x) or _FORECAST_LABEL.fullmatch(x) or _FORECAST_RISK_END.fullmatch(x) or _FORECAST_HANDOVER.fullmatch(x) or x in ('年末の移動時期と重なります','これで情報を終了します'))
+    return bool(_FUTURE_END.search(x) or _FORECAST_LABEL.fullmatch(x) or _WIND_FORECAST_LABEL.fullmatch(x) or _FORECAST_RISK_END.fullmatch(x) or _FORECAST_HANDOVER.fullmatch(x) or x in ('年末の移動時期と重なります','これで情報を終了します'))
 
 def _forecast_narrative(text):
     text=unicodedata.normalize('NFKC',text or '').strip()
@@ -118,6 +120,7 @@ def forecast_explanation_only(q):
                     if section not in _SECTION:return False
                     if section.endswith('の予想'):forecast_seen=True
                 elif section.endswith('の予想') and _TABLE.fullmatch(line):continue
+                elif section=='風の予想' and _WIND_FORECAST_TABLE.fullmatch(line):continue
                 elif not section or not _forecast_narrative(line):return False
             if not forecast_seen and not (section and ('の見込み' in raw or '見込みです' in raw or 'おそれ' in raw) and _forecast_narrative(val(headline,'Text'))):return False
         else:
