@@ -75,4 +75,20 @@ class FifthAudit(unittest.TestCase):
   f=hook.call_args.args[0]['text']['format']['schema']['properties'];self.assertEqual(f['relation']['enum'],['same_event','uncertain']);self.assertEqual(f['identity_matches']['maxItems'],1);self.assertEqual(f['identity_matches']['items']['properties']['anchors']['maxItems'],2)
   self.assertEqual(p.egov_promulgation_guard(q,{'next_watch':'追加の公布予定はありません。'},NOW),'egov_promulgated_watch_conflict');self.assertIsNone(p.egov_promulgation_guard(q,{'next_watch':'本文に今後の予定の記載なし。'},NOW))
 
+ def test_operator_revision_is_existing_historical_attachment_not_new_case(self):
+  from unittest.mock import patch
+  with tempfile.TemporaryDirectory() as d:
+   st=Path(d);eid='a99705a7-78fb-56e1-b617-aa896536d1f6';oldkey='954303e5e3aa31a2e860483b22e2aa4aa73dd888d381f695864bf09b839e017d'
+   title='「情報通信技術の進展等に対応するための刑事訴訟法等の一部を改正する法律の施行に伴う関係政令の整備及び経過措置に関する政令案」に関する意見募集の結果について';office='法務省刑事局刑事法制管理官法制企画第三係'
+   def q(case,details):return dict(id='r'+case,feed='egov_result',publisher='e-Gov',rss_title=title,source_url=f'https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCM1040&id={case}&Mode=1',date='2026-12-23T00:00:00+09:00',body_kind='publisher_article_body',body=title+' カテゴリー 刑事 案件番号 '+case+' 行政手続法に基づく手続か 行政手続法に基づく手続 '+details+' 問合せ先 '+office)
+   prior=q('300090077','案の公示日 2026年10月29日 結果の公示日 2026年12月23日 提出意見数 3 新たに修正案を立案し意見募集を開始したことに伴い、命令等を定めないこととした。');new=q('300090078','案の公示日 2026年11月12日 結果の公示日 2026年12月23日 提出意見数 9 「（命令等をさだめないもの）」は誤記である。')
+   original=p.payload_id
+   with patch.object(p,'payload_id',side_effect=lambda x:oldkey if x['source_url']==prior['source_url'] else original(x)):
+    self.assertEqual(p.archive(st,prior),oldkey);nk=p.archive(st,new);a=p.event_article(prior)
+    raw={'relation':'first_report','category':'政策・制度'};db={'n':row(new,nk,state='review',reason='retry_format',raw_answer=raw,answer={'route':'new_candidate'})};folder=st/'ai_audit'/'51852837340-1';folder.mkdir(parents=True)
+    (folder/'0002-fixture.json').write_text(json.dumps({'run_id':'51852837340','attempt':'1','sequence':2,'stage':'classification','request':{'input':json.dumps(new)},'response':{'output':[{'content':[{'type':'output_text','text':json.dumps({new['id']:raw})}]}]}}))
+    private={'event_id':eid,'event_name':title,'category':'政策・制度','article_count':1,'articles':[a],'current_stage':'意見募集結果公表・命令等を定めないことの公表','summary':'先行結果','latest':'先行結果','next_watch':'確認','progress_count':0,'progress_history':[],'lifecycle':'active','created_at':NOW.isoformat()}
+    (st/'tracking').mkdir();p.atomic_save(st/'tracking'/(eid+'.json'),private);old=p.public_event(private);events=[copy.deepcopy(old)];public=[copy.deepcopy(old)];out={eid:{'status':'confirmed','event':copy.deepcopy(old)}}
+    self.assertEqual(p.operator_verified_revised_egov(st,db,events,public,out,NOW),1);self.assertEqual(len(public),1);self.assertEqual(public[0]['event_id'],eid);self.assertEqual(public[0]['article_count'],2);self.assertIn('修正案9件',public[0]['summary']);self.assertEqual(public[0]['progress_count'],0);self.assertNotIn('editorial_audit_history',public[0]);self.assertEqual(db['n']['raw_answer'],raw);self.assertEqual(p.operator_verified_revised_egov(st,db,events,public,out,NOW),0)
+
 if __name__=='__main__':unittest.main()
