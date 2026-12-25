@@ -9,28 +9,8 @@ permissions:
 
 on:
   workflow_dispatch:
-    inputs:
-      resume_after_topup:
-        description: "チャージ後にAPI停止を解除（予算はリセットしません）"
-        type: boolean
-        default: false
   schedule:
     - cron: "17 * * * *"
-
-env:
-  AI_DAILY_USD_LIMIT: "1.00"
-  AI_MONTHLY_USD_LIMIT: "30.00"
-  AI_DAILY_CALL_LIMIT: "200"
-  AI_INTERVAL_HOURS: "1"
-  AI_RUN_CALL_LIMIT: "24"
-  AI_MAX_OUTPUT_TOKENS: "1200"
-  PAIR_CALL_LIMIT: "4"
-  MERGE_CALL_LIMIT: "2"
-  STATUS_GROUP_LIMIT: "4"
-  TRACKING_CALL_LIMIT: "8"
-  AI_TRACKING_DAILY_RESERVED_USD: "0.10"
-  AI_TRACKING_DAILY_RESERVED_CALLS: "16"
-  AI_TRACKING_RUN_RESERVED_CALLS: "4"
 
 jobs:
   collect:
@@ -67,27 +47,19 @@ jobs:
           permission-metadata: read
           skip-token-revoke: false
 
-      - name: Check AI processing interval
-        id: ai_gate
-        env:
-          AI_RESUME_AFTER_TOPUP: ${{ github.event_name == 'workflow_dispatch' && inputs.resume_after_topup && 'true' || 'false' }}
-        run: python ai_cost_control.py
-
-      - name: Collect verified full bodies; update tracked events
+      - name: Collect verified full bodies only (AI disabled)
         env:
           NEWS_NOW_STATE_TOKEN: ${{ steps.app.outputs.token }}
-          NEWSNOW_AI_ENABLED: ${{ steps.ai_gate.outputs.enabled }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          AI_PROCESSING_STAGE: tracking
+          NEWSNOW_MODE: collect
+          NEWSNOW_AI_ENABLED: "false"
         run: python -B editorial_v4/production.py
 
-      - name: Save only public projection and existing budget
-        if: always() && steps.ai_gate.outcome == 'success'
+      - name: Save only public projection and collection health
+        if: success()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ai_budget.json
-          for state_file in editorial_health.json tracking_health.json events.json public_events.json; do
+          for state_file in editorial_health.json editorial_collection_health.json tracking_health.json events.json public_events.json; do
             if [ -f "$state_file" ]; then
               git add "$state_file"
             fi
