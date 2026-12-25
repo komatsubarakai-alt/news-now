@@ -36,3 +36,17 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(p.egov_promulgation_guard(q,{'current_stage':'意見募集結果公表・公布済み'},now),None)
         future=dict(q,body='案件番号 225026067 命令等の公布日 2027年1月1日')
         self.assertEqual(p.egov_promulgation_guard(future,{'current_stage':'決定待ち'},now),None)
+
+
+    def test_operator_verified_policy_candidate_uses_existing_publication_gate(self):
+        with tempfile.TemporaryDirectory() as d:
+            state=Path(d);now=datetime(2026,12,26,1,tzinfo=timezone.utc)
+            title='議会制度の改正に関する意見募集結果について'
+            url='https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCM1040&id=123456789&Mode=1'
+            q={'id':'r01','feed':'egov_result','body_kind':'publisher_article_body','publisher':'e-Gov','source_url':url,'source_refs':[url],'rss_title':title,'date':'2026-12-25T00:00:00+09:00','body':title+' 案件番号 123456789 結果の公示日 2026年12月25日 提出意見数 3'}
+            key=p.archive(state,q);db={'x':{'state':'review','reason':'event_name_unproved','body_key':key,'raw_answer':{'old':True}}};e=[];public=[];out={}
+            spec=(key,'123456789','event_name_unproved',('提出意見数 3',),'議会制度の改正','意見募集結果公表','意見募集結果が公示され、提出意見は3件だった。','今後の決定を確認する。')
+            self.assertEqual(p.operator_verified_policy(state,db,e,public,out,now,[spec]),1)
+            self.assertEqual(db['x']['state'],'accepted');self.assertEqual(db['x']['raw_answer'],{'old':True})
+            self.assertEqual(public[0]['articles'][0]['url'],url)
+            self.assertEqual(p.operator_verified_policy(state,db,e,public,out,now,[spec]),0)

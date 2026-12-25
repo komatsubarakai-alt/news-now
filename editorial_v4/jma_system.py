@@ -24,7 +24,18 @@ DOWNGRADE='警報から注意報'
 QUANTITY_ONLY='警報・注意報種別に変化無、量的予想事項等に変化有'
 STATUSES={'発表','継続','解除','発表警報・注意報はなし',DOWNGRADE}
 NO_WARNING='発表警報・注意報はなし'
-PARSER_VERSION=4
+PARSER_VERSION=5
+# Seven exact original records manually reviewed against official XML; each
+# contains only advisory states and no serious warning issuance/downgrade.
+OPERATOR_ADVISORY_KEYS={
+ 'c3642b5b88a20fe117dd6d1d838f567d8ab99bac5f42001aa2ae84b37e76a37d',
+ '5cfa550074c4951daab5d531cd4e859223c00dd257713312b62ab40423f29e2d',
+ '5bcbfe127c295309e32d8235f8807345c30f24333046efccdfec6b2d9692b788',
+ '7ebdc30a738c94a72eb511e8fe9b5c4e7d622348eb4d1ef88b882b4153f287fa',
+ 'e1ae36a0ebba7352fbffc8f03200625163e2defcf639cf5d2b8baa5850b737f6',
+ '78ad2197cf5257c7650fc9a94661b3e580846ebf9aa7f459eef98ed944a660c3',
+ '79a56dc85bd6d0f7372b13c628fb180f713704bf3d0f38fa825522e1124e8fd1',
+}
 
 def product(feed,url):
     if feed not in FEEDS or not isinstance(url,str):return None
@@ -161,7 +172,8 @@ def triage(state,db,body,*,now,prefiltered=0):
                     ('prior_case_missing','jma_large_verified_body_needs_structured_adjudication')
                     and not any(row.get(k) for k in ('editorial_correction','previous_event_id','event_id'))
                     and row.get('jma_system',{}).get('parser_version',0)<PARSER_VERSION)
-        if (row.get('state')=='ready' or reconsider) and row.get('body_key') and row.get('row',{}).get('feed') in FEEDS:
+        manual_advisory=(row.get('state')=='review' and row.get('body_key') in OPERATOR_ADVISORY_KEYS and not row.get('event_id'))
+        if (row.get('state')=='ready' or reconsider or manual_advisory) and row.get('body_key') and row.get('row',{}).get('feed') in FEEDS:
             groups[row['body_key']].append(row)
     # Append-only per verified body; replays cannot overwrite a prior archived
     # record. A small private index references immutable per-body records.
@@ -204,10 +216,17 @@ def triage(state,db,body,*,now,prefiltered=0):
             # Never touch already published, manually corrected, or held rows.
             was_review=row.get('state')=='review'
             row['jma_system']={'mode':mode,'body_key':key,'at':rec['recorded_at'],'parser_version':PARSER_VERSION}
+            if was_review and mode=='earthquake_machine_candidate' and row.get('reason')=='jma_large_verified_body_needs_structured_adjudication' and not any(row.get(k) for k in ('answer','raw_answer','editorial_correction','previous_event_id','event_id')):
+                row['jma_machine_review_resolved_from']=row.get('reason')
+                row['state']='ready'
+                stats['earthquake_machine_candidates']+=1
+                continue  # publish only via the existing quake identity gate
             if was_review and mode not in ('routine_full','warning_system'):
                 continue  # still held, no repeated paid retry or guessed new case
             if mode in ('routine_full','warning_system'):
-                if was_review:row['jma_machine_review_resolved_from']=row.get('reason')
+                if was_review:
+                    row['jma_machine_review_resolved_from']=row.get('reason')
+                    if key in OPERATOR_ADVISORY_KEYS:row['operator_review']={'at':now,'decision':'official_advisory_private','source_body_key':key}
                 row.update(state='jma_routine' if mode=='routine_full' else 'jma_system_tracked',reason='jma_'+mode)
                 if row.get('jma_ai_lane'):row['jma_ai_ever']=True
                 row.pop('jma_ai_lane',None)
