@@ -355,7 +355,7 @@ async function loadNews() {
       const healthResponse = await fetch('tracking_health.json?time=' + Date.now());
       if (healthResponse.ok) {
         const health = await healthResponse.json();
-        const info = element('p', '自動更新：' + formatDateTime(health.last_run_at) + (health.pending_count ? ' ／ 判定保留 ' + health.pending_count + '件' : ''), 'description');
+        const info = element('p', '自動更新：' + formatDateTime(health.last_run_at) + (health.v4_pending_articles !== undefined ? ' ／ 新方式保留 ' + health.v4_pending_articles + '記事' + (health.pending_count ? ' ／ 旧追跡待ち ' + health.pending_count + '組' : '') : (health.pending_count ? ' ／ 判定保留 ' + health.pending_count + '件' : '')), 'description');
         controls.appendChild(info);
       }
     } catch (_) {}

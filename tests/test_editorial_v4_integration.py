@@ -50,4 +50,31 @@ class Integration(unittest.TestCase):
     result=p.run(Path('state'),reader=NoReader(),allow_ai=True,ask_fn=lambda _:self.fail('no AI on empty data'))
     self.assertEqual(result['published_updates'],0);self.assertEqual(Path('events.json').read_text(),raw);self.assertEqual(Path('public_events.json').read_text(),raw)
    finally:os.chdir(cwd)
+ def test_new_candidate_enters_existing_event_shape(self):
+  q={'id':'r','feed':'mlit_press','source_url':'https://www.mlit.go.jp/report/example','rss_title':'新川橋改修事業の正式決定','date':'2026-12-25T01:00:00+00:00','publisher':'国土交通省','body':'新川橋改修事業の正式決定。北光建設に工事を発注することが決まりました。','body_kind':'publisher_article_body','case_candidates':[]}
+  a={'category':'インフラ・地域','route':'new_candidate','source':'sufficient'}
+  reply=p.TRACKING_RESPONSE|{'relation':'new_event','confidence':'high','event_identity':{'value':'新川橋改修事業','url':q['source_url'],'quote':'新川橋改修事業の正式決定。'},'summary':'橋の改修事業が決定した。','latest':'工事の発注を決定。','current_stage':'決定','evidence_urls':[q['source_url']]}
+  with tempfile.TemporaryDirectory() as d:
+   with patch.object(p,'load_corrections',return_value={}):
+    out,why=p.update_candidate(q,a,[],Path(d),lambda _:reply,datetime(2026,12,25,2,tzinfo=timezone.utc))
+   self.assertEqual(why,'accepted')
+   priv,pub=out
+   self.assertEqual(pub['category'],'地域・インフラ')
+   self.assertEqual(pub['article_count'],1);self.assertEqual(pub['articles'][0]['description'],'')
+   self.assertEqual(priv['articles'][0]['description'],q['body'])
+ def test_ingress_crypto_roundtrip_and_tamper(self):
+  from egov_ingress import ensure_key,encrypt_snapshot,decrypt_snapshot
+  from private_snapshot import write_snapshot,read_snapshot
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);cert,key=ensure_key(root/'state')
+   q={'id':'q','feed':'egov_list','body':'架空の政策データ。'}
+   x={'payload':[q],'records':{'q':{'input':q}},'summary':{'published':0},'may_publish':False}
+   path=write_snapshot(root/'local',x);encrypted=encrypt_snapshot(path,cert)
+   self.assertNotIn(q['body'],json.dumps(encrypted,ensure_ascii=False))
+   self.assertEqual(read_snapshot(decrypt_snapshot(encrypted,cert,key,root/'inbox')),x)
+   with self.assertRaises(ValueError):decrypt_snapshot(encrypted|{'snapshot_sha256':'0'*64},cert,key,root/'bad')
+ def test_budget_request_does_not_reserve_without_credentials(self):
+  from production_ai import ask,BudgetExceeded
+  with patch.dict(os.environ,{'OPENAI_API_KEY':''}):
+   with self.assertRaises(BudgetExceeded):ask({'model':'gpt-5.4-mini'},provider=lambda *a:self.fail('unexpected API call'))
 if __name__=='__main__':unittest.main()
