@@ -97,7 +97,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add ai_budget.json
-          for state_file in editorial_health.json editorial_ai_health.json tracking_health.json events.json public_events.json; do
+          for state_file in editorial_health.json editorial_jma_backfill_health.json editorial_ai_health.json tracking_health.json events.json public_events.json; do
             if [ -f "$state_file" ]; then
               git add "$state_file"
             fi

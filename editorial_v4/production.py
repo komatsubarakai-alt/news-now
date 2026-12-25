@@ -16,6 +16,7 @@ from production_ai import ask
 from ai_audit import ResponseJournal
 from jma_warning_guard import guard_new_candidate
 from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, FEEDS as JMA_FEEDS
+from jma_backfill import reserved as reserved_jma_backfill
 from pending_peer import PendingPeers
 from legacy_migration import migrate_legacy,bridge_legacy,legacy_stats
 from review_retry import prepare_review_retries,mark_review,retry_payload
@@ -409,7 +410,8 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
     key=payload_id(q);archive(state,q)
     db.setdefault('import:'+key,{'row':{'feed':q['feed'],'url':q['source_url'],'title':q['rss_title'],'date':q['date']},'first_seen_at':stamp,'state':'ready','body_key':key,'attempts':0})
   jma_prefiltered=prefilter_routines(db,stamp)
-  order=separate_body_order(db,pending_order(db),reader.left,jma_limit=getattr(reader,"jma_left",None),other_limit=getattr(reader,"other_left",None));selected=[db[k]['row'] for k in order]
+  reserved=reserved_jma_backfill(state)
+  order=separate_body_order(db,[k for k in pending_order(db) if k not in reserved],reader.left,jma_limit=getattr(reader,"jma_left",None),other_limit=getattr(reader,"other_left",None));selected=[db[k]['row'] for k in order]
   result=prepare_personal(selected,reader,events,max_items=max(len(selected),1),archive_dir=state/'snapshots')
   for k in order:db[k]['attempts']+=1
   for q in result['payload']:
@@ -435,6 +437,17 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
    for k in ('state','answer','raw_answer','event_id','reason','jma_system','jma_ai_lane'):
     if k in prior:v[k]=copy.deepcopy(prior[k])
  jma_stats=jma_triage(state,db,body,now=stamp,prefiltered=jma_prefiltered)
+ # Save even XML beyond the former AI detail cap; if local proof cannot
+ # resolve it, hold for structured adjudication rather than refetch or
+ # send an arbitrarily large payload to a paid model.
+ large_review=0
+ for v in db.values():
+  if v.get('state')=='ready' and v.get('row',{}).get('feed') in JMA_FEEDS and v.get('jma_backfill',{}).get('result')=='body_verified':
+   q=body(state,v.get('body_key',''))
+   if q and len(q['body'])>32000:
+    v.update(state='review',reason='jma_large_verified_body_needs_structured_adjudication')
+    large_review+=1
+ jma_stats['large_verified_review']=large_review
  atomic_save(state/'queue.json',db);atomic_save(state/'body_fingerprints.json',fingerprints);persist()  # Save every verified full body before any AI cost.
  stats={'mode':'collect' if collect else 'ai_only','feed_counts':{k:sum(r['feed']==k for r in rows) for k in AUTO_KEYS} if collect else {},'failed_feeds':{k:reader.failure_reason.get(REGISTRY[k][1],'unknown') for k in failed},'parse_failed':[x['feed'] for x in issues],'verified_this_run':len(result['payload']),'ai_classified':0,'published_updates':recovered_updates,'audit_corrected_answers':corrected,'audit_withdrawn_public_events':withdrawn,'legacy_migration':legacy,'jma_system':jma_stats,'jma_collection_requests':120-reader.jma_left if collect and hasattr(reader,'jma_left') else 0,'general_collection_requests':120-reader.other_left if collect and hasattr(reader,'other_left') else 0,'jma_ai_classified':0,'jma_ai_attempted':0,'jma_ai_calls':0}
  policy_revision=hashlib.sha256((c.SINGLE_PROMPT+c.PAIR_PROMPT+IDENTITY_RULES+'peer-review-v1').encode()).hexdigest()
@@ -532,6 +545,12 @@ if __name__=='__main__':
  mode=os.environ.get('NEWSNOW_MODE','collect')
  if mode not in ('collect','ai_only'):raise ValueError('invalid_production_mode')
  state=dst/'newsnow-v4';incoming={'status':'not_requested','imported':0}
+ from jma_backfill import sync as sync_jma_backfill
+ try:
+  backfill=sync_jma_backfill(dst,token,state,load(state/'queue.json',{}),archive);save()
+ except (RuntimeError,ValueError,KeyError,TypeError) as exc:
+  # A private-intake problem must not stop ordinary independent operation.
+  backfill={'state':'sync_error','reason':type(exc).__name__}
  # Collector must never have access to an API key or make paid AI calls.
  if mode=='collect':
   from egov_ingress import ensure_key,import_branch
@@ -543,6 +562,9 @@ if __name__=='__main__':
   # No RSS read, HTTP body fetch or e-Gov import is performed here.
   result=run(state,collect=False,allow_ai=os.environ.get('NEWSNOW_AI_ENABLED')=='true',persist=save)
  result['egov_ingress']=incoming
+ result['jma_backfill']=backfill
+ if backfill.get('state')!='not_started':
+  atomic_save('editorial_jma_backfill_health.json',backfill|{'queue':result['queue'],'jma_system':result['jma_system'],'last_run_at':result['last_run_at'],'ai_responses_archived':result['ai_responses_archived']})
  result['run_id']=os.environ.get('GITHUB_RUN_ID','')
  result['ai_enabled']=mode=='ai_only' and os.environ.get('NEWSNOW_AI_ENABLED')=='true'
  atomic_save('editorial_health.json',result)
