@@ -4,15 +4,15 @@
   "failed_feeds": {},
   "parse_failed": [],
   "verified_this_run": 0,
-  "ai_classified": 8,
-  "published_updates": 8,
+  "ai_classified": 0,
+  "published_updates": 4,
   "audit_corrected_answers": 0,
   "audit_withdrawn_public_events": 0,
   "audit_repaired_public_events": 0,
   "audit_repaired_classifications": 0,
   "fifth_audit_repaired_public": 0,
   "fifth_audit_quake_requeued": 0,
-  "operator_verified_publications": 0,
+  "operator_verified_publications": 2,
   "operator_verified_revision_updates": 0,
   "legacy_operator_manual_review": {
     "total": 116,
@@ -21,7 +21,7 @@
     "source_verified": 4,
     "manual_direct_source_existing_cases": 65
   },
-  "legacy_operator_duplicates_merged": 5,
+  "legacy_operator_duplicates_merged": 0,
   "legacy_operator_source_added": 0,
   "legacy_operator_publication_updates": 0,
   "legacy_migration": {
@@ -55,73 +55,69 @@
     "linked_this_run": 0
   },
   "jma_system": {
-    "waiting_before": 4206,
-    "jma_waiting_before": 2286,
+    "waiting_before": 3915,
+    "jma_waiting_before": 1999,
     "routine_feed_only": 0,
-    "ai_candidates": 377,
-    "new_verified_bodies": 239,
-    "warning_system": 278,
-    "forecast_explanation": 2,
-    "earthquake_machine_candidates": 6,
-    "jma_waiting_after": 2006,
-    "waiting_after": 3926,
-    "reduced": 280,
-    "tracked_case_keys": 8500,
-    "cumulative_routine": 408,
-    "cumulative_system_tracked": 3560,
+    "ai_candidates": 434,
+    "new_verified_bodies": 293,
+    "warning_system": 315,
+    "forecast_explanation": 24,
+    "earthquake_machine_candidates": 1,
+    "jma_waiting_after": 1660,
+    "waiting_after": 3576,
+    "reduced": 339,
+    "tracked_case_keys": 8587,
+    "cumulative_routine": 432,
+    "cumulative_system_tracked": 3875,
     "warning_transition_private": 0,
     "warning_transition_public_case_held": 0,
     "large_verified_review": 0
   },
   "jma_pairing": {
-    "pairs": 55,
-    "member_rows": 110,
-    "over_full_body_limit": 53
+    "pairs": 107,
+    "member_rows": 214,
+    "over_full_body_limit": 47
   },
   "jma_machine_publication": {
-    "published_updates": 6,
-    "published_rows": 6,
+    "published_updates": 2,
+    "published_rows": 2,
     "ai_fallback_rows": 0,
-    "earlier_bulletins_archived": 0
+    "earlier_bulletins_archived": 0,
+    "earlier_hypocenters_archived": 4,
+    "minor_tsunami_forecasts_tracked": 1,
+    "long_period_observations_attached": 1,
+    "audited_rows_resolved": 3
   },
   "jma_collection_requests": 0,
   "general_collection_requests": 0,
-  "jma_ai_classified": 3,
-  "jma_ai_attempted": 3,
-  "jma_ai_calls": 8,
+  "jma_ai_classified": 0,
+  "jma_ai_attempted": 0,
+  "jma_ai_calls": 0,
   "review_retries": {
-    "scheduled": 0,
-    "baselined": 0,
-    "unchanged": 0,
-    "protected": 26,
-    "missing_body": 0,
-    "deferred": 0,
-    "reclassified": 0,
-    "tracking_only": 0
+    "scheduled": 0
   },
   "pair_audit_repair": {
     "pairs": 0,
     "requeued": 0
   },
   "tracking_audit_requeue": 0,
-  "budget_deferred": true,
   "dormancy_updates": 0,
-  "ai_responses_archived": 24,
+  "ai_responses_archived": 0,
   "queue": {
-    "jma_system_tracked": 3560,
-    "waiting_body": 2733,
-    "accepted": 66,
-    "excluded": 9,
-    "jma_routine": 408,
-    "ready": 1153,
-    "review": 30,
+    "jma_system_tracked": 3880,
+    "waiting_body": 2333,
+    "accepted": 70,
+    "excluded": 8,
+    "jma_routine": 432,
+    "ready": 1210,
+    "review": 26,
     "classified": 1,
     "legacy_held": 6353,
     "operator_source_verified": 1
   },
-  "event_count": 122,
-  "public_count": 112,
-  "last_run_at": "2026-12-25T22:48:08.224793+00:00",
+  "event_count": 125,
+  "public_count": 115,
+  "last_run_at": "2026-12-25T22:59:44.638956+00:00",
   "egov_ingress": {
     "status": "not_requested",
     "imported": 0
@@ -131,46 +127,45 @@
     "deadline": "2026-12-26T08:25:00+00:00",
     "state": "active",
     "cohort": 5187,
-    "attempted": 3664,
-    "remaining": 1523,
+    "attempted": 4064,
+    "remaining": 1123,
     "source_results": {
-      "body_verified": 3664
+      "body_verified": 4064
     },
-    "requests": 3701,
-    "updated_at": "2026-12-25T22:44:45.797671+00:00",
+    "requests": 4106,
+    "updated_at": "2026-12-25T22:58:28.024281+00:00",
     "imported_this_run": {
-      "body_verified": 294
+      "body_verified": 400
     },
-    "snapshots_received": 37
+    "snapshots_received": 41
   },
   "jma_original_cohort": {
     "state": "established",
     "baseline": 5413,
-    "remaining": 1843,
-    "processed": 3570,
+    "remaining": 1498,
+    "processed": 3915,
     "outcomes": {
-      "machine_tracked_private": 3459,
-      "waiting_body": 1523,
-      "review": 28,
-      "routine_forecast_archived": 68,
-      "waiting_ai": 292,
-      "published_without_ai": 42,
-      "excluded": 1,
+      "machine_tracked_private": 3779,
+      "waiting_body": 1123,
+      "review": 26,
+      "waiting_ai": 349,
+      "routine_forecast_archived": 92,
+      "published_without_ai": 44,
       "published_with_ai": 0,
+      "excluded": 0,
       "waiting_followup": 0,
       "missing": 0,
       "unknown": 0
     },
-    "ai_entered_cumulative": 714,
+    "ai_entered_cumulative": 774,
     "source_failed_by_reason": {},
     "review_by_reason": {
       "jma_large_verified_body_needs_structured_adjudication": 25,
-      "prior_case_missing": 1,
-      "tracking_uncertain": 2
+      "prior_case_missing": 1
     },
     "new_intake": 260,
     "new_waiting": 156
   },
-  "run_id": "51859629901",
-  "ai_enabled": true
+  "run_id": "51860866787",
+  "ai_enabled": false
 }
