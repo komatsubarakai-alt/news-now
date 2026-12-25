@@ -37,4 +37,47 @@ class DownwardTransition(unittest.TestCase):
    # Later private downgrade cannot allow a backdated issuance to be publicly
    # portrayed as the current active warning; keep full issue for reconciliation.
    q=copy.deepcopy(saved['a']['row']);old=make_q(name='波浪警報',code='05',status='発表',idx=3);old['body']=old['body'].replace('2026-12-25T12:00:00+09:00','2026-12-25T11:00:00+09:00');old['date']='2026-12-25T11:00:00+09:00';p.atomic_save(st/'queue.json',db);self.assertTrue(p.known_later_warning_transition(old,st));self.assertFalse(p.known_later_warning_transition(unrelated,st))
+ def test_historical_threshold_notice_requires_verified_earlier_identical_source(self):
+  from xml.etree import ElementTree as ET
+  def with_notice(q,notice):
+   r=j.roots(q)[0];ET.SubElement(j.child(r,'Control'),'EditorialOffice').text='長野地方気象台';n=ET.SubElement(j.child(r,'Body'),'Notice');n.text=notice
+   return dict(q,body=compact_xml(ET.tostring(r,encoding='unicode')))
+  notice='［危険警報・氾濫特別警報の発表状況］\nなし\n［お知らせ］\n令和８年４月１８日に発生した長野県北部の地震で、揺れの大きかった大町市については、土砂災害に関する警報等の発表基準について通常より引き下げた暫定基準で運用しています。'
+  current=with_notice(make_q(name='波浪注意報',status='警報から注意報',extra='<ChangeStatus>警報・注意報種別に変化有</ChangeStatus>'),notice)
+  prior=with_notice(make_q(name='波浪警報',code='05',status='発表',idx=1),notice)
+  prior['body']=prior['body'].replace('2026-12-25T12:00:00+09:00','2026-12-25T11:00:00+09:00');prior['date']='2026-12-25T11:00:00+09:00'
+  with tempfile.TemporaryDirectory() as d:
+   st=Path(d);ck=p.archive(st,current);pk=p.archive(st,prior);db={'c':row(current,ck)}
+   db['c'].update(state='review',reason='jma_large_verified_body_needs_structured_adjudication',jma_system={'mode':'warning_ai'})
+   self.assertIsNone(j.warning_downward_transition(current));self.assertIsNotNone(j.historical_threshold_notice(current))
+   self.assertEqual(p.archive_unlinked_warning_transitions(st,db,[],NOW)['archived'],0)
+   db['p']=row(prior,pk);db['p']['row']['date']=prior['date'];db['p'].update(jma_system={'mode':'warning_ai'})
+   self.assertEqual(p.archive_unlinked_warning_transitions(st,db,[],NOW)['archived'],1)
+   self.assertEqual(db['c']['jma_warning_transition']['previous_identical_threshold_notice']['prior_body_key'],pk)
+   self.assertEqual(db['p']['state'],'ready')
+
+ def test_secondary_expansion_needs_earlier_top_warning_and_retains_initial_issue(self):
+  from xml.etree import ElementTree as ET
+  def form(top_status,lower_status,idx,when):
+   q=make_q(name='大雪警報',code='06',status=lower_status,idx=idx)
+   r=j.roots(q)[0];b=j.child(r,'Body');w=ET.SubElement(b,'Warning',{'type':'気象警報・注意報（府県予報区等）'})
+   item=ET.SubElement(w,'Item');kind=ET.SubElement(item,'Kind')
+   for k,v in [('Name','大雪警報'),('Code','06'),('Status',top_status)]:ET.SubElement(kind,k).text=v
+   ar=ET.SubElement(item,'Area');ET.SubElement(ar,'Name').text='新潟県';ET.SubElement(ar,'Code').text='150000'
+   q['body']=compact_xml(ET.tostring(r,encoding='unicode')).replace('2026-12-25T12:00:00+09:00',when);q['date']=when
+   return q
+  cur=form('継続','発表',0,'2026-12-25T12:00:00+09:00');prev=form('発表','発表',1,'2026-12-25T10:00:00+09:00')
+  release=form('解除','解除',2,'2026-12-25T11:00:00+09:00')
+  self.assertIsNotNone(j.warning_secondary_expansion(cur));self.assertIsNone(j.warning_secondary_expansion(prev));self.assertIsNone(j.warning_secondary_expansion(release))
+  with tempfile.TemporaryDirectory() as d:
+   st=Path(d);db={}
+   for k,q in [('c',cur),('p',prev),('x',release)]:
+    db[k]=row(q,p.archive(st,q));db[k]['row']['date']=q['date'];db[k]['jma_system']={'mode':'warning_ai'}
+   no_prior={'c':copy.deepcopy(db['c'])}
+   self.assertEqual(p.archive_unlinked_warning_transitions(st,no_prior,[],NOW)['archived'],0)
+   with_release=copy.deepcopy(db);p.archive_unlinked_warning_transitions(st,with_release,[],NOW);self.assertEqual(with_release['c']['state'],'ready')
+   db.pop('x');r=p.archive_unlinked_warning_transitions(st,db,[],NOW)
+   self.assertEqual(r['expansion_archived'],1);self.assertEqual(db['c']['state'],'jma_system_tracked');self.assertEqual(db['p']['state'],'ready')
+   self.assertEqual(db['c']['jma_warning_transition']['previous_top_warning']['prior_body_key'],db['p']['body_key'])
+
 if __name__=='__main__': unittest.main()
