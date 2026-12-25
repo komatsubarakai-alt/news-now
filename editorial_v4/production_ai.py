@@ -7,9 +7,11 @@ def ask(args,provider=http_api):
  limit=int(os.environ.get('AI_MAX_OUTPUT_TOKENS','1200'))
  if not 1<=limit<=3500:raise BudgetExceeded('invalid_output_limit')
  body=dict(args,store=False,service_tier='default',max_output_tokens=limit)
+ key=os.environ.get('OPENAI_API_KEY')
+ if not key:raise BudgetExceeded('api_credential_missing')
  reservation=reserve(dump(body),MODEL,limit)
  try:
-  result=provider(os.environ['OPENAI_API_KEY'],'/v1/responses',body)
+  result=provider(key,'/v1/responses',body)
  except RuntimeError as e:
   info=str(e).split('|')
   if len(info)>=3 and info[0]=='provider_http':

@@ -1,13 +1,13 @@
 name: NewsNow v4 private storage connection
 on:
   push:
-    branches: [newsnow-production-integration-20261225]
+    branches: [main]
     paths: [.github/workflows/editorial-v4-storage-check.yml]
 permissions:
   contents: read
 jobs:
   validate:
-    if: github.repository == 'komatsubarakai-alt/news-now' && github.run_attempt == 1 && github.event.head_commit.message == 'Connect NewsNow v4 production adapter'
+    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/main' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 5
     environment: news-now-state-storage
