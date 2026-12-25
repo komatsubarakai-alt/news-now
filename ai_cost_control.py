@@ -225,18 +225,39 @@ def response(prompt, model=MODEL, allow_network=True, *, pilot=None, group_id=No
     return payload
 
 
+def hourly_slot(at):
+    """JST wall-clock hour: one durable claim for each fixed hour."""
+    if at.tzinfo is None or at.utcoffset() is None:
+        raise BudgetExceeded('invalid_ai_timestamp')
+    return at.astimezone(JST).replace(minute=0, second=0, microsecond=0)
+
+
 def should_run():
-    """Claim one AI run per configured interval, independently of RSS collection."""
+    """Claim one run per configured interval or explicitly enabled hour slot."""
     interval_hours = int(os.environ.get("AI_INTERVAL_HOURS", "6"))
-    if interval_hours <= 0:
+    mode = os.environ.get("AI_INTERVAL_MODE", "rolling")
+    if interval_hours <= 0 or mode not in ('rolling', 'hourly_slot') or (mode == 'hourly_slot' and interval_hours != 1):
         raise BudgetExceeded("invalid_ai_interval")
     with ledger() as state:
         at = now()
         if os.environ.get('AI_RESUME_AFTER_TOPUP') == 'true':
             state.pop('billing_blocked', None)
-            state.pop('last_ai_run_at', None)
+            if mode == 'rolling':
+                state.pop('last_ai_run_at', None)
+            # A top-up must not reopen an already claimed fixed hour.
         last = state.get('last_ai_run_at')
-        if state.get('billing_blocked') or (last and at - datetime.fromisoformat(last) < timedelta(hours=interval_hours)):
+        if state.get('billing_blocked'):
+            return False
+        if mode == 'hourly_slot':
+            slot = hourly_slot(at)
+            # Derive the old production claim too, so migration never creates
+            # another paid run in the hour containing the previous actual run.
+            prior = [hourly_slot(datetime.fromisoformat(v)) for v in
+                     (last, state.get('last_ai_hour_slot')) if v]
+            if prior and max(prior) >= slot:
+                return False
+            state['last_ai_hour_slot'] = slot.isoformat()
+        elif last and at - datetime.fromisoformat(last) < timedelta(hours=interval_hours):
             return False
         state['last_ai_run_at'] = at.isoformat()
         return True

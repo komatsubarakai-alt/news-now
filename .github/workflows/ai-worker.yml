@@ -26,6 +26,7 @@ env:
   AI_MONTHLY_USD_LIMIT: "30.00"
   AI_DAILY_CALL_LIMIT: "200"
   AI_INTERVAL_HOURS: "1"
+  AI_INTERVAL_MODE: "hourly_slot"
   AI_RUN_CALL_LIMIT: "24"
   AI_MAX_OUTPUT_TOKENS: "1200"
   PAIR_CALL_LIMIT: "4"
@@ -81,6 +82,18 @@ jobs:
         env:
           AI_RESUME_AFTER_TOPUP: ${{ github.event_name == 'workflow_dispatch' && inputs.resume_after_topup && 'true' || 'false' }}
         run: python ai_cost_control.py
+
+      - name: Persist fixed-hour claim before paid API access
+        if: steps.ai_gate.outputs.enabled == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ai_budget.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Claim NewsNow paid AI hourly slot"
+            git pull --rebase origin main
+            git push
+          fi
 
       - name: Process saved verified articles independently (no RSS)
         env:
