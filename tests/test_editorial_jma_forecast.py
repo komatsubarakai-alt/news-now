@@ -26,6 +26,25 @@ class ForecastOnly(unittest.TestCase):
         both=dict(b,body=a['body']+'\n'+b['body'])
         self.assertTrue(j.forecast_explanation_only(both))
         self.assertFalse(j.forecast_explanation_only(dict(b,body=forecast('50',obs=True)['body']+'\n'+b['body'])))
+    def test_forecast_only_issue_completion_and_wave_table(self):
+        from xml.sax.saxutils import escape
+        def q(variant,heading,parts):
+            x=forecast(variant);title=x['rss_title'];kind='気象解説情報' if variant=='51' else '同一現象用平文情報'
+            if variant=='50':b='<Notice/><Comment><Text>'+escape('\n'.join('［'+k+'］\n'+t for k,t in parts))+'</Text></Comment>'
+            else:
+                typ={'気象概況':'概況','波の予想':'予想','防災事項':'防災事項','補足事項':'付加情報'}
+                b=''.join('<MeteorologicalInfos type="'+typ[k]+'"><MeteorologicalInfo><Type>'+k+'</Type><Text>'+escape(t)+'</Text></MeteorologicalInfo></MeteorologicalInfos>' for k,t in parts)
+            x['body']=compact_xml(f'<Report><Control><Title>{title}</Title><Status>通常</Status></Control><Head><InfoType>発表</InfoType><InfoKind>{kind}</InfoKind><Headline><Text>{heading}</Text></Headline></Head><Body>{b}</Body></Report>');return x
+        for v in ('50','51'):
+            heading='山口県では、落雷や竜巻などの激しい突風のおそれはなくなりました。'
+            self.assertTrue(j.forecast_explanation_only(q(v,heading,[('気象概況',heading),('補足事項','これで情報を終了します。')])))
+            self.assertTrue(j.forecast_explanation_only(q(v,'落雷や竜巻などの激しい突風に注意してください。',[('気象概況','寒気が流れ込み、大気の状態が不安定となる見込みです。'),('防災事項','安全確保に努めてください。'),('補足事項','これで情報を終了します。')])))
+            self.assertFalse(j.forecast_explanation_only(q(v,'山口県では、大雨のおそれはなくなりました。',[('気象概況','道路が冠水しているため、安全確保に努めてください。'),('補足事項','これで情報を終了します。')])))
+            self.assertFalse(j.forecast_explanation_only(q(v,heading,[('気象概況','大雨警報を解除しました。'),('補足事項','これで情報を終了します。')])))
+            self.assertFalse(j.forecast_explanation_only(q(v,heading,[('気象概況','落雷による被害が発生しました。'),('補足事項','これで情報を終了します。')])))
+        wave=[('気象概況','海はしけとなる見込みです。'),('波の予想','２６日に予想される波の高さ\n嶺北 ６メートル うねりを伴う'),('補足事項','この情報は「福井県気象解説情報（大雪・高波）」を引き継ぐものです。')]
+        self.assertTrue(j.forecast_explanation_only(q('50','高波に警戒してください。',wave)))
+        self.assertTrue(j.forecast_explanation_only(q('51','高波に警戒してください。',[wave[0],('波の予想','２６日に予想される波の高さ'),wave[2]])))
     def test_archives_without_ai(self):
         with tempfile.TemporaryDirectory() as d:
             state=Path(d);q=forecast();key=p.archive(state,q)

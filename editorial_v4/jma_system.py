@@ -24,7 +24,7 @@ DOWNGRADE='警報から注意報'
 QUANTITY_ONLY='警報・注意報種別に変化無、量的予想事項等に変化有'
 STATUSES={'発表','継続','解除','発表警報・注意報はなし',DOWNGRADE}
 NO_WARNING='発表警報・注意報はなし'
-PARSER_VERSION=6
+PARSER_VERSION=7
 # Seven exact original records manually reviewed against official XML; each
 # contains only advisory states and no serious warning issuance/downgrade.
 OPERATOR_ADVISORY_KEYS={
@@ -72,16 +72,25 @@ _FORECAST_FAMILIES={
  'VPCJ51':('地方気象情報','地方気象解説情報'),
  'VPZJ50':('全般気象情報','全般気象解説情報'),
  'VPZJ51':('全般気象情報','全般気象解説情報')}
-_FUTURE_END=re.compile(r'(?:見込みです|見込まれます|でしょう|予想されます|おそれがあります|可能性があります|注意してください|警戒してください|留意してください|備えてください|発表する予定です|予想される[^。]*多い所で[,、]?|予想される[^。]*[（(]多い所[）)])$')
-_NOT_FORECAST=re.compile(r'実況|観測|実測|記録|現在|すでに|既に|発生しました|発生した|発生して|被害が発生|被害が出|被害を確認|警報を発表しました|警報を発表して|警報が発表|発表された|発表されました|警報を解除|解除され|発令|避難指示|負傷者')
+_FUTURE_END=re.compile(r'(?:見込みです|見込まれます|でしょう|予想されます|おそれがあります|可能性があります|注意してください|警戒してください|留意してください|備えてください|安全確保に努めてください|発表する予定です|予想される[^。]*多い所で[,、]?|予想される[^。]*[（(]多い所[）)])$')
+_NOT_FORECAST=re.compile(r'実況|観測|実測|記録|現在|すでに|既に|発生しました|発生した|発生して|被害が発生|被害が出|被害を確認|警報を発表しました|警報を発表して|警報が発表|発表された|発表されました|警報を解除|解除され|発令|避難指示|負傷者|けが人|死者|浸水した|浸水して|冠水した|冠水して|通行止めとな|運休とな|停電が発生')
 _SECTION={'気象概況','防災事項','補足事項','雪の予想','雨の予想','風の予想','波の予想','高潮の予想','気温の予想'}
-_TABLE=re.compile(r'^[^0-9。]{1,50}\s+[0-9]+(?:\.[0-9]+)?\s*(?:センチ|ミリ|メートル|度|ヘクトパスカル|メートル毎秒|メートル/秒)$')
+_TABLE=re.compile(r'^[^0-9。]{1,50}\s+[0-9]+(?:\.[0-9]+)?\s*(?:センチ|ミリ|メートル|度|ヘクトパスカル|メートル毎秒|メートル/秒)(?:\s+うねりを伴う)?$')
+
+# Exact routine wording observed in both officially paired formats. A
+# forecast bulletin's own termination is not an observed disaster ending or
+# warning cancellation; no actual warning release may pass this rule.
+_FORECAST_LABEL=re.compile(r'^(?:[0-9]{1,2}日に)?予想される波の高さ$')
+_FORECAST_RISK_END=re.compile(r'^(?:[^。]{1,24}では、)?(?:落雷や竜巻などの激しい突風|落雷|竜巻などの激しい突風|大雪|高波|大雨)のおそれはなくなりました$')
+_FORECAST_HANDOVER=re.compile(r'^この情報は「[^」]{1,90}気象(?:解説)?情報[^」]{0,60}」を引き継ぐものです$')
+def _forecast_only_clause(x):
+    return bool(_FUTURE_END.search(x) or _FORECAST_LABEL.fullmatch(x) or _FORECAST_RISK_END.fullmatch(x) or _FORECAST_HANDOVER.fullmatch(x) or x in ('年末の移動時期と重なります','これで情報を終了します'))
 
 def _forecast_narrative(text):
     text=unicodedata.normalize('NFKC',text or '').strip()
     if not text or _NOT_FORECAST.search(text):return False
     clauses=[x.strip() for x in re.split(r'[。\n]+',text) if x.strip()]
-    return bool(clauses) and all(_FUTURE_END.search(x) or x=='年末の移動時期と重なります' for x in clauses)
+    return bool(clauses) and all(_forecast_only_clause(x) for x in clauses)
 
 def forecast_explanation_only(q):
     code=product(q.get('feed'),q.get('source_url'))
@@ -110,17 +119,18 @@ def forecast_explanation_only(q):
                     if section.endswith('の予想'):forecast_seen=True
                 elif section.endswith('の予想') and _TABLE.fullmatch(line):continue
                 elif not section or not _forecast_narrative(line):return False
-            if not forecast_seen:return False
+            if not forecast_seen and not (section and ('の見込み' in raw or '見込みです' in raw or 'おそれ' in raw) and _forecast_narrative(val(headline,'Text'))):return False
         else:
             if val(h,'InfoKind')!='気象解説情報':return False
             meteor=[x for x in b if local(x)=='MeteorologicalInfos']
             if not meteor or len(meteor)!=len(b):return False
-            if any(x.get('type') not in ('概況','予想','防災事項','付加情報') for x in meteor) or not any(x.get('type')=='予想' for x in meteor):return False
+            if any(x.get('type') not in ('概況','予想','防災事項','付加情報') for x in meteor) or not any(x.get('type') in ('予想','概況') for x in meteor):return False
             if any(re.search(r'Observation|Actual|Warning',local(x),re.I) for x in b.iter()):return False
             types=[(x.text or '').strip() for x in b.iter() if local(x)=='Type']
             if not types or any(x not in _SECTION for x in types):return False
             texts=[(x.text or '').strip() for x in b.iter() if local(x)=='Text' and (x.text or '').strip()]
             if not texts or any(not _forecast_narrative(x) for x in texts):return False
+            if not any(x.get('type')=='予想' for x in meteor) and not any('見込みです' in x or 'おそれ' in x for x in texts):return False
     return True
 
 def phenomenon(name):
