@@ -65,3 +65,24 @@ class ForecastOnly(unittest.TestCase):
             x['body']=compact_xml(ET.tostring(r,encoding='unicode'));self.assertTrue(j.forecast_explanation_only(x))
             for unsafe in ('実際に最大風速３０メートルを観測しました。','暴風警報を発表しました。','冠水して交通障害が発生しました。'):
                 original=t.text;t.text+='\n'+unsafe;x['body']=compact_xml(ET.tostring(r,encoding='unicode'));self.assertFalse(j.forecast_explanation_only(x));t.text=original
+    def test_synoptic_motion_and_future_assumptions_not_damage(self):
+        from xml.etree import ElementTree as ET
+        for v in ('50','51'):
+            x=forecast(v);r=j.roots(x)[0];b=j.child(r,'Body')
+            synoptic='低気圧が日本海にあって、発達しながら北東へ進んでいます。今後、別の低気圧が沖合で発生して、冬型の気圧配置が強まる見込みです。'
+            if v=='50':
+                t=j.child(j.child(b,'Comment'),'Text')
+                t.text=t.text.replace('明日は寒気が流れ込む見込みです。',synoptic)
+            else:
+                t=next(n for n in b.iter() if j.local(n)=='Text')
+                t.text=synoptic
+            x['body']=compact_xml(ET.tostring(r,encoding='unicode'))
+            self.assertTrue(j.forecast_explanation_only(x))
+            original=t.text
+            for unsafe in ('現在、道路が冠水しています。','低気圧が発達して停電が発生しました。','実際の最大風速を観測しました。','大雨警報を発表しました。'):
+                t.text=original+unsafe;x['body']=compact_xml(ET.tostring(r,encoding='unicode'))
+                self.assertFalse(j.forecast_explanation_only(x))
+        self.assertTrue(j._forecast_narrative('冬型の気圧配置が現在の予想以上に強まった場合には、高波となる可能性があります。'))
+        self.assertFalse(j._forecast_narrative('現在、高波による被害が発生しました。'))
+        self.assertFalse(j._forecast_narrative('低気圧が日本海にあって、北東へ進んでいます。'))
+        self.assertTrue(j._forecast_narrative('低気圧が日本海にあって、北東へ進んでいます。','気象概況'))

@@ -24,7 +24,7 @@ DOWNGRADE='警報から注意報'
 QUANTITY_ONLY='警報・注意報種別に変化無、量的予想事項等に変化有'
 STATUSES={'発表','継続','解除','発表警報・注意報はなし',DOWNGRADE}
 NO_WARNING='発表警報・注意報はなし'
-PARSER_VERSION=9
+PARSER_VERSION=10
 # Seven exact original records manually reviewed against official XML; each
 # contains only advisory states and no serious warning issuance/downgrade.
 OPERATOR_ADVISORY_KEYS={
@@ -88,11 +88,24 @@ _FORECAST_HANDOVER=re.compile(r'^この情報は「[^」]{1,90}気象(?:解説)?
 def _forecast_only_clause(x):
     return bool(_FUTURE_END.search(x) or _FORECAST_LABEL.fullmatch(x) or _WIND_FORECAST_LABEL.fullmatch(x) or _FORECAST_RISK_END.fullmatch(x) or _FORECAST_HANDOVER.fullmatch(x) or x in ('年末の移動時期と重なります','これで情報を終了します'))
 
-def _forecast_narrative(text):
+# Ordinary synoptic motion is background for predictions, not an observed
+# local incident or measured impact. Keep the original weather explanation.
+_SYNOPTIC_MOTION=re.compile(r'^(?:また、)?(?:前線を伴った)?(?:別の)?(?:低気圧が[^。0-9]{1,24}にあって、|低気圧は[^。0-9]{1,24}を|[^。0-9]{1,18}には低気圧があって)(?:発達しながら)?(?:北北東|東北東|北東|北西|南東|南西|北|東|西|南)(?:より)?(?:へ|に)進んでいます$')
+_FUTURE_LOW_PRESSURE=re.compile(r'今後、(?:別の)?低気圧が[^。0-9]{1,20}で発生して、')
+def _forecast_text_blocked(text):
+    # These exact constructions describe forecast assumptions, not a
+    # presently observed impact. Other uses of 現在/発生して remain blocked.
+    text=unicodedata.normalize('NFKC',text or '')
+    text=text.replace('現在の予想以上','予想以上')
+    text=_FUTURE_LOW_PRESSURE.sub('今後、低気圧が発生する予想で、',text)
+    return bool(_NOT_FORECAST.search(text))
+def _forecast_narrative(text,section=''):
     text=unicodedata.normalize('NFKC',text or '').strip()
-    if not text or _NOT_FORECAST.search(text):return False
+    if not text or _forecast_text_blocked(text):return False
     clauses=[x.strip() for x in re.split(r'[。\n]+',text) if x.strip()]
-    return bool(clauses) and all(_forecast_only_clause(x) for x in clauses)
+    return bool(clauses) and all(_forecast_only_clause(x) or
+        (section=='気象概況' and _SYNOPTIC_MOTION.fullmatch(x)) or
+        (section=='防災事項' and x=='雪による交通機関への影響が予想されますので、時間に余裕を持った行動を心がけてください') for x in clauses)
 
 def forecast_explanation_only(q):
     code=product(q.get('feed'),q.get('source_url'))
@@ -111,7 +124,7 @@ def forecast_explanation_only(q):
             if notice is not None and ((notice.text or '').strip() or len(notice)):return False
             if comment is None or any(local(x)!='Text' for x in comment):return False
             raw=val(comment,'Text');section='';forecast_seen=False
-            if not raw or _NOT_FORECAST.search(raw):return False
+            if not raw or _forecast_text_blocked(raw):return False
             for line in unicodedata.normalize('NFKC',raw).splitlines():
                 line=line.strip()
                 if not line:continue
@@ -121,7 +134,7 @@ def forecast_explanation_only(q):
                     if section.endswith('の予想'):forecast_seen=True
                 elif section.endswith('の予想') and _TABLE.fullmatch(line):continue
                 elif section=='風の予想' and _WIND_FORECAST_TABLE.fullmatch(line):continue
-                elif not section or not _forecast_narrative(line):return False
+                elif not section or not _forecast_narrative(line,section):return False
             if not forecast_seen and not (section and ('の見込み' in raw or '見込みです' in raw or 'おそれ' in raw) and _forecast_narrative(val(headline,'Text'))):return False
         else:
             if val(h,'InfoKind')!='気象解説情報':return False
@@ -131,9 +144,13 @@ def forecast_explanation_only(q):
             if any(re.search(r'Observation|Actual|Warning',local(x),re.I) for x in b.iter()):return False
             types=[(x.text or '').strip() for x in b.iter() if local(x)=='Type']
             if not types or any(x not in _SECTION for x in types):return False
-            texts=[(x.text or '').strip() for x in b.iter() if local(x)=='Text' and (x.text or '').strip()]
-            if not texts or any(not _forecast_narrative(x) for x in texts):return False
-            if not any(x.get('type')=='予想' for x in meteor) and not any('見込みです' in x or 'おそれ' in x for x in texts):return False
+            texts=[]
+            for info in meteor:
+                section={'概況':'気象概況','防災事項':'防災事項','付加情報':'補足事項'}.get(info.get('type'),'')
+                for n in info.iter():
+                    if local(n)=='Text' and (n.text or '').strip():texts.append(((n.text or '').strip(),section))
+            if not texts or any(not _forecast_narrative(x,section) for x,section in texts):return False
+            if not any(x.get('type')=='予想' for x in meteor) and not any('見込みです' in x or 'おそれ' in x for x,_ in texts):return False
     return True
 
 # The JMA technical specification distinguishes forecast-risk notices from
