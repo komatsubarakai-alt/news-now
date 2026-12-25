@@ -85,6 +85,67 @@ class PendingPeers:
         self.persist()
         return v
 
+    def repair_audited_negatives(self):
+        # Only the nine independently reviewed malformed responses from the
+        # first paid independent run. The original raw journal is immutable.
+        run="51789225123-1"
+        directory=self.state/"ai_audit"/run
+        marker=self.state/"pair_audit_repairs"/(run+".json")
+        if marker.exists() or not directory.exists():return {"pairs":0,"requeued":0}
+        targets=(2,4,7,9,11,13,15,17,20)
+        corrected=set();affected=set();replayed=[]
+        for n in targets:
+            matches=list(directory.glob(f"{n:04d}-*.json"))
+            if len(matches)!=1:continue
+            r=json.loads(matches[0].read_text())
+            if r.get("run_id")!="51789225123" or r.get("attempt")!="1" or r.get("sequence")!=n or r.get("stage")!="comparison":continue
+            req=r["request"]
+            if req.get("instructions")!=c.PAIR_PROMPT:continue
+            inp=json.loads(req["input"])
+            if len(inp)!=2 or any(not x.get("id","").startswith("peer_") for x in inp):continue
+            left,right=[x["id"][5:] for x in inp]
+            if left>=right:continue
+            try:a,b=self._q(left),self._q(right)
+            except ValueError:continue
+            pr={q["id"]:c.proof_candidates(q) for q in (a,b)}
+            if inp!=[q|{"evidence_candidates":pr[q["id"]]} for q in (a,b)]:continue
+            response=r["response"]
+            if response.get("status")!="completed":continue
+            outputs=[x["text"] for o in response.get("output",[]) for x in o.get("content",[]) if x.get("type")=="output_text"]
+            if len(outputs)!=1:continue
+            v=json.loads(outputs[0]);fixed=c.normalize_negative_pair(v,a,b,pr)
+            if fixed is None or fixed==v:continue
+            identity=_digest([_POLICY,left,right,a,b]);path=self.cache_dir/(identity+".json")
+            if path.exists():
+                old=json.loads(path.read_text())
+                if old.get("pair")!=[left,right] or old.get("input_digest")!=identity or not c.accept_pair(old.get("verdict"),a,b,pr):continue
+                if old["verdict"]["same_event"]!="no":continue
+            else:
+                path.parent.mkdir(parents=True,exist_ok=True)
+                atomic_save(path,{"pair":[left,right],"input_digest":identity,"verdict":fixed,"audit_repair":{"run":run,"sequence":n}})
+            corrected.add(identity);affected.update((left,right));replayed.append(n)
+        # Both saved classification and its original raw reply remain intact.
+        # Only retry the downstream decision that failed validation, not the AI
+        # classification again. Unrelated holds and terminal rows are untouched.
+        requeued=set()
+        from review_retry import PROTECTED
+        for k,group in self._rows().items():
+            if k not in affected or any(v.get("editorial_correction") or v.get("previous_event_id") or v.get("state") in ("accepted","excluded") or v.get("reason") in PROTECTED for v in group):continue
+            if not group or not all(v.get("state")=="review" and v.get("reason")=="retry_format" and v.get("format_error") in ("pair_format_or_evidence_invalid","peer_comparison_evidence_invalid") and v.get("answer") and v.get("raw_answer") for v in group):continue
+            for v in group:
+                v.setdefault("pair_audit_repair_history",[]).append({"run":run,"reason":v["reason"],"format_error":v["format_error"]})
+                v["state"]="classified";v.pop("format_error",None);v.pop("reason",None)
+            requeued.add(k)
+        # A partial journal is not treated as complete; never overwrite a valid
+        # contradictory cache. All records and queue changes persist together.
+        stats={"pairs":len(corrected),"responses":len(replayed),"requeued":len(requeued)}
+        if replayed:
+            atomic_save(self.state/"queue.json",self.db)
+            if len(replayed)==len(targets):
+                marker.parent.mkdir(parents=True,exist_ok=True);atomic_save(marker,stats)
+            self.persist()
+        return stats
+
     def resolve(self,k,answer,*,resolve_relation=False):
         result={"answer":copy.deepcopy(answer),"reason":"","required_event_id":"","prior_body_keys":[]}
         if answer.get("route")=="out_of_scope" or (answer.get("route")=="unresolved" and not resolve_relation):return result

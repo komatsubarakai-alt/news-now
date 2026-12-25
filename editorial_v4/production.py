@@ -91,9 +91,10 @@ def classify(q,ask_fn):
  return raw,normalized
 def compare_full(q,old,ask_fn):
  pr={a['id']:c.proof_candidates(a) for a in (old,q)}
- res=ask_fn({'model':c.entry.MODEL,'instructions':c.PAIR_PROMPT,'input':dump([a|{'evidence_candidates':pr[a['id']]} for a in (old,q)]),'text':{'format':c.pair_schema(old,q,pr)}})
- if not c.accept_pair(res,old,q,pr):raise ValueError('pair_format_or_evidence_invalid')
- return res
+ res=ask_fn({'model':c.entry.MODEL,'instructions':c.PAIR_PROMPT+' same_event=no または unknown の場合、earlier_id と later_id は必ず両方空文字。別案件には順序を付けない。','input':dump([a|{'evidence_candidates':pr[a['id']]} for a in (old,q)]),'text':{'format':c.pair_schema(old,q,pr)}})
+ fixed=c.normalize_negative_pair(res,old,q,pr)
+ if fixed is None:raise ValueError('pair_format_or_evidence_invalid')
+ return fixed
 def edit_report(q,answer,full_events,ask_fn):
  # Existing tracking proof contract, now full source bodies and fixed v4 category.
  # Do not make another category decision or offer unverified cases as proof.
@@ -311,12 +312,14 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  policy_revision=hashlib.sha256((c.SINGLE_PROMPT+c.PAIR_PROMPT+IDENTITY_RULES+'peer-review-v1').encode()).hexdigest()
  body_loader=lambda key:body(state,key)
  stats['review_retries']={'scheduled':0}
+ peers=PendingPeers(state,db,body,compare_full,ask_fn,persist=persist)
+ stats['pair_audit_repair']=peers.repair_audited_negatives()
  if allow_ai:
   stats['review_retries']=prepare_review_retries(db,events,outbox,body_loader=body_loader,now=now,policy_revision=policy_revision)
   atomic_save(state/'queue.json',db);persist()
   def hold(group,q,reason):
    mark_review(group,q,db,events,outbox,body_loader=body_loader,now=now,policy_revision=policy_revision,reason=reason)
-  processed=set();peers=PendingPeers(state,db,body,compare_full,ask_fn,persist=persist)
+  processed=set()
   for key,item in sorted(db.items(),key=peers.order_key):
    if item['state'] not in ('ready','classified') or not item.get('body_key') or item['body_key'] in processed:continue
    keybody=item['body_key'];processed.add(keybody);q=body(state,keybody)
