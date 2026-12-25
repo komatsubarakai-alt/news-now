@@ -545,7 +545,7 @@ if __name__=='__main__':
  mode=os.environ.get('NEWSNOW_MODE','collect')
  if mode not in ('collect','ai_only'):raise ValueError('invalid_production_mode')
  state=dst/'newsnow-v4';incoming={'status':'not_requested','imported':0}
- from jma_backfill import sync as sync_jma_backfill
+ from jma_backfill import sync as sync_jma_backfill,cohort_status
  try:
   backfill=sync_jma_backfill(dst,token,state,load(state/'queue.json',{}),archive);save()
  except (RuntimeError,ValueError,KeyError,TypeError) as exc:
@@ -563,8 +563,9 @@ if __name__=='__main__':
   result=run(state,collect=False,allow_ai=os.environ.get('NEWSNOW_AI_ENABLED')=='true',persist=save)
  result['egov_ingress']=incoming
  result['jma_backfill']=backfill
+ result['jma_original_cohort']=cohort_status(state,load(state/'queue.json',{}))
  if backfill.get('state')!='not_started':
-  atomic_save('editorial_jma_backfill_health.json',backfill|{'queue':result['queue'],'jma_system':result['jma_system'],'last_run_at':result['last_run_at'],'ai_responses_archived':result['ai_responses_archived']})
+  atomic_save('editorial_jma_backfill_health.json',backfill|{'queue':result['queue'],'jma_system':result['jma_system'],'jma_original_cohort':result['jma_original_cohort'],'last_run_at':result['last_run_at'],'ai_responses_archived':result['ai_responses_archived']})
  result['run_id']=os.environ.get('GITHUB_RUN_ID','')
  result['ai_enabled']=mode=='ai_only' and os.environ.get('NEWSNOW_AI_ENABLED')=='true'
  atomic_save('editorial_health.json',result)

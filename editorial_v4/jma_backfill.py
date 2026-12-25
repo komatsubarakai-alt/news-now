@@ -23,6 +23,9 @@ BASELINE='2026-12-25T20:16:22.768721+00:00'
 DEADLINE='2026-12-26T08:25:00+00:00'
 DIR='newsnow-v4/jma_backfill_inbox'
 VERSION=1
+COHORT_COUNT=5413
+COHORT_HASH="f66652b74ab265d25427fabffdcefe7d80fdfee36fd85c1fa779cea81c66a155"
+WAITING={"waiting_body","ready","classified","review"}
 TOTAL_REQUESTS=6600
 BATCH=100
 MAX_REQUESTS=120
@@ -85,6 +88,7 @@ def valid_manifest(m):
    or m.get('state') not in ('active','complete','stopped','expired') or not isinstance(m.get('keys'),list)
    or len(m['keys'])!=len(set(m['keys'])) or not isinstance(m.get('attempted'),dict)
    or not set(m['attempted'])<=set(m['keys']) or not all(isinstance(k,str) and len(k)==64 for k in m['keys'])
+   or not isinstance(m.get('original_keys'),list) or len(m['original_keys'])!=len(set(m['original_keys'])) or not set(m['keys'])<=set(m['original_keys'])
    or not isinstance(m.get('requests'),int) or not 0<=m['requests']<=TOTAL_REQUESTS):raise ValueError('backfill_manifest_invalid')
  return m
 
@@ -92,7 +96,8 @@ def initial_manifest(db):
  keys=[k for k,v in db.items() if eligible(v) and k==edition(v['row'])]
  # Old records expire first. Exact rows and clocks remain unaltered.
  keys.sort(key=lambda k:(time_of(db[k]['row']['date']) or datetime.max.replace(tzinfo=timezone.utc),k))
- return {'version':VERSION,'baseline':BASELINE,'deadline':DEADLINE,'state':'active','keys':keys,'attempted':{},'requests':0,'updated_at':utc().isoformat()}
+ original=sorted(k for k,v in db.items() if v.get('state') in WAITING and v.get('row',{}).get('feed') in FEEDS and (t:=time_of(v.get('first_seen_at'))) and t<=time_of(BASELINE))
+ return {'version':VERSION,'baseline':BASELINE,'deadline':DEADLINE,'state':'active','keys':keys,'original_keys':original,'attempted':{},'requests':0,'updated_at':utc().isoformat()}
 
 def write_batch(directory,manifest,records):
  # Shard large batches before GitHub's file limit. Full original body is
@@ -153,7 +158,9 @@ def execute(token,root):
   db=read(dst/'newsnow-v4'/'queue.json',{})
  else:
   git(['checkout','-b',BRANCH],cwd=dst);directory=dst/DIR;directory.mkdir(parents=True,exist_ok=True)
-  m=initial_manifest(db);write_batch(directory,m,[]);commit(dst,BRANCH,token)
+  m=initial_manifest(db)
+  if len(m['original_keys'])!=COHORT_COUNT or digest(m['original_keys'])!=COHORT_HASH:raise ValueError('original_waiting_cohort_changed')
+  write_batch(directory,m,[]);commit(dst,BRANCH,token)
  if not m['keys']:
   m['state']='complete';m['updated_at']=utc().isoformat();write_batch(directory,m,[]);commit(dst,BRANCH,token);return manifest_stats(m)
  case_search=CaseSearch(read(Path('events.json'),[]));pacer={}
@@ -216,6 +223,7 @@ def sync(dst,token,state,db,archive):
  # Only a tree reached via the already-verified private repository token.
  head=git(['rev-parse','FETCH_HEAD'],cwd=dst)
  m=valid_manifest(json.loads(git(['show','FETCH_HEAD:'+DIR+'/manifest.json'],cwd=dst)))
+ if len(m['original_keys'])!=COHORT_COUNT or digest(m['original_keys'])!=COHORT_HASH:raise ValueError('original_waiting_cohort_invalid')
  paths=git(['ls-tree','-r','--name-only','FETCH_HEAD','--',DIR+'/snapshots'],cwd=dst).splitlines()
  received=set(old['received']);counts=Counter()
  for path in paths:
@@ -229,9 +237,43 @@ def sync(dst,token,state,db,archive):
  # Save progress record and cohort reservation locally; ordinary workers
  # commit with their existing lock. No public source text or URL.
  atomic_save(state/'queue.json',db)
- atomic_save(state/'jma_backfill_control.json',{'state':m['state'],'keys':m['keys'],'attempted':list(m['attempted']),'updated_at':m['updated_at'],'deadline':DEADLINE})
+ atomic_save(state/'jma_backfill_control.json',{'state':m['state'],'keys':m['keys'],'original_keys':m['original_keys'],'attempted':list(m['attempted']),'updated_at':m['updated_at'],'deadline':DEADLINE})
  atomic_save(ledger_path,{'received':sorted(received),'remote_sha':head,'summary':summary})
  return summary
+
+def cohort_status(state,db):
+ control=read(state/'jma_backfill_control.json',{})
+ keys=control.get('original_keys')
+ if not isinstance(keys,list) or len(keys)!=COHORT_COUNT or digest(keys)!=COHORT_HASH:
+  return {'state':'not_established','expected':COHORT_COUNT}
+ counts=Counter();fail=Counter();review=Counter();ai_entered=0
+ for k in keys:
+  v=db.get(k)
+  if not v:counts['missing']+=1;continue
+  st=v.get('state')
+  if st=='accepted':
+   counts['published_without_ai' if v.get('jma_system_publication') else 'published_with_ai']+=1
+  elif st=='jma_system_tracked':counts['machine_tracked_private']+=1
+  elif st=='jma_routine':counts['routine_forecast_archived']+=1
+  elif st=='excluded':counts['excluded']+=1
+  elif st=='waiting_body':
+   counts['waiting_body']+=1
+   f=v.get('jma_backfill',{}).get('result')
+   if f and f not in ('body_verified','body_identity_review'):fail[f]+=1
+  elif st=='ready':counts['waiting_ai']+=1
+  elif st=='classified':counts['waiting_followup']+=1
+  elif st=='review':
+   counts['review']+=1;review[v.get('reason','unknown')]+=1
+  else:counts['unknown']+=1
+  if v.get('jma_ai_lane') or v.get('raw_answer') or v.get('answer') or st in ('ready','classified') or st=='accepted' and not v.get('jma_system_publication'):
+   ai_entered+=1
+ for k in ('published_without_ai','published_with_ai','machine_tracked_private','routine_forecast_archived','excluded','waiting_body','waiting_ai','waiting_followup','review','missing','unknown'):counts.setdefault(k,0)
+ remain=sum(counts[k] for k in ('waiting_body','waiting_ai','waiting_followup','review','missing','unknown'))
+ keyset=set(keys)
+ others=[v for k,v in db.items() if k not in keyset and v.get('row',{}).get('feed') in FEEDS and (t:=time_of(v.get('first_seen_at'))) and t>time_of(BASELINE)]
+ return {'state':'established','baseline':COHORT_COUNT,'remaining':remain,'processed':COHORT_COUNT-remain,
+         'outcomes':dict(counts),'ai_entered_cumulative':ai_entered,'source_failed_by_reason':dict(fail),'review_by_reason':dict(review),
+         'new_intake':len(others),'new_waiting':sum(v.get('state') in WAITING for v in others)}
 
 def reserved(state):
  p=read(state/'jma_backfill_control.json',{})
