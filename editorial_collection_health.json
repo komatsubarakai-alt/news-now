@@ -1,7 +1,7 @@
 {
   "mode": "collect",
   "feed_counts": {
-    "jma_extra": 5339,
+    "jma_extra": 5355,
     "jma_eqvol": 336,
     "fdma_disaster": 15,
     "fdma_press": 15,
@@ -22,14 +22,26 @@
   },
   "failed_feeds": {},
   "parse_failed": [],
-  "verified_this_run": 170,
+  "verified_this_run": 147,
   "ai_classified": 0,
-  "published_updates": 0,
+  "published_updates": 2,
   "audit_corrected_answers": 0,
   "audit_withdrawn_public_events": 0,
   "audit_repaired_public_events": 0,
   "audit_repaired_classifications": 0,
+  "fifth_audit_repaired_public": 0,
+  "fifth_audit_quake_requeued": 0,
   "operator_verified_publications": 0,
+  "operator_verified_revision_updates": 0,
+  "legacy_operator_manual_review": {
+    "total": 116,
+    "waiting": 72,
+    "official_evidence_linked": 8,
+    "source_verified": 4,
+    "manual_direct_source_existing_cases": 36
+  },
+  "legacy_operator_source_added": 0,
+  "legacy_operator_publication_updates": 0,
   "legacy_migration": {
     "legacy_unique_articles": 6353,
     "legacy_states": {
@@ -61,25 +73,33 @@
     "linked_this_run": 0
   },
   "jma_system": {
-    "waiting_before": 6299,
-    "jma_waiting_before": 4583,
+    "waiting_before": 5120,
+    "jma_waiting_before": 3200,
     "routine_feed_only": 0,
-    "ai_candidates": 342,
-    "new_verified_bodies": 276,
-    "warning_system": 214,
-    "earthquake_machine_candidates": 8,
-    "jma_waiting_after": 4369,
-    "waiting_after": 6085,
-    "reduced": 214,
-    "tracked_case_keys": 6383,
-    "cumulative_routine": 314,
-    "cumulative_system_tracked": 1283,
-    "large_verified_review": 3
+    "reconsidered_verified_bodies": 299,
+    "ai_candidates": 403,
+    "forecast_explanation": 40,
+    "new_verified_bodies": 409,
+    "warning_system": 527,
+    "earthquake_machine_candidates": 2,
+    "jma_waiting_after": 2633,
+    "waiting_after": 4553,
+    "reduced": 567,
+    "tracked_case_keys": 7968,
+    "cumulative_routine": 388,
+    "cumulative_system_tracked": 2959,
+    "large_verified_review": 0
+  },
+  "jma_pairing": {
+    "pairs": 142,
+    "member_rows": 284,
+    "over_full_body_limit": 55
   },
   "jma_machine_publication": {
-    "published_updates": 0,
-    "published_rows": 0,
-    "ai_fallback_rows": 8
+    "published_updates": 2,
+    "published_rows": 2,
+    "ai_fallback_rows": 0,
+    "earlier_bulletins_archived": 0
   },
   "jma_collection_requests": 120,
   "general_collection_requests": 120,
@@ -97,18 +117,19 @@
   "dormancy_updates": 0,
   "ai_responses_archived": 0,
   "queue": {
-    "jma_system_tracked": 1283,
-    "waiting_body": 5019,
-    "accepted": 28,
+    "jma_system_tracked": 2959,
+    "waiting_body": 3327,
+    "accepted": 54,
     "excluded": 8,
-    "ready": 1044,
-    "jma_routine": 314,
-    "review": 22,
-    "legacy_held": 6353
+    "jma_routine": 388,
+    "ready": 1187,
+    "review": 37,
+    "legacy_held": 6353,
+    "operator_source_verified": 1
   },
-  "event_count": 87,
-  "public_count": 82,
-  "last_run_at": "2026-12-25T21:24:14.693894+00:00",
+  "event_count": 110,
+  "public_count": 105,
+  "last_run_at": "2026-12-25T22:25:23.807470+00:00",
   "egov_ingress": {
     "status": "ok",
     "imported": 0
@@ -118,45 +139,45 @@
     "deadline": "2026-12-26T08:25:00+00:00",
     "state": "active",
     "cohort": 5187,
-    "attempted": 1288,
-    "remaining": 3899,
+    "attempted": 3070,
+    "remaining": 2117,
     "source_results": {
-      "body_verified": 1288
+      "body_verified": 3070
     },
-    "requests": 1301,
-    "updated_at": "2026-12-25T21:22:13.784202+00:00",
+    "requests": 3101,
+    "updated_at": "2026-12-25T22:24:14.732020+00:00",
     "imported_this_run": {
-      "body_verified": 194
+      "body_verified": 494
     },
-    "snapshots_received": 13
+    "snapshots_received": 31
   },
   "jma_original_cohort": {
     "state": "established",
     "baseline": 5413,
-    "remaining": 4178,
-    "processed": 1235,
+    "remaining": 2474,
+    "processed": 2939,
     "outcomes": {
-      "machine_tracked_private": 1222,
-      "waiting_body": 3899,
-      "waiting_ai": 258,
-      "review": 21,
-      "published_without_ai": 13,
+      "machine_tracked_private": 2859,
+      "waiting_body": 2117,
+      "review": 37,
+      "routine_forecast_archived": 48,
+      "waiting_ai": 320,
+      "published_without_ai": 32,
       "published_with_ai": 0,
-      "routine_forecast_archived": 0,
       "excluded": 0,
       "waiting_followup": 0,
       "missing": 0,
       "unknown": 0
     },
-    "ai_entered_cumulative": 563,
+    "ai_entered_cumulative": 705,
     "source_failed_by_reason": {},
     "review_by_reason": {
-      "jma_large_verified_body_needs_structured_adjudication": 19,
+      "jma_large_verified_body_needs_structured_adjudication": 35,
       "prior_case_missing": 2
     },
-    "new_intake": 229,
-    "new_waiting": 191
+    "new_intake": 260,
+    "new_waiting": 157
   },
-  "run_id": "51849876153",
+  "run_id": "51857020065",
   "ai_enabled": false
 }
