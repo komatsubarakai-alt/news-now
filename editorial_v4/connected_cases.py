@@ -20,6 +20,7 @@ class CaseSearch:
         self.by_gram=defaultdict(set); self.rows=[]
         allow_headline=allow_headline or (lambda _:True)
         for e in catalog:
+            if e.get('merged_into'):continue
             for a in e.get('articles', []):
                 t=time_of(a.get('published') or a.get('pubDate') or a.get('published_at'))
                 raw=clean(a.get('title'))

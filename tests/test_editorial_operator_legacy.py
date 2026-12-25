@@ -40,3 +40,25 @@ class OperatorLegacyTests(unittest.TestCase):
                 self.assertEqual(p.load(st/'tracking_triage.json',{})['items'][k],record)
                 saved=p.load(st/l.LEDGER,{})['records'][k]
                 self.assertEqual(saved['event_id'],l.SCHOOL_EVENT);self.assertEqual(saved['verified_body_keys'],[key])
+
+    def test_finite_duplicate_plan_keeps_sources_and_recovers(self):
+        now='2026-12-26T07:39:00+09:00'
+        with tempfile.TemporaryDirectory() as d:
+            st=Path(d)
+            a={'event_id':'a','event_name':'同一案件','category':'政策・制度','publication_status':'published','articles':[{'url':'https://example.test/a','title':'報告'}]}
+            b={**copy.deepcopy(a),'event_id':'b','articles':[{'url':'https://example.test/b','title':'続報'}]}
+            plan=[('a','b',l._hash(a),l._hash(b),[],[],'verified')]
+            base=[a,b];e=copy.deepcopy(base);v=copy.deepcopy(base);out={}
+            with patch('merge_safety.validate_saved_update'),patch('publication_safety.publication_issues',return_value=[]):
+                self.assertEqual(l.reconcile_public_duplicates(st,e,v,out,now,plan),1)
+                self.assertEqual(len(v),1)
+                self.assertEqual(e[1]['articles'],b['articles'])
+                self.assertEqual(e[1]['merged_into'],'a')
+                self.assertEqual(len(e[0]['articles']),2)
+                self.assertEqual(l.reconcile_public_duplicates(st,e,v,out,now,plan),0)
+                v=copy.deepcopy(base)
+                self.assertEqual(l.reconcile_public_duplicates(st,e,v,out,now,plan),1)
+                self.assertEqual(v,[e[0]])
+                self.assertEqual(l.reconcile_public_duplicates(st,e,v,out,now,plan),0)
+                altered=copy.deepcopy(base);altered[1]['event_name']='異なる版'
+                self.assertEqual(l.reconcile_public_duplicates(st,altered,copy.deepcopy(altered),{},now,plan),0)

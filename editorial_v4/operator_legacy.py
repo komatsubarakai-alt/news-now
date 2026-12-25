@@ -39,6 +39,55 @@ _DIRECT_READ_DECISIONS=[(('5c57831de1615223de6d62e9', '7d7b7a1b733baccae6181710'
 _EXPECTED_REVISION.update({'0922ca6232313196ef4f583d': ('24196e92abb737a3aa1aa1fc00d307728fab54287c4e82ba2715c89624a00795', 'b8df9997e8f921d670719d5f644594adb520dda1066c49b672306acb24d4cac9'), '156a352a0162b3df4afd37b0': ('06d624848eb37980bd2a8e2f10416b810f001f8b1692d3ca15e2dc4e68aa2742', 'e733bee7a37486ac25e9bd612129ebdb36334856bd9843078ff6ae8829ff1927'), 'cd30194d70d395cb978144ba': ('3c770773ff880ec6e168334c89ad1444125e7f37cec7f9596ea66bf859b3be34', '6c67a2ce85f68abc624d024a42a2c037e16423aa4cf10dd47a292a3978ad9e0c'), '2aa9ef7e19f379785a2ccd01': ('a15ead907ba34a041df8e0e500c16811171ec45add9cfa0518aef840929858c0', '9fcfaf53ef92b593b1d94c1b7cd33af31b606d2f7a23301b2ddc1418d45a6002'), '4ba76ecd594f7bb60f459cdf': ('1fd867912347bb3bfafb85ab6ed8114819e359034fc9e197d78b9010155faedb', '6c67a2ce85f68abc624d024a42a2c037e16423aa4cf10dd47a292a3978ad9e0c'), 'f704be34798e798598c19df1': ('98c34f2b3d8ca7303b940126659f16cadff860fb13a6a2ee5279fb670360270e', '6c67a2ce85f68abc624d024a42a2c037e16423aa4cf10dd47a292a3978ad9e0c'), 'b339f0fc40e95336301b7e2e': ('ebebec372c801240f613823df9e92e6c2d457e59a58dcf71973cfda1b550ad8f', '210bab2add27a793e4e4e7d3cd5f383ce9f101253831f6a73a83fb7b234d6ef6'), '8003a6b5b04c008230f34fbc': ('9a1a2134b81c9159e3c37c7c232905fb1bf4d9e1a2fa3b11e93e2add8f15d28e', '247bd0a153a0b04cc51fbaea9fb34d07c87991ee5350590faaac061863a64cb3'), '30178416bdc5824e77627773': ('32e32a268d750a87a985e81fb467b3b5d960498eb85923974cd2d1b02c6c015a', '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd')})
 _DIRECT_READ_DECISIONS.append((('0922ca6232313196ef4f583d', '156a352a0162b3df4afd37b0', 'cd30194d70d395cb978144ba', '2aa9ef7e19f379785a2ccd01', '4ba76ecd594f7bb60f459cdf', 'f704be34798e798598c19df1', 'b339f0fc40e95336301b7e2e', '8003a6b5b04c008230f34fbc', '30178416bdc5824e77627773'), 'f350708b-b10d-4399-8000-a7587bcc35f4', ['https://www.fnn.jp/articles/-/1130411'], '3月10日札幌市豊平区の交通事故と10月9日の逮捕を発行元全文で照合。既存公開案件。'))
 
+# Finite two-case revisions, independently reviewed full source facts.
+_LEGACY_DUPLICATE_PLANS=[('e090c8ec-0654-4677-bbdb-a0c73843f2e3', 'd67fc4c0-3967-4371-83d3-12a03d1b430b', '62914ca3908848ec0515ae70b117cfff96122e4a409449a687ebdf2a95bc9f66', '7280939ec8a638450857fa252d01b8c897abff0c73d478fc262d7b8cf000900d', ('0b40095c8de41138930ee1ab',), ['https://www.stv.jp/news/stvnews/kiji/stee463a050bbb4c19a740cce148d4f784.html', 'https://www.uhb.jp/news/single.html?id=62793&img_name='], '10月13日札幌市北区太平の自転車と車の事故、学生の搬送を発行元2本文で照合。'), ('8402e218-cae2-418d-9d9b-77207ebd89f6', '0b21a274-d26e-44f3-b8f6-d78f5a018c03', '74fac160dc8875a7a35f1e81169e7dd934082b5196c61e7490409748007d4689', '8c1d12e0447c098a65917562ede557ff5a48d5abc63215026fa00f6da94d4064', ('4b32c837d1fcf9db0e401a0e', '008b01945b62f2d70295745c', 'be47540363694f43bc15e822', 'dd5b2fa55186b05f75a443a6', 'f8f17795228222d113e4ca3b'), ['https://www.stv.jp/news/stvnews/kiji/stc47b1c424f064042908f751d7c600590.html', 'https://www.khb-tv.co.jp/news/16958298', 'https://www.kab.co.jp/news/article/16958351', 'https://www.htb.co.jp/news/archives_39945.html'], '10月12日南区石山の火災のSTV初報とANN系列本文、HTB後報の検索索引全文をケース単位で照合。HTB直URLは現時点404、未取得の別後報は保留。'), ('7c750c9e-3449-4a0d-b176-62b7f749c838', '9dd03701-c4a1-44d2-a6bf-f8279ba02bfd', '31f94d4ef4d26f744d77f2dd4be0455f9630d37c7909e37917ca65c2fc2b863a', '15cac5dca541fd71dc31e061c60eb15eb457f388ff81f64cfb7eda4a5111a217', ('2bfaa3ceb4c2a6736d166f79', '8123dd2c38d83d83f01a1c77', '9b00f33c857c7fadc76112c3', '0b13e7b0ce6b6ff26c816772', 'e3f12540da44650c96c53e8e', '324b3a95c1116f13b48ae650', 'b955f6550ada165cc2253e33', '1f9f6224d039e135a7488080'), ['https://www.city.eniwa.hokkaido.jp/soshikikarasagasu/soumubu/shokuinka/jinji_shokuin/3/8518.html', 'https://www.fnn.jp/articles/-/1130821'], '10月10日の同一市職員逮捕について市公式発表と発行元全文で照合。'), ('b565866f-bfb4-4888-b054-97e69d71a3f2', '2af412e0-853d-4a8c-9aae-3be20f337075', '9c931aa581cefb2158dcad7e3f13ae527c89a3bc4d2d8b79e2b5d329cc98617a', 'cd89bea838cf3afd4d45cf915e8047a7fad4e9a40a814c7cbce6813dec3aea07', ('36b4eb5a7230cd29f10874c8', 'cdf58d2acd7159f65224e34e', '9c35f6e55743bb1d9eb9b564', '1b44aee8e3098f70f6f417b6', '0e96942867d0c8a0faf38b5d', '3ef1e48c2ab55c33f48c6540'), ['https://news.livedoor.com/article/detail/32534421/', 'https://www.fnn.jp/articles/-/1130413'], '10月9日札幌市白石区の工具窃盗容疑について正規STV配信の全文と同一日時・場所・事件内容を照合。FNN直URLは現在404。')]
+_EXPECTED_REVISION.update({'0b40095c8de41138930ee1ab': ('3403e896d3a3960c95b98d450c412bc2d957a5aa53eada57d10d309223c1b6bd', 'a10ca33cd76ae29f3320abed7f347a45e796b01adcbf9cc0e48f77007fefc99a'), '4b32c837d1fcf9db0e401a0e': ('1578054a5c5340aedbeb4628ce5f7e93da04cbbf83a151bb589f145f252ad0ca', 'd44b6d9e2c58bdc6c3a926bca82b5dfbe142a78f8dbe4e33b45f4c8062faf4fb'), '008b01945b62f2d70295745c': ('313d45039f247f9d0ad77e919c16dced56a066a772a8b82804ec967a827a9305', '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'), 'be47540363694f43bc15e822': ('3328d7b3ae4684f92fba5fd9e62f896c5a6d4a66b734bcb0575a6cc4b8bb29ee', '325270a440b1b71b67c4366f0c7de00a4355f2dca7b73366e572cb0a02fc6fb4'), 'dd5b2fa55186b05f75a443a6': ('969d7dc377f1a490bf852f59b10e5fa0db1afca053fb44f655be412cebc4597a', 'b21324c07398b143e597fde17d9907ba5ef592328583fbe8011cf16d442c2d88'), 'f8f17795228222d113e4ca3b': ('372ef07070dd2e1a63133c3cf71b03129815f3d79ec71c65fc54fee0c51d0826', '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'), '2bfaa3ceb4c2a6736d166f79': ('314b703e942cbea54337883f6e70098b501a901cb44e9e5bc218c623d2c6fb8e', '4435162c32d3f21be73f907e38b49189cd48013820c017b9163b778f6a09869d'), '8123dd2c38d83d83f01a1c77': ('bc461fa3fe8173fa1f3805ec909482710f1930608a50b482161bef6e5f41924d', 'd92c23cd1004a2b30d93bc6c41774902939b699d4ffb39ceb91f30d6e5b3ea85'), '9b00f33c857c7fadc76112c3': ('61e91cdcc52d203772295db41c8e37823e5f46ffc0416a763710306df1d0496d', '9969b0679931cc10ced9f282d61d4f3f3b7ab730c9f229ace90beff3710be070'), '0b13e7b0ce6b6ff26c816772': ('e1467ea03e1963fb22edbd793093b36c7fe805fcb5c02e37097311662ba42352', '58b2c90ae1e1eba327533e80bf81075913d164c8ae5224b8821b69aeb4e61674'), 'e3f12540da44650c96c53e8e': ('d5968cdbd77fee8e38b8e630f5847ab4007c2d75c8b444b2052d2054e78f00b7', '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'), '324b3a95c1116f13b48ae650': ('b9b3dda4ced09861648a5ffb228e3c209eadd0d485eecf39ee16993c88ee5058', '3972081ba8c7a54342221ee587f95d0a9aa679bd0013063d3e43cf7115e56d2f'), 'b955f6550ada165cc2253e33': ('ceab24c28a6add3567106ceb2c8751ad8a230a2ff46c53bfd441ed1b998a734a', '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'), '1f9f6224d039e135a7488080': ('51a79850d6a5d302c1f4d8d504829229582dfd7ac3dbb1f555eb71035bd1ba0f', '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'), '36b4eb5a7230cd29f10874c8': ('e8f47414bce65ddfe3a5483715511b83389515f7a6730b6fb67f75c9d04850c8', '680f026a9c374d30e04049617191485bed70f2d096d4cca1cbdd826bdb6c956b'), 'cdf58d2acd7159f65224e34e': ('fbf6b3acd1cc215dd13677b05624974e4668bbc02cc68d87a688891ae3e48283', '09eb9f71c9423636687fad895ef492535216338a57a571ea3a2809c2610d0ec1'), '9c35f6e55743bb1d9eb9b564': ('2c7b7e269018ab14a38cdd897930e33d59d3b3c09103715f724a4e11d898bcc1', '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'), '1b44aee8e3098f70f6f417b6': ('cd33133c16c221cc73b250c0c07f3c8c9acd3de634ab5eac406f1ca4dbf3f8e6', '042b9a67cde9060cbc81cbc32c46533e9a2e1eaf8780c21027ff6e948c12984f'), '0e96942867d0c8a0faf38b5d': ('ae9836549ef3772a594aaf0d6a8a7a440e7df75362c3dee9858022c8800fb647', '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'), '3ef1e48c2ab55c33f48c6540': ('7bf66f827793d8e2712f032b1b41c4782daff2bfce68d50aa9f0319f88ebb611', '8253f6cf70d2c1a41f7a66aa331d07203d0fea35412f07c1ced9f3348d445da7')})
+
+MERGE_LEDGER='operator_legacy_case_merges.json'
+def reconcile_public_duplicates(state,events,public,outbox,now,plans=_LEGACY_DUPLICATE_PLANS):
+    """Manual, revision-pinned historical case correction. Never delete sources."""
+    from merge_safety import validate_saved_update,UpdateHeld
+    from publication_safety import publication_issues
+    path=Path(state)/MERGE_LEDGER
+    ledger=json.loads(path.read_text()) if path.exists() else {'version':1,'records':{}}
+    records=ledger['records'];n=0
+    for keep,other,expected_keep,expected_other,keys,urls,note in plans:
+        a=next((e for e in events if e['event_id']==keep),None);b=next((e for e in events if e['event_id']==other),None)
+        if not a or not b or a.get('merged_into') or a.get('publication_status')=='held' or a.get('category')!=b.get('category'):continue
+        pa=next((e for e in public if e['event_id']==keep),None);pb=next((e for e in public if e['event_id']==other),None)
+        old=records.get(other)
+        if b.get('publication_status')=='held' and b.get('merged_into')==keep and old and old.get('target_event_id')==keep and old.get('target_digest')==_hash(a):
+            # Finish removal if the two public files were saved separately.
+            if pb and _hash(pb)==expected_other and (not pa or _hash(pa) in (expected_keep,_hash(a))):
+                public[:]=[e for e in public if e['event_id'] not in (keep,other)]+[deepcopy(a)];n+=1
+            continue
+        if b.get('publication_status')=='held' or b.get('merged_into') or _hash(b)!=expected_other:continue
+        if (not pa or pa!=a or not pb or pb!=b or outbox.get(keep,{}).get('status') in ('conflict','withdrawn_editorial') or outbox.get(other,{}).get('status')=='conflict'):continue
+        if _hash(a)==expected_keep:
+            merged=deepcopy(a);articles={x['url']:deepcopy(x) for x in a.get('articles',[])};conflict=False
+            for article in b.get('articles',[]):
+                if article['url'] in articles and articles[article['url']]!=article:conflict=True;break
+                articles.setdefault(article['url'],deepcopy(article))
+            if conflict:continue
+            merged.update(articles=list(articles.values()),article_count=len(articles),source_article_count=max(len(articles),a.get('source_article_count',0)),last_article_added_at=now,updated_at=now)
+            merged['legacy_merged_event_ids']=list(dict.fromkeys(a.get('legacy_merged_event_ids',[])+[other]));
+            try:validate_saved_update(a,merged)
+            except UpdateHeld:continue
+            if publication_issues(merged):continue
+            record={'target_event_id':keep,'source_event_id':other,'original_target_digest':expected_keep,'original_source_digest':expected_other,'target_digest':_hash(merged),'source_urls':urls,'note':note,'reviewed_at':now,'source_count':len(articles)}
+        elif old and old.get('target_event_id')==keep and old.get('original_target_digest')==expected_keep and old.get('original_source_digest')==expected_other and old.get('target_digest')==_hash(a) and other in a.get('legacy_merged_event_ids',[]):
+            # Target outbox already applied after a partial previous save.
+            merged=deepcopy(a);record=old
+        else:continue
+        held=deepcopy(b);held.update(publication_status='held',merged_into=keep,publication_reason='原文照合済み同一案件。既存掲載先に統合。')
+        prior=outbox.get(keep,{});baseline=prior.get('base_digest') if prior.get('status')=='prepared' else _hash(a)
+        outbox[keep]={'base_digest':baseline,'event':merged,'status':'prepared'}
+        outbox[other]={'base_digest':expected_other,'event':held,'status':'withdrawn_editorial','merged_into':keep}
+        events[events.index(a)]=merged;events[events.index(b)]=held;public[:]=[e for e in public if e['event_id'] not in (keep,other)]+[merged]
+        records[other]=record;n+=1
+    if n:atomic_save(path,ledger)
+    return n
+
 def source_rows():
     return [{'feed':f,'publisher':REGISTRY[f][0],'url':u,'title':t,'date':d,'summary':''} for f,u,t,d in _SOURCES]
 
@@ -107,7 +156,11 @@ def adjudicate_legacy(state,db,events,body,now,repo_root=Path('.')):
         target=next((eid for eid,e in by_id.items() if any(a.get('url')==VICE_URL and a.get('verified_body_key')==found[VICE_URL][0] for a in e.get('articles',[]))),None)
         if target:close(VICE_KEYS,(VICE_URL,),target,('北海道副首都推進会議','出席しました'),'公式の第1回会議開催報告で確認し、既存または新規の公開案件に紐付けた。')
     for keys,eid,urls,note in _DIRECT_READ_DECISIONS:
-        if eid not in by_id:continue
+        original_eid=eid
+        if eid not in by_id:
+            merged=next((e for e in events if e['event_id']==eid and e.get('merged_into') in by_id),None)
+            if not merged or eid not in by_id[merged['merged_into']].get('legacy_merged_event_ids',[]):continue
+            eid=merged['merged_into']
         for k in keys:
             if k not in records or records[k]['status']!='waiting' or k not in triage:continue
             v=triage[k]
@@ -115,6 +168,20 @@ def adjudicate_legacy(state,db,events,body,now,repo_root=Path('.')):
             records[k].update(status='manual_direct_source_case_already_public',event_id=eid,
                 direct_source_urls=urls,verified_body_keys=[],note=note,reviewed_at=now,
                 scope='case-level corroboration; no copied original body, no new publication')
+            if original_eid!=eid:records[k]['merged_from_event_id']=original_eid
+    mergepath=Path(state)/MERGE_LEDGER
+    mergeledger=json.loads(mergepath.read_text()).get('records',{}) if mergepath.exists() else {}
+    for keep,other,eh1,eh2,keys,urls,note in _LEGACY_DUPLICATE_PLANS:
+        m=mergeledger.get(other,{})
+        if keep not in by_id or other not in by_id[keep].get('legacy_merged_event_ids',[]) or m.get('target_event_id')!=keep or m.get('original_target_digest')!=eh1 or m.get('original_source_digest')!=eh2:continue
+        for k,r in records.items():
+            if r.get('event_id')==other and r.get('status') in ('manual_direct_source_case_already_public','independent_official_evidence_case_linked'):
+                r['merged_from_event_id']=other;r['event_id']=keep
+        for k in keys:
+            if k not in records or records[k]['status']!='waiting' or k not in triage:continue
+            v=triage[k]
+            if v.get('status')!='manual_review' or group_key(v['group'])!=k or (_hash(v['group']),review_revision(v))!=_EXPECTED_REVISION.get(k):continue
+            records[k].update(status='manual_direct_source_case_already_public',event_id=keep,direct_source_urls=urls,verified_body_keys=[],note=note,reviewed_at=now,scope='manual case-level corroboration, no copied relay original, public duplicate consolidated')
     atomic_save(p,ledger)
     counts=Counter(v['status'] for v in records.values())
     return {'total':len(records),'waiting':counts.get('waiting',0),'official_evidence_linked':counts.get('independent_official_evidence_case_linked',0),'source_verified':len(found),'manual_direct_source_existing_cases':counts.get('manual_direct_source_case_already_public',0)}
