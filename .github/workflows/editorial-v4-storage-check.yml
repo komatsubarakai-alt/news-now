@@ -1,0 +1,50 @@
+name: NewsNow v4 private storage connection
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/editorial-v4-storage-check.yml]
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.repository == 'komatsubarakai-alt/news-now' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: news-now-state-storage
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use existing scoped state App
+        id: app
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1
+        with:
+          app-id: '6102928'
+          private-key: ${{ secrets.NEWS_NOW_STATE_APP_PRIVATE_KEY }}
+          owner: komatsubarakai-alt
+          permission-contents: write
+          permission-metadata: read
+          skip-token-revoke: false
+      - name: Confirm private scope and one synthetic durable record
+        env:
+          NEWS_NOW_STATE_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          python -B - <<'PY'
+          import os,sys,tempfile,json
+          from pathlib import Path
+          sys.path.insert(0,'editorial_v4')
+          from state_repo import checkout,commit
+          token=os.environ.pop('NEWS_NOW_STATE_TOKEN','')
+          with tempfile.TemporaryDirectory() as td:
+              dst,branch=checkout(Path(td)/'private',token)
+              p=dst/'newsnow-v4'/'connection-check.json'
+              expected={'schema_version':1,'synthetic_connection_check':True,'no_news':True}
+              if p.exists() and json.loads(p.read_text())!=expected:
+                  raise SystemExit('Existing marker differs; no overwrite')
+              if not p.exists():
+                  p.parent.mkdir(parents=True,exist_ok=True)
+                  p.write_text(json.dumps(expected,sort_keys=True)+'\n')
+              head=commit(dst,branch,token)
+              again,_=checkout(Path(td)/'readback',token)
+              if json.loads((again/'newsnow-v4'/'connection-check.json').read_text())!=expected:
+                  raise SystemExit('Private readback mismatch')
+              print('STATE-CONNECTION verified private scope, synthetic write and independent readback; AI calls 0; published 0')
+          PY
