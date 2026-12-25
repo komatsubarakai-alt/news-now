@@ -45,6 +45,9 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          # Queued jobs must read the current projection and budget, not the trigger snapshot.
+          ref: main
 
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
