@@ -137,6 +137,23 @@ def edit_report(q,answer,full_events,ask_fn):
   instructions+='\nconfidenceは事実と名称の証明の強さだけで判断する。根拠が十分ならhigh、矛盾や曖昧さがあればuncertain/low。タイトルに日付を伴う予定の明示がなければ本文の日時をschedulesに入れない。schedules=[]を返す。本文で確認できる日時は事実として要約や今後の確認事項に記述してよい。statusはscheduled/completed/cancelledのみ。形式例のuncertain/lowは初期値の指定ではない。'
   return ask_fn({'model':c.entry.MODEL,'instructions':instructions,'input':dump(context),'text':{'format':egov_opening_schema(article['url'],article['title'])}})
  return ask_fn({'model':c.entry.MODEL,'instructions':instructions,'input':dump(context)})
+def egov_promulgation_guard(q,reply,now):
+ # The official verified field is distinct from a forecast, plan, or date
+ # in a headline. Block a contradictory stage instead of publishing it.
+ if q.get('feed')!='egov_result' or q.get('body_kind')!='publisher_article_body':return None
+ from pending_peer import _egov_case
+ if not _egov_case(q):return None
+ date=re.search(r'命令等の公布日\s+(\d{4})年(\d{1,2})月(\d{1,2})日',q.get('body',''))
+ if not date:return None
+ try:promulgated=datetime(*map(int,date.groups()),tzinfo=timezone(timedelta(hours=9)))
+ except ValueError:return None
+ if promulgated>now:return None
+ if any(x in reply.get('current_stage','') for x in ('決定待ち','公布待ち','公布予定')):return 'egov_promulgated_stage_conflict'
+ # When the source already establishes this instrument's promulgation,
+ # the previous exact erroneous future watch cannot be published.
+ if '関連通達の公布や運用開始の案内が別途出るか' in reply.get('next_watch',''):return 'egov_promulgated_watch_conflict'
+ return None
+
 def update_candidate(q,a,events,state,ask_fn,now,*,required_event_id="",verified_peer_keys=()):
  a,_=guard_new_candidate(q,a)
  if a['route']=='unresolved':return None,'jma_warning_mixed_state'
@@ -173,6 +190,7 @@ def update_candidate(q,a,events,state,ask_fn,now,*,required_event_id="",verified
  if a['route']!='new_candidate' and not same:return None,'prior_case_missing'
  reply=edit_report(q,a,same,ask_fn)
  if reply.get('confidence')!='high':return None,'tracking_uncertain'
+ if (reason:=egov_promulgation_guard(q,reply,now)):return None,reason
  cat='地域・インフラ' if a['category']=='インフラ・地域' else a['category']
  if same:
   target=next(e for e in events if e['event_id']==same[0]['event_id'])

@@ -25,6 +25,11 @@ class AuditFix(unittest.TestCase):
             self.assertTrue(why);self.assertEqual(a['route'],route);self.assertEqual(a['progress'],progress)
             self.assertEqual(A['route'],'new_candidate')
     def test_issue_only_and_non_jma_not_suppressed(self):
+        for sts in [('警報から注意報',),('警報から注意報','継続','解除')]:
+            answer,why=guard_new_candidate(q_of(*sts),A)
+            self.assertEqual(answer['route'],'continuation_candidate')
+            self.assertEqual(why,'jma_warning_downgrade_not_new')
+        self.assertEqual(guard_new_candidate(q_of('警報から注意報','発表'),A)[1],'jma_warning_mixed_state')
         self.assertEqual(guard_new_candidate(q_of('発表'),A),(A,None))
         self.assertEqual(guard_new_candidate(q_of('解除')|{'feed':'egov_list'},A),(A,None))
         self.assertEqual(guard_new_candidate(q_of('解除'),A|{'route':'continuation_candidate'})[1],None)

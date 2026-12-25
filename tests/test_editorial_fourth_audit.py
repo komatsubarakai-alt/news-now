@@ -28,3 +28,11 @@ class AuditTests(unittest.TestCase):
             self.assertEqual(p.correct_verified_tracking_event(state,db,events,visible,out,spec,now),0)
             saved=p.load(state/'tracking'/(eid+'.json'),{});self.assertEqual(saved['editorial_audit_history'][0]['before']['current_stage'],old)
             self.assertNotIn('editorial_audit_history',visible[0])
+
+    def test_verified_promulgation_stage_guard(self):
+        q={'feed':'egov_result','body_kind':'publisher_article_body','source_url':'https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCM1040&id=225026067&Mode=1','rss_title':'監査基準の改訂','body':'案件番号 225026067 命令等の公布日 2026年12月23日'}
+        now=datetime(2026,12,26,1,tzinfo=timezone.utc)
+        self.assertEqual(p.egov_promulgation_guard(q,{'current_stage':'意見募集結果公表・決定待ち'},now),'egov_promulgated_stage_conflict')
+        self.assertEqual(p.egov_promulgation_guard(q,{'current_stage':'意見募集結果公表・公布済み'},now),None)
+        future=dict(q,body='案件番号 225026067 命令等の公布日 2027年1月1日')
+        self.assertEqual(p.egov_promulgation_guard(future,{'current_stage':'決定待ち'},now),None)
