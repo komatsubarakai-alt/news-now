@@ -15,7 +15,7 @@ from api import dump
 from production_ai import ask
 from ai_audit import ResponseJournal
 from jma_warning_guard import guard_new_candidate
-from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, earthquake_bulletin_fact, earthquake_identity, warning_facts, warning_downward_transition, track_key as jma_track_key, FEEDS as JMA_FEEDS
+from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, earthquake_bulletin_fact, earthquake_variant_fact, earthquake_identity, warning_facts, warning_downward_transition, track_key as jma_track_key, FEEDS as JMA_FEEDS
 from jma_backfill import reserved as reserved_jma_backfill
 from pending_peer import PendingPeers
 from legacy_migration import migrate_legacy,bridge_legacy,legacy_stats
@@ -394,6 +394,87 @@ def archive_confirmed_quake_bulletins(state,db,events,now):
    n+=1
  return n
 
+
+def resolve_quake_variants(state,db,events,public,outbox,now):
+ """Known EventID, verified detail, and exact official fact match only."""
+ audit_run='51859629901';audited={}
+ for seq,expected_state,reason in ((1,'review','tracking_uncertain'),(14,'excluded',None),(21,'review','tracking_uncertain')):
+  a=_exact_audit(state,seq,'classification',run=audit_run)
+  if not a:continue
+  q0,reply=a;raw=reply.get(q0.get('id'))
+  if not raw or not earthquake_variant_fact(q0):continue
+  key=payload_id(q0);q=body(state,key)
+  if not q or any(q.get(k)!=q0.get(k) for k in ('body','source_url','date','feed','rss_title')):continue
+  if seq in (1,21):
+   t=_exact_audit(state,5 if seq==1 else 22,'tracking',run=audit_run)
+   if not t or t[0].get('current_article')!=source_full(event_article(q)) or t[1].get('relation')!='uncertain':continue
+  audited[key]=(seq,raw,expected_state,reason)
+ groups={}
+ for v in db.values():
+  if v.get('body_key') and v.get('row',{}).get('feed')=='jma_eqvol':groups.setdefault(v['body_key'],[]).append(v)
+ stats={'earlier_hypocenters_archived':0,'minor_tsunami_forecasts_tracked':0,'long_period_observations_attached':0,'audited_rows_resolved':0,'published_updates':0}
+ for key,group in groups.items():
+  record=audited.get(key)
+  if any(v.get('editorial_correction') or v.get('previous_event_id') or v.get('event_id') for v in group):continue
+  if record:
+   seq,raw,expected_state,reason=record
+   if any(v.get('state')!=expected_state or v.get('raw_answer')!=raw or (reason and v.get('reason')!=reason) for v in group):continue
+  elif any(v.get('state')!='ready' or v.get('raw_answer') or v.get('answer') for v in group):continue
+  q=body(state,key);f=earthquake_variant_fact(q)
+  if not f or date_time(f['report_at'])>now:continue
+  matches=[(e,prior) for e in events if e.get('jma_quake_id')==f['event_id'] and (prior:=confirmed_quake_fact(e,state))]
+  if len(matches)!=1:continue
+  target,detail=matches[0];eid=target['event_id']
+  if any(f[k]!=detail[k] for k in ('event_id','origin','area','area_code','magnitude')):continue
+  if f['product']=='VXSE52':
+   if date_time(f['report_at'])>date_time(detail['report_at']):continue
+   mode='earlier_hypocenters_archived';reason='jma_exact_earlier_hypocenter_archived';terminal='jma_system_tracked'
+  elif f['product']=='VTSE41':
+   mode='minor_tsunami_forecasts_tracked';reason='jma_exact_minor_tsunami_forecast_case';terminal='jma_system_tracked'
+  else:
+   if f['max_intensity']!=detail['max_intensity']:continue
+   projection=next((e for e in public if e['event_id']==eid),None)
+   path=state/'tracking'/(eid+'.json');priv=load(path,None);o=outbox.get(eid,{})
+   if not projection or projection!=target or not priv or public_event(priv)!=target or o.get('status') in ('conflict','withdrawn_editorial'):continue
+   old_variant=priv.get('jma_long_period')
+   if old_variant and (old_variant.get('source_body_key')!=key or old_variant.get('max_long_period')!=f['max_long_period']):continue
+   a=event_article(q)
+   if excluded(a,load_corrections()):continue
+   oldq=body(state,target['jma_quake_body_key']);old=event_article(oldq)
+   if not any(x.get('url')==old['url'] for x in priv.get('articles',[])):continue
+   if any(x.get('url')==a['url'] for x in priv.get('articles',[])):continue
+   report={'relation':'same_event','event_id':eid,'confidence':'high','multi_event':False,'meaningful_change':False,
+    'evidence_urls':[a['url']],'identity_matches':[{'incoming_url':a['url'],'existing_url':old['url'],'anchors':[
+       {'kind':'case','value':f['origin'],'incoming_quote':f['origin'],'existing_quote':detail['origin']},
+       {'kind':'detail','value':f['area'],'incoming_quote':f['area'],'existing_quote':detail['area']}]}],
+    'progress_evidence':[],'schedules':[],'completed':False,'completion_quote':''}
+   priv=copy.deepcopy(priv)
+   try:
+    apply_report(priv,[a],report,now)
+    # Historical observation adds a distinct verified fact, not a false
+    # present-day progress timestamp. Track the exact actual source.
+    sentence='長周期地震動は、'+ '・'.join(f['top_areas'])+'で最大階級'+f['max_long_period']+'を観測しました。'
+    if sentence not in priv.get('summary',''):priv['summary']=priv.get('summary','')+sentence
+    priv['jma_long_period']={'official_event_id':f['event_id'],'report_at':f['report_at'],'source_body_key':key,'max_long_period':f['max_long_period'],'top_areas':f['top_areas']}
+    priv['updated_at']=now.isoformat();pub=public_event(priv);validate_saved_update(target,pub)
+    if publication_issues(pub):continue
+   except UpdateHeld:continue
+   baseline=o.get('base_digest') if o.get('status')=='prepared' else _hash(target)
+   outbox[eid]={'base_digest':baseline,'event':pub,'status':'prepared'}
+   atomic_save(path,priv);events[events.index(target)]=pub;public[public.index(projection)]=pub
+   mode='long_period_observations_attached';reason='jma_exact_long_period_observation';terminal='accepted';stats['published_updates']+=1
+  for v in group:
+   if record:
+    v['sixth_audit_history']={'run':audit_run,'sequence':record[0],'prior_state':v['state'],'prior_reason':v.get('reason'),'prior_raw':copy.deepcopy(v.get('raw_answer')),'prior_answer':copy.deepcopy(v.get('answer')),'at':now.isoformat()}
+    v['jma_ai_ever']=True;stats['audited_rows_resolved']+=1
+   if v.get('jma_ai_lane'):v['jma_ai_ever']=True
+   v.pop('jma_ai_lane',None)
+   v.update(state=terminal,reason=reason,jma_variant_case={'event_id':eid,'official_event_id':f['event_id'],'detailed_body_key':target['jma_quake_body_key'],'at':now.isoformat()})
+   if terminal=='accepted':v.update(event_id=eid,jma_system_publication=True)
+   stats[mode]+=1
+ return stats
+
+
 # Precise official status-only archive: a warning downgrade/release is not a
 # new disaster. Preserve the complete official transition and avoid paying for
 # a guess at a nonexistent public case. Relevant published cases stay queued.
@@ -758,14 +839,46 @@ def fifth_audit_corrections(state,db,events,public,outbox,now):
    rows+=1
  return visible,rows
 
-def operator_verified_policy(state,db,events,public,outbox,now,decisions=_OPERATOR_POLICY_DECISIONS):
+_SIXTH_POLICY_DECISIONS=(
+ ('db8c42ea6f9a916d7e20e8d2845e172d40999792cdcbd56783844613bb7ebe5f','235110034','unresolved',
+  ('令和８年内閣府令第98号','令和８年内閣府告示第130号','結果の公示日 2026年12月23日','命令等の公布日 2026年12月23日','提出意見数 9','提出意見を踏まえた案の修正の有無 無'),
+  '添加物の新規指定及び規格基準の改正','意見募集結果公表・公布',
+  '食品添加物の新規指定と規格基準改正に関する意見募集結果が12月23日に公表された。同日、内閣府令第98号と告示第130号が公布された。提出意見は9件、意見に伴う案の修正はなかった。','本文に今後の予定の記載なし。'),
+ ('ded7afbf9f1a81e3d2e1e159bb6a0740b8232c743fe77c51ad6f32aeff5dd426','495260314','unresolved',
+  ('健康増進法施行規則の一部を改正する省令案','案の公示日 2026年12月23日','受付開始日時 2026年12月23日0時0分','受付締切日時 2027年1月22日0時0分','厚生労働省健康・生活衛生局健康課'),
+  '健康増進法施行規則の一部を改正する省令案','意見募集開始',
+  '厚生労働省は健康増進法施行規則の改正案に対する意見募集を12月23日に開始した。受付締切は2027年1月22日0時。改正の決定や施行をしたとの記載はない。','意見募集結果と改正の決定を確認する。'),
+)
+def verified_sixth_policy_audit(state,q,key,group):
+ from pending_peer import _egov_case
+ plan={'db8c42ea6f9a916d7e20e8d2845e172d40999792cdcbd56783844613bb7ebe5f':(10,'unknown',(11,12,13)),
+       'ded7afbf9f1a81e3d2e1e159bb6a0740b8232c743fe77c51ad6f32aeff5dd426':(15,'not_applicable',(16,17))}
+ item=plan.get(key)
+ if not item:return False
+ seq,rel,pairs=item;run='51859629901';a=_exact_audit(state,seq,'classification',run=run)
+ if not a:return False
+ i,reply=a;raw=reply.get(i.get('id'),{})
+ if raw.get('relation')!=rel or raw.get('category')!='政策・制度' or raw.get('fact_basis')!='policy_milestone' or i.get('case_candidates') or any(i.get(k)!=q.get(k) for k in ('body','source_url','date','feed','rss_title')) or any(v.get('raw_answer')!=raw for v in group):return False
+ for n in pairs:
+  p=_exact_audit(state,n,'comparison',run=run)
+  if not p:return False
+  inputs,verdict=p
+  if not isinstance(inputs,list) or len(inputs)!=2 or verdict.get('same_event')!='no' or verdict.get('relation')!='different' or not _egov_case(inputs[1]) or inputs[1].get('body')!=q['body'] or inputs[1].get('source_url')!=q['source_url']:return False
+  prior_case={11:'495260212',12:'495260316',13:'235110033',16:'495260212',17:'495260316'}[n]
+  if ('id='+prior_case+'&') not in inputs[0].get('source_url','') or ('案件番号 '+prior_case+' ') not in inputs[0].get('body','') or prior_case==_egov_case(inputs[1])[0]:return False
+ return True
+
+def operator_verified_policy(state,db,events,public,outbox,now,decisions=_OPERATOR_POLICY_DECISIONS+_SIXTH_POLICY_DECISIONS):
  from pending_peer import _egov_case
  count=0
  for key,case,reason,proof,identity,stage,summary,watch in decisions:
   group=[v for v in db.values() if v.get('body_key')==key]
   if not group or any(v.get('state')!='review' or v.get('reason')!=reason or v.get('event_id') or v.get('editorial_correction') for v in group):continue
   q=body(state,key)
-  if not q or q.get('feed')!='egov_result' or not _egov_case(q) or _egov_case(q)[0]!=case or any(t not in q['body'] for t in proof) or identity not in q['rss_title'] or identity not in q['body']:continue
+  if not q or q.get('feed') not in ('egov_result','egov_list') or not _egov_case(q) or _egov_case(q)[0]!=case or any(t not in q['body'] for t in proof) or identity not in q['rss_title'] or identity not in q['body']:continue
+  sixth=key in {x[0] for x in _SIXTH_POLICY_DECISIONS}
+  if sixth and not verified_sixth_policy_audit(state,q,key,group):continue
+  if not sixth and q.get('feed')!='egov_result':continue
   a=event_article(q)
   # The exact same case/title/subject may not be forked, including held cases.
   if any(identity in e.get('event_name','') or any(x.get('url')==a['url'] or ('id='+case+'&') in x.get('url','') for x in e.get('articles',[])) for e in events):continue
@@ -785,6 +898,7 @@ def operator_verified_policy(state,db,events,public,outbox,now,decisions=_OPERAT
   events.append(pub);public.append(pub)
   for v in group:
    v['operator_review']={'at':now.isoformat(),'decision':'source_verified_new_case','previous_reason':reason,'source_body_key':key,'official_case':case}
+   if sixth:v['operator_review']['audited_run']='51859629901'
    v.update(state='accepted',event_id=eid,reason='operator_source_verified')
   count+=1
  return count
@@ -1033,6 +1147,9 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  machine_stats=machine_quake_publications(state,db,events,public,outbox,now)
  recovered_updates+=machine_stats['published_updates']
  machine_stats['earlier_bulletins_archived']=archive_confirmed_quake_bulletins(state,db,events,now)
+ variants=resolve_quake_variants(state,db,events,public,outbox,now)
+ machine_stats.update({k:v for k,v in variants.items() if k!='published_updates'});machine_stats['published_updates']+=variants['published_updates'];machine_stats['published_rows']+=variants['long_period_observations_attached']
+ recovered_updates+=variants['published_updates']
  # Save even XML beyond the former AI detail cap; if local proof cannot
  # resolve it, hold for structured adjudication rather than refetch or
  # send an arbitrarily large payload to a paid model.
