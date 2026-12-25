@@ -22,7 +22,7 @@ class CostControlTests(unittest.TestCase):
             'AI_DAILY_USD_LIMIT': '0.20', 'AI_MONTHLY_USD_LIMIT': '5.00',
             'AI_DAILY_CALL_LIMIT': '40', 'AI_RUN_CALL_LIMIT': '24',
             'AI_MAX_OUTPUT_TOKENS': '1200', 'GITHUB_RUN_ID': '1',
-            'AI_RESUME_AFTER_TOPUP': 'false'})
+            'AI_RESUME_AFTER_TOPUP': 'false', 'AI_INTERVAL_HOURS': '6'})
         self.env.start()
 
     def tearDown(self):
@@ -38,6 +38,24 @@ class CostControlTests(unittest.TestCase):
 
     def network(self, payload=None):
         return patch('urllib.request.urlopen', side_effect=lambda *a, **kw: io.BytesIO(json.dumps(payload or self.payload()).encode()))
+
+    def test_hourly_interval_preserves_existing_cost_ledger(self):
+        at = datetime(2026, 12, 25, 6, 9, 57, tzinfo=timezone.utc)
+        day, month = cost.periods(at)
+        old = {'schema_version': 1,
+               'days': {day: {'reserved_micro_usd': 159377, 'calls': 25}},
+               'months': {month: {'reserved_micro_usd': 4123863, 'calls': 598}},
+               'last_ai_run_at': at.isoformat()}
+        cost.atomic('ai_budget.json', old)
+        with patch.dict(os.environ, {'AI_INTERVAL_HOURS': '1',
+            'AI_DAILY_USD_LIMIT': '1.00', 'AI_MONTHLY_USD_LIMIT': '30.00',
+            'AI_DAILY_CALL_LIMIT': '200'}):
+            with patch.object(cost, 'now', return_value=at+timedelta(minutes=59,seconds=59)):
+                self.assertFalse(cost.should_run())
+            with patch.object(cost, 'now', return_value=at+timedelta(hours=1)):
+                self.assertTrue(cost.should_run())
+            self.assertEqual(cost.read('ai_budget.json',{})['days'],old['days'])
+            self.assertEqual(cost.read('ai_budget.json',{})['months'],old['months'])
 
     def test_cache_is_shared_across_clients_and_new_process_instances(self):
         with self.network() as calls:
