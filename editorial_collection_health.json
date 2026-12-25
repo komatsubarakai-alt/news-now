@@ -1,8 +1,8 @@
 {
   "mode": "collect",
   "feed_counts": {
-    "jma_extra": 5180,
-    "jma_eqvol": 338,
+    "jma_extra": 5299,
+    "jma_eqvol": 336,
     "fdma_disaster": 15,
     "fdma_press": 15,
     "kaiho": 15,
@@ -22,7 +22,7 @@
   },
   "failed_feeds": {},
   "parse_failed": [],
-  "verified_this_run": 72,
+  "verified_this_run": 204,
   "ai_classified": 0,
   "published_updates": 0,
   "audit_corrected_answers": 0,
@@ -57,6 +57,24 @@
     },
     "linked_this_run": 0
   },
+  "jma_system": {
+    "waiting_before": 7243,
+    "jma_waiting_before": 5586,
+    "routine_feed_only": 5,
+    "ai_candidates": 254,
+    "new_verified_bodies": 115,
+    "jma_waiting_after": 5581,
+    "waiting_after": 7238,
+    "reduced": 5,
+    "tracked_case_keys": 3232,
+    "cumulative_routine": 314,
+    "cumulative_system_tracked": 28
+  },
+  "jma_collection_requests": 120,
+  "general_collection_requests": 120,
+  "jma_ai_classified": 0,
+  "jma_ai_attempted": 0,
+  "jma_ai_calls": 0,
   "review_retries": {
     "scheduled": 0
   },
@@ -68,21 +86,23 @@
   "dormancy_updates": 0,
   "ai_responses_archived": 0,
   "queue": {
-    "review": 8,
-    "waiting_body": 6648,
-    "accepted": 1,
+    "review": 9,
+    "waiting_body": 6357,
+    "accepted": 6,
     "excluded": 8,
-    "ready": 701,
-    "classified": 10,
+    "ready": 867,
+    "jma_routine": 314,
+    "classified": 5,
+    "jma_system_tracked": 28,
     "legacy_held": 6353
   },
-  "event_count": 61,
-  "public_count": 56,
-  "last_run_at": "2026-12-25T19:52:20.543463+00:00",
+  "event_count": 66,
+  "public_count": 61,
+  "last_run_at": "2026-12-25T20:24:36.446056+00:00",
   "egov_ingress": {
     "status": "ok",
     "imported": 0
   },
-  "run_id": "51839139309",
+  "run_id": "51842920042",
   "ai_enabled": false
 }
