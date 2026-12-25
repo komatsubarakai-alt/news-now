@@ -22,7 +22,7 @@ class CostControlTests(unittest.TestCase):
             'AI_DAILY_USD_LIMIT': '0.20', 'AI_MONTHLY_USD_LIMIT': '5.00',
             'AI_DAILY_CALL_LIMIT': '40', 'AI_RUN_CALL_LIMIT': '24',
             'AI_MAX_OUTPUT_TOKENS': '1200', 'GITHUB_RUN_ID': '1',
-            'AI_RESUME_AFTER_TOPUP': 'false', 'AI_INTERVAL_HOURS': '6'})
+            'AI_RESUME_AFTER_TOPUP': 'false', 'AI_INTERVAL_HOURS': '6', 'AI_INTERVAL_MODE': 'rolling'})
         self.env.start()
 
     def tearDown(self):
@@ -56,6 +56,40 @@ class CostControlTests(unittest.TestCase):
                 self.assertTrue(cost.should_run())
             self.assertEqual(cost.read('ai_budget.json',{})['days'],old['days'])
             self.assertEqual(cost.read('ai_budget.json',{})['months'],old['months'])
+
+    def test_fixed_hour_migrates_existing_claim_without_drift_or_budget_reset(self):
+        at = datetime(2026, 12, 25, 20, 55, 23, tzinfo=timezone.utc)
+        day, month = cost.periods(at)
+        old = {'schema_version': 1, 'days': {day: {'reserved_micro_usd': 352326, 'calls': 96}},
+               'months': {month: {'reserved_micro_usd': 4721015, 'calls': 742}}, 'last_ai_run_at': at.isoformat()}
+        cost.atomic('ai_budget.json', old)
+        with patch.dict(os.environ, {'AI_INTERVAL_HOURS': '1', 'AI_INTERVAL_MODE': 'hourly_slot',
+                                    'AI_DAILY_USD_LIMIT': '1.00', 'AI_MONTHLY_USD_LIMIT': '30.00'}):
+            with patch.object(cost, 'now', return_value=at+timedelta(minutes=3)):
+                self.assertFalse(cost.should_run())
+            next_slot = at.replace(hour=21, minute=41, second=0)
+            with patch.object(cost, 'now', return_value=next_slot):
+                self.assertTrue(cost.should_run())
+                self.assertFalse(cost.should_run())
+            with patch.object(cost, 'now', return_value=next_slot+timedelta(minutes=10)):
+                self.assertFalse(cost.should_run())
+            with patch.object(cost, 'now', return_value=next_slot+timedelta(hours=1)):
+                self.assertTrue(cost.should_run())
+            saved = cost.read('ai_budget.json', {})
+            self.assertEqual(saved['days'], old['days'])
+            self.assertEqual(saved['months'], old['months'])
+            self.assertEqual(saved['last_ai_hour_slot'], '2026-12-26T07:00:00+09:00')
+
+    def test_fixed_hour_topup_does_not_reopen_same_slot_and_jst_midnight(self):
+        at = datetime(2026, 12, 25, 14, 59, tzinfo=timezone.utc)
+        cost.atomic('ai_budget.json', {'schema_version':1,'days':{},'months':{},'last_ai_run_at':at.isoformat(),'billing_blocked':True})
+        with patch.dict(os.environ, {'AI_INTERVAL_HOURS':'1','AI_INTERVAL_MODE':'hourly_slot','AI_RESUME_AFTER_TOPUP':'true'}):
+            with patch.object(cost,'now',return_value=at):
+                self.assertFalse(cost.should_run())
+            with patch.object(cost,'now',return_value=at+timedelta(minutes=1)):
+                self.assertTrue(cost.should_run())
+                self.assertFalse(cost.should_run())
+            self.assertEqual(cost.read('ai_budget.json',{})['last_ai_hour_slot'],'2026-12-26T00:00:00+09:00')
 
     def test_cache_is_shared_across_clients_and_new_process_instances(self):
         with self.network() as calls:
