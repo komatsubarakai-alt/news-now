@@ -434,7 +434,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  for v in db.values():
   prior=by_body.get(v.get('body_key'))
   if v['state']=='ready' and prior:
-   for k in ('state','answer','raw_answer','event_id','reason','jma_system','jma_ai_lane'):
+   for k in ('state','answer','raw_answer','event_id','reason','jma_system','jma_ai_lane','jma_ai_ever','jma_system_publication'):
     if k in prior:v[k]=copy.deepcopy(prior[k])
  jma_stats=jma_triage(state,db,body,now=stamp,prefiltered=jma_prefiltered)
  # Save even XML beyond the former AI detail cap; if local proof cannot

@@ -22,6 +22,7 @@ ROUTINE={'VFVO53':'降灰予報（定時）','VPAW51':'早期天候情報'}
 WARN_CODES={'VPWW53','VPWW54','VPWW55','VPWW56','VPWW57','VPWW58','VPWW59','VPWW60','VPWW61'}
 STATUSES={'発表','継続','解除','発表警報・注意報はなし'}
 NO_WARNING='発表警報・注意報はなし'
+PARSER_VERSION=2
 
 def product(feed,url):
     if feed not in FEEDS or not isinstance(url,str):return None
@@ -81,13 +82,13 @@ def warning_facts(q):
                 if not kinds:return None
                 for k in kinds:
                     name,status,kcode=(val(k,x) for x in ('Name','Status','Code'))
-                    if not name or not status or status not in STATUSES:return None
+                    if not status or status not in STATUSES:return None
                     if status==NO_WARNING:
                         # Explicit no-warning is archived as source fact; never
                         # infer a release or overwrite earlier individual alerts.
                         if kcode and not kcode.isdigit():return None
-                    elif not kcode or not kcode.isdigit() or not re.search(r'警報|注意報',name):return None
-                    facts.append({'office':office,'report_at':stamp,'area_type':typ,'area_code':code,'area':region,'kind':name,'kind_code':kcode,'phenomenon':phenomenon(name),'status':status,'change_status':val(item,'ChangeStatus')})
+                    elif not name or not kcode or not kcode.isdigit() or not re.search(r'警報|注意報',name):return None
+                    facts.append({'office':office,'report_at':stamp,'area_type':typ,'area_code':code,'area':region,'kind':name,'kind_code':kcode,'phenomenon':phenomenon(name) if status!=NO_WARNING else '', 'status':status,'change_status':val(item,'ChangeStatus')})
     if not facts:return None
     unique={json.dumps(v,sort_keys=True,ensure_ascii=False):v for v in facts}
     facts=list(unique.values())
@@ -138,8 +139,8 @@ def triage(state,db,body,*,now,prefiltered=0):
     for key,group in groups.items():
         q=body(state,key)
         if q is None:raise ValueError('jma_private_body_missing')
-        if key in index:
-            recpath=records/(key+'.json')
+        if key in index and index[key].get('parser_version')==PARSER_VERSION:
+            recpath=records/(key+'.v'+str(PARSER_VERSION)+'.json')
             if not recpath.exists():raise ValueError('jma_system_record_missing')
             rec=json.loads(recpath.read_text())
             if rec.get('body_key')!=key:raise ValueError('jma_system_record_invalid')
@@ -148,22 +149,34 @@ def triage(state,db,body,*,now,prefiltered=0):
             if forecast_body(q):rec={'mode':'routine_full','facts':[]}
             elif outcome:
                 facts,mode=outcome
-                for f in facts:f['track_key']=track_key(f)
+                for f in facts:
+                    if f['status']!=NO_WARNING:f['track_key']=track_key(f)
                 rec={'mode':'warning_system' if mode=='system' else 'warning_ai','facts':facts}
             else:rec={'mode':'ai','facts':[]}
-            rec.update(body_key=key,source_url=q['source_url'],source_refs=q.get('source_refs',[q['source_url']]),feed=q['feed'],article_date=q['date'],recorded_at=now)
-            atomic_save(records/(key+'.json'),rec)
-            index[key]={'mode':rec['mode'],'track_keys':sorted({f['track_key'] for f in rec['facts']})}
-            stats['new_verified_bodies']+=1
+            rec.update(body_key=key,source_url=q['source_url'],source_refs=q.get('source_refs',[q['source_url']]),feed=q['feed'],article_date=q['date'],recorded_at=now,parser_version=PARSER_VERSION)
+            # Re-evaluate previously AI-routed bodies under the corrected
+            # parser, but retain the immutable v1 record and original body.
+            record_path=records/(key+'.v'+str(PARSER_VERSION)+'.json')
+            if key in index:stats['reconsidered_verified_bodies']+=1
+            else:stats['new_verified_bodies']+=1
+            if record_path.exists():
+                saved=json.loads(record_path.read_text())
+                if saved.get('body_key')!=key or saved.get('parser_version')!=PARSER_VERSION or saved.get('mode')!=rec['mode'] or saved.get('facts')!=rec['facts']:raise ValueError('jma_system_record_conflict')
+                rec=saved
+            else:atomic_save(record_path,rec)
+            index[key]={'mode':rec['mode'],'track_keys':sorted({f['track_key'] for f in rec['facts'] if 'track_key' in f}),'parser_version':PARSER_VERSION}
         mode=rec['mode']
         for row in group:
             # Never touch already published, manually corrected, or held rows.
             row['jma_system']={'mode':mode,'body_key':key,'at':rec['recorded_at']}
             if mode in ('routine_full','warning_system'):
                 row.update(state='jma_routine' if mode=='routine_full' else 'jma_system_tracked',reason='jma_'+mode)
+                if row.get('jma_ai_lane'):row['jma_ai_ever']=True
+                row.pop('jma_ai_lane',None)
                 stats[mode]+=1
             else:
                 row['jma_ai_lane']=True
+                row['jma_ai_ever']=True
                 stats['ai_candidates']+=1
     atomic_save(path,index)
     stats['jma_waiting_after']=jma_waiting(db)

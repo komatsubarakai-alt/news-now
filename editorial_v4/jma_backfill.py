@@ -265,7 +265,7 @@ def cohort_status(state,db):
   elif st=='review':
    counts['review']+=1;review[v.get('reason','unknown')]+=1
   else:counts['unknown']+=1
-  if v.get('jma_ai_lane') or v.get('raw_answer') or v.get('answer') or st in ('ready','classified') or st=='accepted' and not v.get('jma_system_publication'):
+  if v.get('jma_ai_ever') or v.get('jma_ai_lane') or v.get('raw_answer') or v.get('answer') or st in ('ready','classified') or st=='accepted' and not v.get('jma_system_publication'):
    ai_entered+=1
  for k in ('published_without_ai','published_with_ai','machine_tracked_private','routine_forecast_archived','excluded','waiting_body','waiting_ai','waiting_followup','review','missing','unknown'):counts.setdefault(k,0)
  remain=sum(counts[k] for k in ('waiting_body','waiting_ai','waiting_followup','review','missing','unknown'))

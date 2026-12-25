@@ -105,3 +105,29 @@ class Tests(unittest.TestCase):
             self.assertEqual(r._request(other,10)[0],200)
         mock={'a':{'row':{'feed':'jma_extra','url':w},'attempts':0},'b':{'row':{'feed':'prtimes','url':other},'attempts':0}}
         self.assertEqual(j.separate_body_order(mock,list(mock),2,jma_limit=0,other_limit=2),['b'])
+
+    def test_official_no_warning_kind_omits_name_and_code(self):
+        # Actual VPWW53/VPWW59 format: explicit no-warning Status, empty
+        # Name and Code are valid and are not an implicit release.
+        q=make_q(name='',code='',status='発表警報・注意報はなし')
+        facts,mode=j.warning_facts(q)
+        self.assertEqual(mode,'system')
+        self.assertEqual(facts[0]['phenomenon'],'')
+        self.assertEqual(facts[0]['status'],'発表警報・注意報はなし')
+        # Missing names/codes for a real alert still fail.
+        self.assertIsNone(j.warning_facts(make_q(name='',code='',status='発表')))
+        with tempfile.TemporaryDirectory() as d:
+            state=Path(d);key=p.archive(state,q);db={'a':row(q,key)}
+            db['a']['jma_ai_lane']=True
+            original=state/'jma_system_records';original.mkdir()
+            old={'mode':'ai','facts':[],'body_key':key,'recorded_at':NOW}
+            (original/(key+'.json')).write_text(json.dumps(old))
+            (state/'jma_system_index.json').write_text(json.dumps({key:{'mode':'ai','track_keys':[]}}))
+            stats=j.triage(state,db,p.body,now=NOW)
+            self.assertEqual(stats['reduced'],1)
+            self.assertEqual(stats['reconsidered_verified_bodies'],1)
+            self.assertEqual(db['a']['state'],'jma_system_tracked')
+            self.assertNotIn('jma_ai_lane',db['a'])
+            self.assertEqual(json.loads((original/(key+'.json')).read_text()),old)
+            self.assertEqual(stats['tracked_case_keys'],0)
+            self.assertTrue((original/(key+'.v2.json')).exists())
