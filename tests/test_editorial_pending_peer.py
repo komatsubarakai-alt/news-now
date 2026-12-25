@@ -99,6 +99,21 @@ class Tests(unittest.TestCase):
         self.assertIsNone(_egov_pair_hint(a,forged))
         self.assertIsNone(_egov_pair_hint(a,dict(b,feed="unrelated")))
         self.assertTrue(_candidate(a,dict(b,source_refs=["x"],source_url=a["source_url"])))
+    def test_egov_result_verified_quoted_subject(self):
+        title='「情報通信技術の進展等に対応するための刑事訴訟法等の一部を改正する法律の施行に伴う関係政令の整備及び経過措置に関する政令案」に関する意見募集の結果について'
+        def result(case,t):
+            x=q(case,23,t)
+            x.update(feed='egov_result',source_url=f'https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCM1040&id={case}',body=t+f' facebook カテゴリー 刑事 案件番号 {case} 行政手続法に基づく手続か')
+            return x
+        a=result('300090078',title)
+        earlier=result('300090077',title)
+        b=result('195260077','「廃棄物の処理及び清掃に関する法律施行規則の一部を改正する省令案」に対する御意見の募集の結果について')
+        self.assertIs(_egov_pair_hint(a,b),False)
+        self.assertFalse(_candidate(a,b))
+        self.assertIsNone(_egov_pair_hint(a,earlier))
+        self.assertTrue(_candidate(a,earlier))
+        self.assertIsNone(_egov_pair_hint(dict(a,body='別の内容 '+a['body']),b))
+        self.assertIsNone(_egov_pair_hint(dict(a,body=a['body']+' 関連案件番号 300090077'),b))
     def test_cache_invalidated_when_body_changes(self):
         self.verdict="different"
         self.peers.resolve("a",A)
