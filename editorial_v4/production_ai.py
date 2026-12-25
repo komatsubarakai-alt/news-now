@@ -2,7 +2,7 @@
 import os,json
 from api import http_api,dump
 from ai_cost_control import reserve,settle,ledger,BudgetExceeded,MODEL,now,json_answer
-def ask(args,provider=http_api):
+def ask(args,provider=http_api,*,audit=None):
  if args.get('model')!=MODEL:raise BudgetExceeded('unpriced_model')
  limit=int(os.environ.get('AI_MAX_OUTPUT_TOKENS','1200'))
  if not 1<=limit<=3500:raise BudgetExceeded('invalid_output_limit')
@@ -20,6 +20,9 @@ def ask(args,provider=http_api):
      state['billing_blocked']={'code':info[2],'at':now().isoformat()}
     if info[1]=='429':state['run']['rate_blocked']=True
   raise
- settle(reservation,result)
+ try:
+  if audit is not None:audit(body,result)
+ finally:
+  settle(reservation,result)
  if result.get('status')=='incomplete':raise ValueError('incomplete_response')
  return json_answer(result)
