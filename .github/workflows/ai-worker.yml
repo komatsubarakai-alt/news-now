@@ -100,12 +100,22 @@ jobs:
           fi
 
       - name: Process saved verified articles independently (no RSS)
+        if: github.event_name != 'workflow_dispatch' || !inputs.review_sources
         env:
           NEWS_NOW_STATE_TOKEN: ${{ steps.app.outputs.token }}
-          NEWSNOW_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.review_sources && 'operator_only' || 'ai_only' }}
+          NEWSNOW_MODE: ai_only
           NEWSNOW_AI_ENABLED: ${{ steps.ai_gate.outputs.enabled }}
           OPENAI_API_KEY: ${{ steps.ai_gate.outputs.enabled == 'true' && secrets.OPENAI_API_KEY || '' }}
           AI_PROCESSING_STAGE: tracking
+        run: python -B editorial_v4/production.py
+
+      - name: Process only finite verified operator review sources (no RSS or AI)
+        if: github.event_name == 'workflow_dispatch' && inputs.review_sources
+        env:
+          NEWS_NOW_STATE_TOKEN: ${{ steps.app.outputs.token }}
+          NEWSNOW_MODE: operator_only
+          NEWSNOW_AI_ENABLED: "false"
+          OPENAI_API_KEY: ""
         run: python -B editorial_v4/production.py
 
       - name: Save only public projection and existing budget
