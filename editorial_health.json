@@ -1,30 +1,11 @@
 {
-  "mode": "collect",
-  "feed_counts": {
-    "jma_extra": 5180,
-    "jma_eqvol": 338,
-    "fdma_disaster": 15,
-    "fdma_press": 15,
-    "kaiho": 15,
-    "mlit_press": 50,
-    "mlit_disaster": 50,
-    "maff": 34,
-    "prtimes": 200,
-    "atpress": 100,
-    "sapporo_city": 60,
-    "ebetsu_city": 99,
-    "chitose_city": 50,
-    "stv": 50,
-    "hbcv": 50,
-    "docomo_network": 15,
-    "docomo_press": 24,
-    "kddi_important": 5
-  },
+  "mode": "ai_only",
+  "feed_counts": {},
   "failed_feeds": {},
   "parse_failed": [],
-  "verified_this_run": 72,
-  "ai_classified": 0,
-  "published_updates": 0,
+  "verified_this_run": 0,
+  "ai_classified": 1,
+  "published_updates": 5,
   "audit_corrected_answers": 0,
   "audit_withdrawn_public_events": 0,
   "legacy_migration": {
@@ -58,31 +39,38 @@
     "linked_this_run": 0
   },
   "review_retries": {
-    "scheduled": 0
+    "scheduled": 0,
+    "baselined": 0,
+    "unchanged": 4,
+    "protected": 4,
+    "missing_body": 0,
+    "deferred": 0,
+    "reclassified": 0,
+    "tracking_only": 0
   },
   "pair_audit_repair": {
     "pairs": 0,
     "requeued": 0
   },
   "tracking_audit_requeue": 0,
+  "budget_deferred": true,
   "dormancy_updates": 0,
-  "ai_responses_archived": 0,
+  "ai_responses_archived": 24,
   "queue": {
-    "review": 8,
+    "review": 14,
     "waiting_body": 6648,
-    "accepted": 1,
+    "accepted": 6,
     "excluded": 8,
-    "ready": 701,
-    "classified": 10,
+    "ready": 700,
     "legacy_held": 6353
   },
-  "event_count": 61,
-  "public_count": 56,
-  "last_run_at": "2026-12-25T19:52:20.543463+00:00",
+  "event_count": 66,
+  "public_count": 61,
+  "last_run_at": "2026-12-25T19:54:37.481549+00:00",
   "egov_ingress": {
-    "status": "ok",
+    "status": "not_requested",
     "imported": 0
   },
-  "run_id": "51839139309",
-  "ai_enabled": false
+  "run_id": "51839457511",
+  "ai_enabled": true
 }
