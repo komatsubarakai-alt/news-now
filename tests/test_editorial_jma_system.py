@@ -130,4 +130,49 @@ class Tests(unittest.TestCase):
             self.assertNotIn('jma_ai_lane',db['a'])
             self.assertEqual(json.loads((original/(key+'.json')).read_text()),old)
             self.assertEqual(stats['tracked_case_keys'],0)
-            self.assertTrue((original/(key+'.v2.json')).exists())
+            self.assertTrue((original/(key+'.v'+str(j.PARSER_VERSION)+'.json')).exists())
+
+    def test_machine_earthquake_exact_event_id_and_publication_guard(self):
+        from datetime import datetime,timezone
+        def quake(idx=1,mag='2.6',maxint='1',report='2026-12-25T17:11:00+09:00',eid='20261225170909',origin='2026-12-25T17:09:00+09:00',area='熊本県天草・芦北地方',info='発表'):
+            raw=f'<Report><Control><Title>震源・震度に関する情報</Title><Status>通常</Status><PublishingOffice>気象庁</PublishingOffice></Control><Head><Title>震源・震度情報</Title><ReportDateTime>{report}</ReportDateTime><EventID>{eid}</EventID><InfoType>{info}</InfoType><InfoKind>地震情報</InfoKind></Head><Body><Earthquake><OriginTime>{origin}</OriginTime><Hypocenter><Area><Name>{area}</Name><Code>743</Code></Area></Hypocenter><Magnitude type="Mj">{mag}</Magnitude></Earthquake><Intensity><Observation><MaxInt>{maxint}</MaxInt></Observation></Intensity></Body></Report>'
+            url=f'https://www.data.jma.go.jp/developer/xml/data/20261225081137_{idx}_VXSE53_270000.xml'
+            return {'feed':'jma_eqvol','source_url':url,'rss_title':'震源・震度に関する情報','body_kind':'official_xml','publisher':'気象庁','date':report,'body':compact_xml(raw),'source_refs':[url]}
+        now=datetime(2026,12,25,10,tzinfo=timezone.utc)
+        q=quake();f=j.earthquake_fact(q)
+        self.assertEqual(f['event_id'],'20261225170909')
+        self.assertEqual(f['max_intensity'],'1')
+        self.assertIsNone(j.earthquake_fact(quake(info='訂正')))
+        self.assertIsNone(j.earthquake_fact(quake(info='取消')))
+        self.assertIsNone(j.earthquake_fact(quake(maxint='不明')))
+        with tempfile.TemporaryDirectory() as d:
+            state=Path(d);db={};events=[];public=[];outbox={}
+            a=p.archive(state,q);db['a']=row(q,a)
+            j.triage(state,db,p.body,now=NOW)
+            self.assertEqual(db['a']['jma_system']['mode'],'earthquake_machine_candidate')
+            self.assertFalse(db['a'].get('jma_ai_lane'))
+            rc=p.machine_quake_publications(state,db,events,public,outbox,now)
+            self.assertEqual(rc['published_rows'],1)
+            self.assertEqual(len(public),1)
+            self.assertTrue(db['a']['jma_system_publication'])
+            self.assertEqual(public[0]['jma_quake_id'],'20261225170909')
+            self.assertIn('M2.6',public[0]['summary'])
+            self.assertEqual(public[0]['articles'][0]['description'],'')
+            self.assertEqual(public[0]['lifecycle'],'active')
+            q2=quake(idx=2,mag='2.8',maxint='2',report='2026-12-25T17:13:00+09:00')
+            db['b']=row(q2,p.archive(state,q2))
+            j.triage(state,db,p.body,now=NOW)
+            rc=p.machine_quake_publications(state,db,events,public,outbox,now)
+            self.assertEqual(rc['published_rows'],1)
+            self.assertEqual(len(public),1)
+            self.assertEqual(len(public[0]['articles']),2)
+            self.assertIn('M2.8',public[0]['summary'])
+            self.assertEqual(public[0]['progress_count'],1)
+            q3=quake(idx=3,mag='3.5',report='2026-12-25T17:15:00+09:00',area='熊本県熊本地方')
+            db['c']=row(q3,p.archive(state,q3));j.triage(state,db,p.body,now=NOW)
+            rc=p.machine_quake_publications(state,db,events,public,outbox,now)
+            self.assertEqual(rc['published_rows'],0)
+            self.assertEqual(rc['ai_fallback_rows'],1)
+            self.assertEqual(db['c']['state'],'ready')
+            self.assertIn('M2.8',public[0]['summary'])
+            self.assertEqual(len(public),1)

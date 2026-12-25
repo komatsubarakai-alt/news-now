@@ -22,7 +22,7 @@ ROUTINE={'VFVO53':'降灰予報（定時）','VPAW51':'早期天候情報'}
 WARN_CODES={'VPWW53','VPWW54','VPWW55','VPWW56','VPWW57','VPWW58','VPWW59','VPWW60','VPWW61'}
 STATUSES={'発表','継続','解除','発表警報・注意報はなし'}
 NO_WARNING='発表警報・注意報はなし'
-PARSER_VERSION=2
+PARSER_VERSION=3
 
 def product(feed,url):
     if feed not in FEEDS or not isinstance(url,str):return None
@@ -101,6 +101,29 @@ def warning_facts(q):
     serious=any(f['status'] in ('発表','解除') and '警報' in f['kind'] and '注意報' not in f['kind'] for f in facts)
     return facts,'ai' if unknown or serious else 'system'
 
+def earthquake_fact(q):
+    # Only observed, ordinary, complete VXSE53, not predictions, tsunami
+    # bulletins, distant-quake formats, corrections or cancellations.
+    if q.get('feed')!='jma_eqvol' or product(q.get('feed'),q.get('source_url'))!='VXSE53':return None
+    rr=roots(q)
+    if len(rr)!=1:return None
+    r=rr[0];c,h,b=(child(r,x) for x in ('Control','Head','Body'))
+    if any(x is None for x in (c,h,b)) or val(c,'Status')!='通常' or val(c,'Title')!='震源・震度に関する情報' or val(h,'InfoType')!='発表' or val(h,'InfoKind')!='地震情報':return None
+    if q.get('rss_title')!='震源・震度に関する情報':return None
+    eid=val(h,'EventID');stamp=val(h,'ReportDateTime')
+    e=child(b,'Earthquake');intensity=child(b,'Intensity')
+    if e is None or intensity is None:return None
+    if sum(local(x)=='Earthquake' for x in b)!=1:return None
+    origin=val(e,'OriginTime');hyp=child(e,'Hypocenter')
+    area=child(hyp,'Area') if hyp is not None else None
+    obs=child(intensity,'Observation');m=child(e,'Magnitude')
+    if any(x is None for x in (area,obs,m)):return None
+    name,code=val(area,'Name'),val(area,'Code');maxint=val(obs,'MaxInt');mag=(m.text or '').strip()
+    if not re.fullmatch(r'\d{14}',eid) or not code.isdigit() or not name or not re.fullmatch(r'\d(?:\.\d)?|10(?:\.0)?',mag) or m.get('type')!='Mj' or maxint not in ('1','2','3','4','5-','5+','6-','6+','7'):return None
+    if not time_of(origin) or not time_of(stamp) or time_of(origin)>time_of(stamp):return None
+    if not time_of(q.get('date')) or abs((time_of(q['date'])-time_of(stamp)).total_seconds())>180:return None
+    return {'event_id':eid,'origin':origin,'report_at':stamp,'area':name,'area_code':code,'magnitude':mag,'max_intensity':maxint}
+
 def track_key(f):
     # Scope is area-code scheme and phenomenon; do not merge administrative
     # aggregate levels or unrelated hazards. The history preserves separate
@@ -147,6 +170,7 @@ def triage(state,db,body,*,now,prefiltered=0):
         else:
             outcome=warning_facts(q)
             if forecast_body(q):rec={'mode':'routine_full','facts':[]}
+            elif (quake:=earthquake_fact(q)):rec={'mode':'earthquake_machine_candidate','facts':[],'earthquake':quake}
             elif outcome:
                 facts,mode=outcome
                 for f in facts:
@@ -174,6 +198,8 @@ def triage(state,db,body,*,now,prefiltered=0):
                 if row.get('jma_ai_lane'):row['jma_ai_ever']=True
                 row.pop('jma_ai_lane',None)
                 stats[mode]+=1
+            elif mode=='earthquake_machine_candidate':
+                stats['earthquake_machine_candidates']+=1
             else:
                 row['jma_ai_lane']=True
                 row['jma_ai_ever']=True
