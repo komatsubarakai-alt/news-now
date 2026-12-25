@@ -132,6 +132,29 @@ class Tests(unittest.TestCase):
             self.assertEqual(stats['tracked_case_keys'],0)
             self.assertTrue((original/(key+'.v'+str(j.PARSER_VERSION)+'.json')).exists())
 
+    def test_quantity_only_and_explicit_warning_downgrade(self):
+        q=make_q(status='継続',extra='<ChangeStatus>'+j.QUANTITY_ONLY+'</ChangeStatus>')
+        f,mode=j.warning_facts(q);self.assertEqual(mode,'system')
+        self.assertEqual(f[0]['change_status'],j.QUANTITY_ONLY)
+        downgrade=make_q(status='警報から注意報',idx=1)
+        f,mode=j.warning_facts(downgrade);self.assertEqual(mode,'ai')
+        self.assertEqual(f[0]['status'],'警報から注意報')
+        with tempfile.TemporaryDirectory() as d:
+            state=Path(d);a=p.archive(state,q);b=p.archive(state,downgrade)
+            db={'a':row(q,a),'b':row(downgrade,b),'protected':row(q,a)}
+            db['a'].update(state='review',reason='prior_case_missing',raw_answer={'old':'preserve'},jma_ai_ever=True)
+            db['b'].update(state='review',reason='jma_large_verified_body_needs_structured_adjudication')
+            db['protected'].update(state='review',reason='prior_case_missing',editorial_correction='manual')
+            protected=copy.deepcopy(db['protected'])
+            stats=j.triage(state,db,p.body,now=NOW)
+            self.assertEqual(stats['reduced'],1)
+            self.assertEqual(db['a']['state'],'jma_system_tracked')
+            self.assertEqual(db['a']['raw_answer'],{'old':'preserve'})
+            self.assertTrue(db['a']['jma_ai_ever'])
+            self.assertEqual(db['b']['state'],'review')
+            self.assertEqual(db['protected'],protected)
+            self.assertEqual(j.triage(state,db,p.body,now=NOW)['reduced'],0)
+
     def test_machine_earthquake_exact_event_id_and_publication_guard(self):
         from datetime import datetime,timezone
         def quake(idx=1,mag='2.6',maxint='1',report='2026-12-25T17:11:00+09:00',eid='20261225170909',origin='2026-12-25T17:09:00+09:00',area='熊本県天草・芦北地方',info='発表'):
