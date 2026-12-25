@@ -77,3 +77,27 @@ class OperatorLegacyTests(unittest.TestCase):
                     self.assertEqual(l.reconcile_public_duplicates(st,e,v,o,'now',plan),1)
                     self.assertEqual(v[0]['category'],'地域・インフラ')
                     self.assertEqual(e[1]['category'],'事件・事故')
+
+    def test_exact_group_merges_all_members_or_none(self):
+        with tempfile.TemporaryDirectory() as d:
+            st=Path(d)
+            base=[{'event_id':k,'event_name':'同一案件','category':'政策・制度','articles':[{'url':'https://example.test/'+k,'title':'報告'}]} for k in ('a','b','c')]
+            plan=[('a',b['event_id'],l._hash(base[0]),l._hash(b),[],[],'verified') for b in base[1:]]
+            altered=copy.deepcopy(base);altered[2]['event_name']='異なる版'
+            with patch('merge_safety.validate_saved_update'),patch('publication_safety.publication_issues',return_value=[]):
+                self.assertEqual(l.reconcile_public_duplicates(st,altered,copy.deepcopy(altered),{},'now',plan),0)
+                self.assertNotIn('merged_into',altered[1])
+                e=copy.deepcopy(base);v=copy.deepcopy(base);o={}
+                self.assertEqual(l.reconcile_public_duplicates(st,e,v,o,'now',plan),2)
+                self.assertEqual(len(v),1);self.assertEqual(len(v[0]['articles']),3)
+                self.assertEqual([x['merged_into'] for x in e[1:]],['a','a'])
+                self.assertEqual(l.reconcile_public_duplicates(st,e,v,o,'now',plan),0)
+                e2=copy.deepcopy(base);v2=copy.deepcopy(base);o2=copy.deepcopy(o)
+                p.apply_outbox(e2,v2,o2)
+                self.assertEqual(l.reconcile_public_duplicates(st,e2,v2,o2,'now',plan),2)
+                self.assertEqual(v2,v)
+                self.assertEqual(l.reconcile_public_duplicates(st,e2,v2,o2,'now',plan),0)
+    def test_unrelated_revision_cannot_receive_specific_manual_fact_repair(self):
+        e={'event_id':'cd3f5f7e-7ba9-4e72-886f-550866a8433d','summary':'different revision'}
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(l.repair_legacy_subject_error(Path(d),[e],[copy.deepcopy(e)],{},'now'),0)

@@ -50,6 +50,62 @@ _LEGACY_DUPLICATE_PLANS.append(('bed0281a-e6f2-4cdf-89e1-09d1e20f1a13', 'fb3fcaa
 # Explicit manually verified category conflict, limited to the exact known pair and revisions above.
 _LEGACY_CATEGORY_OVERRIDE=('bed0281a-e6f2-4cdf-89e1-09d1e20f1a13', 'fb3fcaa7-b236-4ffa-92f6-26c9d27817fe', 'fcdaa81e52e843a21fb4d58b9861480152a96a80b9c1d7f64147b59d12535f5d', 'c185ac8855b6448381821eda7393321927c4b89925570f8dd981426a7df10f1d', '地域・インフラ', '事件・事故')
 
+_DIRECT_READ_DECISIONS.extend([(('3410c421d101a2a77fdadd80', 'a4117792943aefea9261184c', 'd5321feb2296be7b79e5cf9f'), 'fbecb958-e0f1-470b-a84c-37f73542972b', ['https://www.uhb.jp/news/single.html?id=62731'], 'UHB発行元の全文と旧同日公園事件の年代・当事者・状況の個別一致を確認。元リレー本文の同一性は断定しない。'), (('b52fa58ee7c44c9574c96a82', '5b08e05ce6b342563238d2fb', '230460951873ea4914380b1d'), 'cd3f5f7e-7ba9-4e72-886f-550866a8433d', ['https://kumanichi.com/articles/2044923', 'https://www.fnn.jp/articles/-/1130228'], '共同通信の正規配信全文とUHB/FNN全文で10月9日の控訴審期日と船体返還見通しを確認。10月原報の時点を12月の実進展と混同しない。')])
+_EXPECTED_REVISION.update({'3410c421d101a2a77fdadd80': ('62f3a7773f6a2b4075ebd8e3ebaa2e3a35abf354bf5aa0e3d9d5281bf264e323', '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'), 'a4117792943aefea9261184c': ('1fa8d77f9645f01ba0356875142867a91c8679035f486b2a6355f97c0d076cc3', 'b319e4a86cf287ffdb8f0a23c4d59a7b31bd5c6d179db0cd982e63304a04907e'), 'd5321feb2296be7b79e5cf9f': ('0083fa4d874e68b55e59c98c6e35fc5e1c29ac8a6bd6c10c5e0589b6172395a6', 'acc94f0c07403606b27da7d44a300ed9f188c17e312521d3b688c8436cd76889'), 'b52fa58ee7c44c9574c96a82': ('a7873683669d5f1fb2412bfa6ee40809d11e6191e25934d2c36775c57b435f4f', '1f34deabe2c4b5cc281a279460be8e74503d4ad31e3e2b01259aab03c662a51a'), '5b08e05ce6b342563238d2fb': ('418576d9af2650b9d4ae5407e14b17a070912753193c2273b58d97b79a7b749b', 'a7363bc6bcf54240aaa14456e067b85d815650f108747fd6d1dd48578e89f0cd'), '230460951873ea4914380b1d': ('343231cb90865939e878d90d6cf881c48f22315aade771385c30043e89e07054', '50948d39fad5bf6e0a456b7fdd3ae6500499ad66e0c9497da287ad448a67b422'), '7a1671682b1cf0d14bb50ca7': ('6788d79d46155c4c29dcb994b1e1db7aa22a1bc47265851ba1769a5074a53f3f', 'f6b826d954d690498180973bff72652fd2d705611f7734db9eb961235eff3870'), '85146421524dc7ac90af3282': ('e38134af0a5086f41f3ef464ee62bae14774fc34abd10aef2f255220299cfa58', '8b4c7dcf7f0683849221659e5b3b7363727fd941bdb41b3d08809fa98a7b9105'), 'eb78d46fd6be00da0684c9ac': ('c17970d3e34cbd3b82e13b28d08a657856495a7ceb2f182999b9f194b9244d55', '6b33a105c7357b3df71fdd988967bd46c4cc621ff2408ec4de258d7f7e7e5330'), 'd48a7c8a764e6b433c104767': ('2352cc319107e68bdf5c1a1bbb4da980485966fcad99ed4ef03781f58bb81c17', '8de59bdb02b8a88f3bb691c4a5375bebb6b333f99e10f00ff9fab6f8c5890f1e'), '05c962363a18b8f9af2228dc': ('4c9f9db538a83d1929bf26707bee96031e4da04a9c75db3626938fcfa1a53d96', 'a1939c9350082416a67ba549e10f872ddddfc3015d0d21f78dbb7da5fe8e1b8b'), 'e515d567c1fbdaef38c940cb': ('a983f8a6a006f737fa62e1baf86d2fd4d5b44b511e168991fc32b6efcdf02317', 'dbdf3693883ea9f30c3c4e7717c962969d37dcdbb8ee79949cdeb9344949f96f'), '9fd1cc99f5bd6cd5fc3ecf16': ('1803782ed6cc88360bb044750dd4973832f59f1560ecb7abececd1d347194279', '0d210e2ce6519f0fc466cb845f73137442687ac5cac3cc4933f45dcb7b0dba0a'), '39497aec9d4a2bc8f5f0dced': ('0305a83b4bb2261ac4b00f2e9e7fe95b818bc4456d853765280ce5440240674c', '0dcf6479e357908be48c9efd1bf95dd606407f80f8d3d1de72dff8fed684205b'), '190c2ef1c52600a7f304e055': ('a81b81cd590a5e9e14210f36b5221fcd895dbf654b26614c8d7b86a68808fff0', '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd')})
+_LEGACY_DUPLICATE_PLANS.append(('9306d825-ed38-4ba3-a70b-df864f172f2d', '1bd9c7a6-b3e1-4e54-beab-60115b5e0726', 'c43f0de57f8d7538ac6af5197a1bc0c165a9a2d79e7f5a38d111c06dd208d40b', 'fa3e4dce08dbfa68a8bcc7def96fe5540776029c548c4082f69476cfe7a00171', ('7a1671682b1cf0d14bb50ca7', '85146421524dc7ac90af3282', 'eb78d46fd6be00da0684c9ac'), ['https://www.fnn.jp/articles/-/1130410', 'https://newsdig.tbs.co.jp/articles/hbc/3003757'], '10月9日逮捕の同一事件をUHB/FNN全文およびHBC同日同題名・同発行時刻の原掲載面で照合。HBC本文の完全取得とは区別。'))
+_LEGACY_DUPLICATE_PLANS.extend([('c5514141-1147-4ab7-b1c4-ee24ae6c94dd', '0b65c57a-4dc7-4ff6-a818-fdaaf5d25ac3', '2e5bb12888dbbc3cb3fd7ef0f1cf64a9ef315e897e1cafd839353e7079dc910c', '68859155f27ef51c01a750194fa043ee4ff2702cbac74d977e2d9c3e2c104c54', ('d48a7c8a764e6b433c104767', '05c962363a18b8f9af2228dc', 'e515d567c1fbdaef38c940cb', '9fd1cc99f5bd6cd5fc3ecf16', '39497aec9d4a2bc8f5f0dced', '190c2ef1c52600a7f304e055'), ['https://www.fnn.jp/articles/-/1131549', 'https://www.uhb.jp/news/single.html?id=62784', 'https://newsdig.tbs.co.jp/articles/hbc/3005135'], '10月11日豊平区の同一学校侵入事件についてUHB/FNN全文で原報と相互照合。STVの2つの同時刻同題名とHBCの同日独立題名は一つの案件として扱う。未取得の旧元本文の同一性は断定しない。'), ('c5514141-1147-4ab7-b1c4-ee24ae6c94dd', 'c3db09a6-f6aa-490a-a3eb-c1a52a93bdbd', '2e5bb12888dbbc3cb3fd7ef0f1cf64a9ef315e897e1cafd839353e7079dc910c', 'c84be1724fef95ebbd426e8ddf2341d2dcc832cacf450302834e31cc1e9e2b65', (), ['https://www.fnn.jp/articles/-/1131549', 'https://www.uhb.jp/news/single.html?id=62784', 'https://newsdig.tbs.co.jp/articles/hbc/3005135'], '10月11日豊平区の同一学校侵入事件についてUHB/FNN全文で原報と相互照合。STVの2つの同時刻同題名とHBCの同日独立題名は一つの案件として扱う。未取得の旧元本文の同一性は断定しない。')])
+
+def _reconcile_exact_group(events,public,outbox,records,now,plans):
+    # Only explicitly supplied, revision-pinned plans for one target. All
+    # secondary cases are checked before any mutation; do not fold one first
+    # and strand the others across an ambiguous revision or a partial save.
+    from merge_safety import validate_saved_update,UpdateHeld
+    from publication_safety import publication_issues
+    keep=plans[0][0];expected=plans[0][2]
+    if len(plans)!=2 or any(x[0]!=keep or x[2]!=expected for x in plans) or len({x[1] for x in plans})!=len(plans):return 0
+    a=next((e for e in events if e['event_id']==keep),None)
+    pa=next((e for e in public if e['event_id']==keep),None)
+    if not a or a.get('merged_into') or a.get('publication_status')=='held' or outbox.get(keep,{}).get('status') in ('withdrawn_editorial','conflict'):return 0
+    others=[]
+    for _,other,_,eh2,_,urls,note in plans:
+        b=next((e for e in events if e['event_id']==other),None);pb=next((e for e in public if e['event_id']==other),None)
+        if not b or a.get('category')!=b.get('category') or outbox.get(other,{}).get('status')=='conflict':return 0
+        if b.get('merged_into') and b.get('merged_into')!=keep:return 0
+        if not b.get('merged_into') and (b.get('publication_status')=='held' or _hash(b)!=eh2 or not pb or pb!=b):return 0
+        if b.get('merged_into') and (not records.get(other) or records[other].get('original_source_digest')!=eh2 or records[other].get('target_event_id')!=keep):return 0
+        if pb and _hash(pb)!=eh2:return 0
+        others.append((other,b,pb,eh2,urls,note))
+    if _hash(a)==expected:
+        if a!=pa or any(b.get('merged_into') for _,b,_,_,_,_ in others):return 0
+        merged=deepcopy(a);articles={x['url']:deepcopy(x) for x in a.get('articles',[])}
+        for _,b,_,_,_,_ in others:
+            for article in b.get('articles',[]):
+                if article['url'] in articles and articles[article['url']]!=article:return 0
+                articles.setdefault(article['url'],deepcopy(article))
+        merged.update(articles=list(articles.values()),article_count=len(articles),source_article_count=max(len(articles),a.get('source_article_count',0)),last_article_added_at=now,updated_at=now)
+        merged['legacy_merged_event_ids']=list(dict.fromkeys(a.get('legacy_merged_event_ids',[])+[other for other,*_ in others]))
+        try:validate_saved_update(a,merged)
+        except UpdateHeld:return 0
+        if publication_issues(merged):return 0
+        for other,b,_,eh2,urls,note in others:
+            records[other]={'target_event_id':keep,'source_event_id':other,'original_target_digest':expected,'original_source_digest':eh2,'target_digest':_hash(merged),'source_urls':urls,'note':note,'reviewed_at':now,'source_count':len(articles)}
+    else:
+        # Private outbox may already have been applied to target; verify all
+        # durable group members against the exact final target revision.
+        if any(other not in a.get('legacy_merged_event_ids',[]) or records.get(other,{}).get('target_digest')!=_hash(a) or records.get(other,{}).get('original_target_digest')!=expected or records.get(other,{}).get('original_source_digest')!=eh2 for other,_,_,eh2,_,_ in others):return 0
+        if pa and _hash(pa) not in (expected,_hash(a)):return 0
+        merged=deepcopy(a)
+    n=sum(1 for _,b,pb,_,_,_ in others if not b.get('merged_into') or pb)
+    if not n:return 0
+    baseline=outbox.get(keep,{}).get('base_digest') if outbox.get(keep,{}).get('status')=='prepared' else _hash(a)
+    outbox[keep]={'base_digest':baseline,'event':merged,'status':'prepared'}
+    events[events.index(a)]=merged
+    for other,b,_,eh2,_,_ in others:
+        held=deepcopy(b);held.update(publication_status='held',merged_into=keep,publication_reason='原文照合済み同一案件。既存掲載先に統合。')
+        events[events.index(b)]=held;outbox[other]={'base_digest':eh2,'event':held,'status':'withdrawn_editorial','merged_into':keep}
+    public[:]=[e for e in public if e['event_id'] not in {keep,*[other for other,*_ in others]}]+[merged]
+    return n
+
 def reconcile_public_duplicates(state,events,public,outbox,now,plans=_LEGACY_DUPLICATE_PLANS):
     """Manual, revision-pinned historical case correction. Never delete sources."""
     from merge_safety import validate_saved_update,UpdateHeld
@@ -57,7 +113,13 @@ def reconcile_public_duplicates(state,events,public,outbox,now,plans=_LEGACY_DUP
     path=Path(state)/MERGE_LEDGER
     ledger=json.loads(path.read_text()) if path.exists() else {'version':1,'records':{}}
     records=ledger['records'];n=0
+    from collections import defaultdict
+    grouped=defaultdict(list)
+    for plan in plans:grouped[plan[0]].append(plan)
+    for keep,items in grouped.items():
+        if len(items)>1:n+=_reconcile_exact_group(events,public,outbox,records,now,items)
     for keep,other,expected_keep,expected_other,keys,urls,note in plans:
+        if len(grouped[keep])!=1:continue
         a=next((e for e in events if e['event_id']==keep),None);b=next((e for e in events if e['event_id']==other),None)
         if not a or not b or a.get('merged_into') or a.get('publication_status')=='held' or (a.get('category')!=b.get('category') and (keep,other,expected_keep,expected_other,a.get('category'),b.get('category'))!=_LEGACY_CATEGORY_OVERRIDE):continue
         pa=next((e for e in public if e['event_id']==keep),None);pb=next((e for e in public if e['event_id']==other),None)
@@ -93,6 +155,32 @@ def reconcile_public_duplicates(state,events,public,outbox,now,plans=_LEGACY_DUP
         records[other]=record;n+=1
     if n:atomic_save(path,ledger)
     return n
+
+def repair_legacy_subject_error(state,events,public,outbox,now):
+    # This one old headline-derived summary misattributed the agency.
+    # The October original was independently read in full; preserve the
+    # historical reporting date and do not fabricate a new case or progress.
+    from merge_safety import validate_saved_update,UpdateHeld
+    from publication_safety import publication_issues
+    eid='cd3f5f7e-7ba9-4e72-886f-550866a8433d'
+    original='dad25d6ae32ea54b6f086aa0a2b5956a8efd51aebbb4b6a61cddc3a927791390'
+    a=next((x for x in events if x['event_id']==eid),None);v=next((x for x in public if x['event_id']==eid),None)
+    if not a or a!=v or _hash(a)!=original or a.get('publication_status')=='held' or a.get('merged_into'):return 0
+    o=outbox.get(eid,{})
+    if o.get('status') in ('withdrawn_editorial','conflict'):return 0
+    fixed=deepcopy(a)
+    fixed.update(summary='10月9日の報道時点では、知床沖の観光船沈没事故の控訴審は12月17日に札幌高裁で始まる予定だった。一方、証拠として保管していた船体は釧路地検が12月にも運航会社側へ返還する見通しとされた。',latest='10月9日、控訴審の初公判予定と釧路地検の船体返還方針が報じられた。',updated_at=now)
+    fixed['editorial_correction_sources']=['https://kumanichi.com/articles/2044923','https://www.fnn.jp/articles/-/1130228']
+    try:validate_saved_update(a,fixed)
+    except UpdateHeld:return 0
+    if publication_issues(fixed):return 0
+    baseline=o.get('base_digest') if o.get('status')=='prepared' else original
+    outbox[eid]={'base_digest':baseline,'event':fixed,'status':'prepared'}
+    ledger=Path(state)/'operator_legacy_fact_repairs.json'
+    items=json.loads(ledger.read_text()) if ledger.exists() else {'records':{}}
+    items['records'][eid]={'original_digest':original,'corrected_digest':_hash(fixed),'previous_summary':a['summary'],'previous_latest':a['latest'],'source_urls':fixed['editorial_correction_sources'],'reason':'原文の返還主体は釧路地検。札幌高裁は控訴審を開く裁判所。','checked_at':now}
+    atomic_save(ledger,items);events[events.index(a)]=fixed;public[public.index(v)]=fixed
+    return 1
 
 def source_rows():
     return [{'feed':f,'publisher':REGISTRY[f][0],'url':u,'title':t,'date':d,'summary':''} for f,u,t,d in _SOURCES]
