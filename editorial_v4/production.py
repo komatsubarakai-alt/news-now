@@ -19,6 +19,7 @@ from jma_system import triage as jma_triage, prefilter_routines, separate_body_o
 from jma_backfill import reserved as reserved_jma_backfill
 from pending_peer import PendingPeers
 from legacy_migration import migrate_legacy,bridge_legacy,legacy_stats
+import operator_legacy as legacy_operator
 from review_retry import prepare_review_retries,mark_review,retry_payload
 from ai_cost_control import BudgetExceeded
 from tracking_v1 import atomic_save,date_time,apply_report,update_lifecycle,completion_verified
@@ -625,6 +626,80 @@ def operator_verified_policy(state,db,events,public,outbox,now,decisions=_OPERAT
   count+=1
  return count
 
+def legacy_operator_publications(state,db,events,public,outbox,now):
+ # Manual sources are finite, verified with the normal source adapter.
+ # Existing Google relay rows are never retransmitted or treated as bodies.
+ found=legacy_operator.verified_sources(db,state,body)
+ count=0
+ def mark(key,eid,reason,state_name='operator_source_verified'):
+  for v in db.values():
+   if v.get('body_key')==key and v.get('state') in ('ready','review','classified','operator_source_verified'):
+    v.update(state=state_name,event_id=eid,reason=reason)
+ def publish(priv,before):
+  pub=public_event(priv);eid=pub['event_id']
+  try:validate_saved_update(before,pub)
+  except UpdateHeld:return False
+  if publication_issues(pub):return False
+  o=outbox.get(eid,{})
+  if o.get('status') in ('conflict','withdrawn_editorial'):return False
+  baseline=o.get('base_digest') if o.get('status')=='prepared' else _hash(before)
+  outbox[eid]={'base_digest':baseline,'event':pub,'status':'prepared'}
+  path=state/'tracking'/(eid+'.json');path.parent.mkdir(exist_ok=True,parents=True);atomic_save(path,priv)
+  if before is None:events.append(pub)
+  else:events[events.index(before)]=pub
+  public[:]=[e for e in public if e.get('event_id')!=eid]+[pub]
+  return True
+ # School meal press conference contains multiple unrelated topics. Use
+ # it as corroboration for the already published case, not a new event
+ # nor a forced merge based on a generic press-conference headline.
+ if legacy_operator.SCHOOL_URL in found:
+  key,q=found[legacy_operator.SCHOOL_URL]
+  if all(w in q['body'] for w in ('給食費の無償化','基準','量や献立')) and any(e['event_id']==legacy_operator.SCHOOL_EVENT and e.get('publication_status')!='held' for e in public):
+   mark(key,legacy_operator.SCHOOL_EVENT,'operator_official_same_policy_evidence_private')
+ # For the two company releases, verify literal separate anchors in the
+ # already published case AND complete official source before adding it.
+ for url,anchors in zip(legacy_operator.TAXI_URLS,(('エゾタク','タクシーブランド'),('エゾタク','江別ハイヤー'))):
+  if url not in found:continue
+  key,q=found[url];a=event_article(q)
+  target=next((e for e in events if e['event_id']==legacy_operator.TAXI_EVENT and e.get('publication_status')!='held' and not e.get('merged_into')),None)
+  if not target or excluded(a,load_corrections()):continue
+  if any(x['url']==url and x.get('verified_body_key')==key for x in target.get('articles',[])):
+   mark(key,target['event_id'],'operator_official_source_attached','accepted');continue
+  prior=next((x for x in target.get('articles',[]) if all(t in article_content(x) for t in anchors)),None)
+  if not prior or not all(t in article_content(a) for t in anchors):continue
+  report={'relation':'same_event','event_id':target['event_id'],'confidence':'high','multi_event':False,'category':target['category'],'meaningful_change':False,
+   'evidence_urls':[a['url']],'identity_matches':[{'incoming_url':a['url'],'existing_url':prior['url'],'anchors':[{'kind':'case' if n==0 else 'detail','value':v,'incoming_quote':v,'existing_quote':v} for n,v in enumerate(anchors)]}],
+   'progress_evidence':[],'schedules':[],'completed':False,'completion_quote':''}
+  e=copy.deepcopy(target)
+  for old in e.get('articles',[]):
+   oldq=body(state,old.get('verified_body_key')) if old.get('verified_body_key') else None
+   if oldq and oldq['source_url']==old['url']:old['description']=oldq['body']
+  try:apply_report(e,[a],report,now)
+  except UpdateHeld:continue
+  if publish(e,target):
+   mark(key,target['event_id'],'operator_official_source_attached','accepted');count+=1
+ # The official first meeting is an identifiable procedure distinct from
+ # the previously published city department's establishment.
+ if legacy_operator.VICE_URL in found:
+  key,q=found[legacy_operator.VICE_URL];a=event_article(q);ident='北海道副首都推進会議';eid=str(uuid.uuid5(uuid.NAMESPACE_URL,'news-now:'+key))
+  existing=next((e for e in events if any(x['url']==a['url'] for x in e.get('articles',[]))),None)
+  if existing and existing.get('publication_status')!='held' and any(x['url']==a['url'] and x.get('verified_body_key')==key for x in existing.get('articles',[])):
+   mark(key,existing['event_id'],'operator_verified_first_meeting','accepted')
+  elif not existing and not any(ident in e.get('event_name','') for e in events) and all(t in q['body'] for t in (ident,'出席しました','指定申請')) and not excluded(a,load_corrections()):
+   e={'event_id':eid,'event_name':'北海道副首都推進会議の初会合','category':'政策・制度','tracking_value':'medium','created_at':date_time(q['date']).isoformat(),'articles':[]}
+   text='10月15日、北海道副首都推進会議の初会合が開かれ、札幌市長が出席した。道と市は副首都の指定申請に向け、経済・教育・防災などで連携協約を検討する。指定されたという発表ではない。'
+   report={'relation':'new_event','confidence':'high','multi_event':False,'event_id':'','meaningful_change':False,'current_stage':'第1回会議開催','summary':text,'latest':text,'next_watch':'指定申請に向けた連携協約と国の制度要件を確認する。','completed':False,'completion_quote':'','evidence_urls':[a['url']],'identity_matches':[],'event_identity':{'value':ident,'url':a['url'],'quote':ident},'progress_evidence':[],'schedules':[]}
+   try:
+    apply_report(e,[a],report,now,initial=True);e['v1_enriched']=True
+    if publish(e,None):mark(key,eid,'operator_verified_first_meeting','accepted');count+=1
+   except UpdateHeld:pass
+ # Any unresolved manually selected source remains explicit private review.
+ for url,(key,q) in found.items():
+  for v in db.values():
+   if v.get('body_key')==key and v.get('operator_manual_source') and v.get('state')=='ready':
+    v.update(state='review',reason='operator_verified_source_case_link_pending')
+ return count
+
 def advance_dormancy(events,public,outbox,now):
  # Reuse the established 180-day rule and schedule protection. Do not run
  # general migration against unrelated public data, or revive held/merged cases.
@@ -649,8 +724,9 @@ def advance_dormancy(events,public,outbox,now):
   changed+=1
  return changed
 
-def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lambda:None,now=None):
+def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lambda:None,now=None,manual_legacy=False,operator_fetch=False):
  if collect and allow_ai and ask_fn is None:raise ValueError('paid_AI_requires_independent_worker')
+ if operator_fetch and (collect or allow_ai or not manual_legacy or reader is None):raise ValueError('operator_fetch_must_be_finite_unpaid')
  state=Path(state);state.mkdir(parents=True,exist_ok=True);now=now or datetime.now(timezone.utc);stamp=now.isoformat()
  journal=ResponseJournal(state,persist)
  if ask_fn is None:ask_fn=lambda args:ask(args,audit=journal.record)
@@ -673,10 +749,11 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
   atomic_save('events.json',events);atomic_save('public_events.json',public)
  recovered_updates+=operator_published
  legacy=migrate_legacy(state,db,now)
- rows=[];failed=[];issues=[];result={'payload':[]};jma_prefiltered=0
+ rows=[];failed=[];issues=[];result={'payload':[]};jma_prefiltered=0;manual_added=0
  if collect:
   if reader is None:raise ValueError('collector_requires_reader')
   data,failed=read_registered_feeds(AUTO_KEYS,reader);rows,issues=collect_snapshot(data);merge_rows(db,rows,stamp)
+  if manual_legacy:manual_added=legacy_operator.prepare_sources(db,merge_rows,stamp)
   # Direct e-Gov archive is stored in the private repository by its own collector.
   inbox=state/'egov_inbox'
   for p in sorted(inbox.glob('*.json')) if inbox.exists() else []:
@@ -687,8 +764,18 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
     db.setdefault('import:'+key,{'row':{'feed':q['feed'],'url':q['source_url'],'title':q['rss_title'],'date':q['date']},'first_seen_at':stamp,'state':'ready','body_key':key,'attempts':0})
   jma_prefiltered=prefilter_routines(db,stamp)
   reserved=reserved_jma_backfill(state)
-  order=separate_body_order(db,[k for k in pending_order(db) if k not in reserved],reader.left,jma_limit=getattr(reader,"jma_left",None),other_limit=getattr(reader,"other_left",None));selected=[db[k]['row'] for k in order]
+  ordered=[k for k in pending_order(db) if k not in reserved]
+  if manual_legacy:ordered.sort(key=lambda k:not (db[k].get('operator_manual_source') and not db[k].get('attempts')))
+  order=separate_body_order(db,ordered,reader.left,jma_limit=getattr(reader,"jma_left",None),other_limit=getattr(reader,"other_left",None));selected=[db[k]['row'] for k in order]
   result=prepare_personal(selected,reader,events,max_items=max(len(selected),1),archive_dir=state/'snapshots')
+ elif operator_fetch:
+  manual_added=legacy_operator.prepare_sources(db,merge_rows,stamp)
+  # Only finite named manual decision sources; no RSS polling at all.
+  allowed={x['url'] for x in legacy_operator.source_rows()}
+  order=[k for k,v in db.items() if v.get('state')=='waiting_body' and v.get('operator_manual_source') and v.get('row',{}).get('url') in allowed]
+  if order:
+   result=prepare_personal([db[k]['row'] for k in order],reader,events,max_items=len(order),archive_dir=state/'snapshots')
+ if collect or operator_fetch:
   for k in order:db[k]['attempts']+=1
   for q in result['payload']:
    rec=result['records'][q['id']];key=archive(state,q)
@@ -701,6 +788,11 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
    for original in members.values():
     k=original['digest']
     if k in db:db[k].update(state='ready',body_key=key)
+ operator_legacy_published=0;operator_legacy_stats={}
+ if manual_legacy:
+  operator_legacy_published=legacy_operator_publications(state,db,events,public,outbox,now)
+  operator_legacy_stats=legacy_operator.adjudicate_legacy(state,db,public,body,stamp)
+  recovered_updates+=operator_legacy_published
  legacy['linked_this_run']=bridge_legacy(state,db)
  legacy.update(legacy_stats(db))
  # An exact body already processed in a previous cycle needs no new AI.
@@ -727,7 +819,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
     large_review+=1
  jma_stats['large_verified_review']=large_review
  atomic_save(state/'queue.json',db);atomic_save(state/'body_fingerprints.json',fingerprints);atomic_save(state/'publication_outbox.json',outbox);persist()  # Save every verified full body and machine outbox before any AI cost.
- stats={'mode':'collect' if collect else 'ai_only','feed_counts':{k:sum(r['feed']==k for r in rows) for k in AUTO_KEYS} if collect else {},'failed_feeds':{k:reader.failure_reason.get(REGISTRY[k][1],'unknown') for k in failed},'parse_failed':[x['feed'] for x in issues],'verified_this_run':len(result['payload']),'ai_classified':0,'published_updates':recovered_updates,'audit_corrected_answers':corrected,'audit_withdrawn_public_events':withdrawn,'audit_repaired_public_events':audited_visible,'audit_repaired_classifications':audited_classification,'operator_verified_publications':operator_published,'legacy_migration':legacy,'jma_system':jma_stats,'jma_machine_publication':machine_stats,'jma_collection_requests':120-reader.jma_left if collect and hasattr(reader,'jma_left') else 0,'general_collection_requests':120-reader.other_left if collect and hasattr(reader,'other_left') else 0,'jma_ai_classified':0,'jma_ai_attempted':0,'jma_ai_calls':0}
+ stats={'mode':'collect' if collect else 'operator_only' if operator_fetch else 'ai_only','feed_counts':{k:sum(r['feed']==k for r in rows) for k in AUTO_KEYS} if collect else {},'failed_feeds':{k:reader.failure_reason.get(REGISTRY[k][1],'unknown') for k in failed},'parse_failed':[x['feed'] for x in issues],'verified_this_run':len(result['payload']),'ai_classified':0,'published_updates':recovered_updates,'audit_corrected_answers':corrected,'audit_withdrawn_public_events':withdrawn,'audit_repaired_public_events':audited_visible,'audit_repaired_classifications':audited_classification,'operator_verified_publications':operator_published,'legacy_operator_manual_review':operator_legacy_stats,'legacy_operator_source_added':manual_added,'legacy_operator_publication_updates':operator_legacy_published,'legacy_migration':legacy,'jma_system':jma_stats,'jma_machine_publication':machine_stats,'jma_collection_requests':120-reader.jma_left if collect and hasattr(reader,'jma_left') else 0,'general_collection_requests':120-reader.other_left if collect and hasattr(reader,'other_left') else 0,'jma_ai_classified':0,'jma_ai_attempted':0,'jma_ai_calls':0}
  policy_revision=hashlib.sha256((c.SINGLE_PROMPT+c.PAIR_PROMPT+IDENTITY_RULES+'peer-review-v1').encode()).hexdigest()
  body_loader=lambda key:body(state,key)
  stats['review_retries']={'scheduled':0}
@@ -821,7 +913,7 @@ if __name__=='__main__':
  token=os.environ.pop('NEWS_NOW_STATE_TOKEN','');dst,branch=checkout(Path(os.environ['RUNNER_TEMP'])/'news-now-private-state',token)
  def save():commit(dst,branch,token)
  mode=os.environ.get('NEWSNOW_MODE','collect')
- if mode not in ('collect','ai_only'):raise ValueError('invalid_production_mode')
+ if mode not in ('collect','ai_only','operator_only'):raise ValueError('invalid_production_mode')
  state=dst/'newsnow-v4';incoming={'status':'not_requested','imported':0}
  from jma_backfill import sync as sync_jma_backfill,cohort_status
  try:
@@ -835,10 +927,14 @@ if __name__=='__main__':
   cert,key=ensure_key(state);save()
   print('EGOV-INGRESS-CERT '+__import__('base64').b64encode(cert.read_bytes()).decode(),flush=True)
   incoming=import_branch(state,cert,key);save()
-  result=run(state,reader=DedicatedJMAReader(live=True),collect=True,allow_ai=False,persist=save)
+  result=run(state,reader=DedicatedJMAReader(live=True),collect=True,allow_ai=False,persist=save,manual_legacy=True)
+ elif mode=='operator_only':
+  # No regular RSS or paid API. The finite, source-by-source reviewed set
+  # uses exactly the existing source registry and robots-aware reader.
+  result=run(state,reader=PersonalReader(live=True,max_requests=20),collect=False,allow_ai=False,persist=save,manual_legacy=True,operator_fetch=True)
  else:
   # No RSS read, HTTP body fetch or e-Gov import is performed here.
-  result=run(state,collect=False,allow_ai=os.environ.get('NEWSNOW_AI_ENABLED')=='true',persist=save)
+  result=run(state,collect=False,allow_ai=os.environ.get('NEWSNOW_AI_ENABLED')=='true',persist=save,manual_legacy=True)
  result['egov_ingress']=incoming
  result['jma_backfill']=backfill
  result['jma_original_cohort']=cohort_status(state,load(state/'queue.json',{}))
