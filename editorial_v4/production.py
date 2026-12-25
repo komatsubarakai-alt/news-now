@@ -15,7 +15,7 @@ from api import dump
 from production_ai import ask
 from ai_audit import ResponseJournal
 from jma_warning_guard import guard_new_candidate
-from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, earthquake_bulletin_fact, earthquake_variant_fact, earthquake_identity, warning_facts, warning_downward_transition, track_key as jma_track_key, FEEDS as JMA_FEEDS
+from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, earthquake_bulletin_fact, earthquake_variant_fact, earthquake_identity, warning_facts, warning_downward_transition, historical_threshold_notice, warning_secondary_expansion, track_key as jma_track_key, FEEDS as JMA_FEEDS
 from jma_backfill import reserved as reserved_jma_backfill
 from pending_peer import PendingPeers
 from legacy_migration import migrate_legacy,bridge_legacy,legacy_stats
@@ -504,6 +504,37 @@ def archive_unlinked_warning_transitions(state,db,events,now):
  for key,group in groups.items():
   if len(group)!=len(by_key[key]) or any(v.get('event_id') or v.get('editorial_correction') or v.get('previous_event_id') for v in group):continue
   q=body(state,key);detail=warning_downward_transition(q) if q else None
+  notice_proof=None;expansion=False;prior_top_proof=None
+  if not detail and q:
+   notice=historical_threshold_notice(q)
+   candidate_detail=warning_downward_transition(q,repeated_notice=notice) if notice else None
+   expansion_detail=None if candidate_detail else warning_secondary_expansion(q,repeated_notice=notice)
+   if candidate_detail or expansion_detail:
+    # Same office suffix and 48h window bound local reads. Actual official
+    # prior body (not a title match) must prove the repeated state.
+    base=candidate_detail or expansion_detail;at=max(date_time(f['report_at']) for f in base['changes'])
+    suffix=q['source_url'].rsplit('_',1)[-1];candidates={}
+    for oldkey,oldrows in by_key.items():
+     if oldkey==key:continue
+     oldrow=oldrows[0].get('row',{});oldat=date_time(oldrow.get('date'))
+     if oldrow.get('feed')=='jma_extra' and oldrow.get('url','').endswith('_'+suffix) and re.search(r'_VPWW(?:53|54|55|56|57|58|59|60|61)_',oldrow.get('url','')) and oldat and 0<(at-oldat).total_seconds()<=48*3600:candidates[oldkey]=oldat
+    for oldkey in sorted(candidates,key=candidates.get,reverse=True)[:60]:
+     old=body(state,oldkey)
+     if not old:break
+     if notice:
+      office,report,text=notice;proof=historical_threshold_notice(old)
+      if not proof or proof[0]!=office or proof[2]!=text or date_time(proof[1])>=at:break
+      notice_proof={'prior_body_key':oldkey,'prior_report_at':proof[1],'office':office}
+     if expansion_detail:
+      prior=warning_facts(old)
+      if not prior:break
+      # Require explicit earlier warning in every same top area and kind.
+      actual={(jma_track_key(f),f['kind'],f['kind_code']) for f in prior[0] if f['status'] in ('発表','継続') and date_time(f['report_at'])<at and '府県予報区等' in f['area_type']}
+      if not set(expansion_detail['required_prior_top']).issubset(actual):break
+      prior_top_proof={'prior_body_key':oldkey,'verified_top_warning_keys':expansion_detail['required_prior_top']}
+      detail=expansion_detail;expansion=True
+     else:detail=candidate_detail
+     break
   if not detail:continue
   stamp=max(date_time(f['report_at']) for f in detail['changes']);keys=set(detail['track_keys']);u=q['source_url']
   if stamp>now:continue
@@ -514,13 +545,16 @@ def archive_unlinked_warning_transitions(state,db,events,now):
   matching|={eid for eid,t,src in generic if src==u or abs((t-stamp).total_seconds())<=3*86400}
   if matching:
    result['public_case_held']+=len(group);continue
-  record={'body_key':key,'report_at':stamp.isoformat(),'track_keys':detail['track_keys'],'public_case_matches':[], 'decision':'official_downward_transition_private','checked_at':now.isoformat()}
+  record={'body_key':key,'report_at':stamp.isoformat(),'track_keys':detail['track_keys'],'public_case_matches':[], 'decision':'official_secondary_expansion_private' if expansion else 'official_downward_transition_private','checked_at':now.isoformat()}
+  if notice_proof:record['previous_identical_threshold_notice']=notice_proof
+  if prior_top_proof:record['previous_top_warning']=prior_top_proof
   # Retain exact prior model output, queue clock, original source and its
   # complete parser facts in the existing append-only JMA system records.
   for v in group:
    if v.get('jma_ai_lane') or v.get('raw_answer'):v['jma_ai_ever']=True
    v.pop('jma_ai_lane',None)
-   v.update(state='jma_system_tracked',reason='jma_warning_downward_transition_private',jma_warning_transition=copy.deepcopy(record));result['archived']+=1
+   v.update(state='jma_system_tracked',reason='jma_warning_secondary_expansion_private' if expansion else 'jma_warning_downward_transition_private',jma_warning_transition=copy.deepcopy(record));result['archived']+=1
+   if expansion:result['expansion_archived']=result.get('expansion_archived',0)+1
  return result
 
 def known_later_warning_transition(q,state):
@@ -1142,7 +1176,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  jma_pair_stats=jma_pair_ready(state,db,body,archive)
  jma_stats=jma_triage(state,db,body,now=stamp,prefiltered=jma_prefiltered)
  downward=archive_unlinked_warning_transitions(state,db,events,now)
- jma_stats['warning_transition_private']=downward['archived'];jma_stats['warning_transition_public_case_held']=downward['public_case_held']
+ jma_stats['warning_transition_private']=downward['archived']-downward.get('expansion_archived',0);jma_stats['warning_expansion_private']=downward.get('expansion_archived',0);jma_stats['warning_transition_public_case_held']=downward['public_case_held']
  jma_stats['waiting_after']-=downward['archived'];jma_stats['jma_waiting_after']-=downward['archived'];jma_stats['reduced']+=downward['archived'];jma_stats['cumulative_system_tracked']+=downward['archived']
  machine_stats=machine_quake_publications(state,db,events,public,outbox,now)
  recovered_updates+=machine_stats['published_updates']

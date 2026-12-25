@@ -226,7 +226,26 @@ def warning_facts(q):
 # The source is a warning status report, not proof of new disaster damage.
 # Only explicit downward transitions with no newly issued kind are eligible.
 _TRANSITION_IMPACT=re.compile(r'被害が発生|被害が出|被害を確認|冠水した|冠水して|浸水した|浸水して|地震が発生|竜巻が発生|土砂災害が発生|負傷者|けが人|死者|避難指示が発令')
-def warning_downward_transition(q):
+def historical_threshold_notice(q):
+    """A narrow structural recognition of an existing earthquake-related
+    threshold operation notice, not a new quake or changed threshold."""
+    if not q or '暫定基準で運用しています。' not in q.get('body','') or not warning_facts(q):return None
+    out=[]
+    for r in roots(q):
+        c,h,b=(child(r,k) for k in ('Control','Head','Body'))
+        if any(x is None for x in (c,h,b)):return None
+        notice=child(b,'Notice')
+        if notice is None or len(notice):return None
+        text=unicodedata.normalize('NFKC',(notice.text or '').strip())
+        pat=r'\[危険警報・氾濫特別警報の発表状況\]\s*なし\s*\[お知らせ\]\s*令和[0-9]+年(?:[0-9]+月[0-9]+日に発生した[^。]{1,24}の地震で、揺れの大きかった[^。]{1,24}については、|[^。]{1,16}地震に伴い、揺れの大きかった[^。]{1,24}では、)土砂災害に関する警報等の発表基準について通常より引き下げた暫定基準で運用しています。'
+        if not re.fullmatch(pat,text):return None
+        office=val(c,'EditorialOffice');report=val(h,'ReportDateTime')
+        if not office or not time_of(report):return None
+        out.append((office,report,text))
+    if not out or any(x!=out[0] for x in out):return None
+    return out[0]
+
+def warning_downward_transition(q,repeated_notice=None):
     result=warning_facts(q)
     if not result:return None
     facts,mode=result
@@ -245,11 +264,49 @@ def warning_downward_transition(q):
         for n in b:
             if local(n)!='Notice':continue
             t=unicodedata.normalize('NFKC',(n.text or '').strip())
-            if len(n) or t and not re.fullmatch(r'\[危険警報・氾濫特別警報の発表状況\]\s*なし(?:\s*\[お知らせ\]\s*なし)?',t):return None
+            if len(n):return None
+            if t and not re.fullmatch(r'\[危険警報・氾濫特別警報の発表状況\]\s*なし(?:\s*\[お知らせ\]\s*なし)?',t):
+                if not repeated_notice or historical_threshold_notice(q)!=repeated_notice:return None
         if any(local(n)=='MeteorologicalInfos' and not (n.get('type') or '').startswith('量的予想時系列') for n in b):return None
         if any(local(n) in ('Observation','Actual','Observed') for n in b.iter()):return None
         if any(_TRANSITION_IMPACT.search((n.text or '').strip()) for n in r.iter() if local(n)=='Text'):return None
     return {'facts':facts,'changes':changes,'track_keys':sorted({track_key(f) for f in changes})}
+
+def warning_secondary_expansion(q,repeated_notice=None):
+    """A lower-area expansion of an existing ordinary prefectural warning.
+    Never treat it as a new separate incident. Initial prefectural issuance,
+    severe release, special alerts, impact narratives and unknown formats stay."""
+    if not q or product(q.get('feed'),q.get('source_url')) not in ('VPWW53','VPWW54'):return None
+    result=warning_facts(q)
+    if not result:return None
+    facts,mode=result
+    if mode!='ai':return None
+    serious=lambda f:'警報' in f['kind'] and '注意報' not in f['kind']
+    if any(f['status']==DOWNGRADE or serious(f) and (f['status']=='解除' or '特別' in f['kind'] or '危険' in f['kind']) for f in facts):return None
+    added=[f for f in facts if serious(f) and f['status']=='発表']
+    if not added:return None
+    tops=[f for f in facts if '府県予報区等' in f['area_type'] and serious(f)]
+    if not tops or any(f['status']!='継続' or f['change_status'] not in ('',QUANTITY_ONLY) and '変化有' in f['change_status'] for f in tops):return None
+    related=[]
+    for f in added:
+        if '府県予報区等' in f['area_type']:return None
+        matching=[top for top in tops if top['office']==f['office'] and top['kind']==f['kind'] and top['kind_code']==f['kind_code'] and top['report_at']==f['report_at']]
+        if len(matching)!=1:return None
+        related+=matching
+    for r in roots(q):
+        b=child(r,'Body')
+        if b is None or any(local(n) not in ('Warning','Notice','MeteorologicalInfos') for n in b):return None
+        for n in b:
+            if local(n)!='Notice':continue
+            t=unicodedata.normalize('NFKC',(n.text or '').strip())
+            if len(n):return None
+            if t and not re.fullmatch(r'\[危険警報・氾濫特別警報の発表状況\]\s*なし(?:\s*\[お知らせ\]\s*なし)?',t):
+                if not repeated_notice or historical_threshold_notice(q)!=repeated_notice:return None
+        if any(local(n)=='MeteorologicalInfos' and not (n.get('type') or '').startswith('量的予想時系列') for n in b):return None
+        if any(local(n) in ('Observation','Actual','Observed') for n in b.iter()):return None
+        if any(_TRANSITION_IMPACT.search((n.text or '').strip()) for n in r.iter() if local(n)=='Text'):return None
+    proof={(track_key(f),f['kind'],f['kind_code']) for f in related}
+    return {'facts':facts,'changes':added,'track_keys':sorted({track_key(f) for f in added+related}),'required_prior_top':sorted(proof)}
 
 def earthquake_fact(q):
     # Only observed, ordinary, complete VXSE53, not predictions, tsunami
