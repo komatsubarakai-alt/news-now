@@ -1,6 +1,6 @@
 """Production candidate adapter. Private full bodies and history, public events
 only through existing identity/publication guards. No legacy RSS-only AI."""
-import sys,os,json,hashlib,copy,uuid
+import sys,os,json,hashlib,copy,uuid,re,unicodedata
 from pathlib import Path
 from datetime import datetime,timezone
 # Invoked as python editorial_v4/production.py; reuse root budget and tracking.
@@ -95,7 +95,7 @@ def compare_full(q,old,ask_fn):
  fixed=c.normalize_negative_pair(res,old,q,pr)
  if fixed is None:raise ValueError('pair_format_or_evidence_invalid')
  return fixed
-def egov_opening_schema(url):
+def egov_opening_schema(url,title=None):
  # An initial official consultation has no existing target; strict JSON
  # prevents invented schedule statuses and wrong keys without forcing certainty.
  def st(vals=None):return {'type':'string',**({'enum':vals} if vals is not None else {})}
@@ -110,6 +110,10 @@ def egov_opening_schema(url):
   'event_identity':obj({'value':st(),'url':st(['',url]),'quote':st()}),
   'progress_evidence':arr(obj({'url':st([url]),'quote':st()})),
   'schedules':arr(obj({'label':st(),'quote':st(),'source_url':st([url]),'status':st(['scheduled','completed','cancelled'])}))}
+ # An empty schedule array is a structural constraint when the title
+ # contains no explicit calendar date. No model guess from body timestamps.
+ if title is not None and not re.search(r'\d{4}年|\d{1,2}月\d{1,2}日|\d{4}[-/]\d{1,2}[-/]\d{1,2}',unicodedata.normalize('NFKC',title)):
+  fields['schedules']['maxItems']=0
  return {'type':'json_schema','name':'egov_opening_tracking','strict':True,'schema':obj(fields)}
 
 def edit_report(q,answer,full_events,ask_fn):
@@ -123,10 +127,13 @@ def edit_report(q,answer,full_events,ask_fn):
  # An explicit initial consultation is not uncertain solely because there
  # is no existing event to match. Confidence still depends on the evidence.
  if q.get('feed') in ('egov_list','egov_result') and answer['route']=='new_candidate' and not full_events:
-  instructions+='\n公式の意見公募の開始が本文に明記され、同一案件の既存候補がなく、名称・事実・出典が明確なら、既存案件がないこと自体を低確度の理由にしない。新規案件のidentity_matchesは空配列でよい。予定はタイトル内に明示されたものだけ。各要素は指定されたlabel、quote、source_url、statusを必ず含み、該当しなければschedulesを空配列にする。推測で確度や掲載可否を上げない。'
+  instructions+='\n公式の単一案件・固有の名称・事実・出典が明確で同一案件の既存候補がない場合、既存案件がないこと自体を低確度の理由にしない。新規案件のidentity_matchesは空配列でよい。新規はこのサイトで初めて記録する案件という意味で、過去の手続きが存在しないと主張しない。推測で確度や掲載可否を上げない。予定はタイトル内に日付が明示されたものだけ。各要素は指定されたlabel、quote、source_url、statusを必ず含み、該当しなければschedulesを空配列にする。current_stage、summary、latest、next_watchは日本語にする。event_identity.valueは法令・制度の固有の短い語句をタイトルと引用の両方から完全一致で選ぶ。媒体名と誤認されやすい「デジタル」等の語句を含む長い題名全体でなく、その中の十分具体的な名称を選ぶ。'
   if q.get('feed')=='egov_list':
-   instructions+='\n判定を区別する。明示された単一の正式な公募開始・固有の案件名を確認でき、既存候補なしならrelation=new_event、event_id=""、identity_matches=[]とする。confidenceはその事実と名称の証明の強さだけで判断する。根拠が十分ならhigh、矛盾や曖昧さがあればuncertain/low。タイトルに日付を伴う予定の明示がなければ、本文の受付開始・締切日時をschedulesに入れない。schedules=[]を返す。本文で確認できる日時は事実として要約や今後の確認事項に記述してよいが、予定欄に入れない。statusはscheduled/completed/cancelledのみ。形式例のuncertain/lowは初期値の指定ではない。'
-   return ask_fn({'model':c.entry.MODEL,'instructions':instructions,'input':dump(context),'text':{'format':egov_opening_schema(article['url'])}})
+   instructions+='\n本文に明示された単一の正式な公募開始を確認でき、既存候補なしならrelation=new_event、event_id=""、identity_matches=[]とする。再公募や前報が明示され先行の同一性が判断できないときはuncertainを選べる。申請・募集開始は新制度の施行・完結ではない。current_stageの例は「意見募集開始」。'
+  else:
+   instructions+='\nこれは意見公募結果の公式掲載であり、題名に「意見公募について」とあっても開始とは限らない。本文の結果の公示日、提出意見数、命令等の公布日、意見公募手続を実施しなかった旨、命令等を定めない旨、今後の決定予定を区別する。意見公募を省略したと明記される場合は開始・実施と書かない。結果公表の事実だけで制度の施行や完結を確定しない。完結はタイトルで明示された根拠がある場合だけで、結果のみならcompleted=false、completion_quote=""。既存候補なしで固有案件の公式結果と事実が明確なら、新規登録の候補としてrelation=new_eventを選べるが、先行案件との関係が不明ならuncertainを維持する。current_stageの例は「意見募集結果公表」「意見公募省略・公布」「意見募集結果公表・決定待ち」。'
+  instructions+='\nconfidenceは事実と名称の証明の強さだけで判断する。根拠が十分ならhigh、矛盾や曖昧さがあればuncertain/low。タイトルに日付を伴う予定の明示がなければ本文の日時をschedulesに入れない。schedules=[]を返す。本文で確認できる日時は事実として要約や今後の確認事項に記述してよい。statusはscheduled/completed/cancelledのみ。形式例のuncertain/lowは初期値の指定ではない。'
+  return ask_fn({'model':c.entry.MODEL,'instructions':instructions,'input':dump(context),'text':{'format':egov_opening_schema(article['url'],article['title'])}})
  return ask_fn({'model':c.entry.MODEL,'instructions':instructions,'input':dump(context)})
 def update_candidate(q,a,events,state,ask_fn,now,*,required_event_id="",verified_peer_keys=()):
  a,_=guard_new_candidate(q,a)
@@ -316,6 +323,40 @@ def requeue_second_egov_tracking_audit(state,db):
    count+=1
  return count
 
+def requeue_third_egov_tracking_audit(state,db):
+ # Five actual responses audited independently against the exact source and
+ # verified queue hold. Save the raw response unmodified and retry only once.
+ from pending_peer import _egov_case
+ run='51839457511-1';count=0
+ expected={1:('141000253','event_name_unproved','new_event','high'),
+           8:('410080082','tracking_uncertain','uncertain','low'),
+           9:('198026202','tracking_uncertain','uncertain','low'),
+           17:('495250490','tracking_uncertain','uncertain','low'),
+           19:('225026067','tracking_uncertain','uncertain','low')}
+ for seq,(case,reason,relation,confidence) in expected.items():
+  files=list((state/'ai_audit'/run).glob(f'{seq:04d}-*.json'))
+  if len(files)!=1:continue
+  r=load(files[0],{})
+  if (r.get('run_id'),r.get('attempt'),r.get('sequence'),r.get('stage'))!=('51839457511','1',seq,'tracking'):continue
+  try:
+   i=json.loads(r['request']['input']);a=json.loads(next(x['text'] for o in r['response']['output'] for x in o.get('content',[]) if x.get('type')=='output_text'))
+   article=i['current_article'];url=article['url']
+  except (KeyError,ValueError,TypeError,StopIteration):continue
+  if i.get('existing_events')!=[] or i.get('route')!='new_candidate' or i.get('category')!='政策・制度' or (a.get('relation'),a.get('confidence'))!=(relation,confidence):continue
+  keys={v.get('body_key') for v in db.values() if v.get('row',{}).get('url')==url and v.get('body_key')}
+  for key in keys:
+   group=[v for v in db.values() if v.get('body_key')==key]
+   if any(v.get('tracking_audit_repair_v3') or v.get('editorial_correction') or v.get('previous_event_id') or v.get('event_id')
+       or v.get('state')!='review' or v.get('reason')!=reason or v.get('answer',{}).get('route')!='new_candidate'
+       or v.get('answer',{}).get('category')!='政策・制度' for v in group):continue
+   q=body(state,key)
+   if not q or not _egov_case(q) or _egov_case(q)[0]!=case or article!=source_full(event_article(q)):continue
+   for v in group:
+    v['tracking_audit_repair_v3']={'run':run,'sequence':seq,'previous_reason':reason}
+    v['state']='classified';v.pop('reason',None)
+   count+=1
+ return count
+
 def advance_dormancy(events,public,outbox,now):
  # Reuse the established 180-day rule and schedule protection. Do not run
  # general migration against unrelated public data, or revive held/merged cases.
@@ -398,7 +439,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  stats['review_retries']={'scheduled':0}
  peers=PendingPeers(state,db,body,compare_full,ask_fn,persist=persist)
  stats['pair_audit_repair']=peers.repair_audited_negatives()
- stats['tracking_audit_requeue']=requeue_audited_egov_tracking(state,db)+requeue_second_egov_tracking_audit(state,db)
+ stats['tracking_audit_requeue']=requeue_audited_egov_tracking(state,db)+requeue_second_egov_tracking_audit(state,db)+requeue_third_egov_tracking_audit(state,db)
  if stats['tracking_audit_requeue']:
   atomic_save(state/'queue.json',db);persist()
  if allow_ai:
