@@ -24,7 +24,7 @@ DOWNGRADE='警報から注意報'
 QUANTITY_ONLY='警報・注意報種別に変化無、量的予想事項等に変化有'
 STATUSES={'発表','継続','解除','発表警報・注意報はなし',DOWNGRADE}
 NO_WARNING='発表警報・注意報はなし'
-PARSER_VERSION=7
+PARSER_VERSION=8
 # Seven exact original records manually reviewed against official XML; each
 # contains only advisory states and no serious warning issuance/downgrade.
 OPERATOR_ADVISORY_KEYS={
@@ -132,6 +132,42 @@ def forecast_explanation_only(q):
             if not texts or any(not _forecast_narrative(x) for x in texts):return False
             if not any(x.get('type')=='予想' for x in meteor) and not any('見込みです' in x or 'おそれ' in x for x in texts):return False
     return True
+
+# The JMA technical specification distinguishes forecast-risk notices from
+# witnessed tornadoes. Only the exact non-witnessed form and its code 1,
+# short validity and every recognised area/status are archived privately.
+_TORNADO_AREA_TYPES={'竜巻注意情報（発表細分）','竜巻注意情報（一次細分区域等）','竜巻注意情報（市町村等をまとめた地域等）','竜巻注意情報（市町村等）'}
+_TORNADO_CAUTION_TEXT={'空の様子に注意してください','雷や急な風の変化など積乱雲が近づく兆しがある場合には、頑丈な建物内に移動するなど、安全確保に努めてください','落雷、ひょう、急な強い雨にも注意してください'}
+def tornado_risk_only(q):
+    if q.get('feed')!='jma_extra' or product(q.get('feed'),q.get('source_url')) not in ('VPHW50','VPHW51') or q.get('rss_title')!='竜巻注意情報':return None
+    rr=roots(q)
+    if not rr:return None
+    facts=[]
+    for r in rr:
+        c,h,b=(child(r,k) for k in ('Control','Head','Body'))
+        if any(x is None for x in (c,h,b)) or val(c,'Title')!='竜巻注意情報' or val(c,'Status')!='通常' or val(h,'InfoKind')!='竜巻注意情報' or val(h,'InfoType')!='発表':return None
+        if not re.fullmatch(r'.{0,32}(?:竜巻注意情報|気象防災速報[（(]竜巻注意[）)])',val(h,'Title')):return None
+        office=val(c,'PublishingOffice');stamp=val(h,'ReportDateTime');valid=val(h,'ValidDateTime')
+        if not office or not time_of(stamp) or not time_of(valid) or not time_of(q.get('date')) or not 0<(time_of(valid)-time_of(stamp)).total_seconds()<=7200 or abs((time_of(q['date'])-time_of(stamp)).total_seconds())>180:return None
+        he=child(h,'Headline');raw=unicodedata.normalize('NFKC',val(he,'Text') if he is not None else '')
+        if re.search(r'目撃|発生した|発生しました|観測|被害|確認された',raw):return None
+        clauses=[x.strip() for x in raw.split('。') if x.strip()]
+        if not clauses or not re.fullmatch(r'.{1,100}は、竜巻などの激しい突風が発生しやすい気象状況になっています',clauses[0]) or any(x not in _TORNADO_CAUTION_TEXT for x in clauses[1:]):return None
+        for k in h.iter():
+            if local(k)=='Kind' and (val(k,'Name'),val(k,'Code')) not in (('竜巻注意情報','1'),('なし','0')):return None
+        if not len(b) or any(local(w)!='Warning' or w.get('type') not in _TORNADO_AREA_TYPES for w in b):return None
+        for w in b:
+            for item in w:
+                if local(item)!='Item' or any(local(n) not in ('Kind','Area') for n in item):return None
+                area=child(item,'Area');kind=child(item,'Kind')
+                if area is None or kind is None or sum(local(n)=='Kind' for n in item)!=1:return None
+                name,code=val(area,'Name'),val(area,'Code');kn,kc,st=(val(kind,t) for t in ('Name','Code','Status'))
+                if not name or not code.isdigit() or (kn,kc,st) not in (('竜巻注意情報','1','発表'),('なし','0','なし')) or any(local(n) not in ('Name','Code','Status') for n in kind):return None
+                f={'office':office,'report_at':stamp,'valid_until':valid,'area_type':w.get('type'),'area_code':code,'area':name,'kind':kn,'kind_code':kc,'status':st,'phenomenon':'竜巻注意情報（発生予測）'}
+                if st=='発表':f['track_key']=track_key(f)
+                facts.append(f)
+    if not facts or not any(f['status']=='発表' for f in facts):return None
+    return list({json.dumps(f,ensure_ascii=False,sort_keys=True):f for f in facts}.values())
 
 def phenomenon(name):
     # A level/category change must stay in the same exact region/phenomenon
@@ -314,6 +350,7 @@ def triage(state,db,body,*,now,prefiltered=0):
             outcome=warning_facts(q)
             if forecast_body(q):rec={'mode':'routine_full','facts':[]}
             elif forecast_explanation_only(q):rec={'mode':'forecast_explanation','facts':[]}
+            elif (tornado:=tornado_risk_only(q)):rec={'mode':'tornado_risk','facts':tornado}
             elif (quake:=earthquake_fact(q)):rec={'mode':'earthquake_machine_candidate','facts':[],'earthquake':quake}
             elif outcome:
                 facts,mode=outcome
@@ -343,9 +380,9 @@ def triage(state,db,body,*,now,prefiltered=0):
                 row['state']='ready'
                 stats['earthquake_machine_candidates']+=1
                 continue  # publish only via the existing quake identity gate
-            if was_review and mode not in ('routine_full','warning_system','forecast_explanation'):
+            if was_review and mode not in ('routine_full','warning_system','forecast_explanation','tornado_risk'):
                 continue  # still held, no repeated paid retry or guessed new case
-            if mode in ('routine_full','warning_system','forecast_explanation'):
+            if mode in ('routine_full','warning_system','forecast_explanation','tornado_risk'):
                 if was_review:
                     row['jma_machine_review_resolved_from']=row.get('reason')
                     if key in OPERATOR_ADVISORY_KEYS:row['operator_review']={'at':now,'decision':'official_advisory_private','source_body_key':key}
