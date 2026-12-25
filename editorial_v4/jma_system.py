@@ -200,6 +200,28 @@ def earthquake_fact(q):
     if not time_of(q.get('date')) or abs((time_of(q['date'])-time_of(stamp)).total_seconds())>180:return None
     return {'event_id':eid,'origin':origin,'report_at':stamp,'area':name,'area_code':code,'magnitude':mag,'max_intensity':maxint}
 
+def earthquake_bulletin_fact(q):
+    """Exact ordinary VXSE51: observed intensity, not a new guessed hypocenter."""
+    if q.get('feed')!='jma_eqvol' or product(q.get('feed'),q.get('source_url'))!='VXSE51' or q.get('rss_title')!='震度速報':return None
+    rr=roots(q)
+    if len(rr)!=1:return None
+    r=rr[0];c,h,b=(child(r,x) for x in ('Control','Head','Body'))
+    if any(x is None for x in (c,h,b)) or val(c,'Status')!='通常' or val(c,'Title')!='震度速報' or val(h,'Title')!='震度速報' or val(h,'InfoType')!='発表' or val(h,'InfoKind')!='震度速報':return None
+    eid=val(h,'EventID');stamp=val(h,'ReportDateTime');target=val(h,'TargetDateTime')
+    intensity=child(b,'Intensity');obs=child(intensity,'Observation') if intensity is not None else None
+    headline=child(h,'Headline')
+    if obs is None or headline is None or not re.fullmatch(r'\d{14}',eid) or not val(headline,'Text') or '地震' not in val(headline,'Text'):return None
+    mx=val(obs,'MaxInt')
+    if mx not in ('3','4','5-','5+','6-','6+','7'):return None
+    if not time_of(target) or not time_of(stamp) or time_of(target)>time_of(stamp):return None
+    if not time_of(q.get('date')) or abs((time_of(q['date'])-time_of(stamp)).total_seconds())>180:return None
+    return {'event_id':eid,'report_at':stamp,'target':target,'max_intensity':mx}
+
+def earthquake_identity(q):
+    if not q:return None
+    f=earthquake_fact(q) or earthquake_bulletin_fact(q)
+    return f['event_id'] if f else None
+
 def track_key(f):
     # Scope is area-code scheme and phenomenon; do not merge administrative
     # aggregate levels or unrelated hazards. The history preserves separate
