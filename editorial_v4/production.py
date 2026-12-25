@@ -15,7 +15,7 @@ from api import dump
 from production_ai import ask
 from ai_audit import ResponseJournal
 from jma_warning_guard import guard_new_candidate
-from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, FEEDS as JMA_FEEDS
+from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, warning_facts, FEEDS as JMA_FEEDS
 from jma_backfill import reserved as reserved_jma_backfill
 from pending_peer import PendingPeers
 from legacy_migration import migrate_legacy,bridge_legacy,legacy_stats
@@ -133,7 +133,7 @@ def edit_report(q,answer,full_events,ask_fn):
   if q.get('feed')=='egov_list':
    instructions+='\n本文に明示された単一の正式な公募開始を確認でき、既存候補なしならrelation=new_event、event_id=""、identity_matches=[]とする。再公募や前報が明示され先行の同一性が判断できないときはuncertainを選べる。申請・募集開始は新制度の施行・完結ではない。current_stageの例は「意見募集開始」。'
   else:
-   instructions+='\nこれは意見公募結果の公式掲載であり、題名に「意見公募について」とあっても開始とは限らない。本文の結果の公示日、提出意見数、命令等の公布日、意見公募手続を実施しなかった旨、命令等を定めない旨、今後の決定予定を区別する。意見公募を省略したと明記される場合は開始・実施と書かない。結果公表の事実だけで制度の施行や完結を確定しない。完結はタイトルで明示された根拠がある場合だけで、結果のみならcompleted=false、completion_quote=""。既存候補なしで固有案件の公式結果と事実が明確なら、新規登録の候補としてrelation=new_eventを選べるが、先行案件との関係が不明ならuncertainを維持する。current_stageの例は「意見募集結果公表」「意見公募省略・公布」「意見募集結果公表・決定待ち」。'
+   instructions+='\nこれは意見公募結果の公式掲載であり、題名に「意見公募について」とあっても開始とは限らない。本文の結果の公示日、提出意見数、命令等の公布日、意見公募手続を実施しなかった旨、命令等を定めない旨、今後の決定予定を区別する。意見公募を省略したと明記される場合は開始・実施と書かない。結果公表の事実だけで制度の施行や完結を確定しない。完結はタイトルで明示された根拠がある場合だけで、結果のみならcompleted=false、completion_quote=""。既存候補なしで固有案件の公式結果と事実が明確なら、新規登録の候補としてrelation=new_eventを選べるが、先行案件との関係が不明ならuncertainを維持する。current_stageの例は「意見募集結果公表」「意見公募省略・公布」「意見募集結果公表・決定待ち」。本文に実際の公布日が記載されているときは公布済みであり、決定待ち・公布待ちと書かず、next_watchにも既に完了した公布や決定を将来の予定として記述しない。対象案を決定しない旨と修正案の募集開始は、その理由の明示に沿って書き、提出意見によって修正したと原因を推測しない。'
   instructions+='\nconfidenceは事実と名称の証明の強さだけで判断する。根拠が十分ならhigh、矛盾や曖昧さがあればuncertain/low。タイトルに日付を伴う予定の明示がなければ本文の日時をschedulesに入れない。schedules=[]を返す。本文で確認できる日時は事実として要約や今後の確認事項に記述してよい。statusはscheduled/completed/cancelledのみ。形式例のuncertain/lowは初期値の指定ではない。'
   return ask_fn({'model':c.entry.MODEL,'instructions':instructions,'input':dump(context),'text':{'format':egov_opening_schema(article['url'],article['title'])}})
  return ask_fn({'model':c.entry.MODEL,'instructions':instructions,'input':dump(context)})
@@ -469,6 +469,96 @@ def requeue_third_egov_tracking_audit(state,db):
    count+=1
  return count
 
+# Exact corrections from run 51846645145-1. They are grounded in the
+# original private, verified official document and immutable response.
+# Keep the original answer, history, publication ID and all source links.
+_FOURTH_TRACKING_AUDIT = (
+ (3,'580e0adefd6eb61e8a7113a2e0d6fdac05b67731d975d6b96d21d35ee25640e9',
+  'bb574fad-6755-5d12-94d2-3a4848976031','410080082',
+  ('命令等の公布日 2026年12月23日','意見公募手続を実施しませんでした。'),
+  {'next_watch':('今後、関連通達の公布や運用開始の案内が別途出るか確認する。','改正通達の適用・運用に関する追加の公表があるか確認する。')}),
+ (8,'77af14ad856981d8edee834a2cd7fd3c662d2256ea8c49eb433a29a65b113bba',
+  '0f252903-66ac-56e1-b2ea-2060f7af9b3b','225026067',
+  ('命令等の公布日 2026年12月23日','提出意見数 30'),
+  {'current_stage':('意見募集結果公表・決定待ち','意見募集結果公表・公布済み'),
+   'next_watch':('今後、改訂内容の決定や追加の公表があるか確認します。','監査基準改訂の適用や関連する追加の公表を確認します。')}),
+ (17,'954303e5e3aa31a2e860483b22e2aa4aa73dd888d381f695864bf09b839e017d',
+  'a99705a7-78fb-56e1-b617-aa896536d1f6','300090077',
+  ('新たに修正案を立案し意見募集を開始したことに伴い、命令等を定めないこととした。','提出意見数 3'),
+  {'summary':('法務省は、刑事訴訟法改正に伴う関係政令案の意見募集結果を公表し、提出意見を踏まえた修正案の別途募集開始により、この案は命令等を定めないことになったと示した。結果公表時点で提出意見は3件だった。',
+              '法務省は、刑事訴訟法改正に伴う関係政令案の意見募集結果を公表した。新たな修正案を立案して意見募集を開始したため、この案は命令等を定めないこととした。提出意見は3件だった。')}),
+)
+
+def _exact_audit(state,seq,stage,run='51846645145'):
+ files=list((state/'ai_audit'/(run+'-1')).glob(f'{seq:04d}-*.json'))
+ if len(files)!=1:return None
+ r=load(files[0],{})
+ if (r.get('run_id'),r.get('attempt'),r.get('sequence'),r.get('stage'))!=(run,'1',seq,stage):return None
+ try:
+  i=json.loads(r['request']['input']);a=json.loads(next(c['text'] for o in r['response']['output'] for c in o.get('content',[]) if c.get('type')=='output_text'))
+  return i,a
+ except (KeyError,ValueError,TypeError,StopIteration):return None
+
+def correct_verified_tracking_event(state,db,events,public,outbox,spec,now):
+ seq,key,eid,case,source_facts,fields=spec
+ group=[v for v in db.values() if v.get('body_key')==key]
+ if not group or any(v.get('state')!='accepted' or v.get('event_id')!=eid or v.get('editorial_correction') for v in group):return 0
+ q=body(state,key)
+ from pending_peer import _egov_case
+ if not q or q.get('feed')!='egov_result' or not _egov_case(q) or _egov_case(q)[0]!=case or any(f not in q['body'] for f in source_facts):return 0
+ audit=_exact_audit(state,seq,'tracking')
+ if not audit:return 0
+ i,answer=audit
+ if i.get('current_article')!=source_full(event_article(q)) or answer.get('relation')!='new_event' or any(answer.get(k)!=v[0] for k,v in fields.items()):return 0
+ event=next((e for e in events if e.get('event_id')==eid),None)
+ projection=next((e for e in public if e.get('event_id')==eid),None)
+ path=state/'tracking'/(eid+'.json')
+ private=load(path,None)
+ o=outbox.get(eid,{})
+ if not event or not projection or not private or o.get('status') in ('conflict','withdrawn_editorial'):return 0
+ for item in (event,projection,private):
+  if item.get('publication_status')=='held' or item.get('merged_into') or [a.get('verified_body_key') for a in item.get('articles',[])]!=[key]:return 0
+  if any(item.get(k)!=v[0] for k,v in fields.items()):return 0
+ corrected=copy.deepcopy(private)
+ for k,(_,new) in fields.items():corrected[k]=new
+ corrected['updated_at']=now.isoformat()
+ # No fabricated progress, date, or completion. Keep a private correction
+ # history with exact original values and originating response.
+ corrected.setdefault('editorial_audit_history',[]).append({'run':'51846645145','sequence':seq,'at':now.isoformat(),'before':{k:v[0] for k,v in fields.items()}})
+ pub=copy.deepcopy(projection)
+ for k,(_,new) in fields.items():pub[k]=new
+ pub['updated_at']=now.isoformat()
+ try:validate_saved_update(event,pub)
+ except UpdateHeld:return 0
+ if publication_issues(pub):return 0
+ baseline=o.get('base_digest') if o.get('status')=='prepared' else _hash(event)
+ outbox[eid]={'base_digest':baseline,'event':pub,'status':'prepared'}
+ atomic_save(path,corrected)
+ events[events.index(event)]=pub
+ public[public.index(projection)]=pub
+ for v in group:v['tracking_audit_correction_v4']={'run':'51846645145','sequence':seq,'at':now.isoformat()}
+ return 1
+
+def fourth_audit_corrections(state,db,events,public,outbox,now):
+ count=sum(correct_verified_tracking_event(state,db,events,public,outbox,spec,now) for spec in _FOURTH_TRACKING_AUDIT)
+ key='ea04b6c9c357cf38838e575324a6eeb73186fe87bce6b81e2464f05443805c91'
+ group=[v for v in db.values() if v.get('body_key')==key]
+ if not group or any(v.get('state')!='review' or v.get('reason')!='prior_case_missing' or v.get('editorial_correction') or v.get('event_id') for v in group):return count,0
+ q=body(state,key);a=_exact_audit(state,7,'classification')
+ if not q or not a:return count,0
+ i,y=a;raw=y.get(i.get('id'))
+ old='秋田県の警報・注意報で、沿岸部を中心に風雪注意報と波浪注意報が継続・発表され、内陸などでは解除されるなど、注意報の状態が更新されているため。'
+ facts=warning_facts(q)
+ if (not raw or raw.get('reason')!=old or i.get('body')!=q['body'] or i.get('source_url')!=q.get('source_url') or not facts
+     or not any(f['status']=='警報から注意報' and f['kind']=='波浪注意報' and f['area']=='秋田県' for f in facts[0])
+     or any(v.get('answer',{}).get('reason')!=old or v.get('raw_answer')!=raw for v in group)):return count,0
+ for v in group:
+  v['previous_normalized_answer']=copy.deepcopy(v['answer'])
+  v['answer']['reason']='秋田県では波浪警報から波浪注意報へ移行。風雪注意報の継続や一部解除、雷注意報の解除も公式電文に明記。新規発生とはせず、既存案件との照合が必要。'
+  v['editorial_correction']='2026-12-26-fourth-audit'
+  v['jma_system']['parser_version']=4
+ return count,1
+
 def advance_dormancy(events,public,outbox,now):
  # Reuse the established 180-day rule and schedule protection. Do not run
  # general migration against unrelated public data, or revive held/merged cases.
@@ -506,6 +596,11 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
   # Do not wait for network collection/AI to make a verified correction.
   if withdrawn:atomic_save('events.json',events);atomic_save('public_events.json',public)
  recovered_updates=apply_outbox(events,public,outbox)
+ audited_visible,audited_classification=fourth_audit_corrections(state,db,events,public,outbox,now)
+ if audited_visible or audited_classification:
+  atomic_save(state/'queue.json',db);atomic_save(state/'publication_outbox.json',outbox);persist()
+  if audited_visible:atomic_save('events.json',events);atomic_save('public_events.json',public)
+ corrected+=audited_visible+audited_classification
  legacy=migrate_legacy(state,db,now)
  rows=[];failed=[];issues=[];result={'payload':[]};jma_prefiltered=0
  if collect:
@@ -561,7 +656,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
     large_review+=1
  jma_stats['large_verified_review']=large_review
  atomic_save(state/'queue.json',db);atomic_save(state/'body_fingerprints.json',fingerprints);atomic_save(state/'publication_outbox.json',outbox);persist()  # Save every verified full body and machine outbox before any AI cost.
- stats={'mode':'collect' if collect else 'ai_only','feed_counts':{k:sum(r['feed']==k for r in rows) for k in AUTO_KEYS} if collect else {},'failed_feeds':{k:reader.failure_reason.get(REGISTRY[k][1],'unknown') for k in failed},'parse_failed':[x['feed'] for x in issues],'verified_this_run':len(result['payload']),'ai_classified':0,'published_updates':recovered_updates,'audit_corrected_answers':corrected,'audit_withdrawn_public_events':withdrawn,'legacy_migration':legacy,'jma_system':jma_stats,'jma_machine_publication':machine_stats,'jma_collection_requests':120-reader.jma_left if collect and hasattr(reader,'jma_left') else 0,'general_collection_requests':120-reader.other_left if collect and hasattr(reader,'other_left') else 0,'jma_ai_classified':0,'jma_ai_attempted':0,'jma_ai_calls':0}
+ stats={'mode':'collect' if collect else 'ai_only','feed_counts':{k:sum(r['feed']==k for r in rows) for k in AUTO_KEYS} if collect else {},'failed_feeds':{k:reader.failure_reason.get(REGISTRY[k][1],'unknown') for k in failed},'parse_failed':[x['feed'] for x in issues],'verified_this_run':len(result['payload']),'ai_classified':0,'published_updates':recovered_updates,'audit_corrected_answers':corrected,'audit_withdrawn_public_events':withdrawn,'audit_repaired_public_events':audited_visible,'audit_repaired_classifications':audited_classification,'legacy_migration':legacy,'jma_system':jma_stats,'jma_machine_publication':machine_stats,'jma_collection_requests':120-reader.jma_left if collect and hasattr(reader,'jma_left') else 0,'general_collection_requests':120-reader.other_left if collect and hasattr(reader,'other_left') else 0,'jma_ai_classified':0,'jma_ai_attempted':0,'jma_ai_calls':0}
  policy_revision=hashlib.sha256((c.SINGLE_PROMPT+c.PAIR_PROMPT+IDENTITY_RULES+'peer-review-v1').encode()).hexdigest()
  body_loader=lambda key:body(state,key)
  stats['review_retries']={'scheduled':0}

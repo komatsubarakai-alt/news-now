@@ -1,0 +1,30 @@
+import copy,json,tempfile,unittest,sys
+from pathlib import Path
+from datetime import datetime,timezone
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'editorial_v4'))
+import production as p
+
+class AuditTests(unittest.TestCase):
+    def test_exact_public_correction_preserves_identity_history_and_raw(self):
+        with tempfile.TemporaryDirectory() as d:
+            state=Path(d);now=datetime(2026,12,26,1,tzinfo=timezone.utc)
+            url='https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCM1040&id=225026067&Mode=1'
+            title='「監査基準の改訂に関する意見書」の公表について'
+            q={'id':'r01','feed':'egov_result','body_kind':'publisher_article_body','publisher':'e-Gov','source_url':url,'source_refs':[url],'rss_title':title,'date':'2026-12-23T00:00:00+09:00','body':title+' 案件番号 225026067 定めようとする命令などの題名 監査基準の改訂について 根拠法令条項 ー 命令等の公布日 2026年12月23日 提出意見数 30'}
+            key=p.archive(state,q);eid='test-event'
+            old='意見募集結果公表・決定待ち';new='意見募集結果公表・公布済み'
+            private={'event_id':eid,'event_name':title,'category':'政策・制度','article_count':1,'articles':[p.event_article(q)],'current_stage':old,'summary':'公表された。','latest':'公表された。','next_watch':'確認する。','progress_history':[],'lifecycle':'active'}
+            public=p.public_event(private);events=[copy.deepcopy(public)];visible=[copy.deepcopy(public)];out={eid:{'status':'confirmed','event':copy.deepcopy(public)}}
+            db={'r':{'state':'accepted','body_key':key,'event_id':eid,'raw_answer':{'original':True}}}
+            p.atomic_save(state/'tracking'/ (eid+'.json'),private) if (state/'tracking').exists() else ((state/'tracking').mkdir(),p.atomic_save(state/'tracking'/(eid+'.json'),private))
+            folder=state/'ai_audit'/'51846645145-1';folder.mkdir(parents=True)
+            r={'run_id':'51846645145','attempt':'1','sequence':8,'stage':'tracking','request':{'input':json.dumps({'current_article':p.source_full(p.event_article(q))},ensure_ascii=False)},'response':{'output':[{'content':[{'type':'output_text','text':json.dumps({'relation':'new_event','current_stage':old},ensure_ascii=False)}]}]}}
+            p.atomic_save(folder/'0008-one.json',r)
+            spec=(8,key,eid,'225026067',('命令等の公布日 2026年12月23日','提出意見数 30'),{'current_stage':(old,new)})
+            self.assertEqual(p.correct_verified_tracking_event(state,db,events,visible,out,spec,now),1)
+            self.assertEqual(visible[0]['current_stage'],new);self.assertEqual(visible[0]['event_id'],eid)
+            self.assertEqual(visible[0]['articles'],public['articles']);self.assertEqual(visible[0]['progress_history'],[])
+            self.assertEqual(db['r']['raw_answer'],{'original':True});self.assertEqual(out[eid]['base_digest'],p._hash(public))
+            self.assertEqual(p.correct_verified_tracking_event(state,db,events,visible,out,spec,now),0)
+            saved=p.load(state/'tracking'/(eid+'.json'),{});self.assertEqual(saved['editorial_audit_history'][0]['before']['current_stage'],old)
+            self.assertNotIn('editorial_audit_history',visible[0])

@@ -20,9 +20,11 @@ WAITING={'waiting_body','ready','classified','review'}
 # JMA technical bulletin 499. Neither product reports a new actual disaster.
 ROUTINE={'VFVO53':'降灰予報（定時）','VPAW51':'早期天候情報'}
 WARN_CODES={'VPWW53','VPWW54','VPWW55','VPWW56','VPWW57','VPWW58','VPWW59','VPWW60','VPWW61'}
-STATUSES={'発表','継続','解除','発表警報・注意報はなし'}
+DOWNGRADE='警報から注意報'
+QUANTITY_ONLY='警報・注意報種別に変化無、量的予想事項等に変化有'
+STATUSES={'発表','継続','解除','発表警報・注意報はなし',DOWNGRADE}
 NO_WARNING='発表警報・注意報はなし'
-PARSER_VERSION=3
+PARSER_VERSION=4
 
 def product(feed,url):
     if feed not in FEEDS or not isinstance(url,str):return None
@@ -94,11 +96,13 @@ def warning_facts(q):
     facts=list(unique.values())
     # An item with official change indicator but no explicit change anywhere
     # may be a new or changed format: keep AI rather than silently drop it.
-    changes=any(f['status'] in ('発表','解除') for f in facts)
-    unknown=not changes and any('変化有' in f['change_status'] for f in facts)
+    changes=any(f['status'] in ('発表','解除',DOWNGRADE) for f in facts)
+    # Explicit quantity-only forecast updates do not change the warning kind.
+    # Preserve the full report and its exact state without sending to AI.
+    unknown=not changes and any('変化有' in f['change_status'] and f['change_status']!=QUANTITY_ONLY for f in facts)
     # Serious warning issue/release retained for AI; routine advisory changes
     # are recorded by exact area, phenomenon, kind and original report time.
-    serious=any(f['status'] in ('発表','解除') and '警報' in f['kind'] and '注意報' not in f['kind'] for f in facts)
+    serious=any(f['status']==DOWNGRADE or (f['status'] in ('発表','解除') and '警報' in f['kind'] and '注意報' not in f['kind']) for f in facts)
     return facts,'ai' if unknown or serious else 'system'
 
 def earthquake_fact(q):
@@ -151,7 +155,13 @@ def triage(state,db,body,*,now,prefiltered=0):
     stats['routine_feed_only']=prefiltered+prefilter_routines(db,now)
     groups=defaultdict(list)
     for row in db.values():
-        if row.get('state')=='ready' and row.get('body_key') and row.get('row',{}).get('feed') in FEEDS:
+        # Reconsider only these precisely identified, unedited reviews under
+        # a new parser. Other held/rejected/corrected cases stay untouched.
+        reconsider=(row.get('state')=='review' and row.get('reason') in
+                    ('prior_case_missing','jma_large_verified_body_needs_structured_adjudication')
+                    and not any(row.get(k) for k in ('editorial_correction','previous_event_id','event_id'))
+                    and row.get('jma_system',{}).get('parser_version',0)<PARSER_VERSION)
+        if (row.get('state')=='ready' or reconsider) and row.get('body_key') and row.get('row',{}).get('feed') in FEEDS:
             groups[row['body_key']].append(row)
     # Append-only per verified body; replays cannot overwrite a prior archived
     # record. A small private index references immutable per-body records.
@@ -192,8 +202,12 @@ def triage(state,db,body,*,now,prefiltered=0):
         mode=rec['mode']
         for row in group:
             # Never touch already published, manually corrected, or held rows.
-            row['jma_system']={'mode':mode,'body_key':key,'at':rec['recorded_at']}
+            was_review=row.get('state')=='review'
+            row['jma_system']={'mode':mode,'body_key':key,'at':rec['recorded_at'],'parser_version':PARSER_VERSION}
+            if was_review and mode not in ('routine_full','warning_system'):
+                continue  # still held, no repeated paid retry or guessed new case
             if mode in ('routine_full','warning_system'):
+                if was_review:row['jma_machine_review_resolved_from']=row.get('reason')
                 row.update(state='jma_routine' if mode=='routine_full' else 'jma_system_tracked',reason='jma_'+mode)
                 if row.get('jma_ai_lane'):row['jma_ai_ever']=True
                 row.pop('jma_ai_lane',None)
