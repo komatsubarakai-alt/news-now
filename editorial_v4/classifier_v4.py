@@ -41,6 +41,7 @@ SINGLE_PROMPT="""ニュースの現在地の非公開・本文1件の編集判�
 
 【次に category と relation を選ぶ】カテゴリは発表者でなく実際の主題：事件・事故、災害、政策・制度、企業・組織、インフラ・地域。交通・通信・電力等の障害復旧はインフラ・地域。製品不具合・組織の処分・組織間協定は企業・組織。災害発生に直接伴う支援対応は災害。防災訓練の決定は実災害ではない（具体的公共政策決定なら政策・制度、単なる定例告知なら対象外）。境界は未確定、除外は対象外。
 relation=first_report は本文が実際の新しい事案を示す時だけ。既知の事案に新事実=prior_changed、変更なし=prior_unchanged、補足=prior_context。判断不能=unknown、除外=not_applicable。本文に前報・復旧・解除・継続中・変更なしとあれば初回発生扱いにしない。他記事との同一性比較は別処理。既存案件IDは明確な一致の時だけ supplied case_id。先行不明は空。
+【気象庁警報・注意報】本文の各KindのStatusを確認。解除のみ、または継続と解除だけなら prior_changed（解除あり）又は prior_unchanged（継続のみ）。発表と解除・継続が同じ報に混在し一つの新規案件の対象を切り分けられなければ unknown。解除報だけで新規案件を作らない。
 【根拠】具体的な原文番号を必要なだけ選択。除外理由の根拠番号も選んでよい。存在しない根拠、重複番号は不可。新事実を選ぶ場合は何が・いつ・どう変わったかを示す本文根拠が必須。単なる予報の対象時刻、既存サービスの説明、表彰日、求人期限だけは新事実の根拠にしない。reasonは選択した fact_basis・relation に合う当該本文の事実だけを簡潔に説明する。文字数で判定を失わない。個人情報や暴力の詳細を出力しない。
 対比例：定時の噴火時予報→routine_forecast、実際の噴火確認→observed_event。既存相談の案内→existing_service、正式な新設発表→material_decision。通常求人→ordinary_recruitment、改正法案の意見募集開始→policy_milestone。定例受賞発表→routine_award、企業の処分決定→actual_change。障害継続の同内容報告→prior_report、完全復旧→actual_change＋prior_changed。"""
 
