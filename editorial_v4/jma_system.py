@@ -291,9 +291,69 @@ def earthquake_bulletin_fact(q):
     if not time_of(q.get('date')) or abs((time_of(q['date'])-time_of(stamp)).total_seconds())>180:return None
     return {'event_id':eid,'report_at':stamp,'target':target,'max_intensity':mx}
 
+def earthquake_variant_fact(q):
+    """Validate official single-event source, long-period observation or minor forecast.
+    Forecast content never becomes a new observed fact or warning."""
+    if not q or q.get('feed')!='jma_eqvol':return None
+    code=product(q.get('feed'),q.get('source_url'))
+    variants={'VXSE52':('震源に関する情報','震源に関する情報','震源速報'),
+              'VXSE62':('長周期地震動に関する観測情報','長周期地震動に関する観測情報','長周期地震動に関する観測情報'),
+              'VTSE41':('津波警報・注意報・予報a','津波予報','津波警報・注意報・予報')}
+    if code not in variants:return None
+    rr=roots(q)
+    if len(rr)!=1:return None
+    r=rr[0];c,h,b=(child(r,x) for x in ('Control','Head','Body'))
+    if any(x is None for x in (c,h,b)) or val(c,'Status')!='通常' or val(h,'InfoType')!='発表':return None
+    title,head,kind=variants[code]
+    if (q.get('rss_title'),val(c,'Title'),val(h,'Title'),val(h,'InfoKind'))!=(title,title,head,kind):return None
+    eid=val(h,'EventID');stamp=val(h,'ReportDateTime');e=child(b,'Earthquake')
+    if e is None or sum(local(x)=='Earthquake' for x in b)!=1 or not re.fullmatch(r'\d{14}',eid):return None
+    origin=val(e,'OriginTime');hyp=child(e,'Hypocenter');area=child(hyp,'Area') if hyp is not None else None;m=child(e,'Magnitude')
+    if area is None or m is None:return None
+    name,ac=val(area,'Name'),val(area,'Code');mag=(m.text or '').strip()
+    if not name or not ac.isdigit() or not re.fullmatch(r'\d(?:\.\d)?|10(?:\.0)?',mag) or m.get('type')!='Mj':return None
+    if not time_of(origin) or not time_of(stamp) or time_of(origin)>time_of(stamp) or not time_of(q.get('date')) or abs((time_of(q['date'])-time_of(stamp)).total_seconds())>180:return None
+    f={'product':code,'event_id':eid,'report_at':stamp,'origin':origin,'area':name,'area_code':ac,'magnitude':mag}
+    if code=='VXSE52':
+        if set(local(n) for n in b)-{'Earthquake','Comments'}:return None
+        # Only a previously covered hypocenter bulletin; actual uncertain
+        # comments are not interpreted as confirmed damage.
+        comments=child(b,'Comments')
+        if comments is None or any(local(n)!='ForecastComment' for n in comments):return None
+        allowed={('0212','この地震により、日本の沿岸では若干の海面変動があるかもしれませんが、被害の心配はありません。'),('0215','この地震による津波の心配はありません。')}
+        if not list(comments) or any((val(n,'Code'),val(n,'Text')) not in allowed or n.get('codeType')!='固定付加文' or set(local(x) for x in n)!={'Text','Code'} for n in comments):return None
+        headline=child(h,'Headline')
+        if headline is None or not re.fullmatch(r'(?:きょう)?[０-９]+日[０-９]+時[０-９]+分ころ、地震がありました。',val(headline,'Text')):return None
+        return f
+    if code=='VXSE62':
+        if set(local(n) for n in b)-{'Earthquake','Intensity','Comments'}:return None
+        intensity=child(b,'Intensity');obs=child(intensity,'Observation') if intensity is not None else None
+        if obs is None:return None
+        mx=val(obs,'MaxInt');lg=val(obs,'MaxLgInt')
+        prefs=[(val(n,'Name'),val(n,'MaxLgInt')) for n in obs if local(n)=='Pref']
+        if mx not in ('1','2','3','4','5-','5+','6-','6+','7') or lg not in ('1','2','3','4') or not prefs or any(not name or v not in ('0','1','2','3','4') for name,v in prefs) or max(int(v) for _,v in prefs)!=int(lg):return None
+        if any(not re.fullmatch(r'[一-龯ぁ-んァ-ヶー]+(?:都|道|府|県)',name) for name,_ in prefs):return None
+        return f|{'max_intensity':mx,'max_long_period':lg,'top_areas':[name for name,v in prefs if v==lg]}
+    if set(local(n) for n in b)-{'Tsunami','Earthquake','Text','Comments'}:return None
+    ts=child(b,'Tsunami');forecast=child(ts,'Forecast') if ts is not None else None
+    if forecast is None or set(local(x) for x in ts)!={'Forecast'}:return None
+    items=[n for n in forecast if local(n)=='Item']
+    if not items:return None
+    for n in items:
+        cat=child(n,'Category');kind0=child(cat,'Kind') if cat is not None else None;last=child(cat,'LastKind') if cat is not None else None
+        mh=child(n,'MaxHeight');height=child(mh,'TsunamiHeight') if mh is not None else None
+        ar=child(n,'Area')
+        if any(x is None for x in (kind0,last,height,ar)) or (val(kind0,'Name'),val(kind0,'Code'),val(last,'Name'),val(last,'Code'))!=('津波予報（若干の海面変動）','71','津波なし','00'):return None
+        if height.text!='0.2' or height.get('unit')!='m' or height.get('description')!='０．２ｍ未満' or not val(ar,'Code').isdigit() or not val(ar,'Name'):return None
+        if set(local(x) for x in n)-{'Area','Category','MaxHeight'}:return None
+    text_values=[(n.text or '').strip() for n in r.iter() if local(n)=='Text' and (n.text or '').strip()]
+    allowed={'津波予報（若干の海面変動）を発表しました。','これらの沿岸では今後半日程度は若干の海面変動が継続する可能性が高いと考えられます。','＜津波予報（若干の海面変動）＞\n若干の海面変動が予想されますが、被害の心配はありません。'}
+    if set(text_values)!=allowed:return None
+    return f
+
 def earthquake_identity(q):
     if not q:return None
-    f=earthquake_fact(q) or earthquake_bulletin_fact(q)
+    f=earthquake_fact(q) or earthquake_bulletin_fact(q) or earthquake_variant_fact(q)
     return f['event_id'] if f else None
 
 def track_key(f):
