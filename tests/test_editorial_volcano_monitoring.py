@@ -58,3 +58,19 @@ class ReviewedSakurajimaProgress(unittest.TestCase):
    self.assertEqual(p.machine_reviewed_sakurajima_activity(st,edited,events,public,outbox,now),0)
    self.assertEqual(p.machine_reviewed_sakurajima_activity(st,ledger,events,public,outbox,now),0)
    self.assertEqual(public,[])
+
+class ReviewedAsoActivity(unittest.TestCase):
+ def test_observed_sediment_ejection_not_eruption(self):
+  now=p.date_time('2026-12-26T13:00:00+09:00')
+  url='https://www.data.jma.go.jp/developer/xml/data/20261225070416_0_VFVO51_400000.xml'
+  raw='<Report><Control><Status>通常</Status></Control><Head><InfoType>発表</InfoType><EventID>503</EventID><ReportDateTime>2026-12-25T16:00:00+09:00</ReportDateTime></Head><Body><VolcanoInfo><Item><Kind><Name>レベル２</Name><Code>12</Code><Condition>継続</Condition></Kind><LastKind><Name>レベル２</Name><Code>12</Code></LastKind><Areas><Area><Name>阿蘇山</Name><Code>503</Code></Area></Areas></Item></VolcanoInfo><VolcanoInfoContent><VolcanoHeadline>レベル２ 継続 １２月１８日から２５日１５時まで</VolcanoHeadline><VolcanoActivity>１８日及び２３日に実施した現地調査。両日とも湯だまり内で、高さ数ｍ程度の小規模な土砂噴出を確認しました。１１００トン（１５日１１００トン）。火山活動に変化が認められている。</VolcanoActivity></VolcanoInfoContent></Body></Report>'
+  q={'feed':'jma_eqvol','rss_title':'火山の状況に関する解説情報','body_kind':'official_xml','publisher':'気象庁','source_url':url,'source_refs':[url],'date':'2026-12-25T16:00:00+09:00','body':compact_xml(raw)}
+  k=p.payload_id(q)
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'_ASO_ACTIVITY_KEY',k):
+   st=Path(d);p.archive(st,q);db={'a':{'body_key':k,'state':'ready','jma_ai_lane':True}};events=[];pub=[];out={}
+   edited=copy.deepcopy(db);edited['a']['raw_answer']={'keep':True}
+   self.assertEqual(p.machine_reviewed_aso_activity(st,edited,events,pub,out,now),0)
+   self.assertEqual(p.machine_reviewed_aso_activity(st,db,[{'event_name':'阿蘇山の活動','articles':[]}],pub,out,now),0)
+   self.assertEqual(p.machine_reviewed_aso_activity(st,db,events,pub,out,now),1)
+   self.assertEqual(db['a']['state'],'accepted');self.assertEqual(len(pub),1);self.assertIn('土砂の噴出',pub[0]['summary']);self.assertNotIn('噴火が発生',pub[0]['summary'])
+   self.assertEqual(p.machine_reviewed_aso_activity(st,db,events,pub,out,now),0)

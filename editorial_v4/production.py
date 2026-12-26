@@ -1491,6 +1491,47 @@ def machine_reviewed_sakurajima_activity(state,db,events,public,outbox,now):
    v.pop('jma_ai_lane',None);v.update(state='accepted',event_id=eid,jma_system_publication=True,reason='jma_reviewed_eruption_activity_machine')
  return 1
 
+
+# Finite adjudication of an official observed activity report. A sediment
+# ejection inside the crater pool is not an eruption of the volcano.
+_ASO_ACTIVITY_KEY='2dbac2aa505f6fb91d767d787117056fbeed289154bdfbc621e7c478320906b3'
+def machine_reviewed_aso_activity(state,db,events,public,outbox,now):
+ key=_ASO_ACTIVITY_KEY
+ rows=[v for v in db.values() if v.get('body_key')==key]
+ if len(rows)!=1 or rows[0].get('state')!='ready' or any(rows[0].get(x) for x in ('answer','raw_answer','event_id','previous_event_id','editorial_correction')):return 0
+ v=rows[0];q=body(state,key)
+ if not q or payload_id(q)!=key or jma_product(q.get('feed'),q.get('source_url'))!='VFVO51':return 0
+ rr=jma_roots(q)
+ if len(rr)!=1:return 0
+ c,h,b=(jma_child(rr[0],x) for x in ('Control','Head','Body'))
+ stamp='2026-12-25T16:00:00+09:00'
+ if any(x is None for x in (c,h,b)) or jma_val(c,'Status')!='通常' or jma_val(h,'InfoType')!='発表' or jma_val(h,'EventID')!='503' or jma_val(h,'ReportDateTime')!=stamp or date_time(stamp)>now:return 0
+ info=jma_child(b,'VolcanoInfo');content=jma_child(b,'VolcanoInfoContent');item=jma_child(info,'Item') if info is not None else None
+ if item is None or content is None:return 0
+ kind=jma_child(item,'Kind');last=jma_child(item,'LastKind');areas=jma_child(item,'Areas');area=jma_child(areas,'Area') if areas is not None else None
+ if any(x is None for x in (kind,last,area)) or jma_val(kind,'Condition')!='継続' or jma_val(kind,'Code')!='12' or jma_val(last,'Code')!='12' or (jma_val(area,'Name'),jma_val(area,'Code'))!=('阿蘇山','503'):return 0
+ act=jma_val(content,'VolcanoActivity');headline=jma_val(content,'VolcanoHeadline')
+ if not all(t in act for t in ('１８日及び２３日に実施した現地調査','両日とも湯だまり内で、高さ数ｍ程度の小規模な土砂噴出を確認しました。','１１００トン（１５日１１００トン）','火山活動に変化が認められている')) or 'レベル２' not in headline or '１２月１８日から２５日１５時まで' not in headline:return 0
+ a=event_article(q)
+ if any(any(x in (e.get('event_name','')+' '+e.get('summary','')+' '+' '.join(i.get('title','') for i in e.get('articles',[]))) for x in ('阿蘇山','中岳第一火口')) or any(i.get('url')==a['url'] for i in e.get('articles',[])) for e in events):return 0
+ if excluded(a,load_corrections()):return 0
+ eid=str(uuid.uuid5(uuid.NAMESPACE_URL,'news-now:jma:aso:2026-12-25'))
+ if eid in outbox:return 0
+ summary='気象庁は12月25日、阿蘇山の中岳第一火口で18日と23日の現地調査時に、湯だまり内から高さ数メートル程度の小規模な土砂の噴出を確認したと発表しました。22日に観測した二酸化硫黄放出量は1日あたり1,100トンで、15日と同じ値でした。気象庁は火山活動に変化が認められているとして、噴火警戒レベル2（火口周辺規制）を継続しています。'
+ e={'event_id':eid,'event_name':'阿蘇山・中岳第一火口の活動状況（12月25日発表）','category':'災害','tracking_value':'medium','created_at':now.isoformat(),'articles':[]}
+ report={'relation':'new_event','confidence':'high','multi_event':False,'event_id':'','meaningful_change':False,'current_stage':'土砂噴出確認・警戒継続','summary':summary,'latest':summary,'next_watch':'気象庁の次回火山活動解説、観測結果、警戒レベルの変化','completed':False,'completion_quote':'','evidence_urls':[a['url']],'identity_matches':[],'event_identity':{'value':'阿蘇山','url':a['url'],'quote':'阿蘇山'},'progress_evidence':[],'schedules':[]}
+ try:
+  apply_report(e,[a],report,now,initial=True);e['v1_enriched']=True
+  validate_saved_update(None,e);pub=public_event(e)
+  if publication_issues(pub):return 0
+ except UpdateHeld:return 0
+ outbox[eid]={'base_digest':_hash(None),'event':pub,'status':'prepared'}
+ path=state/'tracking'/(eid+'.json');path.parent.mkdir(exist_ok=True,parents=True);atomic_save(path,e)
+ events.append(pub);public.append(pub)
+ if v.get('jma_ai_lane'):v['jma_ai_ever']=True
+ v.pop('jma_ai_lane',None);v.update(state='accepted',event_id=eid,jma_system_publication=True,reason='jma_reviewed_aso_activity_machine')
+ return 1
+
 def apply_outbox(events,public,outbox):
  applied=0
  for k,item in outbox.items():
@@ -2192,7 +2233,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  jma_stats['waiting_after']-=parallel;jma_stats['jma_waiting_after']-=parallel;jma_stats['reduced']+=parallel;jma_stats['cumulative_system_tracked']+=parallel
  historical=archive_resolved_historical_warnings(state,db,events,now);jma_stats['resolved_historical_warning']=historical['resolved'];jma_stats['ninth_warning_audited']=historical['audited'];reviewed_explanations=archive_reviewed_warning_explanations(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now,yaeyama=True)+archive_iwate_reviewed_mixed_downgrade(state,db,events,now);jma_stats['reviewed_warning_explanations']=reviewed_explanations;rain_observations=archive_reviewed_rain_observations(state,db,events,now);jma_stats['reviewed_rain_observations']=rain_observations;rain_warning_explanations=archive_reviewed_rain_warning_explanations(state,db,events,now);jma_stats['reviewed_rain_warning_explanations']=rain_warning_explanations;jma_stats['reviewed_volcano_monitoring']=archive_reviewed_volcano_monitoring(state,db,events,now)
  jma_stats['waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring'];jma_stats['jma_waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring'];jma_stats['reduced']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring'];jma_stats['cumulative_system_tracked']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']
- machine_stats=machine_quake_publications(state,db,events,public,outbox,now);volcano_published=machine_reviewed_suwanose_eruption(state,db,events,public,outbox,now);machine_stats['published_updates']+=volcano_published;machine_stats['published_rows']+=3*volcano_published;machine_stats['reviewed_eruption_published']=volcano_published;surge_published=machine_reviewed_nemuro_surge(state,db,events,public,outbox,now);machine_stats['published_updates']+=surge_published;machine_stats['published_rows']+=surge_published;machine_stats['reviewed_level4_surge_published']=surge_published;sak_published=machine_reviewed_sakurajima_activity(state,db,events,public,outbox,now);machine_stats['published_updates']+=sak_published;machine_stats['published_rows']+=2*sak_published;machine_stats['reviewed_sakurajima_activity_published']=sak_published
+ machine_stats=machine_quake_publications(state,db,events,public,outbox,now);volcano_published=machine_reviewed_suwanose_eruption(state,db,events,public,outbox,now);machine_stats['published_updates']+=volcano_published;machine_stats['published_rows']+=3*volcano_published;machine_stats['reviewed_eruption_published']=volcano_published;surge_published=machine_reviewed_nemuro_surge(state,db,events,public,outbox,now);machine_stats['published_updates']+=surge_published;machine_stats['published_rows']+=surge_published;machine_stats['reviewed_level4_surge_published']=surge_published;sak_published=machine_reviewed_sakurajima_activity(state,db,events,public,outbox,now);machine_stats['published_updates']+=sak_published;machine_stats['published_rows']+=2*sak_published;machine_stats['reviewed_sakurajima_activity_published']=sak_published;aso_published=machine_reviewed_aso_activity(state,db,events,public,outbox,now);machine_stats['published_updates']+=aso_published;machine_stats['published_rows']+=aso_published;machine_stats['reviewed_aso_activity_published']=aso_published
  recovered_updates+=machine_stats['published_updates']
  machine_stats['earlier_bulletins_archived']=archive_confirmed_quake_bulletins(state,db,events,now)
  variants=resolve_quake_variants(state,db,events,public,outbox,now)
