@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from tracking_v1 import date_time
 
 FEED='prtimes'
-VERSION=2
+VERSION=3
 WAITING={'waiting_body','ready','classified','review'}
 PROTECTED=('raw_answer','answer','event_id','previous_event_id','editorial_correction')
 def normalize(s):
@@ -82,6 +82,20 @@ def explain(q):
     # streaming service, not an enterprise-level transaction.
     if kind=='商品サービス' and 'ライブ配信' in t and '視聴ページ' in b and '見逃し配信' in b and any(x in b for x in ('月額会員','見放題','視聴いただ')):
         return {'reason':'routine_entertainment_distribution','type':kind,'anchors':['ライブ配信','視聴ページ','見逃し配信']}
+    # A single entertainment work, not launch of a new platform, a licensing
+    # transaction or a material corporate development. Require the publisher's
+    # business category AND explicit full-text catalogue/episode evidence.
+    if kind=='商品サービス':
+        meta=re.search(r'すべての画像\s+種類\s+商品サービス\s+ビジネスカテゴリ\s+([^\n]{1,100}?)\s+(?:キーワード|位置情報|関連リンク|ダウンロード)',b)
+        category=meta[1] if meta else ''
+        if not re.search(r'新規参入|新規契約|独占契約|配信権(?:の|を)?取得|ライセンス契約を締結|事業を開始|事業の開始|新規事業|新たな配信サービス|新規配信サービス|新プラットフォーム|初出店|会社を設立|新ブランド',b):
+            if '漫画・アニメ' in category and '連載配信' in t and '作品1話URL' in b and '第1話' in b and '無料' in b:
+                return {'reason':'routine_media_release','type':kind,'anchors':['漫画・アニメ','連載配信','作品1話URL','第1話','無料']}
+            if any(x in category for x in ('テレビ・CM','映画・演劇・DVD','芸能')) and '見放題配信' in t and 'ドラマ概要' in b and '配信ページ' in b and 'あらすじ' in b:
+                return {'reason':'routine_media_release','type':kind,'anchors':['見放題配信','ドラマ概要','配信ページ','あらすじ']}
+            if '音楽' in category and any(x in t for x in ('アルバム','DVD','CD')) and '発売' in t and '発売日' in b and '品番' in b:
+                price=any_of(b,('価格','定価'));tracks=any_of(b,('収録内容','収録曲'))
+                if price and tracks:return {'reason':'routine_media_release','type':kind,'anchors':['音楽','発売日','品番',price,tracks]}
     # Existing educational activity, not a newly established program.
     if kind=='イベント' and any(x in t for x in ('看護学生','学生が','ふれあい体験')) and '授業科目' in b and 'の一環として' in b and '当日の授業' in b and '学生' in b:
         return {'reason':'routine_educational_activity','type':kind,'anchors':['授業科目','の一環として','当日の授業']}

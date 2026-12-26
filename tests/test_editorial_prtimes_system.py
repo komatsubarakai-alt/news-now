@@ -80,3 +80,17 @@ class PRTimesSystem(unittest.TestCase):
   for title in ('新店オープン記念10%OFFキャンペーン','新しいECオープン記念10%OFFキャンペーン'):
    x=q(title,'実施期間:期間限定で通常価格より10%OFF。対象商品を購入いただけます。','キャンペーン')
    self.assertIsNone(s.explain(x))
+
+ def test_specific_entertainment_catalogue_or_episode_only(self):
+  cases=[
+   ('新連載の連載配信スタート','第1話は無料。作品1話URL: https://example.com/episode','漫画・アニメ'),
+   ('ドラマ全話見放題配信開始','ドラマ概要、配信ページ、あらすじを掲載。','テレビ・CM 芸能'),
+   ('ライブDVDとCD発売決定','発売日: 1月27日、品番: A123、価格: 3000円、収録内容。','音楽 芸能'),
+  ]
+  for title,body,cat in cases:
+   a=q(title,body,'商品サービス')
+   a['body']=a['body'].replace('ビジネスカテゴリ その他','ビジネスカテゴリ '+cat)
+   self.assertEqual(s.explain(a)['reason'],'routine_media_release')
+   for fact in ('新たな配信サービスを開始する。','配信権を取得した。','資金調達を行った。','サービス終了を発表した。','会社を設立した。'):
+    self.assertIsNone(s.explain(a|{'body':a['body'].replace('すべての画像',fact+' すべての画像')}))
+   self.assertIsNone(s.explain(a|{'body':a['body'].replace('ビジネスカテゴリ '+cat,'ビジネスカテゴリ その他')}))
