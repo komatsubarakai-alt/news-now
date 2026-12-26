@@ -24,6 +24,7 @@ _SOURCES=(
  ('sapporo_city','https://www.city.sapporo.jp/s016/210251.html','令和7年度臨時市長記者会見記録','2026-01-28T13:30:00+09:00'),
  ('sapporo_city','https://www.city.sapporo.jp/s016/237821.html','令和8年度第12回定例市長記者会見記録','2026-10-29T14:00:00+09:00'),
  ('sapporo_city','https://www.city.sapporo.jp/s023/237807.html','令和9年度予算の編成過程','2026-12-09T00:00:00+09:00'),
+ ('sapporo_city','https://www.city.sapporo.jp/s075/50114.html','札幌市南区ヒグマ出没情報','2026-11-10T00:00:00+09:00'),
 )
 SCHOOL_KEYS=('053e8aa4bfaeb247ca214d68','2b8878fec22ee2dae97f1c1c','ff6bbde881bed1378cf89eed')
 TAXI_KEYS=('9ee434a19445065f3d3efafa','79aa3c4c2287bb5c8e2f782e','7d86f9fa2b79c0edbaf99898')
@@ -38,6 +39,11 @@ MOMIJI_KEYS=('5774f4e821285c56776767b1',)
 SAFARI_URLS=(_SOURCES[5][1],_SOURCES[6][1])
 SAFARI_KEYS=('6a82d3c8a09e6b1914482c22','590f050f66d4f2c6a938df34')
 FINANCE_URLS=tuple(r[1] for r in _SOURCES[7:10])
+BEAR_URL='https://www.city.sapporo.jp/s075/50114.html'
+BEAR_KEY='11aaf8d390b802116bae0a6d'
+BEAR_EID_NAME='news-now:sapporo-minami-muine-bear-2026-10-11T06:50:00+09:00'
+BEAR_PROOF='28 | 2026年10月11日（日曜日）06時50分 | 南区定山渓無番地（無意根山登山口第2ゲートから東に約500mの道路上） | 地図 （グーグルマップへのリンク） | ヒグマを目撃'
+
 FINANCE_KEYS=('8fa43d49ff662cc0ff374cc8','c84915abc7f97497c1c264db')
 LEDGER='operator_legacy_manual_review.json'
 # Exact human-reviewed legacy snapshot keys. Stale source revisions are never closed.
@@ -215,6 +221,99 @@ _EXPECTED_REVISION.update({
  'c84915abc7f97497c1c264db':('03b5ea407f9f770560867b217556e277755f32f681b80332029713bbd3e93b76','1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'),
 })
 
+# Completed manual source investigation, 2026-12-27. Exact archived revisions only.
+# Notes are original editorial facts, not copied publisher bodies.
+_REMAINING_REVIEW_REVISIONS = {'759e7842c97b408bf49d2dca': ('c5b137c805083511787057dd13abab8c0141f38611c9e3211a528a8f809eb101',
+                              '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'),
+ '7fd31984630b55b22ef23081': ('e197f0250514ff790beb80bad40c2241e96e29a179fdb764d974c64f269debe7',
+                              '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'),
+ 'c5281b810d2f91da6b94b41c': ('3221d470abbb8be98a9e223253a8b82aaee772946b2b77e8f3cf9e449b37582c',
+                              '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'),
+ '7122cb591c82600e489757e5': ('887132eb966096bd1eb951b9a613e4514a4998b3c37b9ac15e2a4e17942171ff',
+                              '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'),
+ '6c1659512e0e40f27c84ae44': ('01734fc3ce13ce914d730e6586fd3f57beefa299b1a0b9a7a8dd897fb4cf9f19',
+                              '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'),
+ '14c150015679a619e1884a8e': ('576d3eba2f3a13f82a20c6150ad6d7afc64ac288f1140e2a6b9da320c1eb6937',
+                              '3972081ba8c7a54342221ee587f95d0a9aa679bd0013063d3e43cf7115e56d2f'),
+ '7902d0ab50a5bf3cec7189db': ('3d54bf876e4c12fe8ee9e39aaf4fc0e1374c6e4bc799b37fc8ed12f63605afbb',
+                              '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'),
+ '1bec8c2c0ae8a8320214b627': ('3e3e6cc5997558a607ab3bf97de727feca07e5e028c5d8eb6fc84176ef8187f4',
+                              '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'),
+ 'd5658e2e0b1b78ed214f0980': ('8c989836c45a30ecdadc6ce865b5c059617f367bde4fe38117565cc2cef504ab',
+                              '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'),
+ '72ee180a789912badb7b443f': ('4a95e3789fea236ae944075af4834b4f85cb9e7a346597371995ff6756e56409',
+                              '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'),
+ 'ee2a8aad3edb46f46e5fc978': ('7780ea1f938f69b5923e270fcebec065c4734e6c7e0c74b87044df4559c81606',
+                              '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'),
+ '066af60b8d9a305921abb12b': ('fd1e466d1f7fd80bec490271114c21d7e59be71a2640d497f40660ba9b2ef6d8',
+                              '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'),
+ 'a85dd5b47de48894d2457c36': ('9e26adc59f508062e9962f6c791ef9687b1b35057d5ce1aabd53990522092ad9',
+                              '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'),
+ '68d6e5dfc53286bb8a89c28f': ('4bf6f825c1d8aca8feee85d7af0781e3b967f028a42f5bd9c90ae25759f47c0b',
+                              '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'),
+ '268e02569d0f966a769d6d9c': ('6b524f9e3eecaab077e07b51668e2c5b995d9b1208b40c2b259cb245ef6dcf18',
+                              '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'),
+ '7c2b9d5577a548b644422998': ('6cf2c565ca1161f83adc94ac626c28ad1adf7e88a382dbd85c8aef1de7ba1f02',
+                              '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'),
+ '1a306ad2d8cdb0b91a5d759c': ('b73372377c0d32e4a887811d752557ba1d0cbbc8a28acfb8d858d616392ae28c',
+                              '1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd'),
+ '11aaf8d390b802116bae0a6d': ('aaddac48ea0e1d92d985e87f8d95b6b620147340eb1656b3dce0c44af40705ea',
+                              '3972081ba8c7a54342221ee587f95d0a9aa679bd0013063d3e43cf7115e56d2f'),
+ 'c1eb8577d6408b0beac26b75': ('0aa3cd36cb9a6e383dd9b326695dc66b503b0951f1c4b69c83cbc2f38fbcdc59',
+                              'b4c4ba4f26c526c615561ac82e2a6c4f78c28fd28486657f3dc54d6e891cffed')}
+_REMAINING_REVIEW_RESULTS = {'759e7842c97b408bf49d2dca': ('verified_submission_publication_pending',
+                              ['https://luhu.sakura.ne.jp/wp/archives/506', 'https://www.hokudai.ac.jp/news/2026/08/post-2433.html'],
+                              '大学教職員組合の情報公開ページは市から受領した10月1日付報告書の存在を確認できる。原報告書全ページと掲載経路の確認が残る。'),
+ '7fd31984630b55b22ef23081': ('source_detail_unverified', ['https://luhu.sakura.ne.jp/wp/archives/506'], '市への報告書提出は確認。管理帳簿失念の事実は報告書原文全ページ未確認のため断定しない。'),
+ 'c5281b810d2f91da6b94b41c': ('verified_new_case_publication_pending',
+                              ['https://www.uhb.jp/news/single.html?id=62670'],
+                              '発行元の10月8日本文で2016年札幌市豊平区の事件の起訴を確認。小樽・千歳の別事件と混同せず、正規本文保全・公開ゲートへ回す必要あり。'),
+ '7122cb591c82600e489757e5': ('verified_official_prior_request_publication_pending',
+                              ['https://news.livedoor.com/article/detail/32510914/', 'https://www.sapporo-cci.or.jp/web/request/details/post_22.html'],
+                              '10月7日記事はスポーツ評論と9月24日付公式要望の再紹介。開催決定ではない。既存のホテル予約案件とは別個の公式要望として取込可否を確認。'),
+ '6c1659512e0e40f27c84ae44': ('verified_official_prior_request_publication_pending',
+                              ['https://news.livedoor.com/article/detail/32510914/', 'https://www.sapporo-cci.or.jp/web/request/details/post_22.html'],
+                              '同題の正規配信本文と9月24日札幌商工会議所要望を確認。10月開催決定ではない。要望のケースとして扱う。'),
+ '14c150015679a619e1884a8e': ('source_conflict',
+                              ['https://www.shintoku-town.jp/oshirase/3171/', 'https://kachimai.jp/article/index.php?no=2026100900581'],
+                              '旧施設閉院は町公式で確認。10月9日別報道は12月見通しで旧報道の11月と不一致。公式再開日、運営者、本文確認まで保留。'),
+ '7902d0ab50a5bf3cec7189db': ('identity_unverified', [], '同日同種の既存公園事件との一致が疑われるが、この報道の本文と当事者・場所が特定できない。誤統合を防止して保留。'),
+ '1bec8c2c0ae8a8320214b627': ('excluded_no_actual_new_change',
+                              ['https://www.train-times.net/article/jrhokkaido2027pre-1'],
+                              '発行元本文全体は利用統計を材料に2027年または翌年の減便を独自予測している。減便の会社決定はない。実績統計・後日の正式発表は別途扱う。'),
+ 'd5658e2e0b1b78ed214f0980': ('identity_unverified',
+                              ['https://www.stv.jp/news/stvnews/kiji/st8d49fc6b1703401c96154a3945fb9338.html'],
+                              '同日明道香風園破産の別発行元報道あり、既存掲載案件も確認。旧TVh報道の本文・対象企業名を確認できず同一性を断定しない。'),
+ '72ee180a789912badb7b443f': ('original_unavailable', [], '石狩の現場診断に対応する原記事・事故日時を確定できない。別の石狩バイク事故との混同を防止。'),
+ 'ee2a8aad3edb46f46e5fc978': ('official_original_unavailable',
+                              ['https://anzen.jp47.net/p1/m57/2665325.html'],
+                              '警察発表を転載した第三者アーカイブは所在確認したが、署の公式原文は未確認。転載のみに基づく掲載はしない。'),
+ '066af60b8d9a305921abb12b': ('excluded_no_actual_new_change',
+                              ['https://www.uhb.jp/news/single.html?id=62740'],
+                              '発行元の全本文は政治家の発言に対する反応と説明要求。道路予算の具体的な行政決定・変更は未確定。追跡対象の制度変更としない。'),
+ 'a85dd5b47de48894d2457c36': ('verified_commentary_policy_pending',
+                              ['https://go2senkyo.com/seijika/186595/posts/1531206'],
+                              '議員自身の原文で決算委員会質問と市の一般的な答弁を確認した。制度創設・減免決定や具体的検討日程はない。市議会の正式記録で確認を継続。'),
+ '68d6e5dfc53286bb8a89c28f': ('original_unavailable', [], '日経原本の全文未取得。長期滞在需要を扱う記事の掲載価値は本文なしで確定しない。'),
+ '268e02569d0f966a769d6d9c': ('verified_rumor_and_later_reporting',
+                              ['https://hre-net.com/real_estate/95216/', 'https://hre-net.com/real_estate/95680/', 'https://hre-net.com/real_estate/95943/'],
+                              '旧記事原文は10月7日閉鎖と交渉段階を報じ、登記変更なし。後日取得・駐車場再利用の報道があるため別発表又は直接の確認を要する。売買価格と建設計画は断定しない。'),
+ '7c2b9d5577a548b644422998': ('verified_official_prior_plan_publication_pending',
+                              ['https://hotelbank.jp/investment/jr-hokkaido-station-hotels-806-rooms-kitami-sapporo-asahikawa-ownership-required-adr-2026/',
+                               'https://www.jrhokkaido.co.jp/CM/Info/press/pdf/20260520_KO_nexthotel.pdf'],
+                              '原記事の主要情報は5月20日のJR北海道の3ホテル出店計画と市場分析。公式全ページで概略を確認。10月の新たな出店決定ではなく、計画資料を別検証。'),
+ '1a306ad2d8cdb0b91a5d759c': ('identity_unverified',
+                              ['https://www.city.sapporo.jp/s048/155523.html'],
+                              '札幌市の施設・宿泊実績公表と既存民泊案件は確認。道新原記事の時点・具体数・増加要因の本文は未確認で同一性を断定しない。'),
+ '11aaf8d390b802116bae0a6d': ('verified_official_observation_publication_pending',
+                              ['https://www.city.sapporo.jp/s075/50114.html', 'https://newsdig.tbs.co.jp/articles/hbc/3005304'],
+                              '札幌市南区公式リストNo28で10月11日6:50無意根山登山口付近の目撃を確認。HBC原記事は見出しと日時のみ。体長等を断定せず、公式観測事実を別経路で掲載判断。'),
+ 'c1eb8577d6408b0beac26b75': ('verified_separate_events_publication_pending',
+                              ['https://www.city.hakodate.hokkaido.jp/docs/2026113000094/',
+                               'https://www.youtube.com/watch?v=Vtnt2iMcwCw',
+                               'https://newsdig.tbs.co.jp/articles/hbc/3008295'],
+                              '札幌市豊平区役所の電話障害と函館市ANSINメールの不正アクセスは別事件。HBC公式動画の公開説明で札幌側復旧、函館市公式全ページで停止・復旧・調査報告を確認。別2件の掲載・既存復旧更新を確認するまで閉じない。')}
+
 def source_rows():
     return [{'feed':f,'publisher':REGISTRY[f][0],'url':u,'title':t,'date':d,'summary':''} for f,u,t,d in _SOURCES]
 
@@ -291,6 +390,11 @@ def adjudicate_legacy(state,db,events,body,now,repo_root=Path('.')):
     if all(u in found for u in FINANCE_URLS):
         target=next((eid for eid,e in by_id.items() if all(any(a.get('url')==u and a.get('verified_body_key')==found[u][0] for a in e.get('articles',[])) for u in FINANCE_URLS)),None)
         if target:close(FINANCE_KEYS,FINANCE_URLS,target,('毎年の予算編成における収支不足を基金で補填し続けた場合','令和13年度には基金が枯渇する見込み','全体の数量はやはり一定程度抑えていく必要','令和9年度予算要求の概要(令和8年12月9日公表)'),'同じ札幌市財政運営の継続案件として、条件付きの基金枯渇推計、建設事業抑制方針と次年度予算要求の公表を市公式3資料で照合。財政破綻の断定や再開発単独原因は採用しない。')
+    if BEAR_URL in found:
+        target=next((eid for eid,e in by_id.items() if e.get('event_name')=='札幌市南区・無意根山登山口第2ゲート付近のヒグマ目撃（10月11日）' and any(a.get('url')==BEAR_URL and a.get('verified_body_key')==found[BEAR_URL][0] for a in e.get('articles',[]))),None)
+        v=triage.get(BEAR_KEY,{})
+        if target and v.get('group') and (_hash(v['group']),review_revision(v))==_REMAINING_REVIEW_REVISIONS.get(BEAR_KEY):
+            close((BEAR_KEY,),(BEAR_URL,),target,(BEAR_PROOF,), '札幌市公式一覧の同一表行で10月11日06:50の無意根山登山口付近の目撃を確認し、公式資料に基づく案件として掲載済み。HBC原報道の体長や車との位置関係は採用しない。')
     for keys,eid,urls,note in _DIRECT_READ_DECISIONS:
         original_eid=eid
         if eid not in by_id:
@@ -318,6 +422,17 @@ def adjudicate_legacy(state,db,events,body,now,repo_root=Path('.')):
             v=triage[k]
             if v.get('status')!='manual_review' or group_key(v['group'])!=k or (_hash(v['group']),review_revision(v))!=_EXPECTED_REVISION.get(k):continue
             records[k].update(status='manual_direct_source_case_already_public',event_id=keep,direct_source_urls=urls,verified_body_keys=[],note=note,reviewed_at=now,scope='manual case-level corroboration, no copied relay original, public duplicate consolidated')
+    # Preserve all original records. Source investigation and publication are
+    # distinct: confirmed no-new-fact articles may close; unresolved evidence
+    # and positive facts awaiting safe publication remain waiting.
+    for k,(outcome,urls,note) in _REMAINING_REVIEW_RESULTS.items():
+        if k not in records or k not in triage:continue
+        v=triage[k];r=records[k]
+        if r.get('status')!='waiting' or v.get('status')!='manual_review' or group_key(v['group'])!=k or (_hash(v['group']),review_revision(v))!=_REMAINING_REVIEW_REVISIONS.get(k):continue
+        if r.get('source_review_outcome')!=outcome:
+            r.update(source_review_outcome=outcome,source_review_urls=urls,source_review_note=note,source_reviewed_at=now)
+        if outcome=='excluded_no_actual_new_change':
+            r.update(status='manual_direct_source_excluded',direct_source_urls=urls,verified_body_keys=[],note=note,reviewed_at=now,scope='manual full-source review; no new publication')
     atomic_save(p,ledger)
     counts=Counter(v['status'] for v in records.values())
-    return {'total':len(records),'waiting':counts.get('waiting',0),'official_evidence_linked':counts.get('independent_official_evidence_case_linked',0),'source_verified':len(found),'manual_direct_source_existing_cases':counts.get('manual_direct_source_case_already_public',0)}
+    return {'total':len(records),'waiting':counts.get('waiting',0),'official_evidence_linked':counts.get('independent_official_evidence_case_linked',0),'source_verified':len(found),'manual_direct_source_existing_cases':counts.get('manual_direct_source_case_already_public',0),'manual_direct_source_excluded':counts.get('manual_direct_source_excluded',0),'investigated_waiting':sum(v.get('status')=='waiting' and bool(v.get('source_review_outcome')) for v in records.values())}
