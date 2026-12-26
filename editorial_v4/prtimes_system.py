@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from tracking_v1 import date_time
 
 FEED='prtimes'
-VERSION=3
+VERSION=4
 WAITING={'waiting_body','ready','classified','review'}
 PROTECTED=('raw_answer','answer','event_id','previous_event_id','editorial_correction')
 def normalize(s):
@@ -46,6 +46,23 @@ def type_of(text):
     m=list(META.finditer(text))
     return m[0][1] if len(m)==1 and len(text)-m[0].start()<1600 else ''
 
+def merchandise_proof(t,b,kind):
+    # Merchandise catalogues on an existing official shop: product-level
+    # price/specifications plus explicit order and fulfilment details, not
+    # an opening, new sales channel, rights deal, or distribution agreement.
+    if not MATERIAL.search(re.sub(r'受注(?:期間|販売)', '', b)) and not TITLE_PROTECT.search(t) and kind=='商品サービス' and any(x in t for x in ('グッズ','ぬいぐるみ','アクリルスタンド')) and any(x in t for x in ('発売','販売開始','登場')):
+        category_match=re.search(r'すべての画像\s+種類\s+商品サービス\s+ビジネスカテゴリ\s+([^\n]{1,100}?)\s+(?:キーワード|位置情報|関連リンク|ダウンロード)',b)
+        category=category_match[1] if category_match else ''
+        if any(x in category for x in ('漫画・アニメ','芸能','EC・通販','スマートフォンゲーム')) and not re.search(r'オープン|開設|新販路|新たな販路|新たな販売|初の販売|初出店|初参入|新規参入|新規契約|独占契約|ライセンス契約|販売契約|代理店契約|販売権|商品化権|業務協力|業務委託|共同開発|組織再編',t) and not re.search(r'(?:ショップ|ストア|通販サイト|販売サイト|ECサイト|オンラインストア)(?:を|が|の)(?:新設|新規開設|開設|開業|オープン|立ち上げ)|(?:新たな|新しい|新規の|初の)(?:公式)?(?:オンライン|オフィシャル)?(?:ショップ|ストア|通販サイト|販売サイト|ECサイト)|(?:ショップ|ストア|通販サイト|販売サイト|ECサイト)(?:を|が)(?:新たに|新しく|初めて)(?:開設|開業|オープン|立ち上げ)|新たな販路|新規販路|販売チャネル(?:を|の)(?:拡大|追加)|新規参入|新規契約|独占契約|ライセンス契約|販売契約|代理店契約|販売権(?:を|の)取得|商品化権(?:を|の)取得|共同開発|組織再編',b):
+            detail=any_of(b,('商品詳細','商品情報','商品概要','グッズ紹介'))
+            order=any_of(b,('受注期間','販売開始日時','発売日','販売期間'))
+            delivery=any_of(b,('お届け予定日','発送予定','発送日','順次発送'))
+            shop=any_of(b,('オンラインストア','オフィシャルストア','公式オンラインショップ'))
+            price=re.search(r'(?:[¥￥]\s*[\d,]+|[\d,]+\s*円)\s*\(税込\)',b)
+            if detail and order and delivery and shop and price and 'サイズ' in b and '素材' in b:
+                return {'reason':'routine_merchandise_release','type':kind,'anchors':[detail,order,delivery,shop,price.group(),'サイズ','素材']}
+    return None
+
 def explain(q):
     """Return strict reason and proof anchors, or None (send to AI)."""
     if q.get('feed')!=FEED or q.get('body_kind')!='publisher_article_body':return None
@@ -53,9 +70,10 @@ def explain(q):
     if u.scheme!='https' or u.netloc not in ('prtimes.com','prtimes.jp') or not re.fullmatch(r'/main/html/rd/p/\d+\.\d+\.html',u.path):return None
     if not isinstance(q.get('body'),str) or not q.get('rss_title') or not q.get('publisher'):return None
     t,b=normalize(q['rss_title']),normalize(q['body'])
-    if len(b)<250 or re.sub(r'\s+','',t) not in re.sub(r'\s+','',b[:max(700,len(t)+100)]) or MATERIAL.search(b) or TITLE_PROTECT.search(t):return None
+    if len(b)<250 or re.sub(r'\s+','',t) not in re.sub(r'\s+','',b[:max(700,len(t)+100)]):return None
     kind=type_of(b)
     if kind not in ('イベント','商品サービス','キャンペーン'):return None
+    if MATERIAL.search(b) or TITLE_PROTECT.search(t):return merchandise_proof(t,b,kind)
     # Promotional consumer sales: both scheduling and explicit sale/
     # promotion language must appear in the verified full body.
     promo=any_of(t,('POP UP','POPUP','ポップアップ','催事','キャンペーン','フェア','SALE','セール','半額','割引','初売り','福袋','数量限定','新色','限定カラー'))
@@ -99,7 +117,7 @@ def explain(q):
     # Existing educational activity, not a newly established program.
     if kind=='イベント' and any(x in t for x in ('看護学生','学生が','ふれあい体験')) and '授業科目' in b and 'の一環として' in b and '当日の授業' in b and '学生' in b:
         return {'reason':'routine_educational_activity','type':kind,'anchors':['授業科目','の一環として','当日の授業']}
-    return None
+    return merchandise_proof(t,b,kind)
 
 def totals(db):
     rows=[v for v in db.values() if v.get('row',{}).get('feed')==FEED]

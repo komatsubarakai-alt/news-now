@@ -94,3 +94,13 @@ class PRTimesSystem(unittest.TestCase):
    for fact in ('新たな配信サービスを開始する。','配信権を取得した。','資金調達を行った。','サービス終了を発表した。','会社を設立した。'):
     self.assertIsNone(s.explain(a|{'body':a['body'].replace('すべての画像',fact+' すべての画像')}))
    self.assertIsNone(s.explain(a|{'body':a['body'].replace('ビジネスカテゴリ '+cat,'ビジネスカテゴリ その他')}))
+
+ def test_routine_merchandise_requires_existing_catalogue_and_no_business_change(self):
+  a=q('アニメ作品の限定グッズ発売決定','商品詳細 サイズ:10cm 素材:綿 価格1,000円(税込) 受注期間:今月中 お届け予定日:来月 販売店舗:既存オンラインストア','商品サービス')
+  a['body']=a['body'].replace('ビジネスカテゴリ その他','ビジネスカテゴリ 漫画・アニメ EC・通販')
+  self.assertEqual(s.explain(a)['reason'],'routine_merchandise_release')
+  for phrase in ('商品詳細','サイズ','素材','1,000円(税込)','受注期間','お届け予定日','オンラインストア'):
+   self.assertIsNone(s.explain(a|{'body':a['body'].replace(phrase,'')}),phrase)
+  for fact in ('通販サイトをオープンした。','オンラインストアを新規開設した。','新たな販路を確立した。','新しい公式オンラインストアで開始した。','通販サイトを新たにオープンした。','市の公共事業を受注した。','ライセンス契約を締結した。','販売権を取得した。','共同開発を開始した。','資金調達を行った。','自主回収を開始した。'):
+   self.assertIsNone(s.explain(a|{'body':a['body'].replace('すべての画像',fact+' すべての画像')}),fact)
+  self.assertIsNone(s.explain(a|{'rss_title':'新規ECショップオープンとグッズ発売決定'}))
