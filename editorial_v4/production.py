@@ -2914,6 +2914,46 @@ def repair_third_initial_route_audit(state,db,now,policy_revision):
    count+=1
  return count
 
+_FOURTH_INITIAL_RUN='51992508941'
+def repair_fourth_initial_route_audit(state,db,now,policy_revision):
+ # Exact archived request and answer, not a broad title-driven rule.
+ # Reassess material classifications through the normal future AI budget.
+ targets={
+  5:('retry','冬季の省エネルギー',('取組について','決定されました。'), 'policy_milestone','対象外','not_applicable'),
+  7:('warning','気象特別警報・警報・注意報',('新潟県では、高波に警戒してください。',), 'actual_change','災害','first_report'),
+  8:('aux','放課後児童クラブへの入会申込',('毎年度ごとに入会申込が必要',), 'ordinary_recruitment','対象外','not_applicable'),
+  12:('aux','大好評につき見逃し配信',('オンデマンド動画配信','開始いたしました。'), 'existing_service','対象外','not_applicable'),
+  16:('retry','雪道の自己転倒',('雪道の自己転倒による救急搬送件数(速報)','令和8年12月25日'), 'prior_report','災害','prior_context'),
+  17:('accepted_aux','axes mobility',('2026年7月の熊本地震を受けて店舗での営業ができなくなり','熊本での今後の形はまだ決まっていません'), 'material_decision','企業・組織','first_report'),
+  20:('retry','AIで教育サービスと社内業務のDXを推進',('実証実験中の','現在はβ版を公開しており'), 'existing_service','対象外','not_applicable'),
+ }
+ count=0
+ for seq,(action,title,facts,basis,cat,rel) in targets.items():
+  rec=_exact_audit(state,seq,'classification',run=_FOURTH_INITIAL_RUN)
+  if not rec:continue
+  req,answers=rec;raw=answers.get(req.get('id')) if isinstance(answers,dict) else None
+  if not isinstance(raw,dict) or (raw.get('fact_basis'),raw.get('category'),raw.get('relation'))!=(basis,cat,rel):continue
+  key=payload_id(req);q=body(state,key)
+  if not q or title not in q['rss_title'] or not all(f in q['body'] for f in facts) or any(q.get(k)!=req.get(k) for k in ('source_url','date','rss_title','body','feed')):continue
+  group=[v for v in db.values() if v.get('body_key')==key]
+  if not group or any(v.get('fourth_initial_route_audit') or v.get('editorial_correction') or v.get('previous_event_id') or v.get('raw_answer')!=raw for v in group):continue
+  if action=='accepted_aux':
+   if any(v.get('state')!='accepted' or v.get('event_id')!='82239b0d-9e16-5d03-9bb3-ebe06fb7bf00' for v in group):continue
+  elif any(v.get('event_id') or v.get('state') not in ('review','excluded') for v in group):continue
+  if action=='warning' and (not warning_change_hint(q) or not all((kind,status) in {(z.get('kind'),z.get('status')) for z in req.get('verified_warning_change',[])} for kind,status in (('暴風警報','解除'),('波浪警報','発表')))):continue
+  for v in group:
+   v['fourth_initial_route_audit']={'run':_FOURTH_INITIAL_RUN,'sequence':seq,'action':action,'previous_answer':copy.deepcopy(v.get('answer')),'previous_reason':v.get('reason')}
+   if action=='retry':
+    v['state']='ready';v.pop('reason',None);v.pop('peer_decision',None)
+   elif action=='warning':
+    v.update(state='review',reason='unresolved',answer=dict(v['answer'],category='災害',route='unresolved',case_id='',peer_id='',source='missing_fact',link='none',progress='unknown',reason='新潟の波浪警報発表と暴風警報解除が混在。単一の先行案件未確定。'))
+    if isinstance(v.get('review_retry'),dict):v['review_retry']['policy_revision']=policy_revision
+   else:
+    corrected_basis={8:'routine_notice',12:'routine_notice',17:'actual_change'}[seq]
+    v['fourth_initial_route_audit']['corrected_fact_basis']=corrected_basis
+   count+=1
+ return count
+
 def fourth_audit_corrections(state,db,events,public,outbox,now):
  count=sum(correct_verified_tracking_event(state,db,events,public,outbox,spec,now) for spec in _FOURTH_TRACKING_AUDIT)
  key='ea04b6c9c357cf38838e575324a6eeb73186fe87bce6b81e2464f05443805c91'
@@ -3417,7 +3457,8 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  stats['initial_route_audit_repaired']=repair_initial_route_audit(state,db)
  stats['second_initial_route_audit_repaired']=repair_second_initial_route_audit(state,db,events,outbox,now,policy_revision)
  stats['third_initial_route_audit_repaired']=repair_third_initial_route_audit(state,db,now,policy_revision)
- if stats['tracking_audit_requeue'] or stats['initial_route_audit_repaired'] or stats['second_initial_route_audit_repaired'] or stats['third_initial_route_audit_repaired']:
+ stats['fourth_initial_route_audit_repaired']=repair_fourth_initial_route_audit(state,db,now,policy_revision)
+ if stats['tracking_audit_requeue'] or stats['initial_route_audit_repaired'] or stats['second_initial_route_audit_repaired'] or stats['third_initial_route_audit_repaired'] or stats['fourth_initial_route_audit_repaired']:
   atomic_save(state/'queue.json',db);persist()
  if allow_ai:
   stats['review_retries']=prepare_review_retries(db,events,outbox,body_loader=body_loader,now=now,policy_revision=policy_revision)
