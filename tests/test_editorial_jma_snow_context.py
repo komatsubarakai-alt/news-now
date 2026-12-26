@@ -104,3 +104,30 @@ class SnowContext(unittest.TestCase):
             self.assertEqual(saved['historical_notice_prior_body_key'],k1)
             self.assertEqual(len(saved['facts']),2)
 if __name__=='__main__':unittest.main()
+
+class RegionalSnowContext(unittest.TestCase):
+    def test_exact_regional_review_pin_only(self):
+        from hashlib import sha256
+        from unittest.mock import patch
+        rs=pair()
+        for r in rs:
+            c=j.child(r,'Control')
+            j.child(c,'PublishingOffice').text='気象庁'
+            j.child(c,'Title').text=j.val(c,'Title').replace('府県','地方')
+        item=q(rs)
+        url=URL.replace('VPFJ51_100000','VPCJ51_130000')
+        item.update(source_url=url,source_refs=[url,url.replace('VPCJ51','VPCJ50')])
+        pin={sha256(item['body'].encode()).hexdigest():('20261220192550','130000','case','1',STAMP,2)}
+        with patch.object(j,'_REGIONAL_SNOW_CLOSURE',pin):
+            facts=j.regional_snow_observation_context(item)
+            self.assertEqual({f['value_cm'] for f in facts},{25,28})
+            self.assertEqual({f['location'] for f in facts},{'群馬県'})
+            self.assertIsNone(j.regional_snow_observation_context(dict(item,body=item['body']+' ')))
+            self.assertIsNone(j.regional_snow_observation_context(dict(item,source_refs=[url])))
+            self.assertIsNone(j.regional_snow_observation_context(dict(item,publisher='unknown')))
+            with tempfile.TemporaryDirectory() as d:
+                state=Path(d);key=p.archive(state,item)
+                db={'a':{'row':{'feed':'jma_extra'},'state':'ready','body_key':key}}
+                self.assertEqual(j.triage(state,db,p.body,now=STAMP)['snow_observation_context'],1)
+                self.assertEqual(db['a']['state'],'jma_system_tracked')
+                self.assertEqual(p.body(state,key),item)
