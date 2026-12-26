@@ -15,7 +15,7 @@ from api import dump
 from production_ai import ask
 from ai_audit import ResponseJournal
 from jma_warning_guard import guard_new_candidate
-from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, earthquake_bulletin_fact, earthquake_variant_fact, earthquake_revision_fact, earthquake_identity, warning_facts, parallel_warning_signature, specific_warning_identity, warning_downward_transition, explicit_prior_wind_warning_keys, historical_threshold_notice, roots as jma_roots, local as jma_local, child as jma_child, val as jma_val, warning_secondary_expansion, track_key as jma_track_key, product as jma_product, FEEDS as JMA_FEEDS
+from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, earthquake_bulletin_fact, earthquake_variant_fact, earthquake_revision_fact, earthquake_identity, warning_facts, parallel_warning_signature, specific_warning_identity, rain_specific_warning_signature, warning_downward_transition, explicit_prior_wind_warning_keys, historical_threshold_notice, roots as jma_roots, local as jma_local, child as jma_child, val as jma_val, warning_secondary_expansion, track_key as jma_track_key, product as jma_product, FEEDS as JMA_FEEDS
 from jma_backfill import reserved as reserved_jma_backfill
 from pending_peer import PendingPeers, _egov_pair_hint
 from legacy_migration import migrate_legacy,bridge_legacy,legacy_stats
@@ -782,16 +782,25 @@ def archive_resolved_historical_warnings(state,db,events,now):
   if not q:continue
   if plan and any(inp.get(k)!=q.get(k) for k in ('body','source_url','date','feed','rss_title')):continue
   code=jma_product(q.get('feed'),q.get('source_url'))
-  signature=parallel_warning_signature(q) if code in ('VPWW53','VPWW54') else specific_warning_identity(q,code)
+  signature=parallel_warning_signature(q) if code in ('VPWW53','VPWW54') else rain_specific_warning_signature(q) if code=='VPWW55' else specific_warning_identity(q,code)
   if not signature:continue
   facts=warning_facts(q)
   new=[f for f in facts[0] if f['status']=='発表']
+  mixed_rain=False
+  # For a fully verified ordinary mixed rain status report, advisory
+  # issuances need no separate event; retain all facts in the source.
+  # Require later explicitly closed keys for every active serious area,
+  # including continuing warnings (not just the newly issued subset).
+  if not plan and code in ('VPWW53','VPWW54','VPWW55'):
+   serious=[f for f in facts[0] if f['status'] in ('発表','継続') and '警報' in f['kind'] and '注意報' not in f['kind']]
+   if serious and any(f['status']=='発表' for f in serious) and all((f['kind'],f['kind_code']) in (('大雨警報','03'),('レベル３大雨警報','03')) for f in serious):
+    mixed_rain=True;new=serious
   # Ordinary advisory issues are already represented fully in the original
   # warning facts. For a mixed wind bulletin, share only an independently
   # proved corresponding hazard-specific original and an explicit LastKind
   # downgrade; other mixed alert types never inherit this exception.
   mixed_wind=None
-  if not plan and code=='VPWW53' and any('注意報' in f['kind'] for f in new):
+  if not plan and not mixed_rain and code=='VPWW53' and any('注意報' in f['kind'] for f in new):
    serious=[f for f in new if '警報' in f['kind'] and '注意報' not in f['kind']]
    if serious and all((f['kind'],f['kind_code']) in (('暴風雪警報','02'),('暴風警報','05')) for f in serious):
     sig=specific_warning_identity(q,'VPWW58')
@@ -828,6 +837,7 @@ def archive_resolved_historical_warnings(state,db,events,now):
    v.pop('jma_ai_lane',None)
    v.update(state='jma_system_tracked',reason='jma_resolved_historical_warning',jma_historical_warning={'original_body_key':key,'later_body_key':later_key,'issue_at':stamp.isoformat(),'downward_at':when.isoformat(),'track_keys':sorted(needed),'public_case_matches':[],'verified_at':now.isoformat()});result['resolved']+=1
    if mixed_wind:v['jma_historical_warning']['verified_wind_parallel_body_key']=mixed_wind
+   if mixed_rain:v['jma_historical_warning']['all_active_ordinary_rain_warning_keys_verified']=True
    if aliases&needed:v['jma_historical_warning']['explicit_last_kind_keys']=sorted(aliases&needed)
  return result
 
@@ -1044,6 +1054,73 @@ def archive_reviewed_rain_observations(state,db,events,now):
    if v.get('jma_ai_lane'):v['jma_ai_ever']=True
    v.pop('jma_ai_lane',None)
    v.update(state='jma_system_tracked',reason='jma_reviewed_rain_observations',jma_rain_context={'source_body_key':key,'matching_body_keys':sorted(records),'report_at':stamp.isoformat(),'risk_headline':head,'observed_rain':observed,'checked_at':now.isoformat()});n+=1
+ return n
+
+# Two reviewed explanatory pairs describe the same already-proved ordinary
+# rain warning lifecycle, with the later report also giving six measured
+# rain totals and observed soft ground. Preserve this as source context.
+_OKINAWA_RAIN_WARNING_ISSUE='b70cf5c3b355746e194f62425e15b444691b30e98d286b9aeef01e259b89b179'
+_OKINAWA_RAIN_WARNING_END='7e2cd0fa26ccbe46bd823fad54d77bff77fdf99c065c18d2353b4290af45c53a'
+_OKINAWA_RAIN_WARNING_EXPLANATIONS={
+ '593b0f1a9896c669096ddb2139c011824800911f95c921aef98771cb06f560d6':('6','issued',0),
+ 'cbce7ab7383b5a90137151e7dab6a24ad127e1e5d20c5bebde011a2f9c8c6b82':('7','downgraded',6)}
+def archive_reviewed_rain_warning_explanations(state,db,events,now):
+ by_key={}
+ for v in db.values():
+  if v.get('body_key') in {*_OKINAWA_RAIN_WARNING_EXPLANATIONS,_OKINAWA_RAIN_WARNING_ISSUE,_OKINAWA_RAIN_WARNING_END}:by_key.setdefault(v['body_key'],[]).append(v)
+ prior=body(state,_OKINAWA_RAIN_WARNING_ISSUE) if by_key.get(_OKINAWA_RAIN_WARNING_ISSUE) else None
+ later=body(state,_OKINAWA_RAIN_WARNING_END) if by_key.get(_OKINAWA_RAIN_WARNING_END) else None
+ if not prior or not later:return 0
+ if any(v.get('state')!='jma_system_tracked' or not (v.get('jma_historical_warning') or {}).get('all_active_ordinary_rain_warning_keys_verified') for v in by_key[_OKINAWA_RAIN_WARNING_ISSUE]):return 0
+ if any(v.get('state')!='jma_system_tracked' or (v.get('jma_warning_transition') or {}).get('decision')!='official_downward_transition_private' for v in by_key[_OKINAWA_RAIN_WARNING_END]):return 0
+ prev=warning_facts(prior);down=warning_downward_transition(later)
+ if not prev or not parallel_warning_signature(prior) or not down:return 0
+ active=[f for f in prev[0] if f['kind']=='大雨警報' and f['status'] in ('発表','継続')]
+ activekeys={jma_track_key(f) for f in active}
+ if len(active)!=12 or len(down['changes'])!=12 or activekeys!=set(down['track_keys']):return 0
+ areas={'本島中南部','本島北部'}
+ if {f['area'] for f in active if '一次細分' in f['area_type']}!=areas or {f['area'] for f in down['changes'] if '一次細分' in f['area_type'] and f['status']=='警報から注意報'}!=areas:return 0
+ start=date_time(active[0]['report_at']);end=date_time(down['changes'][0]['report_at'])
+ if not start or not end or not start<end<=now:return 0
+ if any(set((v.get('jma_historical_warning') or {}).get('track_keys',[]))!=activekeys for v in by_key[_OKINAWA_RAIN_WARNING_ISSUE]) or any(set(v['jma_warning_transition'].get('track_keys',[]))!=activekeys for v in by_key[_OKINAWA_RAIN_WARNING_END]):return 0
+ n=0
+ for key,(serial,change,count) in _OKINAWA_RAIN_WARNING_EXPLANATIONS.items():
+  group=by_key.get(key,[])
+  if len(group)!=2 or any(v.get('state')!='ready' or any(v.get(x) for x in ('answer','raw_answer','event_id','previous_event_id','editorial_correction')) for v in group):continue
+  q=body(state,key)
+  if not q or payload_id(q)!=key:continue
+  ids=[];ground=[]
+  for r in jma_roots(q):
+   c,h,b=jma_child(r,'Control'),jma_child(r,'Head'),jma_child(r,'Body')
+   if any(x is None for x in (c,h,b)) or jma_val(c,'Status')!='通常' or jma_val(c,'PublishingOffice')!='沖縄気象台' or jma_val(h,'InfoType')!='発表':break
+   ids.append((jma_val(h,'EventID'),jma_val(h,'Serial'),jma_val(h,'ReportDateTime'),jma_val(jma_child(h,'Headline'),'Text')))
+   ground.append(any('これまでに降った雨で地盤の緩んでいる所があります' in (x.text or '') for x in b.iter() if jma_local(x)=='Text'))
+  if len(ids)!=2 or ids[0]!=ids[1] or ids[0][:2]!=('FJPOK260023',serial) or len(ground)!=2 or ground[0]!=ground[1]:continue
+  stamp=date_time(ids[0][2])
+  if not stamp or stamp>now or (change=='issued' and not start<=stamp<end) or (change=='downgraded' and not 0<=(stamp-end).total_seconds()<=3600):continue
+  if count:
+   obs=_paired_rain_measurements(q)
+   if not obs or len(obs)!=count or not ground[0]:continue
+  else:
+   obs=[]
+   if any(x.get('type')=='観測実況' for r in jma_roots(q) for x in jma_child(r,'Body')) or ground[0]:continue
+  conflict=False
+  for e in events:
+   if e.get('category')!='災害' or e.get('merged_into') or e.get('publication_status')=='held':continue
+   for a in e.get('articles',[]):
+    url=a.get('url','');at=date_time(a.get('published'))
+    if url in q.get('source_refs',[]) or url==q.get('source_url'):conflict=True;break
+    if not at or abs((at-stamp).total_seconds())>7*86400:continue
+    if 'www.data.jma.go.jp/developer/xml/data/' in url and re.search(r'_VPWW(?:53|54|55|56|57|58|59|60|61)_',url):
+     existing=body(state,a.get('verified_body_key')) if a.get('verified_body_key') else None;ef=warning_facts(existing) if existing and existing.get('source_url')==url else None
+     if not ef or {jma_track_key(f) for f in ef[0] if f['phenomenon']}&activekeys:conflict=True;break
+    elif abs((at-stamp).total_seconds())<=3*86400 and re.search(r'大雨|豪雨|落雷|竜巻|浸水|冠水|土砂災害',e.get('event_name','')+' '+a.get('title','')):conflict=True;break
+   if conflict:break
+  if conflict:continue
+  for v in group:
+   if v.get('jma_ai_lane'):v['jma_ai_ever']=True
+   v.pop('jma_ai_lane',None)
+   v.update(state='jma_system_tracked',reason='jma_reviewed_rain_warning_explanation',jma_rain_warning_context={'source_body_key':key,'issued_body_key':_OKINAWA_RAIN_WARNING_ISSUE,'downward_body_key':_OKINAWA_RAIN_WARNING_END,'report_at':stamp.isoformat(),'warning_change':change,'official_event_id':ids[0][0],'risk_headline':ids[0][3],'observed_rain':obs,'ground_context':'これまでに降った雨で地盤の緩んでいる所があります' if ground[0] else '', 'checked_at':now.isoformat()});n+=1
  return n
 
 def apply_outbox(events,public,outbox):
@@ -1745,8 +1822,8 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  jma_stats['waiting_after']-=downward['archived'];jma_stats['jma_waiting_after']-=downward['archived'];jma_stats['reduced']+=downward['archived'];jma_stats['cumulative_system_tracked']+=downward['archived']
  parallel=archive_parallel_warning_details(state,db,now);jma_stats['parallel_warning_detail']=parallel
  jma_stats['waiting_after']-=parallel;jma_stats['jma_waiting_after']-=parallel;jma_stats['reduced']+=parallel;jma_stats['cumulative_system_tracked']+=parallel
- historical=archive_resolved_historical_warnings(state,db,events,now);jma_stats['resolved_historical_warning']=historical['resolved'];jma_stats['ninth_warning_audited']=historical['audited'];reviewed_explanations=archive_reviewed_warning_explanations(state,db,events,now);jma_stats['reviewed_warning_explanations']=reviewed_explanations;rain_observations=archive_reviewed_rain_observations(state,db,events,now);jma_stats['reviewed_rain_observations']=rain_observations
- jma_stats['waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations;jma_stats['jma_waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations;jma_stats['reduced']+=historical['resolved']+reviewed_explanations+rain_observations;jma_stats['cumulative_system_tracked']+=historical['resolved']+reviewed_explanations+rain_observations
+ historical=archive_resolved_historical_warnings(state,db,events,now);jma_stats['resolved_historical_warning']=historical['resolved'];jma_stats['ninth_warning_audited']=historical['audited'];reviewed_explanations=archive_reviewed_warning_explanations(state,db,events,now);jma_stats['reviewed_warning_explanations']=reviewed_explanations;rain_observations=archive_reviewed_rain_observations(state,db,events,now);jma_stats['reviewed_rain_observations']=rain_observations;rain_warning_explanations=archive_reviewed_rain_warning_explanations(state,db,events,now);jma_stats['reviewed_rain_warning_explanations']=rain_warning_explanations
+ jma_stats['waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations;jma_stats['jma_waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations;jma_stats['reduced']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations;jma_stats['cumulative_system_tracked']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations
  machine_stats=machine_quake_publications(state,db,events,public,outbox,now)
  recovered_updates+=machine_stats['published_updates']
  machine_stats['earlier_bulletins_archived']=archive_confirmed_quake_bulletins(state,db,events,now)

@@ -615,6 +615,27 @@ def specific_warning_identity(q,specific):
     sig=sha256(json.dumps([sorted(areas),sorted(facts)],ensure_ascii=False).encode()).hexdigest()
     return (val(c,'PublishingOffice'),val(h,'ReportDateTime'),region,headline,sig)
 
+def rain_specific_warning_signature(q):
+    """Strict official R06 ordinary level-two/three rain status. This is
+    not a general cross-edition equality predicate; a later fully verified
+    downward source must cover the exact active area keys."""
+    if not q or product(q.get('feed'),q.get('source_url'))!='VPWW55':return None
+    result=warning_facts(q)
+    if not result or result[1]!='ai':return None
+    rr=roots(q)
+    if len(rr)!=1:return None
+    r=rr[0];c,h,b=(child(r,x) for x in ('Control','Head','Body'))
+    title='気象警報・注意報（Ｒ０６）（大雨）'
+    if q.get('rss_title')!=title or val(c,'Title')!=title or not val(h,'Title').endswith('大雨警報・注意報') or val(h,'InfoKind')!='気象警報・注意報' or val(h,'ReportDateTime')!=val(h,'TargetDateTime'):return None
+    stamp=time_of(val(h,'ReportDateTime'))
+    if not stamp or not time_of(q.get('date')) or abs((time_of(q['date'])-stamp).total_seconds())>180:return None
+    allowed={('レベル２大雨注意報','10'),('レベル３大雨警報','03')}
+    head=child(h,'Headline');text=val(head,'Text') if head is not None else ''
+    if not text or _TRANSITION_IMPACT.search(text) or not all(local(n)=='Warning' for n in b):return None
+    if any(local(n) not in _SPECIFIC_EDITION_COMMON or _TRANSITION_IMPACT.search(n.text or '') for n in b.iter()):return None
+    if any(f['status']!=NO_WARNING and (f['kind'],f['kind_code']) not in allowed for f in result[0]) or any((val(n,'Name'),val(n,'Code')) not in allowed for n in b.iter() if local(n)=='LastKind'):return None
+    return (val(c,'PublishingOffice'),val(h,'ReportDateTime'),sha256(json.dumps(sorted(json.dumps(f,sort_keys=True,ensure_ascii=False) for f in result[0]),ensure_ascii=False).encode()).hexdigest())
+
 def wind_edition_identity(q):return specific_warning_identity(q,'VPWW58')
 
 def historical_threshold_notice(q):

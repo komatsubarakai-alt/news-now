@@ -87,3 +87,43 @@ class RainObservations(unittest.TestCase):
    public={'category':'災害','articles':[{'url':right['source_url'],'published':STAMP}]};self.assertEqual(p.archive_reviewed_rain_observations(state,copy.deepcopy(db),[public],NOW),0)
    self.assertEqual(p.archive_reviewed_rain_observations(state,db,[],NOW),4)
    self.assertEqual(db['a0']['jma_rain_context']['observed_rain'],facts);self.assertEqual(p.archive_reviewed_rain_observations(state,db,[],NOW),0)
+
+class RainWarningExplanations(unittest.TestCase):
+ def test_earlier_issue_and_later_downward_cover_all_areas_with_observations(self):
+  from unittest.mock import patch
+  def revised(q,serial,stamp,ground=False,remove_obs=False):
+   roots=j.roots(q);result=[]
+   for r in roots:
+    h=j.child(r,'Head');b=j.child(r,'Body');j.child(h,'EventID').text='FJPOK260023';j.child(h,'Serial').text=serial;j.child(h,'ReportDateTime').text=stamp
+    com=j.child(b,'Comment')
+    if remove_obs:
+     if com is not None:j.child(com,'Text').text='［防災事項］\n大雨に警戒してください。'
+     else:
+      for x in list(b):b.remove(x)
+    if ground:
+     word='これまでに降った雨で地盤の緩んでいる所があります'
+     if com is not None:j.child(com,'Text').text+='\n［補足事項］\n'+word
+     else:add(b,'Text',word)
+    result.append(compact_xml(ET.tostring(r,encoding='unicode')))
+   q=dict(q,body='\n'.join(result),date=stamp)
+   if remove_obs:q['source_url']=q['source_url'].replace('150521','140520')
+   return q
+  issue=revised(rain_pair(),'6','2026-12-20T10:05:00+09:00',remove_obs=True)
+  closure=revised(rain_pair(),'7','2026-12-20T12:05:00+09:00',ground=True)
+  ka,kb=p.payload_id(issue),p.payload_id(closure);prior='prior';down='down'
+  start='2026-12-20T10:00:00+09:00';end='2026-12-20T11:40:00+09:00'
+  prev=[];ended=[]
+  for i in range(12):
+   a={'office':'沖縄気象台','area_type':'一次細分区域等' if i<2 else '市町村等','area_code':str(470000+i),'area':['本島中南部','本島北部'][i] if i<2 else str(i),'phenomenon':'大雨'}
+   prev.append(dict(a,kind='大雨警報',status='発表',report_at=start))
+   ended.append(dict(a,kind='大雨注意報',status=j.DOWNGRADE,report_at=end))
+  keys=[p.jma_track_key(x) for x in ended]
+  db={x+str(i):{'body_key':k,'state':'ready'} for x,k in [('a',ka),('b',kb)] for i in range(2)}
+  db['i']={'body_key':prior,'state':'jma_system_tracked','jma_historical_warning':{'all_active_ordinary_rain_warning_keys_verified':True,'track_keys':keys}}
+  db['d']={'body_key':down,'state':'jma_system_tracked','jma_warning_transition':{'decision':'official_downward_transition_private','track_keys':keys}}
+  orig={ka:issue,kb:closure,prior:{'example':'prior'},down:{'example':'down'}}
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'_OKINAWA_RAIN_WARNING_ISSUE',prior),patch.object(p,'_OKINAWA_RAIN_WARNING_END',down),patch.object(p,'_OKINAWA_RAIN_WARNING_EXPLANATIONS',{ka:('6','issued',0),kb:('7','downgraded',6)}),patch.object(p,'body',side_effect=lambda st,k:orig.get(k)),patch.object(p,'warning_facts',return_value=(prev,'ai')),patch.object(p,'warning_downward_transition',return_value={'changes':ended,'track_keys':keys}),patch.object(p,'parallel_warning_signature',return_value=True):
+   st=Path(d);no=copy.deepcopy(db);no['d']['jma_warning_transition']['track_keys']=keys[:-1];self.assertEqual(p.archive_reviewed_rain_warning_explanations(st,no,[],NOW),0)
+   self.assertEqual(p.archive_reviewed_rain_warning_explanations(st,db,[],NOW),4)
+   self.assertEqual(len(db['b0']['jma_rain_warning_context']['observed_rain']),6);self.assertIn('地盤の緩んでいる',db['b0']['jma_rain_warning_context']['ground_context'])
+   self.assertEqual(p.archive_reviewed_rain_warning_explanations(st,db,[],NOW),0)
