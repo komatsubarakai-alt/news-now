@@ -652,9 +652,14 @@ def parallel_warning_signature(q):
     text=val(head,'Text');ntext=unicodedata.normalize('NFKC',(notice.text or '').strip())
     if not text or _TRANSITION_IMPACT.search(text):return None
     plain_notice=bool(re.fullmatch(r'\[危険警報・氾濫特別警報の発表状況\]\s*なし(?:\s*\[お知らせ\]\s*なし)?',ntext))
-    # The complete Aomori historical earthquake threshold notice appears
-    # identically in both original status editions; retain it on the canonical.
-    same_known_notice=val(c,'PublishingOffice') in ('青森地方気象台','盛岡地方気象台') and sha256(ntext.encode()).hexdigest()=='90251f1c6c1bf12342fa68a91f9506deebf19e7a7d999f56fbbe933abc231980'
+    # These exact historical earthquake threshold notices were verified
+    # in both official status editions. The entire notice remains part of
+    # the matching signature, and the canonical full body is never discarded.
+    notice_digest=sha256(ntext.encode()).hexdigest()
+    same_known_notice=(
+        val(c,'PublishingOffice') in ('青森地方気象台','盛岡地方気象台') and notice_digest=='90251f1c6c1bf12342fa68a91f9506deebf19e7a7d999f56fbbe933abc231980'
+        or val(c,'PublishingOffice')=='長野地方気象台' and notice_digest=='2276348bf26336cfd5aa2f222d940dbdc505327dfa950df2c9089a6d019e30fa'
+    )
     if not (plain_notice or same_known_notice):return None
     if any(local(n) not in ('Warning','Notice','MeteorologicalInfos') for n in b):return None
     if any(local(n)=='MeteorologicalInfos' and not (n.get('type') or '').startswith('量的予想時系列') for n in b):return None
