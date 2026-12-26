@@ -1392,6 +1392,56 @@ def machine_reviewed_suwanose_eruption(state,db,events,public,outbox,now):
    v.pop('jma_ai_lane',None);v.update(state='accepted',event_id=eid,jma_system_publication=True,reason='jma_reviewed_eruption_machine')
  return 1
 
+# Actual official level-four coastal alert and explicit later release.
+# Do not infer real inundation or that other simultaneous weather alerts
+# were lifted. The general mixed-hazard originals remain on their own lane.
+_NEMURO_SURGE_ISSUE='f3b8ea1b8b50ed05c702798fe78e0148b61b0f77fc01ae4ef9253cc1c4f3164c'
+_NEMURO_SURGE_END='37ea321fc71e51ffa69999b124a730e774ccf3f8b9e6a07a9737c17c1fa34cc2'
+def machine_reviewed_nemuro_surge(state,db,events,public,outbox,now):
+ keys=(_NEMURO_SURGE_ISSUE,_NEMURO_SURGE_END)
+ by={k:[v for v in db.values() if v.get('body_key')==k] for k in keys}
+ if any(len(v)!=1 for v in by.values()):return 0
+ issue,end=(by[k][0] for k in keys)
+ if issue.get('state')!='ready' or any(issue.get(k) for k in ('answer','raw_answer','event_id','previous_event_id','editorial_correction')) or end.get('state')!='jma_system_tracked':return 0
+ qs=[body(state,k) for k in keys]
+ if any(not q or payload_id(q)!=k or jma_product(q.get('feed'),q.get('source_url'))!='VPWW57' for q,k in zip(qs,keys)):return 0
+ results=[warning_facts(q) for q in qs]
+ if not all(results):return 0
+ active=[[f for f in z[0] if f['kind']=='レベル４高潮危険警報'] for z in results]
+ if any(len(z)!=6 for z in active):return 0
+ expected=['2026-12-25T20:15:00+09:00','2026-12-26T07:38:00+09:00']
+ for z,status,stamp in zip(active,('発表','解除'),expected):
+  if any(f['kind_code']!='48' or f['status']!=status or f['report_at']!=stamp for f in z) or {f['area'] for f in z if f['area'] in ('根室市','別海町')}!={'根室市','別海町'}:return 0
+ if any(f['kind'] not in ('','レベル４高潮危険警報') or f['kind']=='' and f['status']!='発表警報・注意報はなし' for z in results for f in z[0]):return 0
+ tracks={jma_track_key(f) for f in active[0]}
+ if tracks!={jma_track_key(f) for f in active[1]} or len(tracks)!=6 or date_time(expected[1])>now:return 0
+ saved=end.get('jma_warning_transition') or {}
+ if saved.get('decision')!='official_downward_transition_private' or set(saved.get('track_keys',[]))!=tracks or saved.get('public_case_matches')!=[] or date_time(saved.get('report_at'))!=date_time(expected[1]):return 0
+ articles=[event_article(q) for q in qs]
+ urls={a['url'] for a in articles}
+ for e in events:
+  t=e.get('event_name','')+' '+e.get('summary','')+' '+' '.join(a.get('title','') for a in e.get('articles',[]))
+  if ('高潮' in t and any(x in t for x in ('根室','別海'))) or any(a.get('url') in urls for a in e.get('articles',[])):return 0
+ if any(excluded(a,load_corrections()) for a in articles):return 0
+ eid=str(uuid.uuid5(uuid.NAMESPACE_URL,'news-now:jma:nemuro-surge:'+expected[0]))
+ if eid in outbox:return 0
+ summary='気象庁は12月25日20時15分、根室市と別海町にレベル4高潮危険警報を発表し、26日7時38分に解除しました。浸水・冠水など実際の被害については、この警報資料では確認できません。'
+ e={'event_id':eid,'event_name':'根室市・別海町の高潮危険警報（12月25日発表）','category':'災害','tracking_value':'medium','created_at':now.isoformat(),'articles':[]}
+ anchors=[{'kind':'case' if i==0 else 'detail','value':word,'existing_quote':word,'incoming_quote':word} for i,word in enumerate(('根室地方','レベル４高潮危険警報'))]
+ report={'relation':'new_event','confidence':'high','multi_event':False,'event_id':'','meaningful_change':False,'current_stage':'高潮危険警報解除','summary':summary,'latest':summary,'next_watch':'自治体からの高潮・浸水被害情報、再発表の有無','completed':False,'completion_quote':'','evidence_urls':[a['url'] for a in articles],'identity_matches':[{'incoming_url':articles[1]['url'],'existing_url':articles[0]['url'],'anchors':anchors}],'event_identity':{'value':'高潮危険警報','url':articles[0]['url'],'quote':'レベル４高潮危険警報'},'progress_evidence':[],'schedules':[]}
+ try:
+  apply_report(e,articles,report,now,initial=True);e['v1_enriched']=True;e['jma_warning_identity']={'issued':expected[0],'released':expected[1],'keys':sorted(tracks)}
+  validate_saved_update(None,e);pub=public_event(e)
+  if publication_issues(pub):return 0
+ except UpdateHeld:return 0
+ outbox[eid]={'base_digest':_hash(None),'event':pub,'status':'prepared'}
+ path=state/'tracking'/(eid+'.json');path.parent.mkdir(exist_ok=True,parents=True);atomic_save(path,e)
+ events.append(pub);public.append(pub)
+ if issue.get('jma_ai_lane'):issue['jma_ai_ever']=True
+ issue.pop('jma_ai_lane',None);issue.update(state='accepted',event_id=eid,jma_system_publication=True,reason='jma_reviewed_level4_surge_machine')
+ end['jma_linked_public_event']=eid
+ return 1
+
 def apply_outbox(events,public,outbox):
  applied=0
  for k,item in outbox.items():
@@ -2092,8 +2142,8 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  parallel=archive_parallel_warning_details(state,db,now);jma_stats['parallel_warning_detail']=parallel
  jma_stats['waiting_after']-=parallel;jma_stats['jma_waiting_after']-=parallel;jma_stats['reduced']+=parallel;jma_stats['cumulative_system_tracked']+=parallel
  historical=archive_resolved_historical_warnings(state,db,events,now);jma_stats['resolved_historical_warning']=historical['resolved'];jma_stats['ninth_warning_audited']=historical['audited'];reviewed_explanations=archive_reviewed_warning_explanations(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now,yaeyama=True)+archive_iwate_reviewed_mixed_downgrade(state,db,events,now);jma_stats['reviewed_warning_explanations']=reviewed_explanations;rain_observations=archive_reviewed_rain_observations(state,db,events,now);jma_stats['reviewed_rain_observations']=rain_observations;rain_warning_explanations=archive_reviewed_rain_warning_explanations(state,db,events,now);jma_stats['reviewed_rain_warning_explanations']=rain_warning_explanations;jma_stats['reviewed_volcano_monitoring']=archive_reviewed_volcano_monitoring(state,db,events,now)
- jma_stats['waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations;jma_stats['jma_waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations;jma_stats['reduced']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations;jma_stats['cumulative_system_tracked']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations
- machine_stats=machine_quake_publications(state,db,events,public,outbox,now);volcano_published=machine_reviewed_suwanose_eruption(state,db,events,public,outbox,now);machine_stats['published_updates']+=volcano_published;machine_stats['published_rows']+=3*volcano_published;machine_stats['reviewed_eruption_published']=volcano_published
+ jma_stats['waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring'];jma_stats['jma_waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring'];jma_stats['reduced']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring'];jma_stats['cumulative_system_tracked']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']
+ machine_stats=machine_quake_publications(state,db,events,public,outbox,now);volcano_published=machine_reviewed_suwanose_eruption(state,db,events,public,outbox,now);machine_stats['published_updates']+=volcano_published;machine_stats['published_rows']+=3*volcano_published;machine_stats['reviewed_eruption_published']=volcano_published;surge_published=machine_reviewed_nemuro_surge(state,db,events,public,outbox,now);machine_stats['published_updates']+=surge_published;machine_stats['published_rows']+=surge_published;machine_stats['reviewed_level4_surge_published']=surge_published
  recovered_updates+=machine_stats['published_updates']
  machine_stats['earlier_bulletins_archived']=archive_confirmed_quake_bulletins(state,db,events,now)
  variants=resolve_quake_variants(state,db,events,public,outbox,now)

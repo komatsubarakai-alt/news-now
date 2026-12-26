@@ -32,3 +32,16 @@ class ReviewedEruptionProof(unittest.TestCase):
    self.assertEqual(p.machine_reviewed_suwanose_eruption(st,edited,events,public,outbox,now),0)
    self.assertEqual(p.machine_reviewed_suwanose_eruption(st,ledger,events,public,outbox,now),0)
    self.assertEqual(public,[]);self.assertEqual(outbox,{})
+
+class ReviewedSurgeProof(unittest.TestCase):
+ def test_missing_or_edited_level_four_proof_stays_pending(self):
+  now=p.date_time('2026-12-26T13:00:00+09:00')
+  keys=(p._NEMURO_SURGE_ISSUE,p._NEMURO_SURGE_END)
+  ledger={'i':{'body_key':keys[0],'state':'ready'},'e':{'body_key':keys[1],'state':'jma_system_tracked'}}
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'body',return_value=None):
+   st=Path(d);events=[];public=[];outbox={}
+   self.assertEqual(p.machine_reviewed_nemuro_surge(st,{'i':ledger['i']},events,public,outbox,now),0)
+   edited=copy.deepcopy(ledger);edited['i']['raw_answer']={'keep':True}
+   self.assertEqual(p.machine_reviewed_nemuro_surge(st,edited,events,public,outbox,now),0)
+   self.assertEqual(p.machine_reviewed_nemuro_surge(st,ledger,events,public,outbox,now),0)
+   self.assertEqual(public,[]);self.assertEqual(outbox,{})
