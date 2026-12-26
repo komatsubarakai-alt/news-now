@@ -195,3 +195,20 @@ class ReviewedContextEndings(unittest.TestCase):
    self.assertEqual(p.archive_reviewed_context_endings(st,db,[],NOW),2)
    self.assertTrue(db['a']['jma_explanatory_context']['warning_release_not_inferred']);self.assertEqual(p.body(st,key),q)
    self.assertEqual(p.archive_reviewed_context_endings(st,db,[],NOW),0)
+
+class ReviewedEarlierExplanations(unittest.TestCase):
+ def test_prior_needs_exact_later_risk_lowering_and_related_cases_stay(self):
+  import hashlib
+  def paired(serial,stamp,issued,closing):
+   rs=[];headline='警報級の大雪となる可能性は低くなりました。' if closing else '大雪に警戒してください。'
+   for v in ('50','51'):
+    r=ET.Element('Report');c=add(r,'Control');h=add(r,'Head');b=add(r,'Body');add(c,'Title','府県気象情報' if v=='50' else '府県気象解説情報');add(c,'PublishingOffice','気象庁');add(c,'Status','通常');add(h,'EventID','FJPTK260049');add(h,'Serial',serial);add(h,'ReportDateTime',stamp);add(h,'InfoType','発表');add(add(h,'Headline'),'Text',headline);add(add(b,'Comment' if v=='50' else 'MeteorologicalInfos'),'Text',headline+('これで解説情報は終了します。' if closing else '次の情報を発表します。'));rs.append(r)
+   url=f'https://www.data.jma.go.jp/developer/xml/data/{issued}_0_VPFJ51_130000.xml';return {'feed':'jma_extra','publisher':'気象庁','body_kind':'official_xml','rss_title':'府県気象解説情報','source_url':url,'source_refs':[url,url.replace('VPFJ51','VPFJ50')],'date':stamp,'body':'\n'.join(compact_xml(ET.tostring(r,encoding='unicode')) for r in rs)}
+  q=paired('6','2026-12-20T16:33:00+09:00','20261220073327',False);z=paired('7','2026-12-21T05:17:00+09:00','20261220201739',True);key=p.payload_id(q);end=p.payload_id(z);pin={key:(hashlib.sha256(q['body'].encode()).hexdigest(),end,hashlib.sha256(z['body'].encode()).hexdigest(),'気象庁','FJPTK260049','6','7',0,('東京都',))}
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'_REVIEWED_PRIOR_EXPLANATIONS',pin):
+   st=Path(d);p.archive(st,q);p.archive(st,z);db={k:{'body_key':key,'state':'ready','jma_ai_lane':True} for k in ('a','b')};db.update({k:{'body_key':end,'state':'jma_routine','reason':'jma_forecast_explanation'} for k in ('c','d')})
+   no_later={k:v for k,v in db.items() if k!='d'};self.assertEqual(p.archive_reviewed_prior_explanations(st,no_later,[],NOW),0)
+   self.assertEqual(p.archive_reviewed_prior_explanations(st,db,[{'category':'災害','event_name':'東京都の大雪','articles':[]}],NOW),0)
+   self.assertEqual(p.archive_reviewed_prior_explanations(st,db,[{'category':'災害','event_name':'東京都の地震','articles':[]}],NOW),2)
+   self.assertTrue(db['a']['jma_explanatory_context']['warning_release_not_inferred']);self.assertEqual(db['a']['jma_explanatory_context']['later_body_key'],end)
+   self.assertEqual(p.archive_reviewed_prior_explanations(st,db,[],NOW),0)
