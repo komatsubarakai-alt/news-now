@@ -1489,6 +1489,10 @@ def archive_reviewed_shimane_wave(state,db,events,now):
 # Closed ordinary storm/snow issuances. Every active serious warning area
 # must be present in the later explicit R06 transition, not just one area.
 _REVIEWED_ORDINARY_WARNING_SEQUENCES=(
+ (('da45aebc1e87ee02441db16df55d350e22077ee66feaa400bee6e8671530a8e3','0fe10d36426c48946a3b3b074b8404470f42ea9df7e8e9cce56e244977763b7f','fa50cee288da83f8e407a8dce495357781046d00735bd95d3ba7693673f159f7'),('85334c5825289e5de89ad50c8a917c7e9838227a4c5b4a1f24cca8039407acad','72091d52521a77e361a38995f1c8d2a24f7f97b3fdcdd97f1feb4f6a94f916d7','654894ca1228c53a8801e98e4b198195067ffddc3c5f733c8e55ae8f724fcf57'),('VPWW53','VPWW54','VPWW58'),'e9c6eb5d49dc2bdbef3a7afb5aa5b8691b746905075f95010dcf50a239d31f2e','c92bae10d7196bbe39e6082ff461235453bd863a0a730341539fece6e30288db','VPWW58','長崎地方気象台','暴風警報','強風注意報','警報から注意報',20,('長崎','壱岐','対馬','五島'),r'暴風|強風'),
+ (('f5de642fd86f8e655707a7f8d6a4b2058b0e6e5b1339971bd476e7ab729aa610','7f56130a3fb97995ff2e1229094513a2348757ffb2153d07fc8fa7bfb606cec3'),('2c8c8c5f4e5c5ba67bccee2917690aab73e53f66bcae4b4a619a2c65ad9f2164','92de02a6caba7abfbb814c99fc6f108975475afee4ec23ec23888009b1bebe9c'),('VPWW53','VPWW54'),'0963089af08d9ce474d1853cd51a9294f5035be4b9990c40273497a2dcc2527b','4a57a6f704ad288a27aa1fbc5cfcb7ca57c99264bcb67a5f689b4b533929332f','VPWW60','長野地方気象台','大雪警報','大雪注意報','警報から注意報',14,('長野','上田','佐久','諏訪','木曽','大町'),r'大雪|降雪|積雪|雪害|なだれ'),
+ (('b8a4a13ace55f073b54402a01c06ad5a1aef0ba8c19f943f03cd4f3c16d957c2',),('c18a1eaccf49ea052c3fdb7a8b232a6408033e906e5c4513e1898df782cded57',),('VPWW60',),'0963089af08d9ce474d1853cd51a9294f5035be4b9990c40273497a2dcc2527b','4a57a6f704ad288a27aa1fbc5cfcb7ca57c99264bcb67a5f689b4b533929332f','VPWW60','長野地方気象台','大雪警報','大雪注意報','警報から注意報',35,('長野','上田','佐久','諏訪','木曽','大町'),r'大雪|降雪|積雪|雪害|なだれ'),
+ (('2b1c2d74dcae1af4a33cef29ee004ac1e1fb2107f0ca7399488a19f0e5501482',),('ca964b8da3cd124f74fe3747a61e431d6de4662596f5960cebd95c0e1225e02f',),('VPWW60',),'0963089af08d9ce474d1853cd51a9294f5035be4b9990c40273497a2dcc2527b','4a57a6f704ad288a27aa1fbc5cfcb7ca57c99264bcb67a5f689b4b533929332f','VPWW60','長野地方気象台','大雪警報','大雪注意報','警報から注意報',59,('長野','上田','佐久','諏訪','木曽','大町'),r'大雪|降雪|積雪|雪害|なだれ'),
  (('15764a07dff2e83077ae53252d03095e62b8b216357c9b0175fe2d9c3cc56a0d',),('807affba374dffdd13ddbf7cc23efff076d4135f7ddd229308517cd27cbfa416',),('VPWW53',),'86b0c0d479fe71f22745ba2cfb7b507e5f5e1396d650419c11ad4ced0b5df0e8','12dd1365e088f6bcc3cba71ed128e6124c2cc79a8faeb2838a250fdf4ede76bd','VPWW58','山形地方気象台','暴風雪警報','風雪注意報','警報から注意報',9,('山形','庄内'),r'暴風雪|風雪|暴風|強風'),
  (('6cb432af8a9e59ea22060a30c5c2b61d94f7c0c04a2307a297cd5d8166ad8718','9fde337b1d49a4f09d5a9fea3d466069aa54a1e6eb3a33362496374f403e35e2'),('45bd9055789e39aa75f1b612a789225f7472b95d43387648ad0f726b4c4a806a','166f8656464eb983d588308a2741feacfcbbd76e906c551f97b644bb0b9d536f'),('VPWW53','VPWW58'),'578c75b7c6f7e9b156d6fb6141086dc925fcc0b9de13940edc8deeb95dadf0bb','78364901bfeea138d43a5ccbbce20d856a16a02c87125c7f21b25ed0fc47a645','VPWW58','秋田地方気象台','暴風雪警報','風雪注意報','警報から注意報',18,('秋田',),r'暴風雪|風雪|暴風|強風'),
  (('c9f8b80531364d7c17f5d37d5236baa976c8c35dccf031e016d9b5ca76af1a32','182042795b5da39e443c95bfb9b40a7557bcba54caa14d68ec43a902c29806b2'),('56e3643ad39dde0041393f7be6a33a2db80790e2ffce5c77ac1bffa1f3684bd1','6a2ed083be4dfc3a7a54396bef785ea43c70bf47c949bb8048f50ba64eda3e38'),('VPWW53','VPWW54'),'94460b1870b040aac887dea252e5892b77183723547888cd2c147d3570862881','20c1e6e3f91361454ea45f6e91340825e6922cac1f2a2d5e7aadcc163d15e2c1','VPWW60','帯広測候所','大雪警報','大雪警報','解除',18,('十勝','帯広','浦幌'),r'大雪|降雪|積雪|雪害|なだれ'),
@@ -1505,6 +1509,8 @@ def archive_reviewed_ordinary_warning_sequences(state,db,events,now):
   if any(not q or payload_id(q)!=k or hashlib.sha256(q.get('body','').encode()).hexdigest()!=dg or jma_product(q.get('feed'),q.get('source_url'))!=prod for q,k,dg,prod in zip(qq,allkeys,(*digests,final_digest),(*products,final_product))):continue
   facts=[warning_facts(q) for q in qq]
   if any(not f for f in facts):continue
+  expanded=final=='0963089af08d9ce474d1853cd51a9294f5035be4b9990c40273497a2dcc2527b'
+  end_count=59 if expanded else count
   issued=[];times=[];notes=[];valid=True
   for q,w in zip(qq[:-1],facts[:-1]):
    rr=jma_roots(q)
@@ -1512,18 +1518,18 @@ def archive_reviewed_ordinary_warning_sequences(state,db,events,now):
    c,h,b=(jma_child(rr[0],x) for x in ('Control','Head','Body'))
    if any(x is None for x in (c,h,b)) or jma_val(c,'Status')!='通常' or jma_val(c,'PublishingOffice')!=office or jma_val(h,'InfoType')!='発表':valid=False;break
    active=[f for f in w[0] if '警報' in f['kind'] and '注意報' not in f['kind']]
-   if len(active)!=count or any(f['kind']!=severe or f['status']!='発表' or f['office']!=office for f in active):valid=False;break
+   if len(active)!=count or not any(f['status']=='発表' for f in active) or any(f['kind']!=severe or f['status'] not in (('発表','継続') if expanded else ('発表',)) or f['office']!=office for f in active):valid=False;break
    if any(f['status'] not in ('発表','継続','発表警報・注意報はなし') or f['status']=='発表' and '警報' in f['kind'] and f['kind']!=severe for f in w[0]):valid=False;break
    issued.append({jma_track_key(f) for f in active});times.append(date_time(jma_val(h,'ReportDateTime')));notice=jma_child(b,'Notice');notes.append((notice.text or '').strip() if notice is not None else '')
   if not valid or not all(times) or max(times)-min(times)>timedelta(seconds=60) or len(issued[0])!=count or any(v!=issued[0] for v in issued):continue
-  if products==('VPWW53','VPWW54') and (notes[0]!=notes[1] or sorted(json.dumps(f,sort_keys=True) for f in facts[0][0])!=sorted(json.dumps(f,sort_keys=True) for f in facts[1][0])):continue
+  if products[:2]==('VPWW53','VPWW54') and (notes[0]!=notes[1] or sorted(json.dumps(f,sort_keys=True) for f in facts[0][0])!=sorted(json.dumps(f,sort_keys=True) for f in facts[1][0])):continue
   if any(note and ('危険警報・氾濫特別警報の発表状況' not in note or 'なし' not in note) for note in notes):continue
   endq=qq[-1];d=warning_downward_transition(endq)
-  if not d or len(d['changes'])!=count or any(f['kind']!=lower or f['status']!=transition or f['office']!=office for f in d['changes']):continue
+  if not d or len(d['changes'])!=end_count or any(f['kind']!=lower or f['status']!=transition or f['office']!=office for f in d['changes']):continue
   endtime=date_time(d['changes'][0]['report_at'])
   if not endtime or not max(times)<endtime<=now or date_time(saved.get('report_at'))!=endtime or set(saved.get('track_keys',[]))!=set(d['track_keys']) or any(date_time(f['report_at'])!=endtime for f in d['changes']):continue
   prior=explicit_prior_wind_warning_keys(endq) if final_product=='VPWW58' else set(d['track_keys'])
-  if prior!=issued[0]:continue
+  if (expanded and (len(prior)!=end_count or not issued[0].issubset(prior))) or (not expanded and prior!=issued[0]):continue
   refs={u for q in qq for u in q.get('source_refs',[q['source_url']])}
   if any(any(a.get('url') in refs for a in e.get('articles',[])) or e.get('category')=='災害' and re.search(hazard,e.get('event_name','')+' '+e.get('summary','')+' '+' '.join(a.get('title','') for a in e.get('articles',[]))) and any(place in (e.get('event_name','')+' '+e.get('summary','')+' '+' '.join(a.get('title','') for a in e.get('articles',[]))) for place in places) for e in events if not e.get('merged_into')):continue
   for k,v,stamp,note in zip(keys,rows,times,notes):
