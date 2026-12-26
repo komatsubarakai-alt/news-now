@@ -1965,6 +1965,52 @@ def machine_reviewed_aso_activity(state,db,events,public,outbox,now):
  v.pop('jma_ai_lane',None);v.update(state='accepted',event_id=eid,jma_system_publication=True,reason='jma_reviewed_aso_activity_machine')
  return 1
 
+
+# Current JMA notable short-duration snowfall observation. Both official
+# forms share event ID, exact timestamp, station, measured amount and text.
+# Forecast risk of traffic disruption is not an observed disruption.
+_TOTTORI_SNOW_KEYS=('6d04143fe5d514aed105a223c9ab3022db7ee2aa6ab31021042b21f8f0adc7fa','549b9776e4d6fa9d83a77c94a46a53a5dcfed2db8e8cef115fc23e17c4ecd332')
+def machine_reviewed_tottori_snow(state,db,events,public,outbox,now):
+ keys=_TOTTORI_SNOW_KEYS;groups={k:[v for v in db.values() if v.get('body_key')==k] for k in keys}
+ if any(len(g)!=1 or g[0].get('state')!='ready' or any(g[0].get(x) for x in ('answer','raw_answer','event_id','previous_event_id','editorial_correction')) for g in groups.values()):return 0
+ qq=[body(state,k) for k in keys];digests=('5ade3ec6a2d57b12b6b333e94bdc5dfc790da25368aa8989bc2e1a2116a75735','c92ccaffe8bc0d9db8de14a137014d5b35ff040480653775f75bee4bfc8f902b')
+ if any(not q or payload_id(q)!=k or hashlib.sha256(q.get('body','').encode()).hexdigest()!=dg or jma_product(q.get('feed'),q.get('source_url'))!=prod for q,k,dg,prod in zip(qq,keys,digests,('VPBS50','VPFJ50'))):return 0
+ stamp='2026-12-26T13:22:00+09:00';heads=[];bodies=[]
+ for q,title in zip(qq,('府県気象防災速報','府県気象情報')):
+  rr=jma_roots(q)
+  if len(rr)!=1:return 0
+  c,h,b=(jma_child(rr[0],x) for x in ('Control','Head','Body'))
+  if any(x is None for x in (c,h,b)) or jma_val(c,'Title')!=title or jma_val(c,'PublishingOffice')!='鳥取地方気象台' or jma_val(c,'Status')!='通常' or jma_val(h,'InfoType')!='発表' or (jma_val(h,'EventID'),jma_val(h,'Serial'),jma_val(h,'ReportDateTime'))!=('BJPHA260001','1',stamp):return 0
+  heads.append(jma_val(jma_child(h,'Headline'),'Text'));bodies.append(b)
+ if date_time(stamp)>now or heads[0]!=heads[1] or not all(x in heads[0] for x in ('２６日１３時までの６時間に、大山町大山では４０センチの顕著な降雪を観測しました。','２７日明け方にかけて続く見込み','米子地区の山地では、大規模な交通障害の発生するおそれが高まっています')):return 0
+ blocks=[x for x in bodies[0] if x.get('type')=='観測実況']
+ if len(blocks)!=1 or len(bodies[0])!=1:return 0
+ items=[i for i in blocks[0].iter() if jma_local(i)=='Item' and jma_child(i,'Station') is not None]
+ if len(items)!=1:return 0
+ item=items[0];st=jma_child(item,'Station');k=jma_child(item,'Kind');pr=jma_child(k,'Property') if k is not None else None
+ if pr is None or jma_val(pr,'Type')!='雪の実況' or (jma_val(st,'Name'),jma_val(st,'Code'),jma_val(st,'Location'))!=('大山町大山','69152','鳥取県'):return 0
+ part=jma_child(pr,'SnowfallDepthPart');elem=jma_child(part,'SnowfallDepth') if part is not None else None
+ if elem is None or (elem.text,elem.get('unit'),unicodedata.normalize('NFKC',elem.get('type','')),jma_val(part,'Time'))!=('40','cm','6時間の降雪深さ','2026-12-26T13:00:00+09:00'):return 0
+ articles=[event_article(q) for q in qq];refs={a['url'] for a in articles}
+ if any(any(a.get('url') in refs for a in e.get('articles',[])) or e.get('category')=='災害' and re.search(r'大雪|降雪|雪害|積雪|交通障害',e.get('event_name','')+' '+e.get('summary','')) and re.search(r'鳥取|大山町|米子',e.get('event_name','')+' '+e.get('summary','')) for e in events if not e.get('merged_into')):return 0
+ if any(excluded(a,load_corrections()) for a in articles):return 0
+ eid=str(uuid.uuid5(uuid.NAMESPACE_URL,'news-now:jma:short-snow:BJPHA260001:2026-12-26'))
+ if eid in outbox:return 0
+ summary='気象庁は12月26日13時22分、鳥取県大山町大山で13時までの6時間に40センチの顕著な降雪を観測したと発表しました。27日明け方まで強い雪が続く見込みで、米子地区の山地では大規模な交通障害のおそれが高まっています。実際に交通障害が発生したとの報告ではありません。'
+ e={'event_id':eid,'event_name':'鳥取県・大山町大山の顕著な降雪（12月26日）','category':'災害','tracking_value':'medium','created_at':now.isoformat(),'articles':[]}
+ report={'relation':'new_event','confidence':'high','multi_event':False,'event_id':'','meaningful_change':False,'current_stage':'顕著な降雪観測・警戒','summary':summary,'latest':summary,'next_watch':'気象庁の後続の降雪観測、道路・自治体の交通障害情報','completed':False,'completion_quote':'','evidence_urls':[a['url'] for a in articles],'identity_matches':[{'incoming_url':articles[1]['url'],'existing_url':articles[0]['url'],'anchors':[{'kind':'case','value':'大山町大山','existing_quote':'大山町大山','incoming_quote':'大山町大山'},{'kind':'detail','value':'短時間大雪','existing_quote':'短時間大雪','incoming_quote':'短時間大雪'}]}],'event_identity':{'value':'大山町大山','url':articles[0]['url'],'quote':'大山町大山'},'progress_evidence':[],'schedules':[]}
+ try:
+  apply_report(e,articles,report,now,initial=True);e['v1_enriched']=True;e['jma_short_snow_identity']={'official_event_id':'BJPHA260001','station_code':'69152','observed_at':'2026-12-26T13:00:00+09:00','hours':6,'depth_cm':40}
+  validate_saved_update(None,e);pub=public_event(e)
+  if publication_issues(pub):return 0
+ except UpdateHeld:return 0
+ outbox[eid]={'base_digest':_hash(None),'event':pub,'status':'prepared'};path=state/'tracking'/(eid+'.json');path.parent.mkdir(exist_ok=True,parents=True);atomic_save(path,e);events.append(pub);public.append(pub)
+ for group in groups.values():
+  for v in group:
+   if v.get('jma_ai_lane'):v['jma_ai_ever']=True
+   v.pop('jma_ai_lane',None);v.update(state='accepted',event_id=eid,jma_system_publication=True,reason='jma_reviewed_short_snow_observation')
+ return 1
+
 def apply_outbox(events,public,outbox):
  applied=0
  for k,item in outbox.items():
@@ -2666,7 +2712,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  jma_stats['waiting_after']-=parallel;jma_stats['jma_waiting_after']-=parallel;jma_stats['reduced']+=parallel;jma_stats['cumulative_system_tracked']+=parallel
  historical=archive_resolved_historical_warnings(state,db,events,now);jma_stats['resolved_historical_warning']=historical['resolved'];jma_stats['ninth_warning_audited']=historical['audited'];reviewed_explanations=archive_reviewed_warning_explanations(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now,yaeyama=True)+archive_iwate_reviewed_mixed_downgrade(state,db,events,now);jma_stats['reviewed_warning_explanations']=reviewed_explanations;rain_observations=archive_reviewed_rain_observations(state,db,events,now);jma_stats['reviewed_rain_observations']=rain_observations;rain_warning_explanations=archive_reviewed_rain_warning_explanations(state,db,events,now);jma_stats['reviewed_rain_warning_explanations']=rain_warning_explanations;jma_stats['reviewed_volcano_monitoring']=archive_reviewed_volcano_monitoring(state,db,events,now);jma_stats['reviewed_context_endings']=archive_reviewed_context_endings(state,db,events,now);jma_stats['reviewed_prior_explanations']=archive_reviewed_prior_explanations(state,db,events,now);jma_stats['reviewed_shimane_wave']=archive_reviewed_shimane_wave(state,db,events,now);jma_stats['reviewed_ordinary_warning_sequences']=archive_reviewed_ordinary_warning_sequences(state,db,events,now);jma_stats['reviewed_forecast_context']=archive_reviewed_forecast_context(state,db,events,now);jma_stats['reviewed_wind_context']=archive_reviewed_wind_context(state,db,events,now);jma_stats['reviewed_ishikari_mixed']=archive_reviewed_ishikari_mixed(state,db,events,now)
  jma_stats['waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations']+jma_stats['reviewed_shimane_wave']+jma_stats['reviewed_ordinary_warning_sequences']+jma_stats['reviewed_forecast_context']+jma_stats['reviewed_wind_context']+jma_stats['reviewed_ishikari_mixed'];jma_stats['jma_waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations']+jma_stats['reviewed_shimane_wave']+jma_stats['reviewed_ordinary_warning_sequences']+jma_stats['reviewed_forecast_context']+jma_stats['reviewed_wind_context']+jma_stats['reviewed_ishikari_mixed'];jma_stats['reduced']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations']+jma_stats['reviewed_shimane_wave']+jma_stats['reviewed_ordinary_warning_sequences']+jma_stats['reviewed_forecast_context']+jma_stats['reviewed_wind_context']+jma_stats['reviewed_ishikari_mixed'];jma_stats['cumulative_system_tracked']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations']+jma_stats['reviewed_shimane_wave']+jma_stats['reviewed_ordinary_warning_sequences']+jma_stats['reviewed_forecast_context']+jma_stats['reviewed_wind_context']+jma_stats['reviewed_ishikari_mixed']
- machine_stats=machine_quake_publications(state,db,events,public,outbox,now);volcano_published=machine_reviewed_suwanose_eruption(state,db,events,public,outbox,now);machine_stats['published_updates']+=volcano_published;machine_stats['published_rows']+=3*volcano_published;machine_stats['reviewed_eruption_published']=volcano_published;surge_published=machine_reviewed_nemuro_surge(state,db,events,public,outbox,now);machine_stats['published_updates']+=surge_published;machine_stats['published_rows']+=surge_published;machine_stats['reviewed_level4_surge_published']=surge_published;surge_prior=machine_attach_nemuro_prior(state,db,events,public,outbox,now);machine_stats['published_updates']+=surge_prior;machine_stats['published_rows']+=surge_prior;machine_stats['reviewed_surge_prior_attached']=surge_prior;machine_stats['reviewed_surge_prior_parallel_rows']=2*surge_prior;sak_published=machine_reviewed_sakurajima_activity(state,db,events,public,outbox,now);machine_stats['published_updates']+=sak_published;machine_stats['published_rows']+=2*sak_published;machine_stats['reviewed_sakurajima_activity_published']=sak_published;aso_published=machine_reviewed_aso_activity(state,db,events,public,outbox,now);machine_stats['published_updates']+=aso_published;machine_stats['published_rows']+=aso_published;machine_stats['reviewed_aso_activity_published']=aso_published
+ machine_stats=machine_quake_publications(state,db,events,public,outbox,now);volcano_published=machine_reviewed_suwanose_eruption(state,db,events,public,outbox,now);machine_stats['published_updates']+=volcano_published;machine_stats['published_rows']+=3*volcano_published;machine_stats['reviewed_eruption_published']=volcano_published;surge_published=machine_reviewed_nemuro_surge(state,db,events,public,outbox,now);machine_stats['published_updates']+=surge_published;machine_stats['published_rows']+=surge_published;machine_stats['reviewed_level4_surge_published']=surge_published;surge_prior=machine_attach_nemuro_prior(state,db,events,public,outbox,now);machine_stats['published_updates']+=surge_prior;machine_stats['published_rows']+=surge_prior;machine_stats['reviewed_surge_prior_attached']=surge_prior;machine_stats['reviewed_surge_prior_parallel_rows']=2*surge_prior;sak_published=machine_reviewed_sakurajima_activity(state,db,events,public,outbox,now);machine_stats['published_updates']+=sak_published;machine_stats['published_rows']+=2*sak_published;machine_stats['reviewed_sakurajima_activity_published']=sak_published;aso_published=machine_reviewed_aso_activity(state,db,events,public,outbox,now);machine_stats['published_updates']+=aso_published;machine_stats['published_rows']+=aso_published;machine_stats['reviewed_aso_activity_published']=aso_published;tottori_snow=machine_reviewed_tottori_snow(state,db,events,public,outbox,now);machine_stats['published_updates']+=tottori_snow;machine_stats['published_rows']+=2*tottori_snow;machine_stats['reviewed_short_snow_published']=tottori_snow
  recovered_updates+=machine_stats['published_updates']
  machine_stats['earlier_bulletins_archived']=archive_confirmed_quake_bulletins(state,db,events,now)
  variants=resolve_quake_variants(state,db,events,public,outbox,now)

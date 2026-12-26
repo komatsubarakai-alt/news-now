@@ -83,3 +83,11 @@ class ReviewedNemuroPrior(unittest.TestCase):
    missing=copy.deepcopy(db);missing.pop('b');self.assertEqual(p.machine_attach_nemuro_prior(st,missing,ev,pub,out,now),0)
    edited=copy.deepcopy(db);edited['c']['raw_answer']={'keep':True};self.assertEqual(p.machine_attach_nemuro_prior(st,edited,ev,pub,out,now),0)
    self.assertEqual(pub,[]);self.assertEqual(out,{})
+
+class ReviewedTottoriSnow(unittest.TestCase):
+ def test_no_actual_snow_publication_from_one_or_edited_source(self):
+  now=p.date_time('2026-12-26T14:00:00+09:00');keys=p._TOTTORI_SNOW_KEYS;db={k:{'body_key':k,'state':'ready'} for k in keys}
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'body',return_value=None):
+   st=Path(d);ev=[];pub=[];out={};self.assertEqual(p.machine_reviewed_tottori_snow(st,db,ev,pub,out,now),0)
+   self.assertEqual(p.machine_reviewed_tottori_snow(st,{keys[0]:db[keys[0]]},ev,pub,out,now),0)
+   modified=copy.deepcopy(db);modified[keys[0]]['raw_answer']={'keep':True};self.assertEqual(p.machine_reviewed_tottori_snow(st,modified,ev,pub,out,now),0);self.assertEqual(pub,[])
