@@ -1,28 +1,11 @@
 {
-  "mode": "collect",
-  "feed_counts": {
-    "jma_extra": 5688,
-    "jma_eqvol": 332,
-    "fdma_disaster": 15,
-    "fdma_press": 15,
-    "kaiho": 15,
-    "mlit_press": 50,
-    "mlit_disaster": 50,
-    "maff": 34,
-    "prtimes": 200,
-    "atpress": 100,
-    "sapporo_city": 60,
-    "ebetsu_city": 99,
-    "chitose_city": 50,
-    "stv": 50,
-    "hbcv": 50,
-    "docomo_network": 15,
-    "docomo_press": 24,
-    "kddi_important": 5
-  },
+  "mode": "ai_only",
+  "feed_counts": {},
   "failed_feeds": {},
   "parse_failed": [],
-  "verified_this_run": 92,
+  "verified_this_run": 0,
+  "structured_jma_retained_this_run": 0,
+  "jma_body_failures_this_run": {},
   "ai_classified": 0,
   "published_updates": 0,
   "audit_corrected_answers": 0,
@@ -76,15 +59,13 @@
     "linked_this_run": 0
   },
   "jma_system": {
-    "waiting_before": 2916,
-    "jma_waiting_before": 304,
+    "waiting_before": 2913,
+    "jma_waiting_before": 301,
     "routine_feed_only": 0,
     "ai_candidates": 81,
-    "new_verified_bodies": 3,
-    "warning_system": 3,
     "jma_waiting_after": 301,
     "waiting_after": 2913,
-    "reduced": 3,
+    "reduced": 0,
     "tracked_case_keys": 9738,
     "cumulative_routine": 867,
     "cumulative_system_tracked": 5223,
@@ -135,11 +116,38 @@
     "aftershock_audit_rows_resolved": 0,
     "aftershock_actual_end_attached": 0
   },
-  "jma_collection_requests": 120,
-  "general_collection_requests": 120,
+  "jma_collection_requests": 0,
+  "general_collection_requests": 0,
   "jma_ai_classified": 0,
   "jma_ai_attempted": 0,
   "jma_ai_calls": 0,
+  "prtimes_system": {
+    "waiting_before": 1350,
+    "machine_excluded_this_run": 36,
+    "machine_reasons_this_run": {
+      "consumer_promotion": 31,
+      "routine_event_or_course": 3,
+      "routine_entertainment_distribution": 2
+    },
+    "machine_proofs_rechecked": 0,
+    "machine_requeued_this_run": 0,
+    "total": 1812,
+    "waiting_body": 460,
+    "waiting_ai": 1314,
+    "waiting_followup": 0,
+    "review": 0,
+    "published": 2,
+    "machine_excluded_total": 36,
+    "machine_reasons_total": {
+      "consumer_promotion": 31,
+      "routine_event_or_course": 3,
+      "routine_entertainment_distribution": 2
+    },
+    "other_excluded": 0
+  },
+  "prtimes_ai_classified": 0,
+  "prtimes_ai_attempted": 0,
+  "prtimes_ai_calls": 0,
   "review_retries": {
     "scheduled": 0
   },
@@ -153,19 +161,19 @@
   "queue": {
     "jma_system_tracked": 5223,
     "accepted": 120,
-    "excluded": 10,
+    "excluded": 46,
     "jma_routine": 867,
     "waiting_body": 1305,
-    "ready": 1607,
+    "ready": 1571,
     "classified": 1,
     "legacy_held": 6353,
     "operator_source_verified": 1
   },
   "event_count": 144,
   "public_count": 131,
-  "last_run_at": "2026-12-26T05:56:49.384556+00:00",
+  "last_run_at": "2026-12-26T06:17:12.209345+00:00",
   "egov_ingress": {
-    "status": "ok",
+    "status": "not_requested",
     "imported": 0
   },
   "jma_backfill": {
@@ -207,6 +215,6 @@
     "new_intake": 724,
     "new_waiting": 301
   },
-  "run_id": "51905734534",
+  "run_id": "51907972430",
   "ai_enabled": false
 }
