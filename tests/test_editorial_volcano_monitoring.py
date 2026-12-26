@@ -74,3 +74,12 @@ class ReviewedAsoActivity(unittest.TestCase):
    self.assertEqual(p.machine_reviewed_aso_activity(st,db,events,pub,out,now),1)
    self.assertEqual(db['a']['state'],'accepted');self.assertEqual(len(pub),1);self.assertIn('土砂の噴出',pub[0]['summary']);self.assertNotIn('噴火が発生',pub[0]['summary'])
    self.assertEqual(p.machine_reviewed_aso_activity(st,db,events,pub,out,now),0)
+
+class ReviewedNemuroPrior(unittest.TestCase):
+ def test_no_attachment_without_exact_verified_originals_and_clean_queue(self):
+  now=p.date_time('2026-12-26T13:00:00+09:00');keys=p._NEMURO_SURGE_PRIOR;db={'a':{'body_key':keys[0],'state':'ready'},'b':{'body_key':keys[0],'state':'ready'},'c':{'body_key':keys[1],'state':'ready'}}
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'body',return_value=None):
+   st=Path(d);ev=[];pub=[];out={};self.assertEqual(p.machine_attach_nemuro_prior(st,db,ev,pub,out,now),0)
+   missing=copy.deepcopy(db);missing.pop('b');self.assertEqual(p.machine_attach_nemuro_prior(st,missing,ev,pub,out,now),0)
+   edited=copy.deepcopy(db);edited['c']['raw_answer']={'keep':True};self.assertEqual(p.machine_attach_nemuro_prior(st,edited,ev,pub,out,now),0)
+   self.assertEqual(pub,[]);self.assertEqual(out,{})

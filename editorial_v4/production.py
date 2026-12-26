@@ -1743,6 +1743,61 @@ def machine_reviewed_nemuro_surge(state,db,events,public,outbox,now):
  end['jma_linked_public_event']=eid
  return 1
 
+
+# Attach the confirmed earlier level-three surge warning to the existing
+# level-four event, without manufacturing a new event or new progress time.
+_NEMURO_SURGE_PRIOR=('f7dc5bba38164b278152e39c46a22cefeb6ee002636cc7aca041362e74951f9a','6eacb95b6cce4ff56f996d85d056443af6ccadc51965546b13c55eb15ec7f836')
+def machine_attach_nemuro_prior(state,db,events,public,outbox,now):
+ keys=_NEMURO_SURGE_PRIOR;rows={k:[v for v in db.values() if v.get('body_key')==k] for k in keys}
+ if len(rows[keys[0]])!=2 or len(rows[keys[1]])!=1 or any(v.get('state')!='ready' or any(v.get(x) for x in ('answer','raw_answer','event_id','previous_event_id','editorial_correction')) for g in rows.values() for v in g):return 0
+ qs=[body(state,k) for k in keys];digests=('51383a7f08eb258d32871559889c4a48580077286c00d11acfa362421490f9eb','9902cd4d1f6973658593601113201fc8e55051aadc79ee79d53af8069f0497da')
+ if any(not q or payload_id(q)!=k or hashlib.sha256(q.get('body','').encode()).hexdigest()!=d for q,k,d in zip(qs,keys,digests)):return 0
+ issue=body(state,_NEMURO_SURGE_ISSUE);end=body(state,_NEMURO_SURGE_END)
+ if not issue or not end or payload_id(issue)!=_NEMURO_SURGE_ISSUE or payload_id(end)!=_NEMURO_SURGE_END:return 0
+ w=[warning_facts(q) for q in (*qs,issue,end)]
+ if not all(w):return 0
+ issued=[]
+ for result,kind,status,stamp in zip(w,('高潮警報','レベル３高潮警報','レベル４高潮危険警報','レベル４高潮危険警報'),('発表','発表','発表','解除'),('2026-12-25T14:36:00+09:00','2026-12-25T14:36:00+09:00','2026-12-25T20:15:00+09:00','2026-12-26T07:38:00+09:00')):
+  active=[x for x in result[0] if x['kind']==kind];other=[x for x in result[0] if x['kind']!=kind]
+  if len(active)!=6 or any(x['status']!=status or x['office']!='釧路地方気象台' or x['report_at']!=stamp for x in active) or any(x['kind'] or x['status']!='発表警報・注意報はなし' for x in other):return 0
+  issued.append({jma_track_key(x) for x in active})
+ tracks=issued[0]
+ if len(tracks)!=6 or any(x!=tracks for x in issued) or date_time('2026-12-26T07:38:00+09:00')>now:return 0
+ rr=jma_roots(issue)
+ if len(rr)!=1:return 0
+ b=jma_child(rr[0],'Body');last=[]
+ for it in b.iter():
+  if jma_local(it)!='Item':continue
+  k=jma_child(it,'Kind');lk=jma_child(k,'LastKind') if k is not None else None
+  if k is not None and jma_val(k,'Name')=='レベル４高潮危険警報':last.append((jma_val(lk,'Name'),jma_val(lk,'Code')) if lk is not None else ('',''))
+ if last!=[('レベル３高潮警報','08')]*6:return 0
+ eid='7bcc4d89-64b1-5b4f-9372-8ead4f2db80d';matches=[e for e in events if e.get('event_id')==eid];projections=[e for e in public if e.get('event_id')==eid];path=state/'tracking'/(eid+'.json');private=load(path,None);o=outbox.get(eid,{})
+ if len(matches)!=1 or len(projections)!=1 or projections[0]!=matches[0] or not private or public_event(private)!=matches[0] or o.get('status') in ('conflict','withdrawn_editorial'):return 0
+ target=matches[0];projection=projections[0]
+ if target.get('merged_into') or target.get('publication_status')=='held' or [a.get('verified_body_key') for a in private.get('articles',[])]!=[_NEMURO_SURGE_ISSUE,_NEMURO_SURGE_END] or set(private.get('jma_warning_identity',{}).get('keys',[]))!=tracks:return 0
+ if private.get('summary')!='気象庁は12月25日20時15分、根室市と別海町にレベル4高潮危険警報を発表し、26日7時38分に解除しました。浸水・冠水など実際の被害については、この警報資料では確認できません。':return 0
+ a=event_article(qs[1]);old=event_article(issue);refs={u for q in qs for u in q.get('source_refs',[q['source_url']])}
+ if any(x.get('url') in refs for e in events for x in e.get('articles',[])) or excluded(a,load_corrections()):return 0
+ report={'relation':'same_event','event_id':eid,'confidence':'high','multi_event':False,'meaningful_change':False,'evidence_urls':[a['url']],'identity_matches':[{'incoming_url':a['url'],'existing_url':old['url'],'anchors':[{'kind':'case','value':'根室地方','incoming_quote':'根室地方','existing_quote':'根室地方'},{'kind':'detail','value':'別海町','incoming_quote':'別海町','existing_quote':'別海町'}]}],'progress_evidence':[],'schedules':[],'completed':False,'completion_quote':''}
+ priv=copy.deepcopy(private)
+ try:
+  apply_report(priv,[a],report,now)
+  if any(priv.get(k)!=private.get(k) for k in ('last_progress_source_at','last_progress_at','progress_count','current_stage','latest','lifecycle')):return 0
+  priv['summary']='気象庁は12月25日14時36分、根室市と別海町にレベル3高潮警報を発表し、同日20時15分にレベル4高潮危険警報へ引き上げました。26日7時38分に危険警報を解除しました。浸水・冠水など実際の被害については、この警報資料では確認できません。'
+  priv['jma_surge_prior']={'source_body_key':keys[1],'parallel_body_key':keys[0],'issued':'2026-12-25T14:36:00+09:00','track_keys':sorted(tracks)}
+  priv['updated_at']=now.isoformat();pub=public_event(priv);validate_saved_update(target,pub)
+  if publication_issues(pub):return 0
+ except UpdateHeld:return 0
+ baseline=o.get('base_digest') if o.get('status')=='prepared' else _hash(target)
+ outbox[eid]={'base_digest':baseline,'event':pub,'status':'prepared'};atomic_save(path,priv);events[events.index(target)]=pub;public[public.index(projection)]=pub
+ for k,group in rows.items():
+  for v in group:
+   if v.get('jma_ai_lane'):v['jma_ai_ever']=True
+   v.pop('jma_ai_lane',None)
+   if k==keys[1]:v.update(state='accepted',event_id=eid,jma_system_publication=True,reason='jma_reviewed_surge_prior_source')
+   else:v.update(state='jma_system_tracked',reason='jma_reviewed_surge_prior_parallel',jma_bulletin_case={'event_id':eid,'detailed_body_key':keys[1],'at':now.isoformat()})
+ return 1
+
 # Two exact Sakurajima monitoring periods. The earlier report confirms
 # no activity observed in its period; the later report explicitly observes
 # very small eruptions at Minamidake during its bounded reporting period.
@@ -2534,7 +2589,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  jma_stats['waiting_after']-=parallel;jma_stats['jma_waiting_after']-=parallel;jma_stats['reduced']+=parallel;jma_stats['cumulative_system_tracked']+=parallel
  historical=archive_resolved_historical_warnings(state,db,events,now);jma_stats['resolved_historical_warning']=historical['resolved'];jma_stats['ninth_warning_audited']=historical['audited'];reviewed_explanations=archive_reviewed_warning_explanations(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now,yaeyama=True)+archive_iwate_reviewed_mixed_downgrade(state,db,events,now);jma_stats['reviewed_warning_explanations']=reviewed_explanations;rain_observations=archive_reviewed_rain_observations(state,db,events,now);jma_stats['reviewed_rain_observations']=rain_observations;rain_warning_explanations=archive_reviewed_rain_warning_explanations(state,db,events,now);jma_stats['reviewed_rain_warning_explanations']=rain_warning_explanations;jma_stats['reviewed_volcano_monitoring']=archive_reviewed_volcano_monitoring(state,db,events,now);jma_stats['reviewed_context_endings']=archive_reviewed_context_endings(state,db,events,now);jma_stats['reviewed_prior_explanations']=archive_reviewed_prior_explanations(state,db,events,now);jma_stats['reviewed_shimane_wave']=archive_reviewed_shimane_wave(state,db,events,now);jma_stats['reviewed_ordinary_warning_sequences']=archive_reviewed_ordinary_warning_sequences(state,db,events,now);jma_stats['reviewed_forecast_context']=archive_reviewed_forecast_context(state,db,events,now)
  jma_stats['waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations']+jma_stats['reviewed_shimane_wave']+jma_stats['reviewed_ordinary_warning_sequences']+jma_stats['reviewed_forecast_context'];jma_stats['jma_waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations']+jma_stats['reviewed_shimane_wave']+jma_stats['reviewed_ordinary_warning_sequences']+jma_stats['reviewed_forecast_context'];jma_stats['reduced']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations']+jma_stats['reviewed_shimane_wave']+jma_stats['reviewed_ordinary_warning_sequences']+jma_stats['reviewed_forecast_context'];jma_stats['cumulative_system_tracked']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations']+jma_stats['reviewed_shimane_wave']+jma_stats['reviewed_ordinary_warning_sequences']+jma_stats['reviewed_forecast_context']
- machine_stats=machine_quake_publications(state,db,events,public,outbox,now);volcano_published=machine_reviewed_suwanose_eruption(state,db,events,public,outbox,now);machine_stats['published_updates']+=volcano_published;machine_stats['published_rows']+=3*volcano_published;machine_stats['reviewed_eruption_published']=volcano_published;surge_published=machine_reviewed_nemuro_surge(state,db,events,public,outbox,now);machine_stats['published_updates']+=surge_published;machine_stats['published_rows']+=surge_published;machine_stats['reviewed_level4_surge_published']=surge_published;sak_published=machine_reviewed_sakurajima_activity(state,db,events,public,outbox,now);machine_stats['published_updates']+=sak_published;machine_stats['published_rows']+=2*sak_published;machine_stats['reviewed_sakurajima_activity_published']=sak_published;aso_published=machine_reviewed_aso_activity(state,db,events,public,outbox,now);machine_stats['published_updates']+=aso_published;machine_stats['published_rows']+=aso_published;machine_stats['reviewed_aso_activity_published']=aso_published
+ machine_stats=machine_quake_publications(state,db,events,public,outbox,now);volcano_published=machine_reviewed_suwanose_eruption(state,db,events,public,outbox,now);machine_stats['published_updates']+=volcano_published;machine_stats['published_rows']+=3*volcano_published;machine_stats['reviewed_eruption_published']=volcano_published;surge_published=machine_reviewed_nemuro_surge(state,db,events,public,outbox,now);machine_stats['published_updates']+=surge_published;machine_stats['published_rows']+=surge_published;machine_stats['reviewed_level4_surge_published']=surge_published;surge_prior=machine_attach_nemuro_prior(state,db,events,public,outbox,now);machine_stats['published_updates']+=surge_prior;machine_stats['published_rows']+=surge_prior;machine_stats['reviewed_surge_prior_attached']=surge_prior;machine_stats['reviewed_surge_prior_parallel_rows']=2*surge_prior;sak_published=machine_reviewed_sakurajima_activity(state,db,events,public,outbox,now);machine_stats['published_updates']+=sak_published;machine_stats['published_rows']+=2*sak_published;machine_stats['reviewed_sakurajima_activity_published']=sak_published;aso_published=machine_reviewed_aso_activity(state,db,events,public,outbox,now);machine_stats['published_updates']+=aso_published;machine_stats['published_rows']+=aso_published;machine_stats['reviewed_aso_activity_published']=aso_published
  recovered_updates+=machine_stats['published_updates']
  machine_stats['earlier_bulletins_archived']=archive_confirmed_quake_bulletins(state,db,events,now)
  variants=resolve_quake_variants(state,db,events,public,outbox,now)
