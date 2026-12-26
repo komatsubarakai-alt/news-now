@@ -24,7 +24,7 @@ DOWNGRADE='警報から注意報'
 QUANTITY_ONLY='警報・注意報種別に変化無、量的予想事項等に変化有'
 STATUSES={'発表','継続','解除','発表警報・注意報はなし',DOWNGRADE}
 NO_WARNING='発表警報・注意報はなし'
-PARSER_VERSION=24
+PARSER_VERSION=25
 # Seven exact original records manually reviewed against official XML; each
 # contains only advisory states and no serious warning issuance/downgrade.
 OPERATOR_ADVISORY_KEYS={
@@ -607,7 +607,7 @@ def parallel_warning_signature(q):
     plain_notice=bool(re.fullmatch(r'\[危険警報・氾濫特別警報の発表状況\]\s*なし(?:\s*\[お知らせ\]\s*なし)?',ntext))
     # The complete Aomori historical earthquake threshold notice appears
     # identically in both original status editions; retain it on the canonical.
-    same_known_notice=val(c,'PublishingOffice')=='青森地方気象台' and sha256(ntext.encode()).hexdigest()=='90251f1c6c1bf12342fa68a91f9506deebf19e7a7d999f56fbbe933abc231980'
+    same_known_notice=val(c,'PublishingOffice') in ('青森地方気象台','盛岡地方気象台') and sha256(ntext.encode()).hexdigest()=='90251f1c6c1bf12342fa68a91f9506deebf19e7a7d999f56fbbe933abc231980'
     if not (plain_notice or same_known_notice):return None
     if any(local(n) not in ('Warning','Notice','MeteorologicalInfos') for n in b):return None
     if any(local(n)=='MeteorologicalInfos' and not (n.get('type') or '').startswith('量的予想時系列') for n in b):return None

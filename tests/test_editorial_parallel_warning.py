@@ -80,10 +80,10 @@ class ParallelWarning(unittest.TestCase):
   from hashlib import sha256
   from unittest.mock import patch
   notice='［危険警報・氾濫特別警報の発表状況］\nなし\n［お知らせ］\n令和７年１２月８日および令和８年６月２５日の地震で揺れの大きかった一部の市町村では、土砂災害に関する警報等の発表基準を通常より引き下げて運用しています。'
-  def make(code,extra=''):
-   q=issue(code);r=j.roots(q)[0];c=j.child(r,'Control');j.child(c,'PublishingOffice').text='青森地方気象台';b=j.child(r,'Body');j.child(b,'Notice').text=notice+extra
+  def make(code,extra='',office='青森地方気象台'):
+   q=issue(code);r=j.roots(q)[0];c=j.child(r,'Control');j.child(c,'PublishingOffice').text=office;b=j.child(r,'Body');j.child(b,'Notice').text=notice+extra
    q['body']=compact_xml(ET.tostring(r,encoding='unicode'));return q
-  a,b=make('VPWW53'),make('VPWW54');self.assertIsNotNone(j.parallel_warning_signature(a));self.assertEqual(j.parallel_warning_signature(a),j.parallel_warning_signature(b));self.assertIsNone(j.parallel_warning_signature(make('VPWW54','\n新しい基準に変更')))
+  a,b=make('VPWW53'),make('VPWW54');self.assertIsNotNone(j.parallel_warning_signature(a));self.assertEqual(j.parallel_warning_signature(a),j.parallel_warning_signature(b));self.assertIsNone(j.parallel_warning_signature(make('VPWW54','\n新しい基準に変更')));self.assertIsNotNone(j.parallel_warning_signature(make('VPWW54',office='盛岡地方気象台')));self.assertIsNone(j.parallel_warning_signature(make('VPWW54',office='別地方気象台')));self.assertIsNone(j.parallel_warning_signature(make('VPWW54','\n新しい基準に変更',office='盛岡地方気象台')))
   with tempfile.TemporaryDirectory() as d:
    st=Path(d);ka,kb=p.archive(st,a),p.archive(st,b);db={'a':row(a,ka),'b':row(b,kb)}
    for v in db.values():v.update(state='review',reason='jma_large_verified_body_needs_structured_adjudication',jma_system={'mode':'warning_ai'})
