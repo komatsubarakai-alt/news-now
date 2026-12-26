@@ -224,3 +224,12 @@ class ReviewedShimaneWave(unittest.TestCase):
    missing=copy.deepcopy(db);missing.pop(keys[2]);self.assertEqual(p.archive_reviewed_shimane_wave(st,missing,[],NOW),0)
    edited=copy.deepcopy(db);edited[keys[1]]['raw_answer']={'keep':True};self.assertEqual(p.archive_reviewed_shimane_wave(st,edited,[],NOW),0)
    unrelated=copy.deepcopy(db);unrelated[keys[3]]['jma_warning_transition']['public_case_matches']=['public-case'];self.assertEqual(p.archive_reviewed_shimane_wave(st,unrelated,[],NOW),0)
+
+class ReviewedOrdinaryWarningSequences(unittest.TestCase):
+ def test_all_exact_inputs_and_later_proof_required(self):
+  spec=p._REVIEWED_ORDINARY_WARNING_SEQUENCES[1];keys,final=spec[0],spec[3];db={k:{'body_key':k,'state':'ready'} for k in keys};db[final]={'body_key':final,'state':'jma_system_tracked','jma_warning_transition':{'decision':'official_downward_transition_private','public_case_matches':[]}}
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'_REVIEWED_ORDINARY_WARNING_SEQUENCES',(spec,)),patch.object(p,'body',return_value=None):
+   st=Path(d);self.assertEqual(p.archive_reviewed_ordinary_warning_sequences(st,db,[],NOW),0)
+   missing=copy.deepcopy(db);missing.pop(keys[1]);self.assertEqual(p.archive_reviewed_ordinary_warning_sequences(st,missing,[],NOW),0)
+   answered=copy.deepcopy(db);answered[keys[0]]['raw_answer']={'preserve':True};self.assertEqual(p.archive_reviewed_ordinary_warning_sequences(st,answered,[],NOW),0)
+   linked=copy.deepcopy(db);linked[final]['jma_warning_transition']['public_case_matches']=['existing'];self.assertEqual(p.archive_reviewed_ordinary_warning_sequences(st,linked,[],NOW),0)
