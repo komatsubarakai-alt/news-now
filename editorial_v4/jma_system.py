@@ -24,7 +24,7 @@ DOWNGRADE='警報から注意報'
 QUANTITY_ONLY='警報・注意報種別に変化無、量的予想事項等に変化有'
 STATUSES={'発表','継続','解除','発表警報・注意報はなし',DOWNGRADE}
 NO_WARNING='発表警報・注意報はなし'
-PARSER_VERSION=16
+PARSER_VERSION=17
 # Seven exact original records manually reviewed against official XML; each
 # contains only advisory states and no serious warning issuance/downgrade.
 OPERATOR_ADVISORY_KEYS={
@@ -312,6 +312,115 @@ def qualitative_marine_forecast_context(q):
         found.append((office,stamp,facts))
     if found[0]!=found[1] or not forecast_explanation_only(q,marine_office=found[0][0]):return None
     return [{'office':found[0][0],'report_at':found[0][1],'kind':'qualitative_marine_context','text':t} for t in sorted(found[0][2])]
+
+# Observed snow values are NOT forecast-only. The two reviewed offices
+# have a matching old/new closure bulletin, no confirmed incident, and known
+# station/value sets. The reviewed maxima are a safety guard for this
+# private routing rule, not official warning thresholds. Larger/unseen
+# values, new warnings, actual harm, and unknown text stay on the AI lane.
+_SNOW_CONTEXT_OFFICES={
+ '前橋地方気象台':('群馬県','100000',{'42121':('草津',28,25),'42046':('みなかみ町藤原',7,4)}),
+ '宇都宮地方気象台':('栃木県','090000',{'41166':('奥日光中禅寺湖畔',29,27),'41116':('日光市土呂部',8,5),'41011':('那須高原',4,2),'41277':('宇都宮',4,3)})}
+_SNOW_OBS_HEADER=re.compile(r'^([0-9]{1,2})日([0-9]{2})時現在の主な地点の実況・解析は以下のとおりです。$')
+_SNOW_OBS_LINE=re.compile(r'^([^0-9。]{1,30})[ ]+([0-9]{1,3})センチ$')
+_SNOW_OBS_KINDS={'24時間降雪量(アメダスによる速報値)':('SnowfallDepthPart','SnowfallDepth','24時間の降雪深さ',1),'積雪の深さ(アメダスによる速報値)':('SnowDepthPart','SnowDepth','積雪深',2)}
+def snow_observation_context(q):
+    if product(q.get('feed'),q.get('source_url')) not in ('VPFJ50','VPFJ51'):return None
+    rr=roots(q)
+    if len(rr)!=2:return None
+    norm=lambda v:unicodedata.normalize('NFKC',v or '').strip()
+    plain=None;structured=None;identity=[]
+    for r in rr:
+        c,h,b=(child(r,x) for x in ('Control','Head','Body'))
+        if any(x is None for x in (c,h,b)) or val(c,'Status')!='通常' or val(h,'InfoType')!='発表':return None
+        office=val(c,'PublishingOffice');stamp=val(h,'ReportDateTime')
+        if office not in _SNOW_CONTEXT_OFFICES or not time_of(stamp):return None
+        area,code,stations=_SNOW_CONTEXT_OFFICES[office]
+        if not q.get('source_url','').endswith('_'+code+'.xml'):return None
+        title=val(c,'Title');event=val(h,'EventID');serial=val(h,'Serial')
+        head=child(h,'Headline');headline=norm(val(head,'Text')) if head is not None else ''
+        end_risk=area+'では、警報級の大雪となる可能性は低くなりました'
+        if not (headline==end_risk+'。' or re.fullmatch(re.escape(end_risk)+r'が、[0-9]{1,2}日はなだれに注意してください。',headline)):return None
+        if not event or not serial or norm(val(h,'Title'))!=area+'気象解説情報(大雪)':return None
+        identity.append((office,stamp,event,serial,headline))
+        if title=='府県気象情報':
+            if plain is not None or val(h,'InfoKind')!='同一現象用平文情報' or any(local(x) not in ('Notice','Comment') for x in b):return None
+            notice=child(b,'Notice');comment=child(b,'Comment')
+            if (notice is not None and ((notice.text or '').strip() or len(notice))) or comment is None or [local(x) for x in comment]!=['Text']:return None
+            sections={};section=None
+            for line in norm(val(comment,'Text')).splitlines():
+                line=line.strip()
+                if not line:continue
+                if line.startswith('[') and line.endswith(']'):
+                    section=line[1:-1]
+                    if section in sections or section not in ('気象概況','雪の実況','防災事項','補足事項'):return None
+                    sections[section]=[]
+                elif section is None:return None
+                else:sections[section].append(line)
+            if not all(k in sections for k in ('気象概況','雪の実況','補足事項')):return None
+            obs=sections.pop('雪の実況');items=set();moment=None;kind=None
+            for line in obs:
+                if m:=_SNOW_OBS_HEADER.fullmatch(line):
+                    moment=(int(m[1]),int(m[2]));kind=None
+                elif line in _SNOW_OBS_KINDS and moment is not None and kind is None:kind=line
+                elif (m:=_SNOW_OBS_LINE.fullmatch(line)) and kind:
+                    rec=(moment,kind,m[1].strip(),int(m[2]))
+                    if rec in items:return None
+                    items.add(rec)
+                else:return None
+            plain=(sections,items)
+        elif title=='府県気象解説情報':
+            if structured is not None or val(h,'InfoKind')!='気象解説情報':return None
+            sections={};items={};obs_seen=False
+            mapping={'概況':'気象概況','防災事項':'防災事項','付加情報':'補足事項'}
+            allowed={'MeteorologicalInfos','MeteorologicalInfo','DateTime','Item','Kind','Property','Type','Text','SnowfallDepthPart','SnowfallDepth','Sentence','Time','Station','Name','Code','Location','SnowDepthPart','SnowDepth'}
+            for info in b:
+                typ=info.get('type')
+                if local(info)!='MeteorologicalInfos' or any(local(n) not in allowed for n in info.iter()):return None
+                if typ in mapping:
+                    sec=mapping[typ]
+                    if sec in sections or any(local(n) in ('Station','SnowfallDepthPart','SnowDepthPart') for n in info.iter()):return None
+                    props=[n for n in info.iter() if local(n)=='Property']
+                    if len(props)!=1 or val(props[0],'Type')!=sec or [local(n) for n in props[0]]!=['Type','Text']:return None
+                    sections[sec]=[x.strip() for x in norm(val(props[0],'Text')).splitlines() if x.strip()]
+                    continue
+                if typ!='観測実況' or obs_seen:return None
+                obs_seen=True
+                for m in info:
+                    if local(m)!='MeteorologicalInfo' or val(m,'DateTime')!=stamp:return None
+                    records=[x for x in m if local(x)=='Item']
+                    if len(records)<3 or any(local(x) not in ('DateTime','Item') for x in m):return None
+                    def prop(item):
+                        k=child(item,'Kind')
+                        return child(k,'Property') if k is not None else None
+                    first=prop(records[0]);tail=prop(records[-1])
+                    if first is None or tail is None or val(first,'Type')!='雪の実況' or val(tail,'Type')!='雪の実況' or [local(x) for x in first]!=['Type','Text','Text'] or [local(x) for x in tail]!=['Type','Text']:return None
+                    header,kind=(norm(x.text) for x in first if local(x)=='Text')
+                    match=_SNOW_OBS_HEADER.fullmatch(header)
+                    if not match or kind not in _SNOW_OBS_KINDS or norm(val(tail,'Text')) or any(child(x,'Station') is not None for x in (records[0],records[-1])):return None
+                    moment=(int(match[1]),int(match[2]))
+                    partname,elementname,elementtype,limitidx=_SNOW_OBS_KINDS[kind]
+                    for rec in records[1:-1]:
+                        pr=prop(rec);station=child(rec,'Station')
+                        if pr is None or station is None or val(pr,'Type')!='雪の実況' or [local(x) for x in pr]!=['Type',partname] or [local(x) for x in rec]!=['Kind','Station'] or [local(x) for x in station]!=['Name','Code','Location']:return None
+                        part=child(pr,partname);elem=child(part,elementname)
+                        if elem is None or [local(x) for x in part]!=['Sentence',elementname,'Time'] or elem.get('unit')!='cm' or norm(elem.get('type'))!=elementtype or not re.fullmatch(r'[0-9]{1,3}',norm(elem.text)):return None
+                        v=int(norm(elem.text));name=val(station,'Name');stationcode=val(station,'Code');when=val(part,'Time');dt=time_of(when)
+                        tm=re.search(r'T([0-9]{2}):00:00\+09:00$',when)
+                        if not dt or not tm or int(when[8:10])!=moment[0] or int(tm[1])!=moment[1] or not 0<=(time_of(stamp)-dt).total_seconds()<3600:return None
+                        if stationcode not in stations or name!=stations[stationcode][0] or v>stations[stationcode][limitidx] or val(station,'Location')!=area or child(station,'Code').get('type')!='アメダス地点番号':return None
+                        if norm(val(part,'Sentence'))!=str(v)+'センチ' or norm(elem.get('description'))!=str(v)+'センチ':return None
+                        k=(moment,kind,name,v)
+                        if k in items:return None
+                        items[k]={'kind':'snow_observation_context','office':office,'report_at':stamp,'observed_at':when,'station':name,'station_code':stationcode,'element':elementtype,'value_cm':v}
+            structured=(sections,items)
+        else:return None
+    if len(identity)!=2 or identity[0]!=identity[1] or not plain or not structured or not plain[1] or plain[0]!=structured[0] or plain[1]!=set(structured[1]):return None
+    sec=plain[0];area=_SNOW_CONTEXT_OFFICES[identity[0][0]][0]
+    if not all(k in sec for k in ('気象概況','補足事項')) or not all(_forecast_narrative('\n'.join(t),k) for k,t in sec.items()):return None
+    if not any(area+'では、警報級の大雪となる可能性は低くなりました。' in t for t in sec['気象概況']) or sec['補足事項']!=['今後発表する防災気象情報に留意してください。','これで、「'+area+'気象解説情報(大雪)」は終了します。']:return None
+    if {x[1] for x in plain[1]}!=set(_SNOW_OBS_KINDS):return None
+    return [structured[1][k] for k in sorted(structured[1])]
 
 # The JMA technical specification distinguishes forecast-risk notices from
 # witnessed tornadoes. Only the exact non-witnessed form and its code 1,
@@ -756,6 +865,7 @@ def triage(state,db,body,*,now,prefiltered=0):
             elif (note:=notes_by_key.get(key)) and (prior:=earliest[(note[0],note[2])]) and time_of(prior[0])<time_of(note[1]) and forecast_explanation_only(q,note):
                 rec={'mode':'forecast_explanation','facts':[],'historical_notice_prior_body_key':prior[1],'historical_notice_digest':sha256(note[2].encode()).hexdigest()}
             elif (marine:=qualitative_marine_forecast_context(q)):rec={'mode':'qualitative_marine_context','facts':marine}
+            elif (snow:=snow_observation_context(q)):rec={'mode':'snow_observation_context','facts':snow}
             elif (tornado:=tornado_risk_only(q)):rec={'mode':'tornado_risk','facts':tornado}
             elif (quake:=earthquake_fact(q)):rec={'mode':'earthquake_machine_candidate','facts':[],'earthquake':quake}
             elif outcome:
@@ -786,9 +896,9 @@ def triage(state,db,body,*,now,prefiltered=0):
                 row['state']='ready'
                 stats['earthquake_machine_candidates']+=1
                 continue  # publish only via the existing quake identity gate
-            if was_review and mode not in ('routine_full','warning_system','forecast_explanation','tornado_risk','qualitative_marine_context'):
+            if was_review and mode not in ('routine_full','warning_system','forecast_explanation','tornado_risk','qualitative_marine_context','snow_observation_context'):
                 continue  # still held, no repeated paid retry or guessed new case
-            if mode in ('routine_full','warning_system','forecast_explanation','tornado_risk','qualitative_marine_context'):
+            if mode in ('routine_full','warning_system','forecast_explanation','tornado_risk','qualitative_marine_context','snow_observation_context'):
                 if was_review:
                     row['jma_machine_review_resolved_from']=row.get('reason')
                     if key in OPERATOR_ADVISORY_KEYS:row['operator_review']={'at':now,'decision':'official_advisory_private','source_body_key':key}
