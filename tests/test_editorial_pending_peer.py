@@ -131,6 +131,22 @@ class Tests(unittest.TestCase):
         self.assertIsNone(_egov_pair_hint(a,similar))
         self.assertIs(_egov_pair_hint(a,dict(b,source_url=a['source_url'],body=a['body'])),True)
         self.assertIsNone(_egov_pair_hint(a,dict(b,body=b['body']+' 関連案件番号 123456789')))
+    def test_official_distinct_categories_with_missing_legal_names_and_references(self):
+        def off(case,cat,law,subject,extra='',named=True):
+            x=q(case,23,subject)
+            x.update(feed='egov_list',body_kind='publisher_article_body',rss_title=subject,source_url=f'https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id={case}&Mode=0',body=subject+f' カテゴリー {cat} 案件番号 {case} 定めようとする命令などの題名 '+(subject if named else '－')+f' 根拠法令条項 {law} 行政手続法に基づく手続か 行政手続法に基づく手続 '+extra)
+            return x
+        a=off('495260212','厚生','医療法（昭和23年法律第205号）第6条','医療法施行規則の一部を改正する省令案に関する意見募集について')
+        b=off('495260316','労働','職業能力開発促進法（昭和44年法律第64号）第44条','職業能力開発促進法施行規則の一部を改正する省令案に関する御意見の募集について','関連案件番号 495260265')
+        c=off('155260824','陸運','－','西日本旅客鉄道株式会社の鉄道事業の旅客運賃等の上限変更に関する意見募集について',named=False)
+        same=off('495260336','厚生','医療法第30条の4','医療法施行規則の一部を改正する省令案に関する御意見の募集について')
+        self.assertIs(_egov_pair_hint(a,b),False)
+        self.assertIs(_egov_pair_hint(a,c),False)
+        self.assertIsNone(_egov_pair_hint(a,same))
+        self.assertIsNone(_egov_pair_hint(a,dict(b,body=b['body']+' 関連案件番号 495260212')))
+        self.assertIsNone(_egov_pair_hint(dict(a,body=a['body']+' 関連案件番号 495260265'),b))
+        self.assertIsNone(_egov_pair_hint(a,dict(c,body='不一致 '+c['body'])))
+        self.assertIsNone(_egov_pair_hint(a,dict(c,source_url='https://example.com/'+c['source_url'])))
     def test_cache_invalidated_when_body_changes(self):
         self.verdict="different"
         self.peers.resolve("a",A)
