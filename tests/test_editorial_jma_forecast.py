@@ -163,3 +163,19 @@ class ForecastOnly(unittest.TestCase):
         self.assertFalse(j._forecast_narrative('交通機関の運休が発生しました。','防災事項'))
         self.assertTrue(j._forecast_narrative('群馬県では、警報級の大雪となる可能性は低くなりました。','気象概況'))
         self.assertFalse(j._forecast_narrative('群馬県では、大雪警報を解除しました。','気象概況'))
+    def test_qualitative_marine_context_separate_from_future_only_and_damage(self):
+        from xml.etree import ElementTree as ET
+        context='宮古島地方では、北の風が強く、沿岸の海域ではうねりを伴いしけています。'
+        def paired(changed=False):
+            parts=[]
+            for v in ('50','51'):
+                x=forecast(v);r=j.roots(x)[0];c,h,b=(j.child(r,k) for k in ('Control','Head','Body'));ET.SubElement(c,'PublishingOffice').text='宮古島地方気象台';ET.SubElement(h,'ReportDateTime').text=x['date'];j.child(j.child(h,'Headline'),'Text').text=context+'高波に注意してください。'
+                extra=context+('漁船の被害が発生しました。' if changed and v=='51' else '')
+                if v=='50':j.child(j.child(b,'Comment'),'Text').text+='\n［防災事項］\n'+extra
+                else:
+                    m=ET.SubElement(b,'MeteorologicalInfos',{'type':'防災事項'});mi=ET.SubElement(m,'MeteorologicalInfo');ET.SubElement(mi,'Type').text='防災事項';ET.SubElement(mi,'Text').text=extra
+                parts.append(compact_xml(ET.tostring(r,encoding='unicode')))
+            x['body']='\n'.join(parts);x['source_url']='https://www.data.jma.go.jp/developer/xml/data/20261225080032_0_VPFJ51_473000.xml';return x
+        q=paired();self.assertFalse(j.forecast_explanation_only(q));facts=j.qualitative_marine_forecast_context(q);self.assertIsNotNone(facts);self.assertEqual(facts[0]['kind'],'qualitative_marine_context');self.assertIsNone(j.qualitative_marine_forecast_context(paired(True)))
+        with tempfile.TemporaryDirectory() as d:
+            state=Path(d);key=p.archive(state,q);db={'a':{'row':{'feed':'jma_extra'},'state':'ready','body_key':key}};stats=j.triage(state,db,p.body,now=D);self.assertEqual(stats['qualitative_marine_context'],1);self.assertEqual(db['a']['state'],'jma_system_tracked');self.assertEqual(p.body(state,key),q)
