@@ -52,6 +52,15 @@ class DownwardTransition(unittest.TestCase):
    self.assertIsNone(j.warning_downward_transition(current));self.assertIsNotNone(j.historical_threshold_notice(current))
    self.assertEqual(p.archive_unlinked_warning_transitions(st,db,[],NOW)['archived'],0)
    db['p']=row(prior,pk);db['p']['row']['date']=prior['date'];db['p'].update(jma_system={'mode':'warning_ai'})
+   # R06 hazard-specific products carry no general notice; the most
+   # recent general product, not this intervening product, is the proof.
+   detail=make_q(kind='VPWW59',name='波浪注意報',idx=2)
+   detail['date']='2026-12-25T11:59:00+09:00';detail['body']=detail['body'].replace('2026-12-25T12:00:00+09:00',detail['date'])
+   db['r06']=row(detail,p.archive(st,detail));db['r06']['row']['date']=detail['date']
+   with_changed=copy.deepcopy(db);changed=with_notice(make_q(idx=3),notice.replace('大町市','松本市'))
+   changed['date']='2026-12-25T11:58:00+09:00';changed['body']=changed['body'].replace('2026-12-25T12:00:00+09:00',changed['date'])
+   with_changed['changed']=row(changed,p.archive(st,changed));with_changed['changed']['row']['date']=changed['date']
+   self.assertEqual(p.archive_unlinked_warning_transitions(st,with_changed,[],NOW)['archived'],0)
    self.assertEqual(p.archive_unlinked_warning_transitions(st,db,[],NOW)['archived'],1)
    self.assertEqual(db['c']['jma_warning_transition']['previous_identical_threshold_notice']['prior_body_key'],pk)
    self.assertEqual(db['p']['state'],'ready')
