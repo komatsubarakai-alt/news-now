@@ -3447,6 +3447,12 @@ def advance_dormancy(events,public,outbox,now):
   changed+=1
  return changed
 
+def persist_verified_tracking_audit(state,db,outbox,events,public,persist,visible):
+ # Persist the prepared verified update before publishing its projection.
+ atomic_save(state/'queue.json',db);atomic_save(state/'publication_outbox.json',outbox);persist()
+ if visible:
+  atomic_save('events.json',events);atomic_save('public_events.json',public)
+
 def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lambda:None,now=None,manual_legacy=False,operator_fetch=False):
  if collect and allow_ai and ask_fn is None:raise ValueError('paid_AI_requires_independent_worker')
  if operator_fetch and (collect or allow_ai or not manual_legacy or reader is None):raise ValueError('operator_fetch_must_be_finite_unpaid')
@@ -3607,7 +3613,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  stats['seventh_initial_route_audit_repaired']=repair_seventh_initial_route_audit(state,db,now,policy_revision)
  stats['seventh_tracking_audit_repaired']=sum(correct_verified_tracking_event(state,db,events,public,outbox,spec,now,run=_SEVENTH_INITIAL_RUN,exact_feed=feed) for feed,spec in _SEVENTH_TRACKING_SPECS)
  if stats['tracking_audit_requeue'] or stats['initial_route_audit_repaired'] or stats['second_initial_route_audit_repaired'] or stats['third_initial_route_audit_repaired'] or stats['fourth_initial_route_audit_repaired'] or stats['sixth_initial_route_audit_repaired'] or stats['sixth_tracking_audit_repaired'] or stats['seventh_initial_route_audit_repaired'] or stats['seventh_tracking_audit_repaired']:
-  atomic_save(state/'queue.json',db);persist()
+  persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['sixth_tracking_audit_repaired'] or stats['seventh_tracking_audit_repaired'])
  if allow_ai:
   stats['review_retries']=prepare_review_retries(db,events,outbox,body_loader=body_loader,now=now,policy_revision=policy_revision)
   atomic_save(state/'queue.json',db);persist()

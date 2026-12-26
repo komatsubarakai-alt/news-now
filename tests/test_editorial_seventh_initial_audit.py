@@ -32,3 +32,21 @@ class SeventhInitialAudit(unittest.TestCase):
    self.assertEqual(p.repair_seventh_initial_route_audit(None,db,datetime.now(timezone.utc),'new'),1)
    self.assertEqual(db['x']['state'],'excluded');self.assertEqual(db['x']['raw_answer'],raw)
    self.assertEqual(p.repair_seventh_initial_route_audit(None,db,datetime.now(timezone.utc),'new'),0)
+
+ def test_verified_tracking_audit_saves_private_outbox_before_public(self):
+  state=Path('private');db={'r':{'state':'accepted'}};outbox={'e':{'status':'prepared'}};events=[{'event_id':'e','next_watch':'corrected'}];public=copy.deepcopy(events)
+  order=[]
+  with patch.object(p,'atomic_save',side_effect=lambda file,value:order.append((str(file),copy.deepcopy(value)))):
+   p.persist_verified_tracking_audit(state,db,outbox,events,public,lambda:order.append(('persist',None)),True)
+  self.assertEqual(order,[('private/queue.json',db),('private/publication_outbox.json',outbox),('persist',None),('events.json',events),('public_events.json',public)])
+  order=[]
+  with patch.object(p,'atomic_save',side_effect=lambda file,value:order.append(str(file))):
+   p.persist_verified_tracking_audit(state,db,outbox,events,public,lambda:order.append('persist'),False)
+  self.assertEqual(order,['private/queue.json','private/publication_outbox.json','persist'])
+ def test_existing_prepared_audit_replays_after_public_write_interruption(self):
+  before={'event_id':'e','next_watch':'old'};after={'event_id':'e','next_watch':'corrected'}
+  events=[copy.deepcopy(before)];public=[copy.deepcopy(before)];outbox={'e':{'base_digest':p._hash(before),'event':after,'status':'prepared'}}
+  with patch.object(p,'publication_issues',return_value=[]):
+   self.assertEqual(p.apply_outbox(events,public,outbox),1)
+   self.assertEqual(events,[after]);self.assertEqual(public,[after]);self.assertEqual(p.apply_outbox(events,public,outbox),0)
+   self.assertEqual(outbox['e']['status'],'confirmed')
