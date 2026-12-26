@@ -24,7 +24,7 @@ DOWNGRADE='警報から注意報'
 QUANTITY_ONLY='警報・注意報種別に変化無、量的予想事項等に変化有'
 STATUSES={'発表','継続','解除','発表警報・注意報はなし',DOWNGRADE}
 NO_WARNING='発表警報・注意報はなし'
-PARSER_VERSION=12
+PARSER_VERSION=13
 # Seven exact original records manually reviewed against official XML; each
 # contains only advisory states and no serious warning issuance/downgrade.
 OPERATOR_ADVISORY_KEYS={
@@ -112,15 +112,57 @@ def _forecast_narrative(text,section=''):
     clauses=[x.strip() for x in re.split(r'[。\n]+',text) if x.strip()]
     return bool(clauses) and all(_forecast_only_clause(x) or
         (section=='気象概況' and _SYNOPTIC_MOTION.fullmatch(x)) or
-        (section=='防災事項' and _TRAVEL_ADVICE.fullmatch(x)) or
+        (section=='防災事項' and (_TRAVEL_ADVICE.fullmatch(x) or x=='注意事項:積雪や路面凍結による交通障害、農作物や農業施設の管理')) or
         (section=='補足事項' and x==_ROUTINE_FORECAST_REFERENCE) or
         (section in ('雪の予想','予想') and _MOUNTAIN_DEFINITION.fullmatch(x)) or
         (section=='潮位の予想' and (_TIDE_HEIGHT_LABEL.fullmatch(x) or _TIDE_TIME_LABEL.fullmatch(x))) for x in clauses)
 
-def forecast_explanation_only(q):
+# Two independently reviewed historical operating-standard notices. A
+# new notice, changed text, different office or absent earlier body is not
+# silently treated as routine. Both full paired source editions must agree.
+_HISTORICAL_FORECAST_NOTES={
+ '金沢地方気象台':'f28ad1292036a58ae32274b6096a7e49c5f432e70bcd90a3bf5ff32c7f046847',
+ '鹿児島地方気象台':'2fc655c3d3d9840b63369d738126edb113d546da6711c7e90e4ce8d13ffb3102'}
+_NOTICE_HEADING=re.compile(r'^\[お知らせ\]\s*$',re.M)
+def forecast_threshold_notice(q):
+    if not q or q.get('feed')!='jma_extra' or product(q.get('feed'),q.get('source_url')) not in _FORECAST_FAMILIES:return None
+    rr=roots(q)
+    if len(rr)!=2:return None
+    notes=[];titles=[]
+    for r in rr:
+        c,h,b=(child(r,k) for k in ('Control','Head','Body'))
+        if any(x is None for x in (c,h,b)) or val(c,'Status')!='通常' or val(h,'InfoType')!='発表':return None
+        office=val(c,'PublishingOffice');stamp=val(h,'ReportDateTime')
+        if office not in _HISTORICAL_FORECAST_NOTES or not time_of(stamp):return None
+        title=val(c,'Title');titles.append(title)
+        text=''
+        if title in ('府県気象情報','地方気象情報','全般気象情報'):
+            comment=child(b,'Comment')
+            if comment is None:return None
+            raw=unicodedata.normalize('NFKC',val(comment,'Text'))
+            pieces=_NOTICE_HEADING.split(raw)
+            if len(pieces)!=2:return None
+            text=pieces[1].strip()
+        else:
+            candidates=[]
+            for info in b:
+                if info.get('type')!='付加情報':continue
+                for n in info.iter():
+                    if val(n,'Type')=='お知らせ':
+                        candidates += [unicodedata.normalize('NFKC',(x.text or '').strip()) for x in n if local(x)=='Text']
+            if len(candidates)!=1:return None
+            text=candidates[0]
+        if sha256(text.encode()).hexdigest()!=_HISTORICAL_FORECAST_NOTES[office]:return None
+        notes.append((office,stamp,text))
+    if notes[0]!=notes[1] or set(titles)!=set(_FORECAST_FAMILIES[product(q.get('feed'),q.get('source_url'))]):return None
+    return notes[0]
+
+def forecast_explanation_only(q,repeated_notice=None):
     code=product(q.get('feed'),q.get('source_url'))
     if q.get('feed')!='jma_extra' or code not in _FORECAST_FAMILIES:return False
     titles=_FORECAST_FAMILIES[code];rr=roots(q)
+    note=forecast_threshold_notice(q) if repeated_notice else None
+    if repeated_notice and (not note or note!=repeated_notice):return False
     if not rr:return False
     for r in rr:
         c,h,b=(child(r,k) for k in ('Control','Head','Body'))
@@ -134,6 +176,7 @@ def forecast_explanation_only(q):
             if notice is not None and ((notice.text or '').strip() or len(notice)):return False
             if comment is None or any(local(x)!='Text' for x in comment):return False
             raw=val(comment,'Text');section='';forecast_seen=False;tide_table=''
+            if note:raw=_NOTICE_HEADING.split(unicodedata.normalize('NFKC',raw))[0]
             if not raw or _forecast_text_blocked(raw):return False
             for line in unicodedata.normalize('NFKC',raw).splitlines():
                 line=line.strip()
@@ -159,7 +202,7 @@ def forecast_explanation_only(q):
             if any(x.get('type') not in ('概況','予想','防災事項','付加情報') for x in meteor) or not any(x.get('type') in ('予想','概況') for x in meteor):return False
             if any(re.search(r'Observation|Actual|Warning',local(x),re.I) for x in b.iter()):return False
             types=[(x.text or '').strip() for x in b.iter() if local(x)=='Type']
-            if not types or any(x not in _SECTION for x in types):return False
+            if not types or any(x not in _SECTION and not (note and x=='お知らせ') for x in types):return False
             texts=[]
             for info in meteor:
                 section={'概況':'気象概況','防災事項':'防災事項','付加情報':'補足事項'}.get(info.get('type'),'')
@@ -167,7 +210,9 @@ def forecast_explanation_only(q):
                     ns=[n for n in node if local(n)=='Text' and (n.text or '').strip()]
                     if not ns:continue
                     local_section=val(node,'Type') or section
-                    for n in ns:texts.append(((n.text or '').strip(),local_section))
+                    for n in ns:
+                        if note and local_section=='お知らせ' and unicodedata.normalize('NFKC',(n.text or '').strip())==note[2]:continue
+                        texts.append(((n.text or '').strip(),local_section))
             if not texts or any(not _forecast_narrative(x,section) for x,section in texts):return False
             if not any(x.get('type')=='予想' for x in meteor) and not any('見込みです' in x or 'おそれ' in x for x,_ in texts):return False
     return True
@@ -531,6 +576,16 @@ def triage(state,db,body,*,now,prefiltered=0):
         manual_advisory=(row.get('state')=='review' and row.get('body_key') in OPERATOR_ADVISORY_KEYS and not row.get('event_id'))
         if (row.get('state')=='ready' or reconsider or manual_advisory) and row.get('body_key') and row.get('row',{}).get('feed') in FEEDS:
             groups[row['body_key']].append(row)
+    # Cache repeated note evidence by full original body hash; the first
+    # known issue remains on the ordinary path unless independently proved.
+    notes_by_key={};earliest={}
+    for k in {v.get('body_key') for v in db.values() if v.get('body_key') and v.get('row',{}).get('feed')=='jma_extra' and
+              re.search(r'_VPFJ5[01]_(?:170000|460100)\.xml$',v.get('row',{}).get('url',''))}:
+        original=body(state,k)
+        note=forecast_threshold_notice(original)
+        if not note:continue
+        notes_by_key[k]=note;match=(note[0],note[2])
+        if match not in earliest or time_of(note[1])<time_of(earliest[match][0]):earliest[match]=(note[1],k)
     # Append-only per verified body; replays cannot overwrite a prior archived
     # record. A small private index references immutable per-body records.
     path=state/'jma_system_index.json'
@@ -549,6 +604,8 @@ def triage(state,db,body,*,now,prefiltered=0):
             outcome=warning_facts(q)
             if forecast_body(q):rec={'mode':'routine_full','facts':[]}
             elif forecast_explanation_only(q):rec={'mode':'forecast_explanation','facts':[]}
+            elif (note:=notes_by_key.get(key)) and (prior:=earliest[(note[0],note[2])]) and time_of(prior[0])<time_of(note[1]) and forecast_explanation_only(q,note):
+                rec={'mode':'forecast_explanation','facts':[],'historical_notice_prior_body_key':prior[1],'historical_notice_digest':sha256(note[2].encode()).hexdigest()}
             elif (tornado:=tornado_risk_only(q)):rec={'mode':'tornado_risk','facts':tornado}
             elif (quake:=earthquake_fact(q)):rec={'mode':'earthquake_machine_candidate','facts':[],'earthquake':quake}
             elif outcome:
