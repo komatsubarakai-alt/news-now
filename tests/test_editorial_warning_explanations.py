@@ -169,3 +169,13 @@ class IwateFiniteProof(unittest.TestCase):
    self.assertEqual(p.archive_iwate_reviewed_mixed_downgrade(st,edited,[],NOW),0)
    self.assertEqual(p.archive_iwate_reviewed_mixed_downgrade(st,ledger,[],NOW),0)
    self.assertTrue(all(v['state']=='ready' for k,v in ledger.items() if k in current))
+
+class YaeyamaFiniteWave(unittest.TestCase):
+ def test_missing_or_unverified_yaeyama_lifecycle_stays_pending(self):
+  ids=('aeeb89ae401af09a5d11108f4469a52b542cafba218455ce04b285ad8343b1f4','c023ea61fee433e82385e1645d89d1da95f1fba31f779588400f00e814164802','63f1389b613d2f410f3bacf82e8c3c61d414a294d9f89abe4078670920439b4f')
+  ledger={k+str(i):{'body_key':k,'state':'jma_system_tracked' if k==ids[1] else 'ready'} for k in ids for i in range(2)}
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'body',return_value=None):
+   state=Path(d);missing=copy.deepcopy(ledger);missing.pop(ids[1]+'0')
+   self.assertEqual(p.archive_miyako_closed_wave(state,missing,[],NOW,yaeyama=True),0)
+   self.assertEqual(p.archive_miyako_closed_wave(state,ledger,[],NOW,yaeyama=True),0)
+   self.assertTrue(all(v['state']=='ready' for v in ledger.values() if v['body_key']!=ids[1]))
