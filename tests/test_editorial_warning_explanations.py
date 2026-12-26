@@ -233,3 +233,12 @@ class ReviewedOrdinaryWarningSequences(unittest.TestCase):
    missing=copy.deepcopy(db);missing.pop(keys[1]);self.assertEqual(p.archive_reviewed_ordinary_warning_sequences(st,missing,[],NOW),0)
    answered=copy.deepcopy(db);answered[keys[0]]['raw_answer']={'preserve':True};self.assertEqual(p.archive_reviewed_ordinary_warning_sequences(st,answered,[],NOW),0)
    linked=copy.deepcopy(db);linked[final]['jma_warning_transition']['public_case_matches']=['existing'];self.assertEqual(p.archive_reviewed_ordinary_warning_sequences(st,linked,[],NOW),0)
+
+class ReviewedForecastContext(unittest.TestCase):
+ def test_aomori_correction_pair_and_unmodified_ready_required(self):
+  spec=p._REVIEWED_FORECAST_CONTEXT[0];keys=spec[0];db={k:{'body_key':k,'state':'ready'} for k in keys}
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'_REVIEWED_FORECAST_CONTEXT',(spec,)),patch.object(p,'body',return_value=None):
+   st=Path(d);self.assertEqual(p.archive_reviewed_forecast_context(st,db,[],NOW),0)
+   single=copy.deepcopy(db);single.pop(keys[1]);self.assertEqual(p.archive_reviewed_forecast_context(st,single,[],NOW),0)
+   edited=copy.deepcopy(db);edited[keys[0]]['answer']={'keep':True};self.assertEqual(p.archive_reviewed_forecast_context(st,edited,[],NOW),0)
+   self.assertTrue(all(v['state']=='ready' for v in db.values()))
