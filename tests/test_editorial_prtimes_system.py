@@ -104,3 +104,54 @@ class PRTimesSystem(unittest.TestCase):
   for fact in ('通販サイトをオープンした。','オンラインストアを新規開設した。','新たな販路を確立した。','新しい公式オンラインストアで開始した。','通販サイトを新たにオープンした。','市の公共事業を受注した。','ライセンス契約を締結した。','販売権を取得した。','共同開発を開始した。','資金調達を行った。','自主回収を開始した。'):
    self.assertIsNone(s.explain(a|{'body':a['body'].replace('すべての画像',fact+' すべての画像')}),fact)
   self.assertIsNone(s.explain(a|{'rss_title':'新規ECショップオープンとグッズ発売決定'}))
+
+ def test_feed_timestamp_aliases_and_exact_body_deduplication(self):
+  a=q('年末半額キャンペーン','実施期間:今月まで 通常価格より半額。','キャンペーン')
+  b=a|{'date':'2026-12-27T03:00:00Z'}
+  first=item(a);second=item(b);alias=copy.deepcopy(first);alias['row']['date']=b['date']
+  bodies={p.payload_id(x):x for x in (a,b)}
+  db={'first':first,'second':second,'alias':alias}
+  stats=s.triage(db,bodies.get,'now')
+  self.assertEqual(stats['machine_excluded_this_run'],3)
+  self.assertEqual(stats['exact_body_keys_coalesced_this_run'],1)
+  self.assertEqual(stats['waiting_unique_before'],2)
+  self.assertEqual(stats['waiting_ai_unique'],0)
+  self.assertEqual(second['prtimes_exact_body_aliases'][0]['original_body_key'],p.payload_id(b))
+  self.assertEqual(second['body_key'],p.payload_id(a))
+  self.assertEqual(s.triage(db,bodies.get,'later')['machine_excluded_this_run'],0)
+  self.assertEqual(s.triage(db,bodies.get,'later')['machine_requeued_this_run'],0)
+  # No valid archive timestamp anchor means no machine exclusion.
+  x=item(a);x['row']['date']=b['date']
+  self.assertEqual(s.triage({'x':x},bodies.get,'now')['machine_excluded_this_run'],0)
+  # Different body text, publisher, or a previously adjudicated item never merges.
+  for variant in (b|{'body':b['body']+'事業を開始する。'},b|{'publisher':'違う企業'},b|{'source_refs':['https://example.org']}):
+   d={'a':item(a),'b':item(variant)}
+   bs={p.payload_id(z):z for z in (a,variant)}
+   self.assertEqual(s.triage(d,bs.get,'now')['exact_body_keys_coalesced_this_run'],0)
+  d={'a':item(a),'b':item(b)};d['b']['raw_answer']={'keep':True}
+  self.assertEqual(s.triage(d,bodies.get,'now')['exact_body_keys_coalesced_this_run'],0)
+
+ def test_exact_duplicates_reduce_unique_ai_not_rows_when_material(self):
+  a=q('新会社設立のお知らせ','新会社を設立しました。','経営情報')
+  b=a|{'date':'2026-12-27T03:00:00Z'}
+  bs={p.payload_id(z):z for z in (a,b)}
+  d={'a':item(a),'b':item(b)}
+  stats=s.triage(d,bs.get,'now')
+  self.assertEqual(stats['waiting_ai'],2)
+  self.assertEqual(stats['waiting_ai_unique'],1)
+  self.assertEqual(stats['waiting_ai_duplicate_rows'],1)
+  self.assertEqual(stats['machine_excluded_this_run'],0)
+
+ def test_extra_rules_require_verified_content_and_protect_material(self):
+  examples=[
+   ('英会話の新刊発売','書籍概要 ISBN: 978-1234567890 定価: 1,800円','商品サービス','雑誌・本・出版物','routine_book_release'),
+   ('菓子の新商品発売','商品概要 内容量: 100g 価格: 500円 発売日:1月2日','商品サービス','食品・お菓子','routine_consumer_product'),
+   ('既存ドラマを放送','番組情報 出演: テスト 視聴はこちら https://example.com','その他','テレビ・CM','routine_media_release'),
+   ('ライブ公演を開催','開催日:1月2日 会場:劇場 チケット:販売中','イベント','音楽','routine_entertainment_event'),
+  ]
+  for title,details,kind,cat,reason in examples:
+   a=q(title,details,kind);a['body']=a['body'].replace('ビジネスカテゴリ その他','ビジネスカテゴリ '+cat)
+   self.assertEqual(s.explain(a)['reason'],reason)
+   for material in ('新会社を設立する。','行政との協定を結ぶ。','新たな事業を始める。','新規契約を交わす。','配信権を取得。','行政処分の発表。','通信障害の復旧。'):
+    self.assertIsNone(s.explain(a|{'body':a['body'].replace('すべての画像',material+' すべての画像')}),material)
+   self.assertIsNone(s.explain(a|{'body_kind':'rss_summary'}))

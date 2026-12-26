@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from tracking_v1 import date_time
 
 FEED='prtimes'
-VERSION=4
+VERSION=5
 WAITING={'waiting_body','ready','classified','review'}
 PROTECTED=('raw_answer','answer','event_id','previous_event_id','editorial_correction')
 def normalize(s):
@@ -63,6 +63,51 @@ def merchandise_proof(t,b,kind):
                 return {'reason':'routine_merchandise_release','type':kind,'anchors':[detail,order,delivery,shop,price.group(),'サイズ','素材']}
     return None
 
+# Additional proof patterns deliberately limited to individual consumer items,
+# entertainment content and routine scheduled courses. Broad material terms
+# are vetoes here, even when used only as background.
+EXTRA_PROTECT=re.compile(r'設立|合併|統合|提携|協定|共同開発|共同研究|連携協定|新規参入|新たな事業|新たなサービス|新たな販路|新しい販路|新規契約|独占契約|配信権|販売権|商品化権|ライセンス契約|開設|開業|オープン記念|拠点|移転|閉鎖|新レーベル|新プラットフォーム|制度|改正|行政|自治体|官公庁|災害|事故|医療|治療|患者|安全性|研究成果|実証実験|寄贈|寄付|支援事業|インフラ|障害|復旧')
+def extra_proof(t,b,kind):
+    if EXTRA_PROTECT.search(t):return None
+    meta=re.search(r'すべての画像\s+種類\s+\S+\s+ビジネスカテゴリ\s+([^\n]{1,100}?)\s+(?:キーワード|位置情報|関連リンク|ダウンロード)',b)
+    cat=meta[1] if meta else ''
+    # The article itself, not metadata alone, must support the routine purpose.
+    # Keep public-sector, healthcare and infrastructure releases for AI.
+    if any(x in cat for x in ('政治・官公庁・地方自治体','医療・病院','医薬・製薬','交通・運輸','電気・ガス・資源・エネルギー','建設・土木')):return None
+    if EXTRA_PROTECT.search(b):return None
+    if kind=='商品サービス' and '雑誌・本・出版物' in cat and re.search(r'発売|刊行|重版',t):
+        detail=any_of(b,('書誌情報','書籍概要','商品概要','書籍情報','書籍詳細'))
+        isbn=re.search(r'ISBN\s*[:：]?\s*[\d-]{10,20}',b,re.I)
+        price=re.search(r'(?:定価|価格)\s*[:：]?\s*[\d,]+\s*円',b)
+        if detail and isbn and price:return {'reason':'routine_book_release','type':kind,'anchors':[detail,isbn.group(),price.group()]}
+    if kind=='商品サービス' and any(x in cat for x in ('食品・お菓子','ギフト・花','ジュエリー・アクセサリー','おもちゃ・遊具・人形','スポーツ','日用品・生活雑貨','メンズファッション','レディースファッション','スキンケア・化粧品・ヘア用品')) and re.search(r'発売|販売開始|新登場',t):
+        detail=any_of(b,('商品概要','製品概要','商品情報','製品情報','商品詳細'))
+        price=re.search(r'\d[\d,]*\s*円',b)
+        when=any_of(b,('発売日','販売開始日','販売期間','発売時期'))
+        spec=any_of(b,('内容量','容量','サイズ','素材','品番','型番','カラー'))
+        if detail and price and when and spec:return {'reason':'routine_consumer_product','type':kind,'anchors':[detail,price.group(),when,spec]}
+    if kind in ('商品サービス','イベント') and re.search(r'セミナー|ウェビナー|講座|講演会',t) and re.search(r'開催|開講',t) and not re.search(r'連携|拡充|新設|改正|実施報告',t):
+        when=any_of(b,('開催概要','開催日時','日時','開催日'))
+        signup=any_of(b,('申込','申し込','参加費','受講料'))
+        agenda=any_of(b,('講師','登壇','講演','セッション','プログラム'))
+        if when and signup and agenda:return {'reason':'routine_event_or_course','type':kind,'anchors':[when,signup,agenda]}
+    if kind in ('商品サービス','イベント','その他') and any(x in cat for x in ('音楽','芸能','テレビ・CM','映画・演劇・DVD','漫画・アニメ','スマートフォンゲーム','コンシューマーゲーム','アーケードゲーム')):
+        # Individual existing-program episode, song, video or game update.
+        if re.search(r'放送|配信|楽曲|リリックビデオ|ミュージックビデオ|MVを公開',t):
+            detail=any_of(b,('番組概要','放送概要','配信概要','番組情報','放送情報','配信情報','放送日時','配信日時','リリース情報','楽曲情報','作品情報','ゲーム概要','楽曲として追加'))
+            anchor=any_of(b,('視聴','出演','アーティスト','収録','楽曲','あらすじ','キャスト','公式YouTube'))
+            url=re.search(r'https?://[^\s]+',b)
+            if detail and anchor and url:return {'reason':'routine_media_release','type':kind,'anchors':[detail,anchor]}
+        if kind=='商品サービス' and re.search(r'ゲーム.*(?:追加|実装)|楽曲として追加',t) and '楽曲' in b:
+            detail=any_of(b,('リズムゲーム','ゲーム内','ゲーム情報'))
+            if detail and any_of(b,('追加','実装')):return {'reason':'routine_media_release','type':kind,'anchors':[detail,'楽曲','追加・実装']}
+        if kind=='イベント' and re.search(r'ライブ|公演|フェス|舞台|ミュージカル',t):
+            when=any_of(b,('開催日時','開演','公演日程','開催概要','公演概要','開催日'))
+            venue=any_of(b,('会場','劇場'))
+            ticket=any_of(b,('チケット','入場料','入場券'))
+            if when and venue and ticket:return {'reason':'routine_entertainment_event','type':kind,'anchors':[when,venue,ticket]}
+    return None
+
 def explain(q):
     """Return strict reason and proof anchors, or None (send to AI)."""
     if q.get('feed')!=FEED or q.get('body_kind')!='publisher_article_body':return None
@@ -72,8 +117,9 @@ def explain(q):
     t,b=normalize(q['rss_title']),normalize(q['body'])
     if len(b)<250 or re.sub(r'\s+','',t) not in re.sub(r'\s+','',b[:max(700,len(t)+100)]):return None
     kind=type_of(b)
-    if kind not in ('イベント','商品サービス','キャンペーン'):return None
+    if kind not in ('イベント','商品サービス','キャンペーン','その他'):return None
     if MATERIAL.search(b) or TITLE_PROTECT.search(t):return merchandise_proof(t,b,kind)
+    if kind=='その他':return extra_proof(t,b,kind)
     # Promotional consumer sales: both scheduling and explicit sale/
     # promotion language must appear in the verified full body.
     promo=any_of(t,('POP UP','POPUP','ポップアップ','催事','キャンペーン','フェア','SALE','セール','半額','割引','初売り','福袋','数量限定','新色','限定カラー'))
@@ -117,18 +163,57 @@ def explain(q):
     # Existing educational activity, not a newly established program.
     if kind=='イベント' and any(x in t for x in ('看護学生','学生が','ふれあい体験')) and '授業科目' in b and 'の一環として' in b and '当日の授業' in b and '学生' in b:
         return {'reason':'routine_educational_activity','type':kind,'anchors':['授業科目','の一環として','当日の授業']}
-    return merchandise_proof(t,b,kind)
+    return merchandise_proof(t,b,kind) or extra_proof(t,b,kind)
 
 def totals(db):
     rows=[v for v in db.values() if v.get('row',{}).get('feed')==FEED]
     counts=Counter(v.get('state') for v in rows)
     machine=Counter(v['prtimes_machine']['reason'] for v in rows if v.get('state')=='excluded' and isinstance(v.get('prtimes_machine'),dict) and v['prtimes_machine'].get('reason'))
-    return {'total':len(rows),'waiting_body':counts['waiting_body'],'waiting_ai':counts['ready'],'waiting_followup':counts['classified'],'review':counts['review'],'published':counts['accepted'],'machine_excluded_total':sum(machine.values()),'machine_reasons_total':dict(machine),'other_excluded':counts['excluded']-sum(machine.values())}
+    ready=[v for v in rows if v.get('state')=='ready']
+    unique=len({v['body_key'] for v in ready if v.get('body_key')})+sum(not v.get('body_key') for v in ready)
+    return {'waiting_ai_unique':unique,'waiting_ai_duplicate_rows':len(ready)-unique,'total':len(rows),'waiting_body':counts['waiting_body'],'waiting_ai':counts['ready'],'waiting_followup':counts['classified'],'review':counts['review'],'published':counts['accepted'],'machine_excluded_total':sum(machine.values()),'machine_reasons_total':dict(machine),'other_excluded':counts['excluded']-sum(machine.values())}
+
+def group_verified(group,q):
+    if not q or q.get('feed')!=FEED or not date_time(q.get('date')):return False
+    # RSS re-emits identical articles with updated feed timestamps. Every
+    # alias must match the exact URL and title of its verified stored body;
+    # at least one row must anchor the original archive date.
+    return (all(v['row'].get('url')==q.get('source_url') and normalize(v['row'].get('title'))==normalize(q.get('rss_title')) and date_time(v['row'].get('date')) for v in group)
+            and any(date_time(v['row'].get('date'))==date_time(q.get('date')) for v in group))
+
+def eligible(group):
+    return all(v.get('row',{}).get('feed')==FEED and v.get('state')=='ready' and v.get('reason')!='prtimes_machine_requeued_for_review' and not any(v.get(x) for x in PROTECTED) for v in group)
+
+def coalesce_exact(groups,load_body,now):
+    # Same URL AND exact publisher title, publisher, body text, source
+    # provenance. Never merge different revisions, missing bodies, or prior
+    # adjudications. Preserve original archive keys on each affected row.
+    candidates=defaultdict(list)
+    for key,group in groups.items():
+        if not eligible(group):continue
+        q=load_body(key)
+        if not group_verified(group,q) or q.get('body_kind')!='publisher_article_body' or not isinstance(q.get('body'),str) or not q.get('publisher') or not q.get('rss_title') or len(q['body'])<250:continue
+        u=urlsplit(q.get('source_url',''))
+        if u.scheme!='https' or u.netloc not in ('prtimes.com','prtimes.jp') or not re.fullmatch(r'/main/html/rd/p/\d+\.\d+\.html',u.path):continue
+        refs=q.get('source_refs') or [q['source_url']]
+        if not isinstance(refs,list) or not all(isinstance(x,str) for x in refs):continue
+        candidates[(q['source_url'],q['rss_title'],q['publisher'],q['body'],tuple(refs))].append((date_time(q['date']),key))
+    moved=0;collapsed=0
+    for identity, keys in candidates.items():
+        if len(keys)<2:continue
+        keys.sort();canonical=keys[0][1];digest=hashlib.sha256(identity[3].encode()).hexdigest()
+        for _,key in keys[1:]:
+            for v in groups[key]:
+                v.setdefault('prtimes_exact_body_aliases',[]).append({'original_body_key':key,'canonical_body_key':canonical,'body_digest':digest,'verified_at':now})
+                v['body_key']=canonical;moved+=1
+            groups[canonical].extend(groups.pop(key));collapsed+=1
+    return moved,collapsed
 
 def triage(db,load_body,now):
     before=totals(db);groups=defaultdict(list);results=Counter();requeued=0;proof_checked=0
     for v in db.values():
         if v.get('body_key'):groups[v['body_key']].append(v)
+    moved,collapsed=coalesce_exact(groups,load_body,now)
     for key,group in groups.items():
         # Recheck immutable machine decisions; a changed rule may reopen an
         # article but must never overwrite a provider/manual decision.
@@ -145,9 +230,9 @@ def triage(db,load_body,now):
             if proof and q and prior.get('version')!=VERSION and prior.get('body_key')==key and prior.get('body_digest')==hashlib.sha256(q['body'].encode()).hexdigest():
                 v['prtimes_machine']=proof|{'body_key':key,'body_digest':prior['body_digest'],'version':VERSION,'checked_at':now};v['reason']='prtimes_machine_'+proof['reason'];proof_checked+=1;continue
             v.pop('prtimes_machine',None);v.update(state='ready' if q else 'review',reason='prtimes_machine_requeued_for_review' if q else 'prtimes_machine_source_missing');requeued+=1
-        if any(v.get('row',{}).get('feed')!=FEED or v.get('state')!='ready' or v.get('reason')=='prtimes_machine_requeued_for_review' or any(v.get(x) for x in PROTECTED) for v in group):continue
+        if not eligible(group):continue
         q=load_body(key)
-        if not q or any(v['row'].get('url')!=q.get('source_url') or normalize(v['row'].get('title'))!=normalize(q.get('rss_title')) or not date_time(v['row'].get('date')) or date_time(v['row'].get('date'))!=date_time(q.get('date')) for v in group):continue
+        if not group_verified(group,q):continue
         proof=explain(q)
         if not proof:continue
         for v in group:
@@ -155,7 +240,7 @@ def triage(db,load_body,now):
             v['prtimes_machine']=proof|{'body_key':key,'body_digest':hashlib.sha256(q['body'].encode()).hexdigest(),'version':VERSION,'checked_at':now}
             results[proof['reason']]+=1
     after=totals(db)
-    return {'waiting_before':before['waiting_ai'],'machine_excluded_this_run':sum(results.values()),'machine_reasons_this_run':dict(results),'machine_proofs_rechecked':proof_checked,'machine_requeued_this_run':requeued}|after
+    return {'waiting_before':before['waiting_ai'],'waiting_unique_before':before['waiting_ai_unique'],'exact_body_alias_rows_this_run':moved,'exact_body_keys_coalesced_this_run':collapsed,'machine_excluded_this_run':sum(results.values()),'machine_reasons_this_run':dict(results),'machine_proofs_rechecked':proof_checked,'machine_requeued_this_run':requeued}|after
 
 def general_body_order(db,ordered):
     # PR TIMES and other publishers share the current general request limit;
