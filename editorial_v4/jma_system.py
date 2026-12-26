@@ -653,6 +653,29 @@ def warning_downward_transition(q,repeated_notice=None):
         if any(_TRANSITION_IMPACT.search((n.text or '').strip()) for n in r.iter() if local(n)=='Text'):return None
     return {'facts':facts,'changes':changes,'track_keys':sorted({track_key(f) for f in changes})}
 
+def explicit_prior_wind_warning_keys(q):
+    """Prior warning keys only when a hazard-specific original names LastKind.
+    Wind warning and advisory names differ lexically; never guess a mapping
+    from text or region alone. Existing stored track keys remain unchanged."""
+    if not q or product(q.get('feed'),q.get('source_url'))!='VPWW58' or not specific_warning_identity(q,'VPWW58'):return set()
+    detail=warning_downward_transition(q)
+    if not detail:return set()
+    rr=roots(q);r=rr[0];c,h,b=(child(r,x) for x in ('Control','Head','Body'))
+    allowed={('風雪注意報','13'):('暴風雪警報','02'),('強風注意報','15'):('暴風警報','05')}
+    keys=set();count=0
+    for w in b:
+        for item in w:
+            area=child(item,'Area')
+            for k in item:
+                if local(k)!='Kind' or val(k,'Status')!=DOWNGRADE:continue
+                count+=1
+                previous=[(val(n,'Name'),val(n,'Code')) for n in k if local(n)=='LastKind']
+                expected=allowed.get((val(k,'Name'),val(k,'Code')))
+                if not expected or previous!=[expected] or area is None:return set()
+                keys.add(track_key({'office':val(c,'PublishingOffice'),'area_type':w.get('type'),'area_code':val(area,'Code'),'phenomenon':phenomenon(expected[0])}))
+    if not count or count!=len(keys) or count!=sum(f['status']==DOWNGRADE for f in detail['changes']):return set()
+    return keys
+
 def warning_secondary_expansion(q,repeated_notice=None):
     """A lower-area expansion of an existing ordinary prefectural warning.
     Never treat it as a new separate incident. Initial prefectural issuance,
