@@ -2975,7 +2975,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
   atomic_save('events.json',events);atomic_save('public_events.json',public)
  recovered_updates+=operator_published
  legacy=migrate_legacy(state,db,now)
- rows=[];failed=[];issues=[];result={'payload':[]};jma_prefiltered=0;manual_added=0
+ rows=[];failed=[];issues=[];result={'payload':[]};jma_prefiltered=0;manual_added=0;jma_body_failures={}
  if collect:
   if reader is None:raise ValueError('collector_requires_reader')
   data,failed=read_registered_feeds(AUTO_KEYS,reader);rows,issues=collect_snapshot(data);merge_rows(db,rows,stamp)
@@ -2993,7 +2993,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
   ordered=[k for k in pending_order(db) if k not in reserved]
   if manual_legacy:ordered.sort(key=lambda k:not (db[k].get('operator_manual_source') and not db[k].get('attempts')))
   order=separate_body_order(db,ordered,reader.left,jma_limit=getattr(reader,"jma_left",None),other_limit=getattr(reader,"other_left",None));selected=[db[k]['row'] for k in order]
-  result=prepare_personal(selected,reader,events,max_items=max(len(selected),1),archive_dir=state/'snapshots')
+  result=prepare_personal(selected,reader,events,max_items=max(len(selected),1),archive_dir=state/'snapshots',preserve_large_jma=True)
  elif operator_fetch:
   manual_added=legacy_operator.prepare_sources(db,merge_rows,stamp)
   # Only finite named manual decision sources; no RSS polling at all.
@@ -3003,6 +3003,13 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
    result=prepare_personal([db[k]['row'] for k in order],reader,events,max_items=len(order),archive_dir=state/'snapshots')
  if collect or operator_fetch:
   for k in order:db[k]['attempts']+=1
+  for k,rec in result.get('structured_jma',{}).items():
+   if k not in db or db[k].get('state')!='waiting_body':continue
+   q=rec['input'];original=db[k]['row']
+   if rec['digest']!=k or edition_id(original)!=k or q.get('feed') not in JMA_FEEDS or q.get('source_url')!=original.get('url') or q.get('rss_title')!=original.get('title') or date_time(q.get('date'))!=date_time(original.get('date')) or hashlib.sha256(q.get('body','').encode()).hexdigest()!=rec['body_digest']:raise ValueError('structured_jma_intake_integrity')
+   key=archive(state,q);db[k].update(state='ready' if rec['identity_verified'] else 'review',body_key=key,jma_structured_intake=True)
+   if not rec['identity_verified']:db[k]['reason']='jma_full_detail_identity_unverified'
+   db[k].pop('source_body_reason',None)
   for q in result['payload']:
    rec=result['records'][q['id']];key=archive(state,q)
    dedup=rec.get('dedup_key')
@@ -3013,7 +3020,16 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
    members=result['source_archive'][q['id']]['original_records']
    for original in members.values():
     k=original['digest']
-    if k in db:db[k].update(state='ready',body_key=key)
+    if k in db:
+     db[k].update(state='ready',body_key=key);db[k].pop('source_body_reason',None)
+  if collect:
+   held_by_url={(x.get('feed'),x.get('url')):x.get('reason') for x in result.get('held',[]) if x.get('feed') in JMA_FEEDS}
+   for k in order:
+    v=db[k];r=v.get('row',{})
+    if v.get('state')!='waiting_body' or r.get('feed') not in JMA_FEEDS:continue
+    reason=getattr(reader,'failure_reason',{}).get(r.get('url')) or held_by_url.get((r.get('feed'),r.get('url')))
+    if reason:
+     v['source_body_reason']=str(reason)[:160];jma_body_failures[v['source_body_reason']]=jma_body_failures.get(v['source_body_reason'],0)+1
  operator_legacy_published=0;operator_legacy_stats={}
  if manual_legacy:
   operator_legacy_published=legacy_operator_publications(state,db,events,public,outbox,now)
@@ -3055,14 +3071,14 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  # send an arbitrarily large payload to a paid model.
  large_review=0
  for v in db.values():
-  if v.get('state')=='ready' and v.get('row',{}).get('feed') in JMA_FEEDS and v.get('jma_backfill',{}).get('result')=='body_verified':
+  if v.get('state')=='ready' and v.get('row',{}).get('feed') in JMA_FEEDS and (v.get('jma_backfill',{}).get('result')=='body_verified' or v.get('jma_structured_intake') is True):
    q=body(state,v.get('body_key',''))
    if q and len(q['body'])>32000:
     v.update(state='review',reason='jma_large_verified_body_needs_structured_adjudication')
     large_review+=1
  jma_stats['large_verified_review']=large_review
  atomic_save(state/'queue.json',db);atomic_save(state/'body_fingerprints.json',fingerprints);atomic_save(state/'publication_outbox.json',outbox);persist()  # Save every verified full body and machine outbox before any AI cost.
- stats={'mode':'collect' if collect else 'operator_only' if operator_fetch else 'ai_only','feed_counts':{k:sum(r['feed']==k for r in rows) for k in AUTO_KEYS} if collect else {},'failed_feeds':{k:reader.failure_reason.get(REGISTRY[k][1],'unknown') for k in failed},'parse_failed':[x['feed'] for x in issues],'verified_this_run':len(result['payload']),'ai_classified':0,'published_updates':recovered_updates,'audit_corrected_answers':corrected,'audit_withdrawn_public_events':withdrawn,'audit_repaired_public_events':audited_visible,'audit_repaired_classifications':audited_classification,'tenth_exclusion_category_audited':tenth_exclusion,'fifth_audit_repaired_public':fifth_visible,'fifth_audit_quake_requeued':fifth_rows,'operator_verified_publications':operator_published,'operator_verified_revision_updates':operator_revised,'legacy_operator_manual_review':operator_legacy_stats,'legacy_operator_duplicates_merged':legacy_duplicate_merged,'legacy_operator_fact_repaired':legacy_fact_repaired,'legacy_operator_source_added':manual_added,'legacy_operator_publication_updates':operator_legacy_published,'legacy_migration':legacy,'jma_system':jma_stats,'jma_pairing':jma_pair_stats,'jma_machine_publication':machine_stats,'jma_collection_requests':120-reader.jma_left if collect and hasattr(reader,'jma_left') else 0,'general_collection_requests':120-reader.other_left if collect and hasattr(reader,'other_left') else 0,'jma_ai_classified':0,'jma_ai_attempted':0,'jma_ai_calls':0}
+ stats={'mode':'collect' if collect else 'operator_only' if operator_fetch else 'ai_only','feed_counts':{k:sum(r['feed']==k for r in rows) for k in AUTO_KEYS} if collect else {},'failed_feeds':{k:reader.failure_reason.get(REGISTRY[k][1],'unknown') for k in failed},'parse_failed':[x['feed'] for x in issues],'verified_this_run':len(result['payload'])+sum(bool(rec.get('identity_verified')) for rec in result.get('structured_jma',{}).values()),'structured_jma_retained_this_run':len(result.get('structured_jma',{})),'jma_body_failures_this_run':jma_body_failures,'ai_classified':0,'published_updates':recovered_updates,'audit_corrected_answers':corrected,'audit_withdrawn_public_events':withdrawn,'audit_repaired_public_events':audited_visible,'audit_repaired_classifications':audited_classification,'tenth_exclusion_category_audited':tenth_exclusion,'fifth_audit_repaired_public':fifth_visible,'fifth_audit_quake_requeued':fifth_rows,'operator_verified_publications':operator_published,'operator_verified_revision_updates':operator_revised,'legacy_operator_manual_review':operator_legacy_stats,'legacy_operator_duplicates_merged':legacy_duplicate_merged,'legacy_operator_fact_repaired':legacy_fact_repaired,'legacy_operator_source_added':manual_added,'legacy_operator_publication_updates':operator_legacy_published,'legacy_migration':legacy,'jma_system':jma_stats,'jma_pairing':jma_pair_stats,'jma_machine_publication':machine_stats,'jma_collection_requests':120-reader.jma_left if collect and hasattr(reader,'jma_left') else 0,'general_collection_requests':120-reader.other_left if collect and hasattr(reader,'other_left') else 0,'jma_ai_classified':0,'jma_ai_attempted':0,'jma_ai_calls':0}
  policy_revision=hashlib.sha256((c.SINGLE_PROMPT+c.PAIR_PROMPT+IDENTITY_RULES+'peer-review-v1-compact-tracking-evidence-and-jma-id').encode()).hexdigest()
  body_loader=lambda key:body(state,key)
  stats['review_retries']={'scheduled':0}
