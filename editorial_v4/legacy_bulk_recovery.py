@@ -29,6 +29,14 @@ OFFICIAL_CANDIDATES={
  '19652dc32020f9a2bd66a62cd47841d3ba75afe3507562659cae2f5298bd5ecc':'https://www.city.sapporo.jp/chuo/s152/242927.html',
  'b59c3363afcebab011abfb05cf0b7a5495773cf7efed4831a50b710101f3bac0':'https://www.city.sapporo.jp/s045/208158.html',
  '9e1be1a37599a86da32b2288560be5e2afaa58a3e273cdeaf538be768b4ccd07':'https://www.city.sapporo.jp/s025/156977.html',
+ # Batch 2: direct official body and calendar update date independently verified.
+ '823192b109a165487aff34de54d9ca17529abec492a3873c0d75095de297bbc5':'https://www.city.sapporo.jp/s013/242626.html',
+ '1209056c05bac0aec9c670ecf1249e7a3f408e923de6b8c1366dfcaca811a5fe':'https://www.city.sapporo.jp/s021/242115.html',
+ '504ce133460f9ae8ae94c7f49c84a1760519ceaa72e14465d7232c70369e1ae0':'https://www.city.sapporo.jp/s016/242684.html',
+ 'bd958bb71f7648787dd329fc0960956a034fe4b5ae86b7933584774d9d0611f4':'https://www.city.sapporo.jp/s057/180009.html',
+ '46a6fc0dece22aa0799646c7f25264747bd87e28633da155ea2625ef1753cbde':'https://www.city.sapporo.jp/s377/124624.html',
+ 'b7a27e9d828a08aac356981cdc8a7150f1f36dae01ae79e71c9ccd7d58305713':'https://www.city.sapporo.jp/s038/242309.html',
+ '82098bf156eedf045a9e01b13069bda26be1b6ff89becf2d04691de8e998fb6d':'https://www.city.sapporo.jp/s038/242036.html',
 }
 
 def _snapshot(state):
