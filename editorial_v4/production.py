@@ -632,7 +632,7 @@ def archive_parallel_warning_details(state,db,now):
 def archive_unlinked_warning_transitions(state,db,events,now):
  groups={}
  for v in db.values():
-  if (v.get('body_key') and v.get('row',{}).get('feed')=='jma_extra' and v.get('jma_system',{}).get('mode')=='warning_ai' and
+  if (v.get('body_key') and v.get('row',{}).get('feed')=='jma_extra' and (v.get('jma_system',{}).get('mode')=='warning_ai' or v.get('body_key')=='ea04b6c9c357cf38838e575324a6eeb73186fe87bce6b81e2464f05443805c91' and v.get('editorial_correction')=='2026-12-26-fourth-audit') and
       (v.get('state')=='ready' or v.get('state')=='review' and v.get('reason') in ('jma_large_verified_body_needs_structured_adjudication','prior_case_missing','jma_warning_release_not_new','jma_warning_downgrade_not_new'))):groups.setdefault(v['body_key'],[]).append(v)
  if not groups:return {'archived':0,'public_case_held':0}
  # Derive keys from actual retained official XML, never from titles alone.
@@ -653,8 +653,13 @@ def archive_unlinked_warning_transitions(state,db,events,now):
  for v in db.values():
   if v.get('body_key'):by_key.setdefault(v['body_key'],[]).append(v)
  for key,group in groups.items():
-  if len(group)!=len(by_key[key]) or any(v.get('event_id') or v.get('editorial_correction') or v.get('previous_event_id') for v in group):continue
+  # One already audited fourth-run correction remains an explicit pure
+  # downward transition. Its corrected answer and raw record stay intact;
+  # only the identical original can now finish private archive adjudication.
+  prior_audit=(key=='ea04b6c9c357cf38838e575324a6eeb73186fe87bce6b81e2464f05443805c91' and all(v.get('state')=='review' and v.get('reason')=='prior_case_missing' and v.get('editorial_correction')=='2026-12-26-fourth-audit' and v.get('answer',{}).get('category')=='災害' and v.get('answer',{}).get('progress')=='changed' and v.get('previous_normalized_answer') and v.get('raw_answer') for v in group))
+  if len(group)!=len(by_key[key]) or any(v.get('event_id') or v.get('editorial_correction') and not prior_audit or v.get('previous_event_id') for v in group):continue
   q=body(state,key);detail=warning_downward_transition(q) if q else None
+  if prior_audit and (not detail or len(detail['changes'])!=13 or any(f['kind']!='波浪注意報' or f['status']!='警報から注意報' for f in detail['changes'])):continue
   notice_proof=None;expansion=False;prior_top_proof=None
   if not detail and q:
    notice=historical_threshold_notice(q)
@@ -697,6 +702,7 @@ def archive_unlinked_warning_transitions(state,db,events,now):
   if matching:
    result['public_case_held']+=len(group);continue
   record={'body_key':key,'report_at':stamp.isoformat(),'track_keys':detail['track_keys'],'public_case_matches':[], 'decision':'official_secondary_expansion_private' if expansion else 'official_downward_transition_private','checked_at':now.isoformat()}
+  if prior_audit:record['previous_editorial_correction']='2026-12-26-fourth-audit'
   if notice_proof:record['previous_identical_threshold_notice']=notice_proof
   if prior_top_proof:record['previous_top_warning']=prior_top_proof
   # Retain exact prior model output, queue clock, original source and its

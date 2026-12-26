@@ -80,4 +80,16 @@ class DownwardTransition(unittest.TestCase):
    self.assertEqual(r['expansion_archived'],1);self.assertEqual(db['c']['state'],'jma_system_tracked');self.assertEqual(db['p']['state'],'ready')
    self.assertEqual(db['c']['jma_warning_transition']['previous_top_warning']['prior_body_key'],db['p']['body_key'])
 
+ def test_exact_previously_audited_downward_row_can_finish_without_rewriting_answer(self):
+  from xml.etree import ElementTree as ET
+  from unittest.mock import patch
+  q=make_q(name='波浪注意報',status='警報から注意報',extra='<ChangeStatus>警報・注意報種別に変化有</ChangeStatus>');r=j.roots(q)[0];w=j.child(j.child(r,'Body'),'Warning');seed=j.child(w,'Item')
+  for i in range(12):
+   item=copy.deepcopy(seed);a=j.child(item,'Area');j.child(a,'Code').text=str(150100+i);j.child(a,'Name').text='地域'+str(i);w.append(item)
+  q['body']=compact_xml(ET.tostring(r,encoding='unicode'));key='ea04b6c9c357cf38838e575324a6eeb73186fe87bce6b81e2464f05443805c91'
+  original=row(q,key);original.update(state='review',reason='prior_case_missing',editorial_correction='2026-12-26-fourth-audit',jma_system={'mode':'ai'},answer={'category':'災害','progress':'changed'},previous_normalized_answer={'previous':True},raw_answer={'initial':True})
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'body',return_value=q):
+   st=Path(d);db={'a':copy.deepcopy(original)};self.assertEqual(p.archive_unlinked_warning_transitions(st,db,[],NOW)['archived'],1);self.assertEqual(db['a']['answer'],original['answer']);self.assertEqual(db['a']['raw_answer'],original['raw_answer']);self.assertEqual(db['a']['editorial_correction'],original['editorial_correction']);self.assertEqual(p.archive_unlinked_warning_transitions(st,db,[],NOW)['archived'],0)
+   modified=copy.deepcopy(original);modified['body_key']='different';modified['jma_system']={'mode':'warning_ai'};self.assertEqual(p.archive_unlinked_warning_transitions(st,{'b':modified},[],NOW)['archived'],0)
+
 if __name__=='__main__': unittest.main()
