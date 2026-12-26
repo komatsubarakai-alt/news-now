@@ -151,3 +151,21 @@ class ParallelWarning(unittest.TestCase):
    self.assertEqual(p.body(st,ka),a)
    self.assertEqual(p.body(st,kb),b)
    self.assertEqual(p.archive_parallel_warning_details(st,db,NOW),0)
+
+class LateParallelWarning(unittest.TestCase):
+ def test_completed_downward_canonical_late_h27_keeps_verified_decision(self):
+  def downgraded(code,area='150010',extra=''):
+   q=issue(code,area,extra);r=j.roots(q)[0];k=j.child(j.child(j.child(r,'Body'),'Warning')[0],'Kind');j.child(k,'Name').text='波浪注意報';j.child(k,'Code').text='16';j.child(k,'Status').text='警報から注意報';q['body']=compact_xml(ET.tostring(r,encoding='unicode'));return q
+  a,b=downgraded('VPWW53'),downgraded('VPWW54');self.assertEqual(j.parallel_warning_signature(a),j.parallel_warning_signature(b));self.assertIsNotNone(j.parallel_warning_signature(a))
+  with tempfile.TemporaryDirectory() as d:
+   st=Path(d);ka,kb=p.archive(st,a),p.archive(st,b);db={'a':row(a,ka),'b':row(b,kb)}
+   for v in db.values():v['jma_system']={'mode':'warning_ai'}
+   db['a'].update(state='jma_system_tracked',reason='jma_warning_downward_transition_private',jma_warning_transition={'body_key':ka,'report_at':a['date'],'track_keys':j.warning_downward_transition(a)['track_keys'],'decision':'official_downward_transition_private','public_case_matches':[]})
+   db['b'].update(state='review',reason='jma_large_verified_body_needs_structured_adjudication');before=copy.deepcopy(db)
+   for field,value in [('public_case_matches',['related']),('track_keys',['bad']),('report_at','2026-12-24T12:00:00+09:00'),('body_key','bad')]:
+    changed=copy.deepcopy(before);changed['a']['jma_warning_transition'][field]=value;self.assertEqual(p.archive_parallel_warning_details(st,changed,NOW),0,field)
+   edited=copy.deepcopy(before);edited['a']['raw_answer']={'retain':True};self.assertEqual(p.archive_parallel_warning_details(st,edited,NOW),0)
+   edited=copy.deepcopy(before);edited['b']['event_id']='related';self.assertEqual(p.archive_parallel_warning_details(st,edited,NOW),0)
+   for other in (downgraded('VPWW54','150020'),downgraded('VPWW54',extra='被害が発生した')):
+    key=p.archive(st,other);edited=copy.deepcopy(before);edited['b']=row(other,key);edited['b'].update(state='review',reason='jma_large_verified_body_needs_structured_adjudication',jma_system={'mode':'warning_ai'});self.assertEqual(p.archive_parallel_warning_details(st,edited,NOW),0)
+   self.assertEqual(p.archive_parallel_warning_details(st,db,NOW),1);self.assertEqual(db['a']['jma_warning_transition'],before['a']['jma_warning_transition']);self.assertEqual(db['b']['jma_parallel_warning_detail']['canonical_body_key'],ka);self.assertEqual(p.body(st,kb),b);self.assertEqual(p.archive_parallel_warning_details(st,db,NOW),0)

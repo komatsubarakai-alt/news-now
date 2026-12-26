@@ -603,17 +603,43 @@ def archive_parallel_warning_details(state,db,now):
  # original on its existing editorial path. Extra quantity forecasts are
  # saved, not rewritten or dropped, and cannot independently create an event.
  by_sig={};by_specific={}
- for key in {v.get('body_key') for v in db.values() if v.get('row',{}).get('feed')=='jma_extra' and v.get('state') in ('ready','review') and v.get('jma_system',{}).get('mode')=='warning_ai' and v.get('body_key')}:
+ def pending(v):return v.get('state')=='ready' or v.get('state')=='review' and v.get('reason')=='jma_large_verified_body_needs_structured_adjudication'
+ def resolved_downward(v):
+  r=v.get('jma_warning_transition') or {}
+  return v.get('state')=='jma_system_tracked' and v.get('reason')=='jma_warning_downward_transition_private' and r.get('decision')=='official_downward_transition_private' and r.get('public_case_matches')==[] and r.get('body_key')==v.get('body_key') and bool(r.get('track_keys'))
+ # Late-arriving H27 originals can be exact supplements of a VPWW53 that
+ # already completed the deterministic downward-transition route. Search
+ # only corresponding offices/timestamps so old tracked bodies are not all
+ # opened. Re-prove the canonical decision from its immutable full original.
+ pending_general={}
+ for v in db.values():
+  r=v.get('row',{});u=r.get('url','');at=date_time(r.get('date'))
+  if pending(v) and at and jma_product(r.get('feed'),u)=='VPWW54':pending_general.setdefault(u.rsplit('_',1)[-1],[]).append(at)
+ keys=set()
+ for v in db.values():
+  r=v.get('row',{});u=r.get('url','');at=date_time(r.get('date'))
+  if r.get('feed')!='jma_extra' or v.get('jma_system',{}).get('mode')!='warning_ai' or not v.get('body_key'):continue
+  if pending(v) or (resolved_downward(v) and at and jma_product(r.get('feed'),u)=='VPWW53' and any(abs((at-t).total_seconds())<=120 for t in pending_general.get(u.rsplit('_',1)[-1],[]))):keys.add(v['body_key'])
+ for key in keys:
   group=[v for v in db.values() if v.get('body_key')==key]
-  if any(v.get('state') not in ('ready','review') or v.get('state')=='review' and v.get('reason')!='jma_large_verified_body_needs_structured_adjudication' or any(v.get(k) for k in ('raw_answer','answer','editorial_correction','previous_event_id','event_id')) for v in group):continue
+  if any(any(v.get(k) for k in ('raw_answer','answer','editorial_correction','previous_event_id','event_id')) for v in group):continue
+  tracked=all(resolved_downward(v) for v in group)
+  if not tracked and not all(pending(v) for v in group):continue
   q=body(state,key)
   if not q:continue
   code=jma_product(q.get('feed'),q.get('source_url'))
   if code not in ('VPWW53','VPWW54','VPWW58','VPWW59','VPWW60'):continue
+  if tracked:
+   if code!='VPWW53':continue
+   detail=warning_downward_transition(q)
+   if not detail:continue
+   stamp=max(date_time(f['report_at']) for f in detail['changes'])
+   if stamp>now or any(date_time(v['jma_warning_transition'].get('report_at'))!=stamp or set(v['jma_warning_transition']['track_keys'])!=set(detail['track_keys']) for v in group):continue
   # Even if the canonical body itself still requires large-body review,
   # the matching supplementary judgment need not remain a second review.
   sig=parallel_warning_signature(q)
   if sig:by_sig.setdefault(sig,{}).setdefault(code,[]).append((key,group))
+  if tracked:continue # Only full VPWW53/54 equivalence for completed transitions.
   for extra in ('VPWW58','VPWW59','VPWW60') if code=='VPWW53' else (code,):
    signature=specific_warning_identity(q,extra)
    if signature:by_specific.setdefault((extra,signature),{}).setdefault(code,[]).append((key,group))
