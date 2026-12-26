@@ -53,3 +53,63 @@ class LegacyRecoveryEntrypoint(unittest.TestCase):
         self.assertNotEqual(result.returncode,0)
         self.assertIn('legacy_recovery_must_be_unpaid',result.stderr)
         self.assertNotIn('ModuleNotFoundError',result.stderr)
+
+
+class CandidateCatalogAndBudget(unittest.TestCase):
+    def setup_cohort(self,root,n=25):
+        from legacy_bulk_recovery import candidate_catalog
+        old=[];links={}
+        for j in range(n):
+            a=OLD|{'url':OLD['url']+str(j),'title':f'制度変更{j} - 札幌市'}
+            old.append(a);links[article_fingerprint(a)]=f'https://www.city.sapporo.jp/s048/example{j}.html'
+        save(root/'news_inbox.json',old);state=root/'state';db={};migrate_legacy(state,db,NOW,root)
+        return state,db,links
+    def test_registration_persists_over_20_and_rejects_unknown_urls(self):
+        from legacy_bulk_recovery import candidate_catalog,CATALOG
+        with tempfile.TemporaryDirectory() as d:
+            state,db,links=self.setup_cohort(Path(d));cat,stats=candidate_catalog(state,db,STAMP,json.dumps(links))
+            self.assertEqual(stats['registered_new'],25);self.assertEqual(stats['known_candidate_count'],25)
+            self.assertTrue(set(links).issubset(cat));before=(state/CATALOG).read_bytes()
+            _,stats=candidate_catalog(state,db,STAMP,json.dumps(links));self.assertEqual(stats['registered_new'],0)
+            self.assertEqual((state/CATALOG).read_bytes(),before)
+            old=next(iter(links))
+            for raw in (json.dumps({old:'https://news.google.com/rss/articles/abc'}),json.dumps({old:'https://www.city.sapporo.jp/s048/../other.html'}),json.dumps({old:'https://www.city.sapporo.jp/s048/example.html?x=1'}),json.dumps({'0'*64:links[old]}),f'{{"{old}":"{links[old]}","{old}":"{links[old]}"}}'):
+                with self.assertRaises(ValueError):candidate_catalog(state,db,STAMP,raw)
+                self.assertEqual((state/CATALOG).read_bytes(),before)
+            replacement='https://www.city.sapporo.jp/s048/corrected.html'
+            cat,stats=candidate_catalog(state,db,STAMP,json.dumps({old:replacement}));self.assertEqual(stats['registered_replacement'],1);self.assertEqual(cat[old],replacement)
+            saved=json.loads((state/CATALOG).read_text())['entries'][old];self.assertEqual(saved['history'][0]['url'],links[old])
+    def test_candidate_attempt_limit_is_not_catalog_size_limit(self):
+        class CachedReader:
+            def __init__(self):self.left=20;self.cache={};self.calls=[];self.failure_reason={}
+            def __call__(self,u):
+                if u in self.cache:return self.cache[u]
+                assert self.left>0
+                self.left-=1;self.calls.append(u)
+                j=u.rsplit('example',1)[1].split('.')[0];title='制度変更'+j
+                response=Reader(title=title,canonical=u).response;response['url']=u;response['data']=response['data'].replace('制度の対象と料金の詳細は本文の記載の通りです。'.encode(),('制度変更'+j+'の対象と料金の詳細は本文の記載の通りです。').encode())
+                self.cache[u]=response;return response
+        with tempfile.TemporaryDirectory() as d:
+            state,db,links=self.setup_cohort(Path(d));reader=CachedReader();res=recover_official(state,db,[],reader,STAMP,merge_rows,archive,candidates=links)
+            self.assertEqual(res['new_candidate_attempts'],20);self.assertEqual(res['new_verified_ready'],20);self.assertEqual(len(reader.calls),20);self.assertEqual(res['known_candidate_count'],25);self.assertEqual(res['candidate_not_yet_attempted'],5)
+            old_calls=set(reader.calls);reader=CachedReader();res=recover_official(state,db,[],reader,STAMP,merge_rows,archive,candidates=links)
+            self.assertEqual(res['new_candidate_attempts'],5);self.assertEqual(res['new_verified_ready'],5);self.assertFalse(set(reader.calls)&old_calls);self.assertEqual(res['candidate_not_yet_attempted'],0)
+            self.assertEqual(sum(v['state']=='legacy_held' for v in db.values()),25)
+    def test_uncertain_robots_defers_remaining_host_without_attempts(self):
+        class BadReader:
+            def __init__(self):self.left=20;self.calls=[];self.failure_reason={}
+            def __call__(self,u):
+                self.left-=2;self.calls.append(u);self.failure_reason[u]='robots_unverified:network_or_timeout';return None
+        with tempfile.TemporaryDirectory() as d:
+            state,db,links=self.setup_cohort(Path(d));reader=BadReader();res=recover_official(state,db,[],reader,STAMP,merge_rows,archive,candidates=links)
+            self.assertEqual(res['new_candidate_attempts'],1);self.assertEqual(res['deferred_this_run'],{'host_deferred':24});self.assertEqual(res['candidate_not_yet_attempted'],24);self.assertEqual(res['new_verified_ready'],0);self.assertEqual(len(reader.calls),1)
+            self.assertEqual(sum(v['state']=='legacy_held' for v in db.values()),25)
+    def test_replaced_url_preserves_failed_receipt(self):
+        with tempfile.TemporaryDirectory() as d:
+            state,db,links=self.setup_cohort(Path(d),1);old,url=next(iter(links.items()));reader=Reader(title='違う記事',canonical=url);reader.response['url']=url
+            # Reader fixture serves a different URL and should fail closed.
+            res=recover_official(state,db,[],reader,STAMP,merge_rows,archive,candidates=links);self.assertEqual(res['new_verified_ready'],0)
+            before=json.loads((state/LEDGER).read_text())['official_attempts'][old]
+            new='https://www.city.sapporo.jp/s048/changed.html'
+            res=recover_official(state,db,[],reader,STAMP,merge_rows,archive,candidates={old:new})
+            ledger=json.loads((state/LEDGER).read_text());self.assertEqual(ledger['official_attempt_history'][old],[before]);self.assertEqual(ledger['official_attempts'][old]['url'],new)

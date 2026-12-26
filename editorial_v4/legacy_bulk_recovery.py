@@ -18,6 +18,11 @@ from personal_sources import REGISTRY,canonical_url
 from tracking_v1 import atomic_save,date_time
 
 LEDGER='legacy_bulk_recovery.json'
+CATALOG='legacy_candidate_catalog.json'
+MAX_INPUT_BYTES=60000
+MAX_INPUT_CANDIDATES=100
+MAX_CANDIDATE_ATTEMPTS=20
+MAX_HTTP_REQUESTS=20
 JST=timezone(timedelta(hours=9))
 DATE_KIND='official_update_date_only'
 # Each URL was identified independently on the named official publisher site.
@@ -67,6 +72,67 @@ def _held_records(db,records):
             if old not in records:raise ValueError('missing_legacy_original')
             yield old,records[old]['article']
 
+def _allowed_candidate(a,url):
+    # A candidate URL is not trusted evidence or permission to crawl a site.
+    # Only the existing Sapporo official direct-HTML route is supported here.
+    if not isinstance(url,str) or len(url)>300:return False
+    try:
+        p=urlsplit(url);pub,src=_identity(a)
+        return (pub=='札幌市' and _host(src)=='www.city.sapporo.jp' and bool(_old_title(a)) and bool(date_time(a.get('published')))
+                and p.scheme=='https' and p.netloc=='www.city.sapporo.jp' and not p.query and not p.fragment
+                and bool(re.fullmatch(r'/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.html',p.path))
+                and canonical_url('sapporo_city',url)==url)
+    except (ValueError,TypeError):return False
+
+def _strict_json(raw):
+    def pairs(items):
+        out={}
+        for k,v in items:
+            if k in out:raise ValueError('duplicate_legacy_candidate_key')
+            out[k]=v
+        return out
+    if not isinstance(raw,str) or len(raw.encode())>MAX_INPUT_BYTES:raise ValueError('legacy_candidate_input_too_large')
+    result=json.loads(raw or '{}',object_pairs_hook=pairs)
+    if not isinstance(result,dict) or len(result)>MAX_INPUT_CANDIDATES:raise ValueError('invalid_legacy_candidate_input')
+    return result
+
+def candidate_catalog(state,db,now,raw=''):
+    """Append explicit operator-discovered direct URLs to private persistent state.
+    No network, no publication and no arbitrary search query execution.
+    A replacement URL requires explicit input; all earlier URLs remain in history.
+    The historical catalog may grow to the fixed old cohort size. This is separate
+    from the candidate attempt and actual HTTP request budgets per execution.
+    """
+    state=Path(state);digest,records=_snapshot(state);path=state/CATALOG
+    data=json.loads(path.read_text()) if path.exists() else {'version':1,'snapshot_sha256':digest,'entries':{}}
+    if data.get('version')!=1 or data.get('snapshot_sha256')!=digest or not isinstance(data.get('entries'),dict):
+        raise ValueError('legacy_candidate_catalog_integrity')
+    entries=data['entries'];held={k for k,_ in _held_records(db,records)};incoming=_strict_json(raw)
+    # Validate all entries before writing any of them.
+    for old,url in incoming.items():
+        if not isinstance(old,str) or not re.fullmatch(r'[0-9a-f]{64}',old) or old not in held or not _allowed_candidate(records[old]['article'],url):
+            raise ValueError('unapproved_legacy_candidate_input')
+    for old,entry in entries.items():
+        if old not in records or not isinstance(entry,dict) or not isinstance(entry.get('history'),list) or not _allowed_candidate(records[old]['article'],entry.get('url')):
+            raise ValueError('legacy_candidate_catalog_integrity')
+        if any(not isinstance(x,dict) or not _allowed_candidate(records[old]['article'],x.get('url')) for x in entry['history']):
+            raise ValueError('legacy_candidate_catalog_integrity')
+    added=0;replaced=0
+    for old,url in incoming.items():
+        entry=entries.get(old)
+        if entry and entry['url']==url:continue
+        if not entry and OFFICIAL_CANDIDATES.get(old)==url:continue
+        history=list(entry.get('history',[])) if entry else []
+        if entry:
+            history.append({k:v for k,v in entry.items() if k!='history'});replaced+=1
+        elif old in OFFICIAL_CANDIDATES:
+            history.append({'url':OFFICIAL_CANDIDATES[old],'method':'prior_fixed_manifest'});replaced+=1
+        else:added+=1
+        entries[old]={'url':url,'registered_at':now,'method':'operator_submitted_direct_official_url','history':history}
+    if incoming or path.exists():atomic_save(path,data)
+    active=dict(OFFICIAL_CANDIDATES);active.update({k:x['url'] for k,x in entries.items()})
+    return active,{'registered_new':added,'registered_replacement':replaced,'known_candidate_count':sum(k in held for k in active)}
+
 def assess(state,db,now):
     """Metadata-only assessment of all old holds, with no network or AI."""
     state=Path(state);digest,records=_snapshot(state)
@@ -99,7 +165,7 @@ def assess(state,db,now):
             'metadata_only_candidates':possible,'unmatched_by_reason':dict(none),'unmatched_by_legacy_id':unmatched,
             'publisher_counts':dict(publishers),'same_legacy_metadata_groups':sum(n>1 for n in groups.values()),
             'same_legacy_metadata_rows':sum(n for n in groups.values() if n>1),
-            'official_attempts':prior}
+            'official_attempts':prior,'official_attempt_history':previous.get('official_attempt_history',{})}
     assert held==sum(none.values())+len(possible)
     atomic_save(state/LEDGER,output)
     return output
@@ -129,8 +195,8 @@ def recover_official(state,db,events,reader,now,merge_rows,archive,*,candidates=
     """Only finite known direct URLs; no RSS polls, no paid AI, no old hold closure."""
     state=Path(state);report=assess(state,db,now);_,records=_snapshot(state)
     c=OFFICIAL_CANDIDATES if candidates is None else candidates
-    if len(c)>20:raise ValueError('bounded legacy direct batch')
     current=set(old for old,_ in _held_records(db,records));attempts=report['official_attempts'];added=0
+    http_attempts=0;blocked_hosts=set();deferred=Counter();history=report['official_attempt_history']
     fp=state/'body_fingerprints.json';fingerprints=json.loads(fp.read_text()) if fp.exists() else {}
     for old,url in c.items():
         if old not in current:continue
@@ -166,6 +232,20 @@ def recover_official(state,db,events,reader,now,merge_rows,archive,*,candidates=
                     continue
             else:
                 continue
+        host=_host(url)
+        # Static/persisted candidate totals have no per-run size restriction.
+        # Only a new candidate attempt touches the existing guarded transport.
+        # Never consume retry counts for candidates not actually attempted.
+        if http_attempts>=MAX_CANDIDATE_ATTEMPTS:
+            deferred['candidate_attempt_limit']+=1;continue
+        if getattr(reader,'left',MAX_HTTP_REQUESTS)<=0:
+            deferred['http_request_limit']+=1;continue
+        if host in blocked_hosts:
+            deferred['host_deferred']+=1;continue
+        if p and p.get('url')!=url:
+            old_history=history.setdefault(old,[])
+            if p not in old_history:old_history.append(p)
+        http_attempts+=1
         try:
             row=_official_row(records[old]['article'],url,reader)
             result=prepare_personal([row],reader,events,max_items=1)
@@ -190,11 +270,19 @@ def recover_official(state,db,events,reader,now,merge_rows,archive,*,candidates=
                            'queue_key':key,'body_key':bk,'archive_body_key':original,'attempted_at':now,'official_update_date':row['publication_date'],
                            'attempt_count':p.get('attempt_count',0)+1 if p.get('url')==url else 1}
         except (ValueError,TypeError,KeyError,OSError) as exc:
-            attempts[old]={'url':url,'reason':str(exc)[:160],'attempted_at':now,'attempt_count':p.get('attempt_count',0)+1 if p.get('url')==url else 1}
+            reason=str(exc)[:160]
+            attempts[old]={'url':url,'reason':reason,'attempted_at':now,'attempt_count':p.get('attempt_count',0)+1 if p.get('url')==url else 1}
+            # Robots uncertainty or explicit server pacing applies to the host,
+            # not only to this title. Defer the remaining URLs without retries.
+            if host and (reason.startswith('robots_unverified:') or reason in ('rate_limited','server_retry_after')):
+                blocked_hosts.add(host)
         atomic_save(fp,fingerprints)
         atomic_save(state/LEDGER,report)
     assess(state,db,now)
-    return summary(state)|{'new_verified_ready':added}
+    eligible={k:u for k,u in c.items() if k in current}
+    pending=sum(k not in attempts or attempts[k].get('url')!=u for k,u in eligible.items())
+    return summary(state)|{'new_verified_ready':added,'new_candidate_attempts':http_attempts,'deferred_this_run':dict(deferred),
+                           'known_candidate_count':len(eligible),'candidate_not_yet_attempted':pending}
 
 def summary(state):
     p=Path(state)/LEDGER
@@ -208,7 +296,7 @@ def summary(state):
             'official_attempts':dict(Counter(x['reason'] for x in r['official_attempts'].values()))}
 
 
-def run(state,reader,now,events,*,candidates=None):
+def run(state,reader,now,events,*,candidates=None,candidate_manifest=''):
     """Standalone state entry point; no production publication or AI execution."""
     from production import archive,merge_rows
     from legacy_migration import migrate_legacy,bridge_legacy,legacy_stats
@@ -217,7 +305,13 @@ def run(state,reader,now,events,*,candidates=None):
     before=(state/SNAPSHOT).read_bytes()
     migrate_legacy(state,db,now)
     linked=bridge_legacy(state,db)
+    registration={}
+    if candidates is None:
+        candidates,registration=candidate_catalog(state,db,now,candidate_manifest)
+    elif candidate_manifest:
+        raise ValueError('legacy_candidate_input_conflict')
     result=recover_official(state,db,events,reader,now,merge_rows,archive,candidates=candidates)
+    result['candidate_registration']=registration
     assert before==(state/SNAPSHOT).read_bytes(), 'legacy_snapshot_modified'
     atomic_save(state/'queue.json',db)
     return result|{'strict_linked_this_run':linked,'legacy':legacy_stats(db),'ai_calls':0,'published_updates':0}
@@ -230,10 +324,10 @@ if __name__=='__main__':
     if os.environ.get('OPENAI_API_KEY') or os.environ.get('NEWSNOW_AI_ENABLED')!='false':
         raise ValueError('legacy_recovery_must_be_unpaid')
     token=os.environ.pop('NEWS_NOW_STATE_TOKEN','');dst,branch=checkout(Path(os.environ['RUNNER_TEMP'])/'news-now-legacy-private-state',token)
-    reader=PersonalReader(live=True,max_requests=20)
+    reader=PersonalReader(live=True,max_requests=MAX_HTTP_REQUESTS)
     now=datetime.now(timezone.utc).isoformat()
-    result=run(dst/'newsnow-v4',reader,now,json.loads(Path('events.json').read_text()))
+    result=run(dst/'newsnow-v4',reader,now,json.loads(Path('events.json').read_text()),candidate_manifest=os.environ.pop('NEWSNOW_LEGACY_CANDIDATES',''))
     result['private_state_commit']=commit(dst,branch,token)
-    result['run_id']=os.environ.get('GITHUB_RUN_ID','');result['last_run_at']=now;result['requests_used']=20-reader.left
+    result['run_id']=os.environ.get('GITHUB_RUN_ID','');result['last_run_at']=now;result['requests_used']=MAX_HTTP_REQUESTS-reader.left
     atomic_save('editorial_legacy_recovery_health.json',result)
     print(json.dumps(result,ensure_ascii=False))
