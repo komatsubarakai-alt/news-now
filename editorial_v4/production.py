@@ -673,7 +673,12 @@ def archive_unlinked_warning_transitions(state,db,events,now):
     for oldkey,oldrows in by_key.items():
      if oldkey==key:continue
      oldrow=oldrows[0].get('row',{});oldat=date_time(oldrow.get('date'))
-     if oldrow.get('feed')=='jma_extra' and oldrow.get('url','').endswith('_'+suffix) and re.search(r'_VPWW(?:53|54|55|56|57|58|59|60|61)_',oldrow.get('url','')) and oldat and 0<(at-oldat).total_seconds()<=48*3600:candidates[oldkey]=oldat
+     # A hazard-specific R06 message has no general Notice field.
+     # It is not negative evidence about the last general notice.
+     # For a pure downward transition, compare only general editions;
+     # the preceding general document must still match exactly.
+     pattern=r'_VPWW(?:53|54)_' if candidate_detail and notice else r'_VPWW(?:53|54|55|56|57|58|59|60|61)_'
+     if oldrow.get('feed')=='jma_extra' and oldrow.get('url','').endswith('_'+suffix) and re.search(pattern,oldrow.get('url','')) and oldat and 0<(at-oldat).total_seconds()<=48*3600:candidates[oldkey]=oldat
     for oldkey in sorted(candidates,key=candidates.get,reverse=True)[:60]:
      old=body(state,oldkey)
      if not old:break
