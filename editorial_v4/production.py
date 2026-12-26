@@ -1008,7 +1008,8 @@ def archive_iwate_reviewed_mixed_downgrade(state,db,events,now):
  vrows={k:x[0] for k,x in rows.items()}
  for k in _IWATE_MIXED_CURRENT:
   v=vrows[k]
-  if not (v.get('state')=='ready' or v.get('state')=='review' and v.get('reason')=='jma_large_verified_body_needs_structured_adjudication' or v.get('state')=='jma_system_tracked' and v.get('reason')=='jma_reviewed_mixed_advisory_downgrade') or any(v.get(x) for x in ('answer','raw_answer','event_id','previous_event_id','editorial_correction')):return 0
+  parallel=(k==_IWATE_MIXED_CURRENT[1] and v.get('state')=='jma_system_tracked' and v.get('reason')=='jma_parallel_warning_detail' and (v.get('jma_parallel_warning_detail') or {}).get('canonical_body_key')==_IWATE_MIXED_CURRENT[0])
+  if not (v.get('state')=='ready' or v.get('state')=='review' and v.get('reason')=='jma_large_verified_body_needs_structured_adjudication' or v.get('state')=='jma_system_tracked' and v.get('reason')=='jma_reviewed_mixed_advisory_downgrade' or parallel) or any(v.get(x) for x in ('answer','raw_answer','event_id','previous_event_id','editorial_correction')):return 0
  if any(vrows[k].get('state')!='jma_system_tracked' for k in (*_IWATE_MIXED_PRIOR,_IWATE_MIXED_R06)):return 0
  originals={k:body(state,k) for k in ids}
  if any(not q or payload_id(q)!=k for k,q in originals.items()):return 0
