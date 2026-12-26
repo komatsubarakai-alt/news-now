@@ -155,3 +155,11 @@ class ForecastOnly(unittest.TestCase):
             q['body']='\n'.join(texts);return q
         self.assertTrue(j.forecast_explanation_only(pair()));self.assertFalse(j.forecast_explanation_only(pair(True)))
         q=pair();q['body']=q['body'].split('\n名前表=')[0];self.assertFalse(j._tide_forecast_closure(q))
+    def test_synoptic_comma_variants_and_future_caution_are_not_observations(self):
+        self.assertTrue(j._forecast_narrative('低気圧が九州付近にあって東に進んでいます。','気象概況'))
+        self.assertTrue(j._forecast_narrative('低気圧が前線を伴って、本州の南岸を東北東へ進んでいます。','気象概況'))
+        self.assertFalse(j._forecast_narrative('低気圧が九州付近にあって暴風による被害が出ました。','気象概況'))
+        self.assertTrue(j._forecast_narrative('また、交通機関の乱れなどが予想されますので時間に余裕をもった行動を心がけてください。','防災事項'))
+        self.assertFalse(j._forecast_narrative('交通機関の運休が発生しました。','防災事項'))
+        self.assertTrue(j._forecast_narrative('群馬県では、警報級の大雪となる可能性は低くなりました。','気象概況'))
+        self.assertFalse(j._forecast_narrative('群馬県では、大雪警報を解除しました。','気象概況'))
