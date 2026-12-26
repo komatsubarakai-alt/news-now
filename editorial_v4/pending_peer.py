@@ -56,7 +56,7 @@ def _egov_case(q):
     # Remove standard amendment wording, gazette numbering and purely
     # syntactic glue, preserving the named instruments and substantive topic.
     subject=re.sub(r"\([^)]*(?:令和|平成|昭和)[^)]*第[^)]*号[^)]*\)"," ",subject)
-    generic=("の一部を改正する","に関する法律","法律施行規則","法律施行令","施行規則","施行令",
+    generic=("厚生労働大臣が指定する","厚生労働大臣の指定する","厚生労働大臣が定める","厚生労働大臣の定める","厚生労働省","の一部を改正する","の一部改正","に関する法律","法律施行規則","法律施行令","施行規則","施行令",
              "内閣府令","厚生労働省令","デジタル庁令","総務省令","省令","政令","告示","命令",
              "に規定する","を定める","に関する","及び","について","案")
     for token in generic:subject=subject.replace(token," ")

@@ -101,3 +101,21 @@ class OperatorLegacyTests(unittest.TestCase):
         e={'event_id':'cd3f5f7e-7ba9-4e72-886f-550866a8433d','summary':'different revision'}
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(l.repair_legacy_subject_error(Path(d),[e],[copy.deepcopy(e)],{},'now'),0)
+
+    def test_manual_direct_review_does_not_publish_or_close_changed_group(self):
+        from operator_review import review_revision
+        with tempfile.TemporaryDirectory() as d:
+            st=Path(d)
+            article={'url':'https://news.google.com/rss/articles/test','title':'旧報道','published':'2026-10-07T12:00:00+09:00','description':'見出しのみ'}
+            group={'articles':[article],'event_name':'旧報道','category':'災害','summary':'元の記録'}
+            k=group_key(group)
+            record={'status':'manual_review','group':group,'reason':'article_identity_unproved'}
+            p.atomic_save(st/'tracking_triage.json',{'items':{k:record}})
+            event={'event_id':'one','publication_status':'published','articles':[{'url':'https://example.test/existing'}]}
+            original=copy.deepcopy(event)
+            with patch.object(l,'_DIRECT_READ_DECISIONS',[((k,),'one',['https://example.test/original'],'verified')]),patch.object(l,'_EXPECTED_REVISION',{k:(l._hash(group),review_revision(record))}):
+                self.assertEqual(l.adjudicate_legacy(st,{},[event],p.body,'now',repo_root=st)['waiting'],0)
+                self.assertEqual(event,original)
+                self.assertEqual(l.adjudicate_legacy(st,{},[event],p.body,'again',repo_root=st)['waiting'],0)
+                record['reason']='changed';p.atomic_save(st/'tracking_triage.json',{'items':{k:record}})
+                self.assertEqual(l.adjudicate_legacy(st,{},[event],p.body,'later',repo_root=st)['waiting'],1)

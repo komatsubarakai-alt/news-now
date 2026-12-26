@@ -55,6 +55,19 @@ _EXPECTED_REVISION.update({'3410c421d101a2a77fdadd80': ('62f3a7773f6a2b4075ebd8e
 _LEGACY_DUPLICATE_PLANS.append(('9306d825-ed38-4ba3-a70b-df864f172f2d', '1bd9c7a6-b3e1-4e54-beab-60115b5e0726', 'c43f0de57f8d7538ac6af5197a1bc0c165a9a2d79e7f5a38d111c06dd208d40b', 'fa3e4dce08dbfa68a8bcc7def96fe5540776029c548c4082f69476cfe7a00171', ('7a1671682b1cf0d14bb50ca7', '85146421524dc7ac90af3282', 'eb78d46fd6be00da0684c9ac'), ['https://www.fnn.jp/articles/-/1130410', 'https://newsdig.tbs.co.jp/articles/hbc/3003757'], '10月9日逮捕の同一事件をUHB/FNN全文およびHBC同日同題名・同発行時刻の原掲載面で照合。HBC本文の完全取得とは区別。'))
 _LEGACY_DUPLICATE_PLANS.extend([('c5514141-1147-4ab7-b1c4-ee24ae6c94dd', '0b65c57a-4dc7-4ff6-a818-fdaaf5d25ac3', '2e5bb12888dbbc3cb3fd7ef0f1cf64a9ef315e897e1cafd839353e7079dc910c', '68859155f27ef51c01a750194fa043ee4ff2702cbac74d977e2d9c3e2c104c54', ('d48a7c8a764e6b433c104767', '05c962363a18b8f9af2228dc', 'e515d567c1fbdaef38c940cb', '9fd1cc99f5bd6cd5fc3ecf16', '39497aec9d4a2bc8f5f0dced', '190c2ef1c52600a7f304e055'), ['https://www.fnn.jp/articles/-/1131549', 'https://www.uhb.jp/news/single.html?id=62784', 'https://newsdig.tbs.co.jp/articles/hbc/3005135'], '10月11日豊平区の同一学校侵入事件についてUHB/FNN全文で原報と相互照合。STVの2つの同時刻同題名とHBCの同日独立題名は一つの案件として扱う。未取得の旧元本文の同一性は断定しない。'), ('c5514141-1147-4ab7-b1c4-ee24ae6c94dd', 'c3db09a6-f6aa-490a-a3eb-c1a52a93bdbd', '2e5bb12888dbbc3cb3fd7ef0f1cf64a9ef315e897e1cafd839353e7079dc910c', 'c84be1724fef95ebbd426e8ddf2341d2dcc832cacf450302834e31cc1e9e2b65', (), ['https://www.fnn.jp/articles/-/1131549', 'https://www.uhb.jp/news/single.html?id=62784', 'https://newsdig.tbs.co.jp/articles/hbc/3005135'], '10月11日豊平区の同一学校侵入事件についてUHB/FNN全文で原報と相互照合。STVの2つの同時刻同題名とHBCの同日独立題名は一つの案件として扱う。未取得の旧元本文の同一性は断定しない。')])
 
+# Further source-level adjudications without re-fetching old relay URLs.
+_DIRECT_READ_DECISIONS.extend([
+ (('da462b0cbfd711d8d61f2bdb',),'4002f5d8-6c3f-4678-afee-87597a7cb104',['https://www.fnn.jp/articles/-/1129543','https://www.uhb.jp/news/single.html?id=62693','https://kumanichi.com/articles/2044420'],'2026年10月8日の2名の再逮捕をUHB/FNN全文・共同通信正規配信で確認。同じ捜査上の進展。個々の犯罪事実の混同を避け、旧Google元本文の同一性は断定しない。'),
+ (('f1512838b6c9a2b621184e35','61aa60985bcf3f5eef99710a'),'8402e218-cae2-418d-9d9b-77207ebd89f6',['https://newsdig.tbs.co.jp/articles/hbc/3005780','https://www.htb.co.jp/news/archives_39945.html','https://www.uhb.jp/news/single.html?id=62771'],'10月12日南区石山の火災を独立2発行元の全文、HBCの原掲載時刻・同一見出しで確認。HBC全文未取得は維持、事件単位で既存案件に照合。'),
+ (('45d483a471fec2303b4d0072',),'5476859f-fa90-4ad0-a0ff-f12c0115af0c',['https://www.youtube.com/watch?v=u4SNhREfeKo'],'HTB公式配信の同一見出しと公開説明により10月5日夜から6日の警報・冠水の既存案件を確認。元Yahoo本文の同一性は断定しない。')
+])
+_EXPECTED_REVISION.update({
+ 'da462b0cbfd711d8d61f2bdb':('e137c802e423b5ea8ed2a6f5cf330f3aa8f0bc0a87e53b4613d3f8f53776b243','a9e059b1d55eeabb653da00b08a17e83d877d1d05a08b3947e2bd76263f7d605'),
+ 'f1512838b6c9a2b621184e35':('85ff9074eb8c1feda0974fee4141524a905ca6a902be5ac3920376f2510694ff','89070fbdd309536119c543141a9b99e946e3dc920fc44b99868ed7c650596e32'),
+ '61aa60985bcf3f5eef99710a':('d1fc7191233009574d730ce693d9572a60bf24b813ac47ba0ec2e662b3830545','024582f2744781082df5334027e8748bedf2befd7fe9a22cf6792b6018e6e648'),
+ '45d483a471fec2303b4d0072':('dc754f2726424ff4e706b3c6ff6cf9c14c6c3b9356189ccecbc8a0f427b0f06b','1220b5c6e4722ce39df2abcc5f963369168dcebfc9c61c84c135c44be33761bd')
+})
+
 def _reconcile_exact_group(events,public,outbox,records,now,plans):
     # Only explicitly supplied, revision-pinned plans for one target. All
     # secondary cases are checked before any mutation; do not fold one first
