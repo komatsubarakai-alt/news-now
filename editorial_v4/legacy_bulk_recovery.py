@@ -1,0 +1,229 @@
+"""Separate offline legacy backlog assessment and finite official-source recovery.
+
+A Google relay title/date is metadata, not full evidence. Never request the relay,
+never infer a direct URL, and never close an ambiguous or date-only match. Only
+explicitly researched official URLs may enter the bounded recovery pass.
+"""
+from collections import Counter,defaultdict
+from datetime import datetime,timedelta,timezone
+from pathlib import Path
+import json,re,unicodedata
+from urllib.parse import urlsplit
+from lxml import html
+from legacy_migration import SNAPSHOT,_identity,_host
+from personal_pipeline import _hash,prepare_personal
+from personal_sources import REGISTRY,canonical_url
+from tracking_v1 import atomic_save,date_time
+
+LEDGER='legacy_bulk_recovery.json'
+JST=timezone(timedelta(hours=9))
+DATE_KIND='official_update_date_only'
+# Each URL was identified independently on the named official publisher site.
+# Only live page identity and date checks are authoritative, not stale search indexes.
+OFFICIAL_CANDIDATES={
+ '3f19e0f5ea2562d3f4e2f0078194c9ea79b44ccb448559299945316904cd9173':'https://www.city.sapporo.jp/s048/243007.html',
+ '79c87443abc293bb9fb5f9efb5949477b9b89a6fce2ae08125f34cb1ce533301':'https://www.city.sapporo.jp/zoo/s077/243086.html',
+ 'd3418467c783cadcccaa7c3b6918050622e7d8ed8b4a9c2b5c0697d0794614c4':'https://www.city.sapporo.jp/s009/242941.html',
+ '19652dc32020f9a2bd66a62cd47841d3ba75afe3507562659cae2f5298bd5ecc':'https://www.city.sapporo.jp/chuo/s152/242927.html',
+ 'b59c3363afcebab011abfb05cf0b7a5495773cf7efed4831a50b710101f3bac0':'https://www.city.sapporo.jp/s045/208158.html',
+ '9e1be1a37599a86da32b2288560be5e2afaa58a3e273cdeaf538be768b4ccd07':'https://www.city.sapporo.jp/s025/156977.html',
+}
+
+def _snapshot(state):
+    obj=json.loads((Path(state)/SNAPSHOT).read_text())
+    payload=obj['payload']
+    if payload.get('version')!=1 or obj['sha256']!=_hash(payload):
+        raise ValueError('legacy_snapshot_integrity_failure')
+    return obj['sha256'],payload['records']
+
+def _old_title(a):
+    publisher,_=_identity(a)
+    suffix=' - '+publisher
+    t=a.get('title','')
+    return t[:-len(suffix)] if publisher and t.endswith(suffix) else t
+
+def _title_candidate(s):
+    # Used for candidate retrieval only, never a duplicate proof.
+    return re.sub(r'\s+','',unicodedata.normalize('NFKC',s or ''))
+
+def _candidate_host(u):
+    host=_host(u)
+    return 'prtimes.com' if host=='prtimes.jp' else host
+
+def _held_records(db,records):
+    for key,v in db.items():
+        if v.get('state')!='legacy_held':continue
+        for old in v.get('legacy_ids',[]):
+            if old not in records:raise ValueError('missing_legacy_original')
+            yield old,records[old]['article']
+
+def assess(state,db,now):
+    """Metadata-only assessment of all old holds, with no network or AI."""
+    state=Path(state);digest,records=_snapshot(state)
+    previous=json.loads((state/LEDGER).read_text()) if (state/LEDGER).exists() else {}
+    if previous and previous.get('snapshot_sha256')!=digest:raise ValueError('legacy_recovery_snapshot_changed')
+    prior=previous.get('official_attempts',{})
+    by_title=defaultdict(list)
+    for k,v in db.items():
+        r=v.get('row',{})
+        if r.get('feed') not in REGISTRY or v.get('state') in ('legacy_held','legacy_linked'):continue
+        by_title[_title_candidate(r.get('title',''))].append((k,v))
+    known_hosts={_candidate_host(u) for _,u in REGISTRY.values()}
+    possible={};none=Counter();unmatched={};publishers=Counter();groups=Counter();held=0
+    for old,a in _held_records(db,records):
+        held+=1
+        publisher,source=_identity(a);publishers[publisher]+=1
+        title=_old_title(a);instant=date_time(a.get('published'));host=_candidate_host(source)
+        groups[(publisher,title,instant)]+=1
+        same_host=[(k,v) for k,v in by_title.get(_title_candidate(title),[]) if host and _candidate_host(v['row'].get('url'))==host]
+        # Preserve all candidates. Even exact metadata is not verified body/edition.
+        if same_host:
+            exact=[(k,v) for k,v in same_host if instant and date_time(v['row'].get('date'))==instant]
+            c=exact or same_host
+            possible[old]={'reason':'same_host_title_and_time_metadata_only' if exact else 'same_host_title_different_time',
+                           'queue_keys':sorted(k for k,_ in c)}
+        else:
+            reason='approved_host_but_direct_url_unknown' if host in known_hosts else 'no_approved_direct_route'
+            none[reason]+=1;unmatched[old]=reason
+    output={'version':1,'snapshot_sha256':digest,'checked_at':now,'legacy_total':len(records),'held':held,
+            'metadata_only_candidates':possible,'unmatched_by_reason':dict(none),'unmatched_by_legacy_id':unmatched,
+            'publisher_counts':dict(publishers),'same_legacy_metadata_groups':sum(n>1 for n in groups.values()),
+            'same_legacy_metadata_rows':sum(n for n in groups.values() if n>1),
+            'official_attempts':prior}
+    assert held==sum(none.values())+len(possible)
+    atomic_save(state/LEDGER,output)
+    return output
+
+def _official_row(a,url,reader):
+    publisher,source=_identity(a);title=_old_title(a);instant=date_time(a.get('published'))
+    if (publisher!='札幌市' or _host(source)!='www.city.sapporo.jp' or not instant or not title or
+        canonical_url('sapporo_city',url)!=url or urlsplit(url).query or urlsplit(url).fragment):
+        raise ValueError('unapproved_official_candidate')
+    obs=reader(url)
+    if not obs or not obs.get('permitted') or obs.get('status')!=200 or obs.get('url')!=url or not obs.get('data'):
+        raise ValueError(getattr(reader,'failure_reason',{}).get(url,'official_body_not_received'))
+    dom=html.fromstring(obs['data'])
+    if set(dom.xpath('//link[@rel="canonical"]/@href|//meta[@property="og:url"]/@content'))!={url}:
+        raise ValueError('official_canonical_mismatch')
+    titles=[''.join(x.itertext()).strip() for x in dom.xpath('//h1')]
+    if titles!=[title]:raise ValueError('official_title_mismatch')
+    days=set(re.findall(r'更新日\s*[:：]\s*(\d{4})年(\d{1,2})月(\d{1,2})日',' '.join(dom.xpath('//text()'))))
+    if len(days)!=1:raise ValueError('official_update_date_unverified')
+    y,m,d=map(int,days.pop());dt=datetime(y,m,d,tzinfo=JST)
+    if dt.date()!=instant.astimezone(JST).date():raise ValueError('official_update_date_mismatch')
+    # Source precision is one calendar day, never the relay's clock time.
+    return {'feed':'sapporo_city','publisher':publisher,'url':url,'title':title,'date':dt.isoformat(),
+            'date_kind':DATE_KIND,'publication_date':dt.date().isoformat(),'summary':''}
+
+def recover_official(state,db,events,reader,now,merge_rows,archive,*,candidates=None):
+    """Only finite known direct URLs; no RSS polls, no paid AI, no old hold closure."""
+    state=Path(state);report=assess(state,db,now);_,records=_snapshot(state)
+    c=OFFICIAL_CANDIDATES if candidates is None else candidates
+    if len(c)>20:raise ValueError('bounded legacy direct batch')
+    current=set(old for old,_ in _held_records(db,records));attempts=report['official_attempts'];added=0
+    fp=state/'body_fingerprints.json';fingerprints=json.loads(fp.read_text()) if fp.exists() else {}
+    for old,url in c.items():
+        if old not in current:continue
+        p=attempts.get(old,{})
+        # Stable source failure or success is retried only if candidate URL changes.
+        if p.get('url')==url:
+            reason=p.get('reason','')
+            if reason=='official_body_verified_update_day_only_original_not_identical':
+                # A crash after saving the private receipt but before saving the
+                # queue must not turn a missing queue row into a completed intake.
+                saved=db.get(p.get('queue_key'),{})
+                original_key=p.get('archive_body_key',p.get('body_key',''))
+                bp=state/'bodies'/(original_key+'.json');effective=state/'bodies'/(p.get('body_key','')+'.json')
+                if bp.is_file() and effective.is_file():
+                    q=json.loads(bp.read_text());eq=json.loads(effective.read_text());a=records[old]['article']
+                    instant=date_time(a.get('published'))
+                    if (q.get('source_url')==url and q.get('feed')=='sapporo_city' and q.get('publisher')=='札幌市' and q.get('rss_title')==_old_title(a) and instant
+                        and q.get('date_kind')==DATE_KIND and q.get('publication_date')==instant.astimezone(JST).date().isoformat()
+                        and _hash([q['source_url'],q['date'],q['rss_title'],q['body']])==original_key and _hash([eq['source_url'],eq['date'],eq['rss_title'],eq['body']])==p['body_key']):
+                        if saved.get('body_key')==p.get('body_key'):
+                            continue
+                        # Replay an already validated immutable body when a
+                        # previous run saved its receipt before queue persistence.
+                        row={'feed':q['feed'],'publisher':q['publisher'],'url':url,'title':q['rss_title'],'date':q['date'],
+                             'date_kind':DATE_KIND,'publication_date':q['publication_date'],'summary':''}
+                        key=_hash([row.get(k) for k in ('feed','url','title','date','summary')])
+                        if key==p.get('queue_key') and (not saved or saved.get('state')=='waiting_body'):
+                            merge_rows(db,[row],now);db[key].update(state='ready',body_key=p['body_key'],legacy_official_recovery=True);added+=1
+                            continue
+            elif reason in ('request_budget_exhausted','network_or_timeout','rate_limited','server_retry_after','http_408','http_425','http_500','http_502','http_503','http_504') or reason.startswith('robots_unverified:'):
+                last=date_time(p.get('attempted_at'));current_time=date_time(now)
+                if p.get('attempt_count',1)>=3 or (last and current_time and current_time-last<timedelta(hours=1)):
+                    continue
+            else:
+                continue
+        try:
+            row=_official_row(records[old]['article'],url,reader)
+            result=prepare_personal([row],reader,events,max_items=1)
+            if len(result['payload'])!=1:raise ValueError((result.get('held') or [{'reason':'official_full_body_not_verified'}])[0]['reason'])
+            q=result['payload'][0]
+            if q.get('date_kind')!=DATE_KIND or not q.get('body') or q.get('source_url')!=url:
+                raise ValueError('official_recovery_body_not_verified')
+            original=archive(state,q);bk=original
+            dedup=result['records'][q['id']].get('dedup_key')
+            if dedup:
+                bk=fingerprints.setdefault(dedup,original)
+                existing=json.loads((state/'bodies'/(bk+'.json')).read_text())
+                if _hash([existing['source_url'],existing['date'],existing['rss_title'],existing['body']])!=bk:
+                    raise ValueError('verified_duplicate_archive_integrity')
+            merge_rows(db,[row],now)
+            key=_hash([row.get(k) for k in ('feed','url','title','date','summary')]);v=db[key]
+            if v['state']=='waiting_body':
+                v.update(state='ready',body_key=bk,legacy_official_recovery=True);added+=1
+            elif v.get('body_key')!=bk:
+                raise ValueError('official_recovery_existing_revision_different')
+            attempts[old]={'url':url,'reason':'official_body_verified_update_day_only_original_not_identical',
+                           'queue_key':key,'body_key':bk,'archive_body_key':original,'attempted_at':now,'official_update_date':row['publication_date'],
+                           'attempt_count':p.get('attempt_count',0)+1 if p.get('url')==url else 1}
+        except (ValueError,TypeError,KeyError,OSError) as exc:
+            attempts[old]={'url':url,'reason':str(exc)[:160],'attempted_at':now,'attempt_count':p.get('attempt_count',0)+1 if p.get('url')==url else 1}
+        atomic_save(fp,fingerprints)
+        atomic_save(state/LEDGER,report)
+    assess(state,db,now)
+    return summary(state)|{'new_verified_ready':added}
+
+def summary(state):
+    p=Path(state)/LEDGER
+    if not p.is_file():return {'state':'not_started'}
+    r=json.loads(p.read_text());digest,_=_snapshot(state)
+    if r.get('snapshot_sha256')!=digest:raise ValueError('legacy_recovery_snapshot_changed')
+    return {'state':'assessed','checked_at':r['checked_at'],'legacy_total':r['legacy_total'],'held_at_check':r['held'],
+            'metadata_candidates':dict(Counter(x['reason'] for x in r['metadata_only_candidates'].values())),
+            'unmatched_by_reason':r['unmatched_by_reason'],'same_legacy_metadata_groups':r['same_legacy_metadata_groups'],
+            'same_legacy_metadata_rows':r['same_legacy_metadata_rows'],
+            'official_attempts':dict(Counter(x['reason'] for x in r['official_attempts'].values()))}
+
+
+def run(state,reader,now,events,*,candidates=None):
+    """Standalone state entry point; no production publication or AI execution."""
+    from production import archive,merge_rows
+    from legacy_migration import migrate_legacy,bridge_legacy,legacy_stats
+    state=Path(state)
+    db=json.loads((state/'queue.json').read_text())
+    before=(state/SNAPSHOT).read_bytes()
+    migrate_legacy(state,db,now)
+    linked=bridge_legacy(state,db)
+    result=recover_official(state,db,events,reader,now,merge_rows,archive,candidates=candidates)
+    assert before==(state/SNAPSHOT).read_bytes(), 'legacy_snapshot_modified'
+    atomic_save(state/'queue.json',db)
+    return result|{'strict_linked_this_run':linked,'legacy':legacy_stats(db),'ai_calls':0,'published_updates':0}
+
+if __name__=='__main__':
+    import os
+    from personal_reader import PersonalReader
+    from state_repo import checkout,commit
+    # This executable must never have paid credentials or an enabled AI flag.
+    if os.environ.get('OPENAI_API_KEY') or os.environ.get('NEWSNOW_AI_ENABLED')!='false':
+        raise ValueError('legacy_recovery_must_be_unpaid')
+    token=os.environ.pop('NEWS_NOW_STATE_TOKEN','');dst,branch=checkout(Path(os.environ['RUNNER_TEMP'])/'news-now-legacy-private-state',token)
+    reader=PersonalReader(live=True,max_requests=20)
+    now=datetime.now(timezone.utc).isoformat()
+    result=run(dst/'newsnow-v4',reader,now,json.loads(Path('events.json').read_text()))
+    result['private_state_commit']=commit(dst,branch,token)
+    result['run_id']=os.environ.get('GITHUB_RUN_ID','');result['last_run_at']=now;result['requests_used']=20-reader.left
+    atomic_save('editorial_legacy_recovery_health.json',result)
+    print(json.dumps(result,ensure_ascii=False))
