@@ -24,7 +24,7 @@ DOWNGRADE='警報から注意報'
 QUANTITY_ONLY='警報・注意報種別に変化無、量的予想事項等に変化有'
 STATUSES={'発表','継続','解除','発表警報・注意報はなし',DOWNGRADE}
 NO_WARNING='発表警報・注意報はなし'
-PARSER_VERSION=22
+PARSER_VERSION=23
 # Seven exact original records manually reviewed against official XML; each
 # contains only advisory states and no serious warning issuance/downgrade.
 OPERATOR_ADVISORY_KEYS={
@@ -107,6 +107,7 @@ _FUTURE_LOW_PRESSURE=re.compile(r'今後、(?:別の)?低気圧が[^。0-9]{1,20
 # Explicit forecast time-to-formation and subsequent path in the same
 # conditional clause; do not allow actual '発生して' incident narratives.
 _DATED_FUTURE_PRESSURE=re.compile(r'(?m)(?:^|(?<=[。\n]))[0-9]{1,2}日(?:夜|朝|昼|夕方|明け方)までに東海道沖に低気圧が発生して(?=(?:北北東|東北東|北東|北西|南東|南西|北|東|西|南)へ進み、[0-9]{1,2}日(?:はじめ|明け方|朝|昼前|夕方|夜)にかけて伊豆諸島付近を通過する見込みです(?:。|$))')
+_SYNOPTIC_FORMED_PRESSURE=re.compile(r'(?m)(?:^|(?<=[。\n]))[0-9]{1,2}日(?:夜|朝|昼|夕方|明け方)に対馬海峡(?:で|に)発生した低気圧が、[0-9]{1,2}日にかけて九州北部地方(?:へ|に)進む見込みです(?=。|$)')
 def _forecast_text_blocked(text):
     # These exact constructions describe forecast assumptions, not a
     # presently observed impact. Other uses of 現在/発生して remain blocked.
@@ -114,6 +115,7 @@ def _forecast_text_blocked(text):
     text=text.replace('現在の予想以上','予想以上')
     text=_FUTURE_LOW_PRESSURE.sub('今後、低気圧が発生する予想で、',text)
     text=_DATED_FUTURE_PRESSURE.sub(lambda m:m[0].replace('発生して','発生する予想で、'),text)
+    text=_SYNOPTIC_FORMED_PRESSURE.sub(lambda m:m[0].replace('発生した低気圧','形成された低気圧'),text)
     return bool(_NOT_FORECAST.search(text))
 # Qualitative present marine conditions from the official forecast report
 # are not measurements or confirmed damage. Keep these exact present facts
