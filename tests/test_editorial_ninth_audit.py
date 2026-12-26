@@ -42,3 +42,30 @@ class NinthAudit(unittest.TestCase):
   with tempfile.TemporaryDirectory() as d:
    st=Path(d);self.assertEqual(sum(p.correct_verified_tracking_event(st,{},[],[],{},x,NOW,run=p._NINTH_RUN) for x in p._NINTH_TRACKING_AUDIT),0)
    self.assertEqual(p.operator_attach_actual_aftershock_end(st,{},[],[],{},NOW),0)
+ def test_mixed_ordinary_rain_requires_all_new_and_continuing_keys_ended(self):
+  def form(prod,late=False,partial=False,extra=''):
+   specific=prod=='VPWW55';title='気象警報・注意報（Ｒ０６）（大雨）' if specific else '気象特別警報・警報・注意報'
+   q=make_q(kind=prod,name=('レベル２大雨注意報' if late else 'レベル３大雨警報') if specific else ('大雨注意報' if late else '大雨警報'),status=j.DOWNGRADE if late else '発表',code='10' if late else '03',title=title)
+   r=j.roots(q)[0];h=j.child(r,'Head');b=j.child(r,'Body');j.child(h,'Title').text='新潟県'+('大雨警報・注意報' if specific else '気象警報・注意報')
+   if late:q['date']='2026-12-25T14:00:00+09:00';j.child(h,'ReportDateTime').text=q['date']
+   ET.SubElement(h,'InfoKind').text='気象警報・注意報';ET.SubElement(h,'TargetDateTime').text=q['date'];head=ET.SubElement(h,'Headline');ET.SubElement(head,'Text').text='大雨に注意してください。' if late else '大雨に警戒してください。'
+   w=j.child(b,'Warning');first=j.child(w,'Item')
+   if not partial:
+    other=copy.deepcopy(first);area=j.child(other,'Area');j.child(area,'Code').text='150020';j.child(area,'Name').text='中越'
+    if not late:j.child(j.child(other,'Kind'),'Status').text='継続'
+    w.append(other)
+   if not late:
+    advisory=copy.deepcopy(first);area=j.child(advisory,'Area');j.child(area,'Code').text='150030';j.child(area,'Name').text='下越'
+    k=j.child(advisory,'Kind');j.child(k,'Name').text='レベル２大雨注意報' if specific else '大雨注意報';j.child(k,'Code').text='10';w.append(advisory)
+   if not specific:ET.SubElement(b,'Notice').text='［危険警報・氾濫特別警報の発表状況］\nなし'
+   if extra:ET.SubElement(b,'Text').text=extra
+   q['body']=compact_xml(ET.tostring(r,encoding='unicode'));return q
+  for prod in ('VPWW53','VPWW55'):
+   a=form(prod);self.assertTrue(j.parallel_warning_signature(a) if prod=='VPWW53' else j.rain_specific_warning_signature(a))
+   if prod=='VPWW55':self.assertIsNone(j.rain_specific_warning_signature(form(prod,extra='住宅が浸水した。')))
+   for partial,expected in ((False,1),(True,0)):
+    with tempfile.TemporaryDirectory() as d:
+     st=Path(d);b=form('VPWW53',late=True,partial=partial);ka,kb=p.archive(st,a),p.archive(st,b);db={'a':row(a,ka),'b':row(b,kb)};db['a']['jma_system']={'mode':'warning_ai'};proof=j.warning_downward_transition(b);db['b'].update(state='jma_system_tracked',jma_warning_transition={'decision':'official_downward_transition_private','report_at':b['date'],'track_keys':proof['track_keys']})
+     self.assertEqual(p.archive_resolved_historical_warnings(st,db,[],NOW)['resolved'],expected)
+     self.assertEqual(db['a']['state'],'jma_system_tracked' if expected else 'ready')
+     if expected:self.assertEqual(len(db['a']['jma_historical_warning']['track_keys']),2);self.assertTrue(db['a']['jma_historical_warning']['all_active_ordinary_rain_warning_keys_verified'])
