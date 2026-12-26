@@ -287,3 +287,15 @@ class ReviewedOkinawaRoughSea(unittest.TestCase):
    self.assertEqual(p.machine_reviewed_okinawa_wave(st,edited,ev,pub,outbox,NOW),(0,0))
    self.assertEqual((ev,pub,outbox),([],[],{}))
    self.assertEqual(sum(v['state']=='ready' for v in db.values()),24)
+
+class ReviewedCurrentWaveHistory(unittest.TestCase):
+ def test_needs_later_active_proof_and_preserves_protected_rows(self):
+  spec=p._REVIEWED_ACTIVE_WAVE[0];generals,detail,later=spec[:3]
+  db={k:{'body_key':k,'state':'ready'} for k,_ in (*generals,detail)}
+  db[later[0]]={'body_key':later[0],'state':'jma_system_tracked','reason':'jma_warning_system'}
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'_REVIEWED_ACTIVE_WAVE',(spec,)),patch.object(p,'body',return_value=None):
+   st=Path(d);self.assertEqual(p.archive_reviewed_active_wave_history(st,db,[],NOW),0)
+   no_later=copy.deepcopy(db);no_later.pop(later[0]);self.assertEqual(p.archive_reviewed_active_wave_history(st,no_later,[],NOW),0)
+   protected=copy.deepcopy(db);protected[detail[0]]['raw_answer']={'keep':True}
+   self.assertEqual(p.archive_reviewed_active_wave_history(st,protected,[],NOW),0)
+   self.assertEqual(db[detail[0]]['state'],'ready')
