@@ -27,3 +27,12 @@ class InitialPrompt(unittest.TestCase):
    db={'row':{'state':'review','answer':{'route':'new_candidate'}}}
    self.assertEqual(p.repair_initial_route_audit(Path(d),db),0)
    self.assertEqual(db['row']['state'],'review')
+ def test_exact_title_quotes_and_publication_date(self):
+  title='「消防指令業務のＡＩ検討会」の開催（令和８年12月２日）'
+  fields=p.initial_title_tracking_schema('https://example.test/official',title)['schema']['properties']
+  ident=fields['event_identity']['properties']
+  self.assertEqual(ident['quote']['enum'],['',title])
+  self.assertIn('消防指令業務のＡＩ検討会',ident['value']['enum'])
+  self.assertEqual(fields['schedules']['maxItems'],0)
+  t='新拠点を2027年1月10日開設予定'
+  self.assertNotIn('maxItems',p.initial_title_tracking_schema('https://example.test/official',t)['schema']['properties']['schedules'])
