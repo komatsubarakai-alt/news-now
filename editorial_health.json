@@ -57,16 +57,16 @@
     "linked_this_run": 0
   },
   "jma_system": {
-    "waiting_before": 2848,
-    "jma_waiting_before": 318,
+    "waiting_before": 2837,
+    "jma_waiting_before": 307,
     "routine_feed_only": 0,
-    "ai_candidates": 103,
-    "jma_waiting_after": 318,
-    "waiting_after": 2848,
+    "ai_candidates": 95,
+    "jma_waiting_after": 307,
+    "waiting_after": 2837,
     "reduced": 0,
     "tracked_case_keys": 9420,
     "cumulative_routine": 862,
-    "cumulative_system_tracked": 5158,
+    "cumulative_system_tracked": 5169,
     "warning_transition_private": 0,
     "warning_expansion_private": 0,
     "warning_transition_public_case_held": 0,
@@ -85,7 +85,8 @@
     "reviewed_wind_context": 0,
     "reviewed_ishikari_mixed": 0,
     "reviewed_oshima_history": 0,
-    "reviewed_active_wave_history": 11,
+    "reviewed_active_wave_history": 0,
+    "reviewed_final_warning_status": 20,
     "large_verified_review": 0
   },
   "jma_pairing": {
@@ -129,20 +130,19 @@
   "dormancy_updates": 0,
   "ai_responses_archived": 0,
   "queue": {
-    "jma_system_tracked": 5169,
+    "jma_system_tracked": 5189,
     "accepted": 120,
     "excluded": 10,
     "jma_routine": 862,
-    "ready": 1440,
     "waiting_body": 1390,
+    "ready": 1426,
     "classified": 1,
-    "review": 6,
     "legacy_held": 6353,
     "operator_source_verified": 1
   },
   "event_count": 144,
   "public_count": 131,
-  "last_run_at": "2026-12-26T05:37:11.343078+00:00",
+  "last_run_at": "2026-12-26T05:45:00.273705+00:00",
   "egov_ingress": {
     "status": "not_requested",
     "imported": 0
@@ -165,29 +165,27 @@
   "jma_original_cohort": {
     "state": "established",
     "baseline": 5413,
-    "remaining": 20,
-    "processed": 5393,
+    "remaining": 0,
+    "processed": 5413,
     "outcomes": {
-      "machine_tracked_private": 4853,
+      "machine_tracked_private": 4873,
       "routine_forecast_archived": 470,
       "published_with_ai": 2,
       "published_without_ai": 66,
-      "waiting_ai": 14,
-      "review": 6,
       "excluded": 2,
       "waiting_body": 0,
+      "waiting_ai": 0,
       "waiting_followup": 0,
+      "review": 0,
       "missing": 0,
       "unknown": 0
     },
     "ai_entered_cumulative": 1027,
     "source_failed_by_reason": {},
-    "review_by_reason": {
-      "jma_large_verified_body_needs_structured_adjudication": 6
-    },
+    "review_by_reason": {},
     "new_intake": 671,
     "new_waiting": 287
   },
-  "run_id": "51903786185",
+  "run_id": "51904615950",
   "ai_enabled": false
 }
