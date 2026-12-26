@@ -1442,6 +1442,55 @@ def machine_reviewed_nemuro_surge(state,db,events,public,outbox,now):
  end['jma_linked_public_event']=eid
  return 1
 
+# Two exact Sakurajima monitoring periods. The earlier report confirms
+# no activity observed in its period; the later report explicitly observes
+# very small eruptions at Minamidake during its bounded reporting period.
+# Do not invent a precise day/count of eruptions or equate the zero
+# explosions measured in the report with no eruptions.
+_SAKURAJIMA_ACTIVITY_KEYS=('e5eb993815e9400870da3fcac9d641eef1a53146f2ed13655a0011baa0e02384','9f62e20cdbc8261e200044546aa76e4bdd339252adbafb2caebac95e83dd4809')
+def machine_reviewed_sakurajima_activity(state,db,events,public,outbox,now):
+ keys=_SAKURAJIMA_ACTIVITY_KEYS
+ by={k:[v for v in db.values() if v.get('body_key')==k] for k in keys}
+ if any(len(group)!=1 or group[0].get('state')!='ready' or any(group[0].get(x) for x in ('answer','raw_answer','event_id','previous_event_id','editorial_correction')) for group in by.values()):return 0
+ qs=[body(state,k) for k in keys]
+ if any(not q or payload_id(q)!=k or jma_product(q.get('feed'),q.get('source_url'))!='VFVO51' for q,k in zip(qs,keys)):return 0
+ facts=[]
+ for q,date in zip(qs,('2026-12-21T16:00:00+09:00','2026-12-25T16:00:00+09:00')):
+  rr=jma_roots(q)
+  if len(rr)!=1:return 0
+  c,h,b=(jma_child(rr[0],x) for x in ('Control','Head','Body'))
+  if any(x is None for x in (c,h,b)) or jma_val(c,'Status')!='通常' or jma_val(h,'InfoType')!='発表' or jma_val(h,'EventID')!='506' or jma_val(h,'ReportDateTime')!=date or date_time(date)>now:return 0
+  info=jma_child(b,'VolcanoInfo');content=jma_child(b,'VolcanoInfoContent');item=jma_child(info,'Item') if info is not None else None
+  if item is None or content is None:return 0
+  kind=jma_child(item,'Kind');last=jma_child(item,'LastKind');areas=jma_child(item,'Areas');area=jma_child(areas,'Area') if areas is not None else None
+  if any(x is None for x in (kind,last,area)) or jma_val(kind,'Condition')!='継続' or jma_val(kind,'Code')!='13' or jma_val(last,'Code')!='13' or (jma_val(area,'Name'),jma_val(area,'Code'))!=('桜島','506'):return 0
+  facts.append((jma_val(content,'VolcanoHeadline'),jma_val(content,'VolcanoActivity')))
+ if '桜島では、今期間噴火及び火映は観測されていません。' not in facts[0][1] or '南岳山頂火口では、ごく小規模な噴火が時々発生しました。' not in facts[1][1] or '昭和火口では、噴火及び火映は観測されていません。' not in facts[1][1]:return 0
+ # Weekly bulletin reporting windows are explicit; no inferred eruption date.
+ if '１２月２１日から２５日１５時まで' not in facts[1][0] or 'レベル３' not in facts[1][0]:return 0
+ articles=[event_article(q) for q in qs];urls={a['url'] for a in articles}
+ if any(any(x in (e.get('event_name','')+' '+e.get('summary','')+' '+' '.join(a.get('title','') for a in e.get('articles',[]))) for x in ('桜島','南岳山頂火口')) or any(a.get('url') in urls for a in e.get('articles',[])) for e in events):return 0
+ if any(excluded(a,load_corrections()) for a in articles):return 0
+ eid=str(uuid.uuid5(uuid.NAMESPACE_URL,'news-now:jma:sakurajima:2026-12-25'))
+ if eid in outbox:return 0
+ summary='気象庁が12月25日に発表した火山活動の解説では、21日から25日15時までの期間に、桜島の南岳山頂火口でごく小規模な噴火が時々発生しました。21日の前報では同報の対象期間中に噴火は観測されていませんでした。25日の報告では昭和火口の噴火は観測されておらず、噴火警戒レベル3（入山規制）は継続しています。'
+ e={'event_id':eid,'event_name':'桜島・南岳山頂火口の小規模噴火（12月25日発表）','category':'災害','tracking_value':'medium','created_at':now.isoformat(),'articles':[]}
+ anchors=[{'kind':'case' if i==0 else 'detail','value':word,'existing_quote':word,'incoming_quote':word} for i,word in enumerate(('南岳山頂火口','昭和火口'))]
+ report={'relation':'new_event','confidence':'high','multi_event':False,'event_id':'','meaningful_change':False,'current_stage':'小規模噴火確認・警戒継続','summary':summary,'latest':summary,'next_watch':'気象庁の次回火山活動解説、噴火や警戒レベルの変化','completed':False,'completion_quote':'','evidence_urls':[a['url'] for a in articles],'identity_matches':[{'incoming_url':articles[1]['url'],'existing_url':articles[0]['url'],'anchors':anchors}],'event_identity':{'value':'南岳山頂火口','url':articles[0]['url'],'quote':'南岳山頂火口'},'progress_evidence':[],'schedules':[]}
+ try:
+  apply_report(e,articles,report,now,initial=True);e['v1_enriched']=True
+  validate_saved_update(None,e);pub=public_event(e)
+  if publication_issues(pub):return 0
+ except UpdateHeld:return 0
+ outbox[eid]={'base_digest':_hash(None),'event':pub,'status':'prepared'}
+ path=state/'tracking'/(eid+'.json');path.parent.mkdir(exist_ok=True,parents=True);atomic_save(path,e)
+ events.append(pub);public.append(pub)
+ for group in by.values():
+  for v in group:
+   if v.get('jma_ai_lane'):v['jma_ai_ever']=True
+   v.pop('jma_ai_lane',None);v.update(state='accepted',event_id=eid,jma_system_publication=True,reason='jma_reviewed_eruption_activity_machine')
+ return 1
+
 def apply_outbox(events,public,outbox):
  applied=0
  for k,item in outbox.items():
@@ -2143,7 +2192,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  jma_stats['waiting_after']-=parallel;jma_stats['jma_waiting_after']-=parallel;jma_stats['reduced']+=parallel;jma_stats['cumulative_system_tracked']+=parallel
  historical=archive_resolved_historical_warnings(state,db,events,now);jma_stats['resolved_historical_warning']=historical['resolved'];jma_stats['ninth_warning_audited']=historical['audited'];reviewed_explanations=archive_reviewed_warning_explanations(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now,yaeyama=True)+archive_iwate_reviewed_mixed_downgrade(state,db,events,now);jma_stats['reviewed_warning_explanations']=reviewed_explanations;rain_observations=archive_reviewed_rain_observations(state,db,events,now);jma_stats['reviewed_rain_observations']=rain_observations;rain_warning_explanations=archive_reviewed_rain_warning_explanations(state,db,events,now);jma_stats['reviewed_rain_warning_explanations']=rain_warning_explanations;jma_stats['reviewed_volcano_monitoring']=archive_reviewed_volcano_monitoring(state,db,events,now)
  jma_stats['waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring'];jma_stats['jma_waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring'];jma_stats['reduced']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring'];jma_stats['cumulative_system_tracked']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']
- machine_stats=machine_quake_publications(state,db,events,public,outbox,now);volcano_published=machine_reviewed_suwanose_eruption(state,db,events,public,outbox,now);machine_stats['published_updates']+=volcano_published;machine_stats['published_rows']+=3*volcano_published;machine_stats['reviewed_eruption_published']=volcano_published;surge_published=machine_reviewed_nemuro_surge(state,db,events,public,outbox,now);machine_stats['published_updates']+=surge_published;machine_stats['published_rows']+=surge_published;machine_stats['reviewed_level4_surge_published']=surge_published
+ machine_stats=machine_quake_publications(state,db,events,public,outbox,now);volcano_published=machine_reviewed_suwanose_eruption(state,db,events,public,outbox,now);machine_stats['published_updates']+=volcano_published;machine_stats['published_rows']+=3*volcano_published;machine_stats['reviewed_eruption_published']=volcano_published;surge_published=machine_reviewed_nemuro_surge(state,db,events,public,outbox,now);machine_stats['published_updates']+=surge_published;machine_stats['published_rows']+=surge_published;machine_stats['reviewed_level4_surge_published']=surge_published;sak_published=machine_reviewed_sakurajima_activity(state,db,events,public,outbox,now);machine_stats['published_updates']+=sak_published;machine_stats['published_rows']+=2*sak_published;machine_stats['reviewed_sakurajima_activity_published']=sak_published
  recovered_updates+=machine_stats['published_updates']
  machine_stats['earlier_bulletins_archived']=archive_confirmed_quake_bulletins(state,db,events,now)
  variants=resolve_quake_variants(state,db,events,public,outbox,now)
