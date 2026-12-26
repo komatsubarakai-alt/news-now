@@ -1,0 +1,145 @@
+"""Conservative PR TIMES full-body intake lane.
+
+Only explicit routine promotions/announcements may be excluded without AI.
+The source's release category is corroborating metadata, never enough alone.
+Preserve the complete verified body and decision evidence; all ambiguous or
+material news remains in the existing paid classification and tracking route.
+"""
+import hashlib,re,unicodedata
+from collections import Counter,defaultdict
+from urllib.parse import urlsplit
+from tracking_v1 import date_time
+
+FEED='prtimes'
+VERSION=1
+WAITING={'waiting_body','ready','classified','review'}
+PROTECTED=('raw_answer','answer','event_id','previous_event_id','editorial_correction')
+def normalize(s):
+    return unicodedata.normalize('NFKC',s or '')
+
+# Protect important 5-category facts even in an apparently promotional release.
+# A false positive here only keeps the normal AI route; it never excludes.
+MATERIAL=re.compile(
+    r'資金調達|第三者割当増資|資本業務提携|株式譲渡|株式取得|会社分割|吸収合併|事業譲渡|買収|M&A|'
+    r'新会社|新会社設立|新事業|新規事業|新ブランド|事業開始|事業参入|新拠点|新工場|新店舗|'
+    r'営業開始|営業終了|閉店|廃止|撤退|事業停止|サービス終了|事業再編|破産|民事再生|会社更生|'
+    r'受注|落札|入札|公共事業|契約を締結|協定を締結|業務提携|事業提携|共同事業|'
+    r'業務停止|行政処分|法改正|法律改正|制度改正|条例改正|条例制定|公募|パブリックコメント|'
+    r'リコール|自主回収|製品回収|製品不具合|事故が発生|事故を受け|負傷者|死傷者|'
+    r'地震が発生|火災が発生|災害支援|被災地支援|避難指示|避難訓練|警報発表|'
+    r'通信障害|システム障害|停電|設備故障|運休|運行再開|復旧|道路閉鎖|通行止め|'
+    r'料金改定|取引時間を拡大|取引時間の拡大|営業時間を変更|運用を変更|'
+    r'不正アクセス|情報漏えい|情報漏洩|個人情報流出|訴訟|判決|法令違反|不祥事|'
+    r'新サービス|新規サービス|サービス(?:の)?提供開始|サービス(?:の)?提供終了|役員就任|社長就任|人事異動|'
+    r'被災|救援|義援金|災害対応|寄付を実施|自治体と(?:連携|協力)|補助金制度|火災|死亡事故|負傷|被害が発生|'
+    r'新たな(?:制度|拠点|施設|事業|サービス)を(?:設立|開始|開設)|'
+    r'(?:政策|制度|公共施設|組織体制)(?:の)?(?:新設|変更|改正|廃止)',re.I)
+TITLE_PROTECT=re.compile(r'決算|業績修正|人事異動|役員人事|社長交代|新体制|経営統合|'
+                         r'新設|移転|開業|開院|閉鎖|事業開始|サービス開始|取引時間|'
+                         r'行政|官公庁|自治体|政策|制度|発災|警報|災害|事故|逮捕|'
+                         r'障害|復旧|倒産|破産|価格改定|事業拡大')
+META=re.compile(r'すべての画像\s+種類\s+(経営情報|商品サービス|イベント|キャンペーン|調査レポート|その他)\s+ビジネスカテゴリ\s+')
+def any_of(text,words):
+    return next((w for w in words if w in text),'')
+def type_of(text):
+    m=list(META.finditer(text))
+    return m[0][1] if len(m)==1 and len(text)-m[0].start()<1600 else ''
+
+def explain(q):
+    """Return strict reason and proof anchors, or None (send to AI)."""
+    if q.get('feed')!=FEED or q.get('body_kind')!='publisher_article_body':return None
+    u=urlsplit(q.get('source_url',''))
+    if u.scheme!='https' or u.netloc not in ('prtimes.com','prtimes.jp') or not re.fullmatch(r'/main/html/rd/p/\d+\.\d+\.html',u.path):return None
+    if not isinstance(q.get('body'),str) or not q.get('rss_title') or not q.get('publisher'):return None
+    t,b=normalize(q['rss_title']),normalize(q['body'])
+    if len(b)<250 or re.sub(r'\s+','',t) not in re.sub(r'\s+','',b[:max(700,len(t)+100)]) or MATERIAL.search(b) or TITLE_PROTECT.search(t):return None
+    kind=type_of(b)
+    if kind not in ('イベント','商品サービス','キャンペーン'):return None
+    # Promotional consumer sales: both scheduling and explicit sale/
+    # promotion language must appear in the verified full body.
+    promo=any_of(t,('POP UP','POPUP','ポップアップ','催事','キャンペーン','フェア','SALE','セール','半額','割引','OFF','オフ','初売り','福袋','数量限定'))
+    if promo:
+        date=any_of(b,('開催期間','販売期間','実施期間','期間:','期間：','期間限定','開催日時','期間中','日間限定','数量限定','までの'))
+        sale=any_of(b,('数量限定販売','期間限定販売','販売いたします','販売します','購入いただ','購入された','購入した方','購入者','特典','通常価格','税込','対象商品','割引','OFF','オフ','お買物券','福袋'))
+        if date and sale:return {'reason':'consumer_promotion','type':kind,'anchors':[promo,date,sale]}
+    if kind=='イベント' and '再放送' in t and 'ウェビナー' in t and '再放送します' in b and '参加申込' in b:return {'reason':'routine_event_or_course','type':kind,'anchors':['再放送','ウェビナー','再放送します','参加申込']}
+    # Open lectures/appearances are not a new policy or business decision.
+    event=any_of(t,('登壇','セミナー','ウェビナー','講座','講演会'))
+    if event:
+        when=any_of(b,('開催日時','実施時期','日時:','日時：','開催日','実施日時'))
+        signup=any_of(b,('参加費','受講料','お申込み','お申し込み','申込:','申込：','申し込めます','参加申込','申込ページ','申し込みはこちら'))
+        agenda=any_of(b,('講師','登壇者','セッション','講座のポイント','セミナー概要','講演'))
+        if when and signup and agenda:return {'reason':'routine_event_or_course','type':kind,'anchors':[event,when,signup,agenda]}
+    # This is a particular entertainment program offered on an existing
+    # streaming service, not an enterprise-level transaction.
+    if kind=='商品サービス' and 'ライブ配信' in t and '視聴ページ' in b and '見逃し配信' in b and any(x in b for x in ('月額会員','見放題','視聴いただ')):
+        return {'reason':'routine_entertainment_distribution','type':kind,'anchors':['ライブ配信','視聴ページ','見逃し配信']}
+    # Existing educational activity, not a newly established program.
+    if kind=='イベント' and any(x in t for x in ('看護学生','学生が','ふれあい体験')) and '授業科目' in b and 'の一環として' in b and '当日の授業' in b and '学生' in b:
+        return {'reason':'routine_educational_activity','type':kind,'anchors':['授業科目','の一環として','当日の授業']}
+    return None
+
+def totals(db):
+    rows=[v for v in db.values() if v.get('row',{}).get('feed')==FEED]
+    counts=Counter(v.get('state') for v in rows)
+    machine=Counter(v['prtimes_machine']['reason'] for v in rows if v.get('state')=='excluded' and isinstance(v.get('prtimes_machine'),dict) and v['prtimes_machine'].get('reason'))
+    return {'total':len(rows),'waiting_body':counts['waiting_body'],'waiting_ai':counts['ready'],'waiting_followup':counts['classified'],'review':counts['review'],'published':counts['accepted'],'machine_excluded_total':sum(machine.values()),'machine_reasons_total':dict(machine),'other_excluded':counts['excluded']-sum(machine.values())}
+
+def triage(db,load_body,now):
+    before=totals(db);groups=defaultdict(list);results=Counter();requeued=0;proof_checked=0
+    for v in db.values():
+        if v.get('body_key'):groups[v['body_key']].append(v)
+    for key,group in groups.items():
+        # Recheck immutable machine decisions; a changed rule may reopen an
+        # article but must never overwrite a provider/manual decision.
+        for v in group:
+            prior=v.get('prtimes_machine')
+            if v.get('state')!='excluded' or not isinstance(prior,dict) or not str(v.get('reason','')).startswith('prtimes_machine_') or any(v.get(x) for x in PROTECTED):continue
+            q=load_body(key);proof=explain(q) if q else None
+            valid=bool(proof and prior.get('body_key')==key and prior.get('body_digest')==hashlib.sha256(q['body'].encode()).hexdigest() and all(prior.get(x)==proof.get(x) for x in ('reason','type','anchors')))
+            if valid:proof_checked+=1;continue
+            v.setdefault('prtimes_machine_history',[]).append(prior);v.pop('prtimes_machine',None);v.update(state='ready' if q else 'review',reason='prtimes_machine_requeued_for_review' if q else 'prtimes_machine_source_missing');requeued+=1
+        if any(v.get('row',{}).get('feed')!=FEED or v.get('state')!='ready' or v.get('reason')=='prtimes_machine_requeued_for_review' or any(v.get(x) for x in PROTECTED) for v in group):continue
+        q=load_body(key)
+        if not q or any(v['row'].get('url')!=q.get('source_url') or normalize(v['row'].get('title'))!=normalize(q.get('rss_title')) or not date_time(v['row'].get('date')) or date_time(v['row'].get('date'))!=date_time(q.get('date')) for v in group):continue
+        proof=explain(q)
+        if not proof:continue
+        for v in group:
+            v['state']='excluded';v['reason']='prtimes_machine_'+proof['reason']
+            v['prtimes_machine']=proof|{'body_key':key,'body_digest':hashlib.sha256(q['body'].encode()).hexdigest(),'version':VERSION,'checked_at':now}
+            results[proof['reason']]+=1
+    after=totals(db)
+    return {'waiting_before':before['waiting_ai'],'machine_excluded_this_run':sum(results.values()),'machine_reasons_this_run':dict(results),'machine_proofs_rechecked':proof_checked,'machine_requeued_this_run':requeued}|after
+
+def general_body_order(db,ordered):
+    # PR TIMES and other publishers share the current general request limit;
+    # alternating prevents the dominant feed from consuming every slot.
+    weather=[];general=[];pr=[]
+    for k in ordered:
+        feed=db[k].get('row',{}).get('feed')
+        (pr if feed==FEED else weather if feed in ('jma_extra','jma_eqvol') else general).append(k)
+    inter=[]
+    for i in range(max(len(general),len(pr))):
+        if i<len(general):inter.append(general[i])
+        if i<len(pr):inter.append(pr[i])
+    return weather+inter
+
+def ai_order(db,keyfn):
+    # Keep the established JMA share while giving both PR TIMES and the
+    # remaining ordinary sources independent positions. All use ONE budget.
+    items=sorted(db.items(),key=keyfn)
+    weather=[];general=[];pr=[]
+    for x in items:
+        v=x[1]
+        if v.get('state') not in ('ready','classified'):continue
+        feed=v.get('row',{}).get('feed')
+        (pr if feed==FEED else weather if feed in ('jma_extra','jma_eqvol') else general).append(x)
+    other=[]
+    for i in range(max(len(general),len(pr))):
+        if i<len(general):other.append(general[i])
+        if i<len(pr):other.append(pr[i])
+    result=[]
+    for i in range(max(len(weather),(len(other)+1)//2)):
+        if i<len(weather):result.append(weather[i])
+        result.extend(other[i*2:i*2+2])
+    return result
