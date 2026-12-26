@@ -270,6 +270,20 @@ def verified_detail(row,fetch):
   if reason!='body_verified' or not full:
    if k=='sapporo_city' and reason=='official_page_identity_unverified':full,refs=_sapporo_notice_section(row,obs,fetch)
    else:raise ValueError(reason)
+  # The city observation index repeats identical table cells in distinct
+  # rows. The generic body adapter de-duplicates those cells, losing row
+  # association. Preserve every actual observation table row for this
+  # single, manually reviewed historical page (not a general crawler).
+  if k=='sapporo_city' and source_url=='https://www.city.sapporo.jp/s075/50114.html':
+   dom=_dom(b,typ)
+   tables=[]
+   for table in dom.xpath('//table'):
+    rows=[[txt(c) for c in tr.xpath('./th|./td')] for tr in table.xpath('.//tr')]
+    if rows and rows[0]==['No.','日時','場所','地図','内容'] and any(len(r)==5 and '無意根山登山口第2ゲート' in r[2] for r in rows):tables.append(rows)
+   dates=[txt(n) for n in dom.xpath('//*[contains(text(),"更新日")]')]
+   if len(tables)!=1 or not t or f'更新日：{t.astimezone(timezone(timedelta(hours=9))).year}年{t.astimezone(timezone(timedelta(hours=9))).month}月{t.astimezone(timezone(timedelta(hours=9))).day}日' not in dates:
+    raise ValueError('sapporo_observation_table_identity_unverified')
+   full+='\n'+'\n'.join(' | '.join(r) for r in tables[0])
  elif k in ('fdma_disaster','fdma_press','mlit_disaster'):
   if k.startswith('fdma_'):
    doc=fdma_pdf_link(row,b,typ)

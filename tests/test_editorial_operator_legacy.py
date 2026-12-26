@@ -10,10 +10,10 @@ from pending_triage import group_key
 class OperatorLegacyTests(unittest.TestCase):
     def test_finite_sources_are_only_existing_approved_hosts(self):
         db={};now='2026-12-26T00:00:00+09:00'
-        self.assertEqual(l.prepare_sources(db,p.merge_rows,now),10)
+        self.assertEqual(l.prepare_sources(db,p.merge_rows,now),11)
         self.assertTrue(all(x['operator_manual_source'] for x in db.values()))
         self.assertEqual(l.prepare_sources(db,p.merge_rows,now),0)
-        self.assertEqual(len(db),10)
+        self.assertEqual(len(db),11)
         self.assertFalse(any('news.google.com' in x['row']['url'] for x in db.values()))
     def test_operator_only_cannot_call_paid_ai(self):
         with tempfile.TemporaryDirectory() as d:
@@ -119,6 +119,71 @@ class OperatorLegacyTests(unittest.TestCase):
                 self.assertEqual(l.adjudicate_legacy(st,{},[event],p.body,'again',repo_root=st)['waiting'],0)
                 record['reason']='changed';p.atomic_save(st/'tracking_triage.json',{'items':{k:record}})
                 self.assertEqual(l.adjudicate_legacy(st,{},[event],p.body,'later',repo_root=st)['waiting'],1)
+
+    def test_last_manual_reviews_keep_verified_cases_pending_and_only_close_exact_exclusions(self):
+        from operator_review import review_revision
+        with tempfile.TemporaryDirectory() as d:
+            st=Path(d)
+            recs={}
+            for j in range(2):
+                group={'articles':[{'url':'https://news.google.com/rss/articles/'+str(j)}],'event_name':'旧報道','category':'政策・制度','summary':'元の記録'}
+                k=group_key(group)
+                recs[k]={'status':'manual_review','group':group,'reason':'uncertain_or_invalid_evidence'}
+            a,b=recs
+            expected={k:(l._hash(v['group']),review_revision(v)) for k,v in recs.items()}
+            results={a:('excluded_no_actual_new_change',['https://example.test/forecast'],'verified forecast only'),
+                     b:('verified_new_case_publication_pending',['https://example.test/actual'],'verified new event; not yet public')}
+            p.atomic_save(st/'tracking_triage.json',{'items':recs})
+            with patch.object(l,'_REMAINING_REVIEW_REVISIONS',expected),patch.object(l,'_REMAINING_REVIEW_RESULTS',results):
+                first=l.adjudicate_legacy(st,{},[],p.body,'now',repo_root=st)
+                self.assertEqual(first['waiting'],1)
+                self.assertEqual(first['manual_direct_source_excluded'],1)
+                self.assertEqual(first['investigated_waiting'],1)
+                saved=p.load(st/l.LEDGER,{})['records']
+                self.assertEqual(saved[a]['status'],'manual_direct_source_excluded')
+                self.assertEqual(saved[b]['status'],'waiting')
+                self.assertEqual(saved[b]['source_review_outcome'],'verified_new_case_publication_pending')
+                self.assertNotIn('event_id',saved[b])
+                self.assertEqual(p.load(st/'tracking_triage.json',{})['items'],recs)
+                l.adjudicate_legacy(st,{},[],p.body,'again',repo_root=st)
+                self.assertEqual(p.load(st/l.LEDGER,{})['records'],saved)
+                recs[a]['reason']='changed revision'
+                p.atomic_save(st/'tracking_triage.json',{'items':recs})
+                after=l.adjudicate_legacy(st,{},[],p.body,'later',repo_root=st)
+                self.assertEqual(after['waiting'],2)
+                self.assertEqual(after['manual_direct_source_excluded'],0)
+                self.assertNotIn('source_review_outcome',p.load(st/l.LEDGER,{})['records'][a])
+
+    def test_bear_table_requires_exact_observation_row_and_page_revision(self):
+        from personal_sources import verified_detail
+        r=next(x for x in l.source_rows() if x['url']==l.BEAR_URL)
+        html='''<html><head></head><body><main><p>更新日：2026年11月10日</p><h1>札幌市南区ヒグマ出没情報</h1><table><tr><th>No.</th><th>日時</th><th>場所</th><th>地図</th><th>内容</th></tr>
+        <tr><td>29</td><td>2026年10月16日（金曜日）16時14分</td><td>南区藤野803番地付近</td><td>地図 （グーグルマップへのリンク）</td><td>ヒグマを目撃</td></tr>
+        <tr><td>28</td><td>2026年10月11日（日曜日）06時50分</td><td>南区定山渓無番地（無意根山登山口第2ゲートから東に約500mの道路上）</td><td>地図 （グーグルマップへのリンク）</td><td>ヒグマを目撃</td></tr>
+        </table></main></body></html>'''
+        def obs(value):return {'data':value.encode(),'status':200,'permitted':True,'url':l.BEAR_URL,'media_type':'text/html','content_type':'text/html;charset=utf-8','observed_at':'2026-12-27T00:00:00+09:00'}
+        rec,full=verified_detail(r,lambda url:obs(html))
+        self.assertIn(l.BEAR_PROOF,full.splitlines())
+        with self.assertRaisesRegex(ValueError,'sapporo_observation_table_identity_unverified'):
+            verified_detail(r,lambda url:obs(html.replace('更新日：2026年11月10日','更新日：2026年12月1日')))
+        with tempfile.TemporaryDirectory() as d:
+            st=Path(d);now=datetime(2026,12,27,tzinfo=timezone.utc);e=[];pub=[];out={}
+            def entry(text):
+                rec,body=verified_detail(r,lambda url:obs(text))
+                q={'feed':rec['feed'],'publisher':rec['publisher'],'source_url':rec['url'],'rss_title':rec['title'],'date':rec['date'],'body_kind':'publisher_article_body','body':body,'source_refs':rec['source_refs']}
+                key=p.archive(st,q)
+                return {'bear':{'row':r,'state':'ready','operator_manual_source':True,'body_key':key}}
+            # Location+time in one row and a sighting in another are not proof.
+            bad=html.replace('東に約500mの道路上）</td><td>地図 （グーグルマップへのリンク）</td><td>ヒグマを目撃','東に約500mの道路上）</td><td>地図 （グーグルマップへのリンク）</td><td>足跡を確認')
+            self.assertEqual(p.legacy_operator_publications(st,entry(bad),e,pub,out,now),0)
+            self.assertEqual(pub,[])
+            db=entry(html)
+            self.assertEqual(p.legacy_operator_publications(st,db,e,pub,out,now),1)
+            self.assertEqual(len(pub),1)
+            self.assertEqual(pub[0]['articles'][0]['description'],'')
+            self.assertIn('10月11日午前6時50分',pub[0]['summary'])
+            self.assertEqual(db['bear']['state'],'accepted')
+            self.assertEqual(p.legacy_operator_publications(st,db,e,pub,out,now),0)
 
     def test_momijidai_manual_source_requires_both_verified_originals(self):
         with tempfile.TemporaryDirectory() as d:
