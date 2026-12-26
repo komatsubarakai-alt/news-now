@@ -24,7 +24,7 @@ DOWNGRADE='警報から注意報'
 QUANTITY_ONLY='警報・注意報種別に変化無、量的予想事項等に変化有'
 STATUSES={'発表','継続','解除','発表警報・注意報はなし',DOWNGRADE}
 NO_WARNING='発表警報・注意報はなし'
-PARSER_VERSION=25
+PARSER_VERSION=26
 # Seven exact original records manually reviewed against official XML; each
 # contains only advisory states and no serious warning issuance/downgrade.
 OPERATOR_ADVISORY_KEYS={
@@ -98,7 +98,7 @@ _TRAVEL_ADVICE=re.compile(r'^(?:(?:なお|また)、)?(?:雪による交通機�
 _COMPOUND_RISK_LOWER=re.compile(r'^(?:[^。]{1,20}では、)?落雷や竜巻などの激しい突風が発生するおそれはなくなり、警報級の大雨となる可能性は低くなりました$')
 _FORECAST_RISK_LOWER=re.compile(r'^(?:[^。]{1,20}では、?)?警報級の(?:大雪|大雨|高波|高潮|暴風|暴風雪)となる可能性は低くなりました$')
 def _forecast_only_clause(x):
-    return bool(_FUTURE_END.search(x) or _FORECAST_LABEL.fullmatch(x) or _WIND_FORECAST_LABEL.fullmatch(x) or _FORECAST_RISK_END.fullmatch(x) or _FORECAST_RISK_LOWER.fullmatch(x) or _COMPOUND_RISK_LOWER.fullmatch(x) or _FORECAST_HANDOVER.fullmatch(x) or x in ('年末の移動時期と重なります','これで情報を終了します'))
+    return bool(_FUTURE_END.search(x) or _FORECAST_LABEL.fullmatch(x) or _WIND_FORECAST_LABEL.fullmatch(x) or _FORECAST_RISK_END.fullmatch(x) or _FORECAST_RISK_LOWER.fullmatch(x) or _COMPOUND_RISK_LOWER.fullmatch(x) or _FORECAST_HANDOVER.fullmatch(x) or x in ('年末の移動時期と重なります','これで情報を終了します','この情報は本号限りです','交通機関などは積雪や路面凍結に対する備えが必要です'))
 
 # Ordinary synoptic motion is background for predictions, not an observed
 # local incident or measured impact. Keep the original weather explanation.
@@ -122,7 +122,7 @@ def _forecast_text_blocked(text):
 # separately as machine-tracked weather context, never as future-only text.
 _MARINE_CONTEXT={
  '宮古島地方気象台':(re.compile(r'^宮古島地方では、?北の風が強く、沿岸の海域ではうねりを伴いしけています$'),re.compile(r'^宮古島地方では、大陸の高気圧の張り出しに伴い、気圧の傾きが大きくなっています$')),
- '沖縄気象台':(re.compile(r'^沿岸の海域では、沖縄本島地方と大東島地方は波が高く、先島諸島ではうねりを伴いしけています$'),re.compile(r'^沖縄本島地方の沿岸の海域では、うねりを伴いしけています$')),
+ '沖縄気象台':(re.compile(r'^沖縄(?:本島)?地方では、大陸の高気圧の張り出しに伴い、?気圧の傾きが大きくなっています$'),re.compile(r'^沖縄本島地方の沿岸の海域では、しけています$'),re.compile(r'^沿岸の海域は、沖縄本島地方と先島諸島ではしけており、大東島地方では波が高く、[0-9]{1,2}日は次第にしけるでしょう$'),re.compile(r'^沿岸の海域では、沖縄本島地方と大東島地方は波が高く、先島諸島ではうねりを伴いしけています$'),re.compile(r'^沖縄本島地方の沿岸の海域では、うねりを伴いしけています$')),
 }
 def _marine_context_clause(x,office,section):
     return section in ('','気象概況','防災事項') and any(p.fullmatch(x) for p in _MARINE_CONTEXT.get(office,()))
@@ -133,6 +133,7 @@ def _atmospheric_context_clause(x,office,section):
 
 def _forecast_narrative(text,section='',marine_office=None,atmospheric_office=None):
     text=unicodedata.normalize('NFKC',text or '').strip()
+    text=re.sub(r'山地、平地ともに\s*\n\s*大雪となるおそれがあります', '山地、平地ともに大雪となるおそれがあります',text)
     if not text or _forecast_text_blocked(text):return False
     clauses=[x.strip() for x in re.split(r'[。\n]+',text) if x.strip()]
     return bool(clauses) and all(_forecast_only_clause(x) or (marine_office and _marine_context_clause(x,marine_office,section)) or (atmospheric_office and _atmospheric_context_clause(x,atmospheric_office,section)) or
@@ -197,7 +198,7 @@ def _tide_forecast_closure(q):
         stamp=val(h,'ReportDateTime');office=val(c,'PublishingOffice');head=child(h,'Headline')
         title=val(c,'Title');text=unicodedata.normalize('NFKC',val(head,'Text')) if head is not None else ''
         if not office or not time_of(stamp) or _forecast_text_blocked(text):return False
-        m=re.fullmatch(r'([一-龯]{2,12}県)の沿岸では、[0-9]{1,2}日頃にかけて潮位上昇による海岸や河口付近の低い土地への浸水や冠水のおそれがあります。',text)
+        m=re.fullmatch(r'([一-龯]{2,12}県)の沿岸では、(?:[0-9]{1,2}日頃|[0-9]{1,2}日から[0-9]{1,2}日)にかけて、?潮位上昇による海岸や河口付近の低い土地への浸水や冠水のおそれがあります。',text)
         if not m:return False
         area=m[1];expected=('海岸や河口付近の低い土地への浸水や冠水に注意してください。','今後発表する時系列情報に留意してください。\n'+area+'気象解説情報(高い潮位)はこれで終了します。')
         if title=='府県気象情報':
@@ -218,7 +219,7 @@ def _tide_forecast_closure(q):
                 blocks[x.get('type')]=vals[0]
             actual=(blocks.get('防災事項'),blocks.get('付加情報'))
         else:return False
-        if actual!=expected:return False
+        if actual!=expected and actual!=(expected[0],'今後発表する時系列情報に留意してください。\nこれで、「'+area+'気象解説情報(高い潮位)」は終了します。'):return False
         identity.append((office,stamp,text));sections.append(title)
     return identity[0]==identity[1] and set(sections)=={'府県気象情報','府県気象解説情報'}
 
@@ -242,6 +243,7 @@ def forecast_explanation_only(q,repeated_notice=None,marine_office=None,atmosphe
             if notice is not None and ((notice.text or '').strip() or len(notice)):return False
             if comment is None or any(local(x)!='Text' for x in comment):return False
             raw=val(comment,'Text');section='';forecast_seen=False;tide_table=''
+            raw=re.sub(r'山地、平地ともに\s*\n\s*大雪となるおそれがあります','山地、平地ともに大雪となるおそれがあります',raw)
             if note:raw=_NOTICE_HEADING.split(unicodedata.normalize('NFKC',raw))[0]
             if not raw or _forecast_text_blocked(raw):return False
             for line in unicodedata.normalize('NFKC',raw).splitlines():
@@ -261,7 +263,7 @@ def forecast_explanation_only(q,repeated_notice=None,marine_office=None,atmosphe
                 elif section=='風の予想' and _WIND_FORECAST_TABLE.fullmatch(line):continue
                 elif section=='雪の予想' and _SNOW_AREA_TABLE.fullmatch(line):continue
                 elif not section or not _forecast_narrative(line,section,marine_office,atmospheric_office):return False
-            if not forecast_seen and not (section and ('の見込み' in raw or '見込みです' in raw or 'おそれ' in raw) and _forecast_narrative(val(headline,'Text'),marine_office=marine_office,atmospheric_office=atmospheric_office)):return False
+            if not forecast_seen and not (section and ('の見込み' in raw or '見込みです' in raw or 'おそれ' in raw or 'でしょう。' in raw) and _forecast_narrative(val(headline,'Text'),marine_office=marine_office,atmospheric_office=atmospheric_office)):return False
         else:
             if val(h,'InfoKind')!='気象解説情報':return False
             meteor=[x for x in b if local(x)=='MeteorologicalInfos']
@@ -281,7 +283,7 @@ def forecast_explanation_only(q,repeated_notice=None,marine_office=None,atmosphe
                         if note and local_section=='お知らせ' and unicodedata.normalize('NFKC',(n.text or '').strip())==note[2]:continue
                         texts.append(((n.text or '').strip(),local_section))
             if not texts or any(not _forecast_narrative(x,section,marine_office,atmospheric_office) for x,section in texts):return False
-            if not any(x.get('type')=='予想' for x in meteor) and not any('見込みです' in x or 'おそれ' in x for x,_ in texts):return False
+            if not any(x.get('type')=='予想' for x in meteor) and not any('見込みです' in x or 'おそれ' in x or 'でしょう。' in x for x,_ in texts):return False
     return True
 
 def _qualitative_forecast_context(q,mode):
