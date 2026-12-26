@@ -857,7 +857,7 @@ _OKINAWA_WAVE_EXPLANATIONS={
  'dd9a9b39362a66ad8451b7f0d1c3bdba05af0911bd6cb3b2d6323d10ec23ed3d':('CJPOK260033','5','downgraded',10,(_OKINAWA_WAVE_END,'c25ab53e1ec547383e4da2952fd371a82ac27dda7e5b8acae3d603ff7cbf2cc3','c023ea61fee433e82385e1645d89d1da95f1fba31f779588400f00e814164802')),
 }
 _OKINAWA_WAVE_COUNTS={_OKINAWA_WAVE_END:45,'c25ab53e1ec547383e4da2952fd371a82ac27dda7e5b8acae3d603ff7cbf2cc3':6,'c023ea61fee433e82385e1645d89d1da95f1fba31f779588400f00e814164802':9}
-def _paired_wind_measurements(q):
+def _paired_wind_measurements(q,location="沖縄県"):
  roots=jma_roots(q)
  if len(roots)!=2:return None
  old=next((r for r in roots if jma_val(jma_child(r,'Control'),'Title') in ('府県気象情報','地方気象情報')),None)
@@ -889,7 +889,7 @@ def _paired_wind_measurements(q):
   st=jma_child(item,'Station')
   if st is None:continue
   name=jma_val(st,'Name');code=jma_val(st,'Code')
-  if not name or not code.isdigit() or jma_val(st,'Location')!='沖縄県':return None
+  if not name or not code.isdigit() or jma_val(st,'Location')!=location:return None
   k=jma_child(item,'Kind')
   for prop in k:
    if jma_local(prop)!='Property' or jma_val(prop,'Type')!='風の実況':return None
@@ -1285,6 +1285,68 @@ def archive_reviewed_rain_warning_explanations(state,db,events,now):
    if v.get('jma_ai_lane'):v['jma_ai_ever']=True
    v.pop('jma_ai_lane',None)
    v.update(state='jma_system_tracked',reason='jma_reviewed_rain_warning_explanation',jma_rain_warning_context={'source_body_key':key,'issued_body_key':_OKINAWA_RAIN_WARNING_ISSUE,'downward_body_key':_OKINAWA_RAIN_WARNING_END,'report_at':stamp.isoformat(),'warning_change':change,'official_event_id':ids[0][0],'risk_headline':ids[0][3],'observed_rain':obs,'ground_context':'これまでに降った雨で地盤の緩んでいる所があります' if ground[0] else '', 'checked_at':now.isoformat()});n+=1
+ return n
+
+
+# Four official paired explanatory endings, reviewed in full. Meteorological
+# observations and old threshold notices remain private original evidence.
+# Ending an explanatory bulletin is not proof of an actual warning release.
+_REVIEWED_CONTEXT_ENDINGS={
+ 'c4a614e62a576ebf72c7cde808dc4bf7cfefa270440800e4371291f4c0e4ff79':('38e19697b5e6f9da0a2bb1538c09030c73c72ccf07eda9ddaa74f463848c1bc1','甲府地方気象台','FJPTH260023','6','2026-12-21T07:00:00+09:00','190000','20261220220032',('山梨','甲府','河口湖'),'snow'),
+ '69d71f9034c6d874ad80f87324d9b980437249055387db45cbda8007fb97be27':('f7a352ab0e3d248734308b328cceed46bc7855f82b85595ca8917bd199c3cbdc','室蘭地方気象台','FJPSE260022','5','2026-12-19T05:18:00+09:00','015000','20261218201833',('胆振','日高','えりも','室蘭'),'wind'),
+ '81ccc5ce84f7ab41c87a9fcb35edd7420f0aab54d6d46f479af90a8db9c1eaac':('b3fffc8088b010d72c74217de12aa15a481a5abc6fb0c91503b6483a84f603bc','気象庁','FJPTK260051','4','2026-12-25T23:00:00+09:00','130000','20261225140018',('伊豆諸島','伊豆大島','八丈島','三宅島'),'none'),
+ '86874bbad9ffa8ad310296798e1271d49aecc9e7da117f1de8a12dce716a8e51':('b5c56a9fe0d93aafab86cf7949b7389891157032100642423e0445475457e54e','南大東島地方気象台','FJPWA260017','2','2026-12-20T16:09:00+09:00','472000','20261220070917',('大東島','南大東','北大東'),'none'),
+}
+def archive_reviewed_context_endings(state,db,events,now):
+ n=0
+ for key,(digest,office,eid,serial,stamp,code,issued,aliases,mode) in _REVIEWED_CONTEXT_ENDINGS.items():
+  group=[v for v in db.values() if v.get('body_key')==key]
+  if len(group)!=2 or any(v.get('state')!='ready' or any(v.get(k) for k in ('answer','raw_answer','event_id','previous_event_id','editorial_correction')) for v in group):continue
+  q=body(state,key)
+  if not q or payload_id(q)!=key or hashlib.sha256(q.get('body','').encode()).hexdigest()!=digest or jma_product(q.get('feed'),q.get('source_url')) not in ('VPFJ50','VPFJ51'):continue
+  refs={f'https://www.data.jma.go.jp/developer/xml/data/{issued}_0_VPFJ{x}_{code}.xml' for x in ('50','51')}
+  if q.get('source_url') not in refs or set(q.get('source_refs',[]))!=refs:continue
+  rr=jma_roots(q)
+  if len(rr)!=2 or date_time(stamp)>now:continue
+  forms={};heads=[]
+  for r in rr:
+   c,h,b=(jma_child(r,x) for x in ('Control','Head','Body'))
+   if any(x is None for x in (c,h,b)) or jma_val(c,'Status')!='通常' or jma_val(c,'PublishingOffice')!=office or jma_val(h,'InfoType')!='発表' or (jma_val(h,'EventID'),jma_val(h,'Serial'),jma_val(h,'ReportDateTime'))!=(eid,serial,stamp):break
+   forms[jma_val(c,'Title')]=b;heads.append(jma_val(jma_child(h,'Headline'),'Text'))
+  if set(forms)!={'府県気象情報','府県気象解説情報'} or len(heads)!=2 or heads[0]!=heads[1] or not heads[0]:continue
+  old,new=forms['府県気象情報'],forms['府県気象解説情報'];plain=jma_val(jma_child(old,'Comment'),'Text')
+  if '終了します' not in plain or not any('終了します' in (x.text or '') for x in new.iter() if jma_local(x)=='Text'):continue
+  measured=[];context=[]
+  blocks=[x for x in new if x.get('type')=='観測実況']
+  if mode=='wind':
+   measured=_paired_wind_measurements(q,location='北海道')
+   if measured is None or len(measured)!=2 or {x['speed_mps'] for x in measured}!={28.2,35.3}:continue
+  elif mode=='snow':
+   if len(blocks)!=1:continue
+   for i in blocks[0].iter():
+    if jma_local(i)!='Item':continue
+    st=jma_child(i,'Station')
+    if st is None:continue
+    k=jma_child(i,'Kind');pr=jma_child(k,'Property') if k is not None else None
+    if pr is None or jma_val(pr,'Type')!='雪の実況':break
+    part=next((x for x in pr if jma_local(x) in ('SnowfallDepthPart','SnowDepthPart')),None)
+    if part is None:break
+    elem=next((x for x in part if jma_local(x) in ('SnowfallDepth','SnowDepth')),None)
+    if elem is None or elem.get('unit')!='cm' or not re.fullmatch(r'[0-9]+',elem.text or ''):break
+    measured.append({'station':jma_val(st,'Name'),'station_code':jma_val(st,'Code'),'element':unicodedata.normalize('NFKC',elem.get('type','')),'observed_at':jma_val(part,'Time'),'value_cm':int(elem.text)})
+   else:
+    if {(x['station'],x['value_cm']) for x in measured}!={('河口湖',10),('河口湖',9),('大月',6),('山中湖村',16)} or len(measured)!=4:continue
+    notices=[x.text for x in new.iter() if jma_local(x)=='Text' and x.text and '暫定基準で運用しています' in x.text]
+    if len(notices)!=1 or notices[0] not in plain:continue
+    context=notices
+   if len(measured)!=4 or not context:continue
+  elif blocks:continue
+  # Explanatory endings do not suppress related published cases. No warning
+  # status or reported damage is inferred from meteorological context.
+  if any((e.get('category')=='災害' and any(a in (e.get('event_name','')+' '+e.get('summary','')+' '+' '.join(x.get('title','') for x in e.get('articles',[]))) for a in aliases)) or any(x.get('url') in refs for x in e.get('articles',[])) for e in events if not e.get('merged_into')):continue
+  for v in group:
+   if v.get('jma_ai_lane'):v['jma_ai_ever']=True
+   v.pop('jma_ai_lane',None);v.update(state='jma_system_tracked',reason='jma_reviewed_explanatory_end',jma_explanatory_context={'original_body_key':key,'official_event_id':eid,'report_at':stamp,'headline':heads[0],'observations':measured,'historical_notices':context,'status':'explanatory_bulletin_ended','warning_release_not_inferred':True,'checked_at':now.isoformat()});n+=1
  return n
 
 # Exact reviewed VFVO51 periodic monitoring reports. An unchanged
@@ -2231,8 +2293,8 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  jma_stats['waiting_after']-=downward['archived'];jma_stats['jma_waiting_after']-=downward['archived'];jma_stats['reduced']+=downward['archived'];jma_stats['cumulative_system_tracked']+=downward['archived']
  parallel=archive_parallel_warning_details(state,db,now);jma_stats['parallel_warning_detail']=parallel
  jma_stats['waiting_after']-=parallel;jma_stats['jma_waiting_after']-=parallel;jma_stats['reduced']+=parallel;jma_stats['cumulative_system_tracked']+=parallel
- historical=archive_resolved_historical_warnings(state,db,events,now);jma_stats['resolved_historical_warning']=historical['resolved'];jma_stats['ninth_warning_audited']=historical['audited'];reviewed_explanations=archive_reviewed_warning_explanations(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now,yaeyama=True)+archive_iwate_reviewed_mixed_downgrade(state,db,events,now);jma_stats['reviewed_warning_explanations']=reviewed_explanations;rain_observations=archive_reviewed_rain_observations(state,db,events,now);jma_stats['reviewed_rain_observations']=rain_observations;rain_warning_explanations=archive_reviewed_rain_warning_explanations(state,db,events,now);jma_stats['reviewed_rain_warning_explanations']=rain_warning_explanations;jma_stats['reviewed_volcano_monitoring']=archive_reviewed_volcano_monitoring(state,db,events,now)
- jma_stats['waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring'];jma_stats['jma_waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring'];jma_stats['reduced']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring'];jma_stats['cumulative_system_tracked']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']
+ historical=archive_resolved_historical_warnings(state,db,events,now);jma_stats['resolved_historical_warning']=historical['resolved'];jma_stats['ninth_warning_audited']=historical['audited'];reviewed_explanations=archive_reviewed_warning_explanations(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now,yaeyama=True)+archive_iwate_reviewed_mixed_downgrade(state,db,events,now);jma_stats['reviewed_warning_explanations']=reviewed_explanations;rain_observations=archive_reviewed_rain_observations(state,db,events,now);jma_stats['reviewed_rain_observations']=rain_observations;rain_warning_explanations=archive_reviewed_rain_warning_explanations(state,db,events,now);jma_stats['reviewed_rain_warning_explanations']=rain_warning_explanations;jma_stats['reviewed_volcano_monitoring']=archive_reviewed_volcano_monitoring(state,db,events,now);jma_stats['reviewed_context_endings']=archive_reviewed_context_endings(state,db,events,now)
+ jma_stats['waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings'];jma_stats['jma_waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings'];jma_stats['reduced']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings'];jma_stats['cumulative_system_tracked']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']
  machine_stats=machine_quake_publications(state,db,events,public,outbox,now);volcano_published=machine_reviewed_suwanose_eruption(state,db,events,public,outbox,now);machine_stats['published_updates']+=volcano_published;machine_stats['published_rows']+=3*volcano_published;machine_stats['reviewed_eruption_published']=volcano_published;surge_published=machine_reviewed_nemuro_surge(state,db,events,public,outbox,now);machine_stats['published_updates']+=surge_published;machine_stats['published_rows']+=surge_published;machine_stats['reviewed_level4_surge_published']=surge_published;sak_published=machine_reviewed_sakurajima_activity(state,db,events,public,outbox,now);machine_stats['published_updates']+=sak_published;machine_stats['published_rows']+=2*sak_published;machine_stats['reviewed_sakurajima_activity_published']=sak_published;aso_published=machine_reviewed_aso_activity(state,db,events,public,outbox,now);machine_stats['published_updates']+=aso_published;machine_stats['published_rows']+=aso_published;machine_stats['reviewed_aso_activity_published']=aso_published
  recovered_updates+=machine_stats['published_updates']
  machine_stats['earlier_bulletins_archived']=archive_confirmed_quake_bulletins(state,db,events,now)
