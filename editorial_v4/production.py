@@ -150,7 +150,7 @@ def edit_report(q,answer,full_events,ask_fn):
    instructions+='\n本文に明示された単一の正式な公募開始を確認でき、既存候補なしならrelation=new_event、event_id=""、identity_matches=[]とする。再公募や前報が明示され先行の同一性が判断できないときはuncertainを選べる。申請・募集開始は新制度の施行・完結ではない。current_stageの例は「意見募集開始」。'
   else:
    instructions+='\nこれは意見公募結果の公式掲載であり、題名に「意見公募について」とあっても開始とは限らない。本文の結果の公示日、提出意見数、命令等の公布日、意見公募手続を実施しなかった旨、命令等を定めない旨、今後の決定予定を区別する。意見公募を省略したと明記される場合は開始・実施と書かない。結果公表の事実だけで制度の施行や完結を確定しない。完結はタイトルで明示された根拠がある場合だけで、結果のみならcompleted=false、completion_quote=""。既存候補なしで固有案件の公式結果と事実が明確なら、新規登録の候補としてrelation=new_eventを選べるが、先行案件との関係が不明ならuncertainを維持する。current_stageの例は「意見募集結果公表」「意見公募省略・公布」「意見募集結果公表・決定待ち」。本文に実際の公布日が記載されているときは公布済みであり、決定待ち・公布待ちと書かず、next_watchにも既に完了した公布や決定を将来の予定として記述しない。対象案を決定しない旨と修正案の募集開始は、その理由の明示に沿って書き、提出意見によって修正したと原因を推測しない。'
-  instructions+='\nconfidenceは事実と名称の証明の強さだけで判断する。根拠が十分ならhigh、矛盾や曖昧さがあればuncertain/low。タイトルに日付を伴う予定の明示がなければ本文の日時をschedulesに入れない。schedules=[]を返す。本文で確認できる日時は事実として要約や今後の確認事項に記述してよい。statusはscheduled/completed/cancelledのみ。形式例のuncertain/lowは初期値の指定ではない。'
+  instructions+='\nconfidenceは事実と名称の証明の強さだけで判断する。根拠が十分ならhigh、矛盾や曖昧さがあればuncertain/low。タイトルに日付を伴う予定の明示がなければ本文の日時をschedulesに入れない。schedules=[]を返す。本文で確認できる日時は事実として要約や今後の確認事項に記述する。e-Govの受付締切日時が本文に明示される場合は、日本時間の年月日・時分を正確にnext_watchへ記載し、「本文に予定の記載なし」としない。0時はその日の開始、23時59分はその日の末尾として区別する。ただしタイトルに日付がない場合schedules=[]の制約は維持する。意見公募を省略した公式公示の「提出意見」欄が空なら意見0件・提出なしと断定しない。「公募を実施しなかった」とだけ記述し、具体的意見数は明示の数値がある場合だけ記載する。statusはscheduled/completed/cancelledのみ。形式例のuncertain/lowは初期値の指定ではない。'
   return ask_fn({'model':c.entry.MODEL,'instructions':instructions,'input':dump(context),'text':{'format':egov_opening_schema(article['url'],article['title'])}})
  if q.get('feed') in ('egov_list','egov_result') and len(full_events)==1 and full_events[0].get('articles'):
   instructions+='\n既存案件が一致する場合だけsame_event。件名の一致だけで同一確定しない。公募番号が異なる場合は先行の再募集との明示関係など追加の公式根拠を必要とする。確証なしならuncertain・event_id空・identity_matches=[]。引用は短い原文部分2つまで。'
@@ -344,6 +344,33 @@ def repair_aftershock_audit(state,db,events,public,outbox,now):
    v.pop('jma_ai_lane',None);v.pop('format_error',None)
    v.update(state='accepted',event_id=eid,reason='operator_verified_aftershock_revision')
  return sum(map(len,groups))
+
+def operator_attach_actual_aftershock_end(state,db,events,public,outbox,now):
+ # Exact verified follow-up of the previously published planned termination.
+ # The end of the special advisory is not the end of the earthquake risk.
+ key='eb24643c28596454b44475ed0168e50c9a3a6880b1e6d309e75cd22f069e3948';eid='295bf72a-ce9b-545e-b81d-e225d755a249';prior_key='11a5f01680bc65744a39b842d23729d846574d859679f9de883b69851b236de6'
+ group=[v for v in db.values() if v.get('body_key')==key]
+ if not group or any(v.get('state')!='ready' or v.get('raw_answer') or v.get('editorial_correction') or v.get('event_id') for v in group):return 0
+ q=body(state,key);old=body(state,prior_key)
+ if not q or not old or q.get('feed')!='hbcv' or q.get('body_kind')!='publisher_article_body' or date_time(q.get('date'))>now:return 0
+ if any(x not in q['body'] for x in ('18日の地震','北海道・三陸沖後発地震注意情報','別海町で最大震度5強','呼びかけは25日午後10時で終わりました','日ごろからの備えを続けてほしい')):return 0
+ if any(x not in old['body'] for x in ('北海道・三陸沖後発地震注意情報','別海町','25日午後10時で終了すると明らかにしました')):return 0
+ e=next((x for x in events if x['event_id']==eid),None);v=next((x for x in public if x['event_id']==eid),None);path=state/'tracking'/(eid+'.json');priv=load(path,None);o=outbox.get(eid,{})
+ if not e or not v or e!=v or not priv or e.get('current_stage')!='特別な注意の呼びかけ終了予定を発表' or o.get('status') in ('conflict','withdrawn_editorial') or any(a.get('url')==q['source_url'] for item in events for a in item.get('articles',[])):return 0
+ if not any(a.get('verified_body_key')==prior_key for a in priv.get('articles',[])) or not any(a.get('verified_body_key')==prior_key for a in e.get('articles',[])):return 0
+ a=event_article(q);prev=event_article(old);ident=['北海道・三陸沖後発地震注意情報','別海町'];summary='12月18日21時54分ごろ、北海道東方沖で地震が発生し、最大震度5強を観測した。長周期地震動は北海道・宮城県で最大階級2。気象庁は19日0時15分に震源要素を更新し、M7.4、精査したMw7.1とした。北海道・三陸沖後発地震注意情報の特別な呼びかけは25日22時に終了したことが26日の報道で確認された。日頃の地震への備えは継続するよう呼びかけている。'
+ report={'relation':'same_event','event_id':eid,'confidence':'high','multi_event':False,'meaningful_change':True,'evidence_urls':[a['url']], 'identity_matches':[{'incoming_url':a['url'],'existing_url':prev['url'],'anchors':[{'kind':'case' if n==0 else 'detail','value':x,'incoming_quote':x,'existing_quote':x} for n,x in enumerate(ident)]}], 'progress_evidence':[{'url':a['url'],'quote':'呼びかけは25日午後10時で終わりました'}],'schedules':[],'completed':False,'completion_quote':'','current_stage':'特別な注意の呼びかけ終了','summary':summary,'latest':'12月25日22時に特別な注意の呼びかけが終了したことを26日のHBC報道で確認。日頃の備えは引き続き必要。','next_watch':'気象庁などの今後の発表を確認する。'}
+ priv=copy.deepcopy(priv);before=priv.get('progress_count',0)
+ try:
+  apply_report(priv,[a],report,now)
+  if priv.get('progress_count',0)!=before+1:raise UpdateHeld('aftershock_actual_end_progress')
+  priv['progress_history'][-1]['private_full_body']=True
+  pub=public_event(priv);pub.pop('editorial_audit_history',None);validate_saved_update(e,pub)
+  if publication_issues(pub):return 0
+ except UpdateHeld:return 0
+ baseline=o.get('base_digest') if o.get('status')=='prepared' else _hash(e);outbox[eid]={'base_digest':baseline,'event':pub,'status':'prepared'};atomic_save(path,priv);events[events.index(e)]=pub;public[public.index(v)]=pub
+ for row in group:row.update(state='accepted',event_id=eid,reason='operator_verified_actual_aftershock_end',operator_review={'decision':'advice_end_confirmed_not_earthquake_completion','prior_body_key':prior_key,'at':now.isoformat()})
+ return len(group)
 
 def quake_case_candidates(q,events,state):
  base=CaseSearch(events)(q['rss_title'],q['date']);qid=earthquake_identity(q)
@@ -696,6 +723,79 @@ def known_later_warning_transition(q,state):
   if any(k in current and current[k]<stamp and (stamp-current[k]).total_seconds()<=7*86400 for k in t.get('track_keys',[])):return True
  return False
 
+# Archive historical warning issuances only with complete, later, exact
+# official downward proof covering EVERY newly issued serious warning and
+# without a possible public disaster case. No inference from timestamps alone.
+_NINTH_WARNING_KEYS={'51eb498fb66bbf757d362ee0bc6442acde5a596939c07dbcc43cd831386047d9':(1,'jma_known_later_transition','インフラ・地域'),'925d0df6240a0c32a34aca2104dad0c7e893b98e4933b843816afa4979b107ea':(13,'unresolved','災害')}
+
+def archive_resolved_historical_warnings(state,db,events,now):
+ by_key={}
+ for v in db.values():
+  if v.get('body_key'):by_key.setdefault(v['body_key'],[]).append(v)
+ later={}
+ for key,group in by_key.items():
+  for v in group:
+   t=v.get('jma_warning_transition') or {};stamp=date_time(t.get('report_at'))
+   if v.get('state')=='jma_system_tracked' and t.get('decision')=='official_downward_transition_private' and stamp and stamp<=now:
+    later[key]=(stamp,set(t.get('track_keys',[])));break
+ if not later:return {'resolved':0,'audited':0}
+ # Existing public related-case guard mirrors the earlier release rule.
+ official=[];unknown=[];generic=[];weather=re.compile(r'警報|注意報|大雨|豪雨|洪水|大雪|暴風|高波|波浪|竜巻|土砂災害|高潮|冠水|浸水|落雷|強風|台風')
+ for e in events:
+  if e.get('category')!='災害' or e.get('merged_into') or e.get('publication_status')=='held':continue
+  for a in e.get('articles',[]):
+   t=date_time(a.get('published'));u=a.get('url','');key=a.get('verified_body_key')
+   if not t:continue
+   if 'www.data.jma.go.jp/developer/xml/data/' in u and re.search(r'_VPWW(?:53|54|55|56|57|58|59|60|61)_',u):
+    old=body(state,key) if key else None;facts=warning_facts(old) if old and old.get('source_url')==u else None
+    if facts:official.append((t,{jma_track_key(f) for f in facts[0] if f['phenomenon']},u))
+    else:unknown.append((t,u))
+   elif weather.search(e.get('event_name','')+' '+a.get('title','')):generic.append((t,u))
+ result={'resolved':0,'audited':0};proofs={}
+ for key,group in by_key.items():
+  plan=_NINTH_WARNING_KEYS.get(key)
+  if any(v.get('event_id') or v.get('previous_event_id') or v.get('editorial_correction') or v.get('row',{}).get('feed')!='jma_extra' for v in group):continue
+  if plan:
+   seq,reason,category=plan
+   if any(v.get('state')!='review' or v.get('reason')!=reason or v.get('answer',{}).get('category')!=category for v in group):continue
+   audit=_exact_audit(state,seq,'classification',run=_NINTH_RUN)
+   if not audit:continue
+   inp,reply=audit;raw=reply.get(inp.get('id'))
+   if not raw or any(v.get('raw_answer')!=raw for v in group):continue
+  elif any(v.get('state') not in ('ready','review') or v.get('state')=='review' and v.get('reason')!='jma_large_verified_body_needs_structured_adjudication' or v.get('raw_answer') or v.get('answer') or v.get('jma_system',{}).get('mode')!='warning_ai' for v in group):continue
+  q=body(state,key)
+  if not q:continue
+  if plan and any(inp.get(k)!=q.get(k) for k in ('body','source_url','date','feed','rss_title')):continue
+  code=jma_product(q.get('feed'),q.get('source_url'))
+  signature=parallel_warning_signature(q) if code in ('VPWW53','VPWW54') else specific_warning_identity(q,code)
+  if not signature:continue
+  facts=warning_facts(q)
+  new=[f for f in facts[0] if f['status']=='発表']
+  if not new or any(f['status'] in ('解除','警報から注意報') for f in facts[0]) or any('警報' not in f['kind'] or '注意報' in f['kind'] or '特別警報' in f['kind'] or '危険警報' in f['kind'] for f in new):continue
+  needed={jma_track_key(f) for f in new};stamp=date_time(new[0]['report_at']);office=new[0]['office'];u=q['source_url']
+  if not stamp or stamp>=now or any(date_time(f['report_at'])!=stamp or f['office']!=office for f in new):continue
+  if any(src==u or k&needed and abs((t-stamp).total_seconds())<=7*86400 for t,k,src in official) or any(src==u or abs((t-stamp).total_seconds())<=7*86400 for t,src in unknown) or any(src==u or abs((t-stamp).total_seconds())<=3*86400 for t,src in generic):continue
+  matches=[]
+  for lk,(when,keys) in sorted(later.items(),key=lambda a:a[1][0]):
+   if not 0<(when-stamp).total_seconds()<=7*86400 or not needed.issubset(keys):continue
+   if lk not in proofs:
+    old=body(state,lk);proofs[lk]=warning_downward_transition(old) if old else None
+   proof=proofs[lk]
+   if not proof:continue
+   actual={jma_track_key(f) for f in proof['changes'] if f['office']==office and date_time(f['report_at'])==when}
+   if needed.issubset(actual):matches.append((lk,when));break
+  if not matches:continue
+  later_key,when=matches[0]
+  for v in group:
+   if plan:
+    v['ninth_warning_exact_audit']={'run':_NINTH_RUN,'sequence':seq,'before':copy.deepcopy(v.get('answer')),'raw_answer':copy.deepcopy(v.get('raw_answer')),'at':now.isoformat()}
+    v['answer']=dict(v['answer'],category='災害',route='continuation_candidate',source='sufficient',link='prior_missing',progress='changed',reason='公式波浪警報の発表と後続の全14地域の警報から注意報への移行を確認。実災害や現行警報として新規掲載せず、履歴を保存。')
+    v['editorial_correction']='2026-12-26-ninth-audit';result['audited']+=1
+   if v.get('jma_ai_lane') or v.get('raw_answer'):v['jma_ai_ever']=True
+   v.pop('jma_ai_lane',None)
+   v.update(state='jma_system_tracked',reason='jma_resolved_historical_warning',jma_historical_warning={'original_body_key':key,'later_body_key':later_key,'issue_at':stamp.isoformat(),'downward_at':when.isoformat(),'track_keys':sorted(needed),'public_case_matches':[],'verified_at':now.isoformat()});result['resolved']+=1
+ return result
+
 def apply_outbox(events,public,outbox):
  applied=0
  for k,item in outbox.items():
@@ -894,7 +994,7 @@ def correct_verified_tracking_event(state,db,events,public,outbox,spec,now,*,run
  if not group or any(v.get('state')!='accepted' or v.get('event_id')!=eid or v.get('editorial_correction') for v in group):return 0
  q=body(state,key)
  from pending_peer import _egov_case
- if not q or q.get('feed')!='egov_result' or not _egov_case(q) or _egov_case(q)[0]!=case or any(f not in q['body'] for f in source_facts):return 0
+ if not q or q.get('feed') not in ('egov_list','egov_result') or not _egov_case(q) or _egov_case(q)[0]!=case or any(f not in q['body'] for f in source_facts):return 0
  audit=_exact_audit(state,seq,'tracking',run=run)
  if not audit:return 0
  i,answer=audit
@@ -970,6 +1070,13 @@ _FIFTH_TRACKING_AUDIT=(23,'c28444fc7b6a32f8e5079d8a65f981d0f0bbb972bc0732b53f6cd
  'c189bfa6-662d-561d-ab98-2d85e4ebee68','410080081',
  ('命令等の公布日 2026年12月23日','意見公募手続を実施しておりません。'),
  {'next_watch':('公布済みのため、追加の公布予定はありません。今後は関連する運用通知や周辺改正の有無を確認します。','公布済み。本文に今後の予定の記載はない。関連する運用通知や改正の有無を確認する。')})
+
+_NINTH_RUN='51873044204'
+_NINTH_TRACKING_AUDIT=(
+ (4,'3760572cf511ee7991103be1242b6651b7e6febe4c50a12a9a55f7dd4fe64e86','ba12272f-2589-5107-9a60-9a84c6fbf8a8','495260290',('受付開始日時 2026年12月24日9時30分','受付締切日時 2027年1月24日23時59分'),{'summary':('厚生労働大臣が定める現物給与の価額を改正する告示案について、意見募集が開始された。募集期限は2027年1月24日まで。','厚生労働大臣が定める現物給与の価額の改正案について、12月24日に意見募集が始まった。受付締切は2027年1月24日23時59分。'),'next_watch':('本文に予定の記載なし','2027年1月24日23時59分の受付締切後、意見募集結果と改正の決定を確認する。')}),
+ (12,'38c89dc509ae611db9304614136631ee870df26233cadd6188e089f8528d1329','1879d9c3-eff4-5e5c-a311-1d78c6bf81a6','410080080',('命令等の公布日 2026年12月24日','意見公募手続を実施しておりません。'),{'summary':('国税通則法の調査関係通達の一部改正について、意見公募を行わずに公布・公示した案件です。提出意見はなく、手続省略の理由も記載されています。','国税通則法の調査関係通達の一部改正について、12月24日に公布・公示された。税制改正に伴う法令解釈通達の改正であるため、意見公募手続を行わなかったことが示されている。')}),
+ (20,'4be6ca9e9426e896ed6d7aa3592d4604bda6dd1521b0aae7e9c324f94a101f6e','5434ef13-29c7-50cd-b5a7-21ba9b5f7305','495260325',('受付開始日時 2026年12月24日0時0分','受付締切日時 2027年1月25日0時0分'),{'summary':('障害者雇用促進法施行規則の改正省令案について、厚生労働省が意見募集を開始した。受付は2026年12月24日から2027年1月25日まで。','障害者雇用促進法施行規則の改正省令案について、厚生労働省が意見募集を開始した。受付は2026年12月24日0時から2027年1月25日0時まで。'),'next_watch':('受付締切日時の到来後に結果や後続手続の有無を確認する。','2027年1月25日0時の受付締切後、結果や後続手続を確認する。')}),
+)
 
 def fifth_audit_corrections(state,db,events,public,outbox,now):
  visible=correct_verified_tracking_event(state,db,events,public,outbox,_FIFTH_TRACKING_AUDIT,now,run=_FIFTH_RUN)
@@ -1251,6 +1358,8 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  audited_visible,audited_classification=fourth_audit_corrections(state,db,events,public,outbox,now)
  fifth_visible,fifth_rows=fifth_audit_corrections(state,db,events,public,outbox,now)
  audited_visible+=fifth_visible;audited_classification+=fifth_rows
+ ninth_visible=sum(correct_verified_tracking_event(state,db,events,public,outbox,x,now,run=_NINTH_RUN) for x in _NINTH_TRACKING_AUDIT)
+ audited_visible+=ninth_visible
  if audited_visible or audited_classification:
   atomic_save(state/'queue.json',db);atomic_save(state/'publication_outbox.json',outbox);persist()
   if audited_visible:atomic_save('events.json',events);atomic_save('public_events.json',public)
@@ -1324,6 +1433,8 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  jma_stats['waiting_after']-=downward['archived'];jma_stats['jma_waiting_after']-=downward['archived'];jma_stats['reduced']+=downward['archived'];jma_stats['cumulative_system_tracked']+=downward['archived']
  parallel=archive_parallel_warning_details(state,db,now);jma_stats['parallel_warning_detail']=parallel
  jma_stats['waiting_after']-=parallel;jma_stats['jma_waiting_after']-=parallel;jma_stats['reduced']+=parallel;jma_stats['cumulative_system_tracked']+=parallel
+ historical=archive_resolved_historical_warnings(state,db,events,now);jma_stats['resolved_historical_warning']=historical['resolved'];jma_stats['ninth_warning_audited']=historical['audited']
+ jma_stats['waiting_after']-=historical['resolved'];jma_stats['jma_waiting_after']-=historical['resolved'];jma_stats['reduced']+=historical['resolved'];jma_stats['cumulative_system_tracked']+=historical['resolved']
  machine_stats=machine_quake_publications(state,db,events,public,outbox,now)
  recovered_updates+=machine_stats['published_updates']
  machine_stats['earlier_bulletins_archived']=archive_confirmed_quake_bulletins(state,db,events,now)
@@ -1333,6 +1444,8 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  aftershock_repaired=repair_aftershock_audit(state,db,events,public,outbox,now)
  machine_stats['aftershock_audit_rows_resolved']=aftershock_repaired
  recovered_updates+=bool(aftershock_repaired)
+ actual_end=operator_attach_actual_aftershock_end(state,db,events,public,outbox,now);machine_stats['aftershock_actual_end_attached']=actual_end
+ recovered_updates+=bool(actual_end)
  # Save even XML beyond the former AI detail cap; if local proof cannot
  # resolve it, hold for structured adjudication rather than refetch or
  # send an arbitrarily large payload to a paid model.
