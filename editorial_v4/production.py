@@ -1574,6 +1574,28 @@ def legacy_operator_publications(state,db,events,public,outbox,now):
     apply_report(e,[a,b],report,now,initial=True);e['v1_enriched']=True
     if publish(e,None):mark(ka,eid,'operator_verified_north_safari','accepted');mark(kb,eid,'operator_verified_north_safari','accepted');count+=1
    except UpdateHeld:pass
+ # Fiscal projections and next-year budget planning are one policy case.
+ # January's exhaustion projection is explicitly conditional; never turn
+ # the old relay's bankruptcy language into a confirmed bankruptcy finding.
+ if all(u in found for u in legacy_operator.FINANCE_URLS):
+  parts=[found[u] for u in legacy_operator.FINANCE_URLS];articles=[event_article(q) for k,q in parts]
+  a,b,c=articles;eid=str(uuid.uuid5(uuid.NAMESPACE_URL,'news-now:sapporo-fiscal-projection-budget-2026'))
+  ident='今後10年間の財政推計'
+  matching=[e for e in events if e.get('event_id')==eid or ('札幌' in e.get('event_name','') and any(x in e.get('event_name','') for x in ('財政推計','財政運営','財政危機','財政破綻','令和9年度予算編成'))) or any(x.get('url') in legacy_operator.FINANCE_URLS for x in e.get('articles',[]))]
+  proof=(('2026年1月28日','毎年の予算編成における収支不足を基金で補填し続けた場合','令和13年度には基金が枯渇する見込み','なお210億円を要する状況'),('2026年10月29日','10月14日','建設事業費の抑制','全体の数量はやはり一定程度抑えていく必要'),('令和9年度予算要求の概要(令和8年12月9日公表)','令和9年度予算編成方針(令和8年10月14日公表)'))
+  if len(matching)==1 and matching[0].get('publication_status')!='held' and all(any(x.get('url')==art['url'] and x.get('verified_body_key')==k for x in matching[0].get('articles',[])) for (k,q),art in zip(parts,articles)):
+   for k,q in parts:mark(k,matching[0]['event_id'],'operator_verified_sapporo_finance','accepted')
+  elif not matching and all(all(x in q['body'] for x in pp) for (k,q),pp in zip(parts,proof)) and not any(excluded(x,load_corrections()) for x in articles):
+   e={'event_id':eid,'event_name':'札幌市の今後10年間の財政推計・令和9年度予算編成','category':'政策・制度','tracking_value':'high','created_at':date_time(parts[0][1]['date']).isoformat(),'articles':[]}
+   text='札幌市は2026年1月28日、当初予算で基金活用額210億円を見込み、毎年の収支不足を基金で補い続ければ2031年度に基金が枯渇するとの条件付き財政推計を示した。10月14日に令和9年度予算編成方針を公表し、10月29日の市長会見では公共施設の更新需要や物価高などを踏まえ、建設事業の総量抑制が必要と説明した。12月9日に各部局の令和9年度予算要求の概要が公表された。財政破綻が確定したとの発表ではない。'
+   def anchors(incoming,values):return {'incoming_url':incoming['url'],'existing_url':a['url'],'anchors':[{'kind':'case' if i==0 else 'detail','value':x,'incoming_quote':x,'existing_quote':x} for i,x in enumerate(values)]}
+   report={'relation':'new_event','confidence':'high','multi_event':False,'event_id':'','meaningful_change':False,'current_stage':'令和9年度予算要求公表・編成中','summary':text,'latest':'12月9日、札幌市は各部局の令和9年度予算要求の概要を公開した。','next_watch':'予算査定、基金残高見通し、建設事業費の抑制内容と正式予算の決定を確認する。','completed':False,'completion_quote':'','evidence_urls':[x['url'] for x in articles],'identity_matches':[anchors(b,('財政状況','建設事業費')),anchors(c,('令和9年度','予算編成'))],'event_identity':{'value':ident,'url':a['url'],'quote':ident},'progress_evidence':[],'schedules':[]}
+   try:
+    apply_report(e,articles,report,now,initial=True);e['v1_enriched']=True
+    if publish(e,None):
+     for k,q in parts:mark(k,eid,'operator_verified_sapporo_finance','accepted')
+     count+=1
+   except UpdateHeld:pass
  # Any unresolved manually selected source remains explicit private review.
  for url,(key,q) in found.items():
   for v in db.values():

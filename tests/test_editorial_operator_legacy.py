@@ -10,10 +10,10 @@ from pending_triage import group_key
 class OperatorLegacyTests(unittest.TestCase):
     def test_finite_sources_are_only_existing_approved_hosts(self):
         db={};now='2026-12-26T00:00:00+09:00'
-        self.assertEqual(l.prepare_sources(db,p.merge_rows,now),7)
+        self.assertEqual(l.prepare_sources(db,p.merge_rows,now),10)
         self.assertTrue(all(x['operator_manual_source'] for x in db.values()))
         self.assertEqual(l.prepare_sources(db,p.merge_rows,now),0)
-        self.assertEqual(len(db),7)
+        self.assertEqual(len(db),10)
         self.assertFalse(any('news.google.com' in x['row']['url'] for x in db.values()))
     def test_operator_only_cannot_call_paid_ai(self):
         with tempfile.TemporaryDirectory() as d:
@@ -138,3 +138,16 @@ class OperatorLegacyTests(unittest.TestCase):
                 r=rows[u];q={'feed':r['feed'],'publisher':r['publisher'],'source_url':u,'rss_title':r['title'],'date':r['date'],'body_kind':'publisher_article_body','body':text,'source_refs':[u]};key=p.archive(st,q);db[u]={'row':r,'state':'ready','body_key':key,'operator_manual_source':True}
             e=[];v=[];o={};self.assertEqual(p.legacy_operator_publications(st,{u:copy.deepcopy(db[u]) for u in l.SAFARI_URLS},e,v,o,now),0)
             self.assertEqual(p.legacy_operator_publications(st,db,e,v,o,now),1);self.assertEqual(len(v),1);self.assertEqual(v[0]['category'],'企業・組織');self.assertEqual(v[0]['article_count'],2);self.assertTrue(all(not a['description'] for a in v[0]['articles']));self.assertEqual(db[l.SAFARI_URLS[0]]['event_id'],db[l.SAFARI_URLS[1]]['event_id']);self.assertNotEqual(db[l.SCHOOL_URL].get('event_id'),db[l.SAFARI_URLS[0]]['event_id']);self.assertEqual(p.legacy_operator_publications(st,db,e,v,o,now),0)
+
+    def test_finance_case_keeps_conditional_projection_and_three_official_sources(self):
+        with tempfile.TemporaryDirectory() as d:
+            st=Path(d);now=datetime(2026,12,26,tzinfo=timezone.utc);rows={x['url']:x for x in l.source_rows()};db={}
+            data=dict(zip(l.FINANCE_URLS,('2026年1月28日 今後10年間の財政推計。なお210億円を要する状況。毎年の予算編成における収支不足を基金で補填し続けた場合、令和13年度には基金が枯渇する見込み。財政状況と建設事業費、令和9年度予算編成。','2026年10月29日 10月14日発表の建設事業費の抑制。財政状況を踏まえ全体の数量はやはり一定程度抑えていく必要。','令和9年度予算要求の概要(令和8年12月9日公表)。令和9年度予算編成方針(令和8年10月14日公表)。')))
+            for u,text in data.items():
+                r=rows[u];q={'feed':r['feed'],'publisher':r['publisher'],'source_url':u,'rss_title':r['title'],'date':r['date'],'body_kind':'publisher_article_body','body':text,'source_refs':[u]};key=p.archive(st,q);db[u]={'row':r,'state':'ready','body_key':key,'operator_manual_source':True}
+            e=[];v=[];out={};partial={u:copy.deepcopy(db[u]) for u in l.FINANCE_URLS[:2]}
+            self.assertEqual(p.legacy_operator_publications(st,partial,e,v,out,now),0)
+            self.assertEqual(p.legacy_operator_publications(st,db,e,v,out,now),1)
+            self.assertEqual(len(v),1);self.assertEqual(v[0]['category'],'政策・制度');self.assertEqual(v[0]['article_count'],3)
+            self.assertIn('補い続ければ2031年度に基金が枯渇',v[0]['summary']);self.assertIn('財政破綻が確定したとの発表ではない',v[0]['summary'])
+            self.assertTrue(all(not a['description'] for a in v[0]['articles']));self.assertEqual(p.legacy_operator_publications(st,db,e,v,out,now),0)
