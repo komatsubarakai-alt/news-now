@@ -131,3 +131,23 @@ class ParallelWarning(unittest.TestCase):
    self.assertEqual(db['a']['state'],'jma_system_tracked');self.assertEqual(db['a']['jma_historical_warning']['verified_wind_parallel_body_key'],kb)
    self.assertEqual(p.body(st,ka),a);self.assertEqual(p.body(st,kc),c)
    self.assertEqual(p.archive_resolved_historical_warnings(st,db,[],NOW)['resolved'],0)
+
+ def test_nagano_exact_historical_notice_parallel_only(self):
+  notice='［危険警報・氾濫特別警報の発表状況］\nなし\n［お知らせ］\n令和８年４月１８日に発生した長野県北部の地震で、揺れの大きかった大町市については、土砂災害に関する警報等の発表基準について通常より引き下げた暫定基準で運用しています。'
+  def make(code,office='長野地方気象台',extra='',area='150010'):
+   q=issue(code,area=area);r=j.roots(q)[0];c=j.child(r,'Control');j.child(c,'PublishingOffice').text=office;b=j.child(r,'Body');j.child(b,'Notice').text=notice+extra;q['body']=compact_xml(ET.tostring(r,encoding='unicode'));return q
+  a,b=make('VPWW53'),make('VPWW54')
+  self.assertIsNotNone(j.parallel_warning_signature(a))
+  self.assertEqual(j.parallel_warning_signature(a),j.parallel_warning_signature(b))
+  self.assertIsNone(j.parallel_warning_signature(make('VPWW54',office='別地方気象台')))
+  self.assertIsNone(j.parallel_warning_signature(make('VPWW54',extra='\n現在、新しい基準変更を発表。')))
+  self.assertNotEqual(j.parallel_warning_signature(a),j.parallel_warning_signature(make('VPWW54',area='150020')))
+  with tempfile.TemporaryDirectory() as d:
+   st=Path(d);ka,kb=p.archive(st,a),p.archive(st,b);db={'a':row(a,ka),'b':row(b,kb)}
+   for v in db.values():v.update(state='review',reason='jma_large_verified_body_needs_structured_adjudication',jma_system={'mode':'warning_ai'})
+   self.assertEqual(p.archive_parallel_warning_details(st,db,NOW),1)
+   self.assertEqual(db['a']['state'],'review')
+   self.assertEqual(db['b']['state'],'jma_system_tracked')
+   self.assertEqual(p.body(st,ka),a)
+   self.assertEqual(p.body(st,kb),b)
+   self.assertEqual(p.archive_parallel_warning_details(st,db,NOW),0)
