@@ -19,3 +19,16 @@ class ReviewedVolcanoMonitoring(unittest.TestCase):
    self.assertEqual(p.archive_reviewed_volcano_monitoring(state,db,[],now),1)
    self.assertEqual(db['a']['jma_volcano_context']['status'],'継続');self.assertEqual(p.body(state,key),q)
    self.assertEqual(p.archive_reviewed_volcano_monitoring(state,db,[],now),0)
+
+class ReviewedEruptionProof(unittest.TestCase):
+ def test_missing_or_edited_official_sources_stay_pending(self):
+  now=p.date_time('2026-12-26T13:00:00+09:00')
+  ledger={k:{'body_key':k,'state':'ready'} for k in p._SUWANOSE_ERUPTION_KEYS}
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'body',return_value=None):
+   st=Path(d);events=[];public=[];outbox={}
+   missing=copy.deepcopy(ledger);missing.pop(p._SUWANOSE_ERUPTION_KEYS[1])
+   self.assertEqual(p.machine_reviewed_suwanose_eruption(st,missing,events,public,outbox,now),0)
+   edited=copy.deepcopy(ledger);edited[p._SUWANOSE_ERUPTION_KEYS[1]]['raw_answer']={'keep':True}
+   self.assertEqual(p.machine_reviewed_suwanose_eruption(st,edited,events,public,outbox,now),0)
+   self.assertEqual(p.machine_reviewed_suwanose_eruption(st,ledger,events,public,outbox,now),0)
+   self.assertEqual(public,[]);self.assertEqual(outbox,{})

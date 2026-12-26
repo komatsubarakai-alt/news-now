@@ -1328,6 +1328,67 @@ def archive_reviewed_volcano_monitoring(state,db,events,now):
   v.update(state='jma_system_tracked',reason='jma_reviewed_volcano_monitoring',jma_volcano_context={'original_body_key':key,'official_event_id':code,'volcano':name,'alert_level':jma_val(kind,'Name'),'status':'継続','report_at':stamp.isoformat(),'official_headline':fields['VolcanoHeadline'],'next_advisory':fields['NextAdvisory'],'checked_at':now.isoformat()});n+=1
  return n
 
+# Exact reviewed eruption observations and later weekly official report.
+# The first two specify one eruption by volcano code AND target time.
+# The third explicitly confirms that event and the following day's ashfall.
+_SUWANOSE_ERUPTION_KEYS=(
+ '436ee6db0907af6c3f9ed58f3f6dcb60fae41d75ef0e00bb4903cba214d8f731',
+ 'bf4ad0c4930206676a271ccb267115e71e8b3518a36ee0696ed4ddfeb2ab2dbd',
+ '2e98b0ce3a68cbd4fa038a7553677850c1a89a9138e4f7b1046e0a19ca9027c6')
+def machine_reviewed_suwanose_eruption(state,db,events,public,outbox,now):
+ keys=_SUWANOSE_ERUPTION_KEYS
+ by={k:[v for v in db.values() if v.get('body_key')==k] for k in keys}
+ if any(len(group)!=1 or group[0].get('state')!='ready' or any(group[0].get(x) for x in ('answer','raw_answer','event_id','previous_event_id','editorial_correction')) for group in by.values()):return 0
+ qs=[body(state,k) for k in keys]
+ if any(not q or payload_id(q)!=k for q,k in zip(qs,keys)):return 0
+ target='2026-12-22T10:29:00+09:00';reports=[]
+ for q,prod in zip(qs[:2],('VFVO52','VFVO60')):
+  if jma_product(q.get('feed'),q.get('source_url'))!=prod: return 0
+  rr=jma_roots(q)
+  if len(rr)!=1:return 0
+  c,h,b=(jma_child(rr[0],x) for x in ('Control','Head','Body'))
+  if any(x is None for x in (c,h,b)) or jma_val(c,'Status')!='通常' or jma_val(h,'InfoType')!='発表' or jma_val(h,'TargetDateTime')!=target:return 0
+  info=jma_child(b,'VolcanoInfo');obs=jma_child(b,'VolcanoObservation')
+  if info is None or obs is None:return 0
+  names={x.text for x in info.iter() if jma_local(x)=='Name'};codes={x.text for x in info.iter() if jma_local(x)=='Code'}
+  if not {'噴火','諏訪之瀬島'}.issubset(names) or not {'52','511'}.issubset(codes):return 0
+  hs=[x for x in obs.iter() if jma_local(x)=='PlumeHeightAboveCrater']
+  if len(hs)!=1 or hs[0].text!='1000' or hs[0].get('unit')!='m':return 0
+  reports.append(date_time(jma_val(h,'ReportDateTime')))
+ if any(t is None for t in reports) or not date_time(target)<reports[0]<=reports[1]<=now:return 0
+ q=qs[2];rr=jma_roots(q)
+ if len(rr)!=1 or jma_product(q.get('feed'),q.get('source_url'))!='VFVO51':return 0
+ c,h,b=(jma_child(rr[0],x) for x in ('Control','Head','Body'))
+ if any(x is None for x in (c,h,b)) or jma_val(c,'Status')!='通常' or jma_val(h,'InfoType')!='発表' or jma_val(h,'EventID')!='511':return 0
+ content=jma_child(b,'VolcanoInfoContent')
+ if content is None:return 0
+ act=jma_val(content,'VolcanoActivity');headline=jma_val(content,'VolcanoHeadline')
+ if not all(t in act for t in ('御岳（おたけ）火口では、２２日に噴火が発生しました。','火口縁上１０００ｍまで上がりました。','２３日に降灰が確認されました。')) or 'レベル２' not in headline or '継続' not in headline:return 0
+ follow=date_time(jma_val(h,'ReportDateTime'))
+ if not follow or not reports[1]<follow<=now:return 0
+ articles=[event_article(q) for q in qs]
+ refs={u for a in articles for u in a.get('source_refs',[a['url']])}
+ if any('諏訪之瀬島' in (e.get('event_name','')+' '+e.get('summary','')+' '+' '.join(a.get('title','') for a in e.get('articles',[]))) or any(a.get('url') in refs for a in e.get('articles',[])) for e in events):return 0
+ if any(excluded(a,load_corrections()) for a in articles):return 0
+ eid=str(uuid.uuid5(uuid.NAMESPACE_URL,'news-now:jma:eruption:511:'+target))
+ if eid in outbox:return 0
+ summary='12月22日10時29分、鹿児島県の諏訪之瀬島・御岳火口で噴火が発生しました。気象庁は噴煙が火口縁上1,000メートルまで上がったと発表しました。23日には集落で降灰が確認され、25日の解説情報では噴火警戒レベル2（火口周辺規制）が継続しています。'
+ e={'event_id':eid,'event_name':'諏訪之瀬島・御岳火口の噴火（12月22日）','category':'災害','tracking_value':'medium','created_at':now.isoformat(),'articles':[]}
+ report={'relation':'new_event','confidence':'high','multi_event':False,'event_id':'','meaningful_change':False,'current_stage':'噴火・降灰確認','summary':summary,'latest':summary,'next_watch':'気象庁の噴火情報、降灰の状況、警戒レベルの変更','completed':False,'completion_quote':'','evidence_urls':[a['url'] for a in articles],'identity_matches':[{'incoming_url':a['url'],'existing_url':articles[0]['url'],'anchors':[{'kind':'case' if i==0 else 'detail','value':word,'existing_quote':word,'incoming_quote':word} for i,word in enumerate(('諏訪之瀬島','御岳火口'))]} for a in articles[1:]],'event_identity':{'value':'諏訪之瀬島','url':articles[0]['url'],'quote':'諏訪之瀬島'},'progress_evidence':[],'schedules':[]}
+ try:
+  apply_report(e,articles,report,now,initial=True);e['v1_enriched']=True;e['jma_volcano_event_id']='511:'+target
+  validate_saved_update(None,e);pub=public_event(e)
+  if publication_issues(pub):return 0
+ except UpdateHeld:return 0
+ outbox[eid]={'base_digest':_hash(None),'event':pub,'status':'prepared'}
+ path=state/'tracking'/(eid+'.json');path.parent.mkdir(exist_ok=True,parents=True);atomic_save(path,e)
+ events.append(pub);public.append(pub)
+ for group in by.values():
+  for v in group:
+   if v.get('jma_ai_lane'):v['jma_ai_ever']=True
+   v.pop('jma_ai_lane',None);v.update(state='accepted',event_id=eid,jma_system_publication=True,reason='jma_reviewed_eruption_machine')
+ return 1
+
 def apply_outbox(events,public,outbox):
  applied=0
  for k,item in outbox.items():
@@ -2029,7 +2090,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  jma_stats['waiting_after']-=parallel;jma_stats['jma_waiting_after']-=parallel;jma_stats['reduced']+=parallel;jma_stats['cumulative_system_tracked']+=parallel
  historical=archive_resolved_historical_warnings(state,db,events,now);jma_stats['resolved_historical_warning']=historical['resolved'];jma_stats['ninth_warning_audited']=historical['audited'];reviewed_explanations=archive_reviewed_warning_explanations(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now)+archive_iwate_reviewed_mixed_downgrade(state,db,events,now);jma_stats['reviewed_warning_explanations']=reviewed_explanations;rain_observations=archive_reviewed_rain_observations(state,db,events,now);jma_stats['reviewed_rain_observations']=rain_observations;rain_warning_explanations=archive_reviewed_rain_warning_explanations(state,db,events,now);jma_stats['reviewed_rain_warning_explanations']=rain_warning_explanations;jma_stats['reviewed_volcano_monitoring']=archive_reviewed_volcano_monitoring(state,db,events,now)
  jma_stats['waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations;jma_stats['jma_waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations;jma_stats['reduced']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations;jma_stats['cumulative_system_tracked']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations
- machine_stats=machine_quake_publications(state,db,events,public,outbox,now)
+ machine_stats=machine_quake_publications(state,db,events,public,outbox,now);volcano_published=machine_reviewed_suwanose_eruption(state,db,events,public,outbox,now);machine_stats['published_updates']+=volcano_published;machine_stats['published_rows']+=3*volcano_published;machine_stats['reviewed_eruption_published']=volcano_published
  recovered_updates+=machine_stats['published_updates']
  machine_stats['earlier_bulletins_archived']=archive_confirmed_quake_bulletins(state,db,events,now)
  variants=resolve_quake_variants(state,db,events,public,outbox,now)
