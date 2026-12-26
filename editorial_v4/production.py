@@ -2190,6 +2190,54 @@ def machine_reviewed_aso_activity(state,db,events,public,outbox,now):
 # forms share event ID, exact timestamp, station, measured amount and text.
 # Forecast risk of traffic disruption is not an observed disruption.
 _TOTTORI_SNOW_KEYS=('6d04143fe5d514aed105a223c9ab3022db7ee2aa6ab31021042b21f8f0adc7fa','549b9776e4d6fa9d83a77c94a46a53a5dcfed2db8e8cef115fc23e17c4ecd332')
+# Reviewed current local weather/transport report. A warning downgrade is
+# supporting evidence only; the actual disruption is corroborated by the
+# preserved transport news sources. No inference of all-clear or recovery.
+_ISHIKARI_CURRENT_TRANSPORT=(
+ ('d3d52c135c18a509928b811ea32773c23cd75b1c86f7102eebd0809f7dc4b5f0','78c86137e5d9218195627d9feb11163b8f2c76daa0dc5ea2d5a42d6fa7c9fa6c','jma_extra'),
+ ('261554bf5e4c09d775d5884b67bc4c9a0d69715abd7a4129ec43006de90c07fd','5e7127e8a7be6579c107e7db1eba48ce43cede847f60c7399bb4522c9a19501a','jma_extra'),
+ ('1ef13ebaa6f811c4c10c6f896010ca4c7835253b5783d506f5212da9042c77bc','cbbe885a5b92410121c5b3c9b19915247344bd36dff18921286ce653cdddba77','hbcv'),
+ ('80500a0c85ea1df6e4a19b4c95e9dc3bbdbb1bd60bc02aa44fae0b60e5f7a3b1','78353e75f1d171f7d3b3f4639e1906b1e632943b903da5de8e2be86a05144e57','stv'),
+)
+def operator_reviewed_ishikari_transport(state,db,events,public,outbox,now):
+ groups={k:[v for v in db.values() if v.get('body_key')==k] for k,_,_ in _ISHIKARI_CURRENT_TRANSPORT}
+ if any(len(g)!=1 or any(g[0].get(x) for x in ('answer','raw_answer','event_id','previous_event_id','editorial_correction')) for g in groups.values()):return 0
+ keys=list(groups);rows=[groups[k][0] for k in keys]
+ if rows[0]['state']!='review' or rows[0].get('reason')!='jma_large_verified_body_needs_structured_adjudication' or rows[1]['state']!='jma_system_tracked' or rows[1].get('reason')!='jma_parallel_warning_detail' or any(v['state']!='ready' for v in rows[2:]):return 0
+ qq=[body(state,k) for k in keys]
+ if any(not q or payload_id(q)!=k or hashlib.sha256(q.get('body','').encode()).hexdigest()!=dg or q.get('feed')!=feed or date_time(q.get('date'))>now for q,(k,dg,feed) in zip(qq,_ISHIKARI_CURRENT_TRANSPORT)):return 0
+ a,b,hbc,stv=qq
+ f1,f2=warning_facts(a),warning_facts(b)
+ if not f1 or not f2 or parallel_warning_signature(a)!=parallel_warning_signature(b) or not parallel_warning_signature(a) or len(f1[0])!=217 or f1[0]!=f2[0] and sorted(json.dumps(x,sort_keys=True) for x in f1[0])!=sorted(json.dumps(x,sort_keys=True) for x in f2[0]):return 0
+ if not warning_downward_transition(a) or not warning_downward_transition(b):return 0
+ changes=[x for x in f1[0] if x['status']=='警報から注意報']
+ if len(changes)!=23 or any(x['office']!='札幌管区気象台' or x['report_at']!='2026-12-26T15:49:00+09:00' for x in f1[0]) or not {('札幌市','大雪注意報'),('札幌市','風雪注意報')}.issubset({(x['area'],x['kind']) for x in changes}):return 0
+ if not all(x in hbc['body'] for x in ('午後3時30分現在','60便以上の欠航','午後12時30分から全線で運休','417本(特急:45本、エアポート:71本、普通・快速:301本)','札幌圏については運転見合わせは行っておらず')) or not all(x in stv['body'] for x in ('12月26日9時30分','運休は計147本','降雪の影響')):return 0
+ articles=[event_article(q) for q in (hbc,stv)];refs={q['source_url'] for q in qq}
+ if any(any(x.get('url') in refs for x in e.get('articles',[])) or e.get('category') in ('災害','地域・インフラ') and re.search(r'北海道|札幌|石狩|空知|後志|小樽|新千歳|JR北海道',e.get('event_name','')+' '+e.get('summary','')) and re.search(r'大雪|降雪|暴風雪|風雪|鉄道|運休|欠航|交通障害',e.get('event_name','')+' '+e.get('summary','')) and any(date_time(x.get('published')) and date_time(x['published'])>=date_time('2026-12-25T00:00:00+09:00') for x in e.get('articles',[])) for e in events if not e.get('merged_into')):return 0
+ if any(excluded(a,load_corrections()) for a in articles):return 0
+ eid=str(uuid.uuid5(uuid.NAMESPACE_URL,'news-now:hokkaido:snow-transport:2026-12-26'))
+ if eid in outbox or any(e.get('event_id')==eid for e in events):return 0
+ summary='12月26日、北海道の大雪で交通機関に影響が出ています。JR北海道は9時30分に147本の運休を発表し、HBCは15時30分現在417本の運休（うち快速エアポート71本）を報じました。新千歳空港では欠航・欠航決定が60便以上、札幌市電は12時30分から全線運休となりました。札幌圏のJRは遅れながらも運転を継続しています。交通の全面復旧は確認されていません。'
+ e={'event_id':eid,'event_name':'大雪で札幌周辺の交通網に大きな影響（12月26日）','category':'災害','tracking_value':'high','created_at':now.isoformat(),'articles':[]}
+ report={'relation':'new_event','confidence':'high','multi_event':False,'event_id':'','meaningful_change':False,'current_stage':'大雪による交通障害継続','summary':summary,'latest':summary,'next_watch':'JR北海道・空港・市電・バスの運行再開、気象庁の警報・注意報の後続情報','completed':False,'completion_quote':'','evidence_urls':[x['url'] for x in articles],'identity_matches':[{'incoming_url':new['source_url'],'existing_url':old['source_url'],'anchors':[{'kind':'case','value':'快速エアポート','existing_quote':'快速エアポート','incoming_quote':'快速エアポート'},{'kind':'detail','value':'釧網線','existing_quote':'釧網線','incoming_quote':'釧網線'}]} for new,old in ((stv,hbc),(hbc,stv))],'event_identity':{'value':'大雪で札幌周辺の交通網に大きな影響','url':hbc['source_url'],'quote':'大雪で札幌周辺の交通網に大きな影響'},'progress_evidence':[],'schedules':[]}
+ try:
+  apply_report(e,articles,report,now,initial=True);e['v1_enriched']=True
+  validate_saved_update(None,e);pub=public_event(e)
+  if publication_issues(pub):return 0
+ except UpdateHeld:return 0
+ outbox[eid]={'base_digest':_hash(None),'event':pub,'status':'prepared'};path=state/'tracking'/(eid+'.json');path.parent.mkdir(exist_ok=True,parents=True);atomic_save(path,e);events.append(pub);public.append(pub)
+ for v,k in zip(rows,keys):
+  if v.get('jma_ai_lane'):v['jma_ai_ever']=True
+  v.pop('jma_ai_lane',None)
+  v['operator_review']={'at':now.isoformat(),'decision':'verified_snow_transport_impact','source_body_key':k,'weather_downgrade_not_recovery':True}
+  if v in rows[:2]:
+   v['operator_review']['related_event_id']=eid
+   if v is rows[0]:v.update(state='jma_system_tracked',reason='jma_verified_related_snow_downgrade')
+   continue
+  v.update(state='accepted',event_id=eid,reason='operator_verified_snow_transport')
+ return 1
+
 def machine_reviewed_tottori_snow(state,db,events,public,outbox,now):
  keys=_TOTTORI_SNOW_KEYS;groups={k:[v for v in db.values() if v.get('body_key')==k] for k in keys}
  if any(len(g)!=1 or g[0].get('state')!='ready' or any(g[0].get(x) for x in ('answer','raw_answer','event_id','previous_event_id','editorial_correction')) for g in groups.values()):return 0
@@ -3058,6 +3106,8 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  historical=archive_resolved_historical_warnings(state,db,events,now);jma_stats['resolved_historical_warning']=historical['resolved'];jma_stats['ninth_warning_audited']=historical['audited'];reviewed_explanations=archive_reviewed_warning_explanations(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now,yaeyama=True)+archive_iwate_reviewed_mixed_downgrade(state,db,events,now);jma_stats['reviewed_warning_explanations']=reviewed_explanations;rain_observations=archive_reviewed_rain_observations(state,db,events,now);jma_stats['reviewed_rain_observations']=rain_observations;rain_warning_explanations=archive_reviewed_rain_warning_explanations(state,db,events,now);jma_stats['reviewed_rain_warning_explanations']=rain_warning_explanations;jma_stats['reviewed_volcano_monitoring']=archive_reviewed_volcano_monitoring(state,db,events,now);jma_stats['reviewed_context_endings']=archive_reviewed_context_endings(state,db,events,now);jma_stats['reviewed_prior_explanations']=archive_reviewed_prior_explanations(state,db,events,now);jma_stats['reviewed_shimane_wave']=archive_reviewed_shimane_wave(state,db,events,now);jma_stats['reviewed_ordinary_warning_sequences']=archive_reviewed_ordinary_warning_sequences(state,db,events,now);jma_stats['reviewed_forecast_context']=archive_reviewed_forecast_context(state,db,events,now);jma_stats['reviewed_wind_context']=archive_reviewed_wind_context(state,db,events,now);jma_stats['reviewed_ishikari_mixed']=archive_reviewed_ishikari_mixed(state,db,events,now);jma_stats['reviewed_oshima_history']=archive_reviewed_oshima_history(state,db,events,now);jma_stats['reviewed_active_wave_history']=archive_reviewed_active_wave_history(state,db,events,now);jma_stats['reviewed_final_warning_status']=archive_reviewed_final_warning_status(state,db,events,now)
  jma_stats['waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations']+jma_stats['reviewed_shimane_wave']+jma_stats['reviewed_ordinary_warning_sequences']+jma_stats['reviewed_forecast_context']+jma_stats['reviewed_wind_context']+jma_stats['reviewed_ishikari_mixed']+jma_stats['reviewed_oshima_history'];jma_stats['jma_waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations']+jma_stats['reviewed_shimane_wave']+jma_stats['reviewed_ordinary_warning_sequences']+jma_stats['reviewed_forecast_context']+jma_stats['reviewed_wind_context']+jma_stats['reviewed_ishikari_mixed']+jma_stats['reviewed_oshima_history'];jma_stats['reduced']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations']+jma_stats['reviewed_shimane_wave']+jma_stats['reviewed_ordinary_warning_sequences']+jma_stats['reviewed_forecast_context']+jma_stats['reviewed_wind_context']+jma_stats['reviewed_ishikari_mixed']+jma_stats['reviewed_oshima_history'];jma_stats['cumulative_system_tracked']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations']+jma_stats['reviewed_shimane_wave']+jma_stats['reviewed_ordinary_warning_sequences']+jma_stats['reviewed_forecast_context']+jma_stats['reviewed_wind_context']+jma_stats['reviewed_ishikari_mixed']+jma_stats['reviewed_oshima_history']
  machine_stats=machine_quake_publications(state,db,events,public,outbox,now);volcano_published=machine_reviewed_suwanose_eruption(state,db,events,public,outbox,now);machine_stats['published_updates']+=volcano_published;machine_stats['published_rows']+=3*volcano_published;machine_stats['reviewed_eruption_published']=volcano_published;surge_published=machine_reviewed_nemuro_surge(state,db,events,public,outbox,now);machine_stats['published_updates']+=surge_published;machine_stats['published_rows']+=surge_published;machine_stats['reviewed_level4_surge_published']=surge_published;surge_prior=machine_attach_nemuro_prior(state,db,events,public,outbox,now);machine_stats['published_updates']+=surge_prior;machine_stats['published_rows']+=surge_prior;machine_stats['reviewed_surge_prior_attached']=surge_prior;machine_stats['reviewed_surge_prior_parallel_rows']=2*surge_prior;sak_published=machine_reviewed_sakurajima_activity(state,db,events,public,outbox,now);machine_stats['published_updates']+=sak_published;machine_stats['published_rows']+=2*sak_published;machine_stats['reviewed_sakurajima_activity_published']=sak_published;aso_published=machine_reviewed_aso_activity(state,db,events,public,outbox,now);machine_stats['published_updates']+=aso_published;machine_stats['published_rows']+=aso_published;machine_stats['reviewed_aso_activity_published']=aso_published;tottori_snow=machine_reviewed_tottori_snow(state,db,events,public,outbox,now);machine_stats['published_updates']+=tottori_snow;machine_stats['published_rows']+=2*tottori_snow;machine_stats['reviewed_short_snow_published']=tottori_snow;oki_wave,oki_rows=machine_reviewed_okinawa_wave(state,db,events,public,outbox,now);machine_stats['published_updates']+=oki_wave;machine_stats['published_rows']+=oki_rows;machine_stats['reviewed_okinawa_wave_published']=oki_wave
+ ishikari_transport=operator_reviewed_ishikari_transport(state,db,events,public,outbox,now);machine_stats['reviewed_ishikari_transport_published']=ishikari_transport;machine_stats['published_updates']+=ishikari_transport;machine_stats['published_rows']+=2*ishikari_transport
+ jma_stats['reviewed_ishikari_transport_related']=ishikari_transport;jma_stats['waiting_after']-=ishikari_transport;jma_stats['jma_waiting_after']-=ishikari_transport;jma_stats['reduced']+=ishikari_transport;jma_stats['cumulative_system_tracked']+=ishikari_transport
  recovered_updates+=machine_stats['published_updates']
  machine_stats['earlier_bulletins_archived']=archive_confirmed_quake_bulletins(state,db,events,now)
  variants=resolve_quake_variants(state,db,events,public,outbox,now)
