@@ -89,3 +89,45 @@ class ParallelWarning(unittest.TestCase):
    for v in db.values():v.update(state='review',reason='jma_large_verified_body_needs_structured_adjudication',jma_system={'mode':'warning_ai'})
    initial=copy.deepcopy(db);self.assertEqual(p.archive_parallel_warning_details(st,db,NOW),1);self.assertEqual(db['a']['state'],'review');self.assertEqual(db['a']['reason'],initial['a']['reason']);self.assertEqual(db['b']['state'],'jma_system_tracked');self.assertEqual(p.body(st,ka),a);self.assertEqual(p.body(st,kb),b)
    initial['a']['raw_answer']={'previous':'retain'};self.assertEqual(p.archive_parallel_warning_details(st,initial,NOW),0)
+ def test_wind_last_kind_links_mixed_historical_issue_only_with_exact_sources(self):
+  def form(product,status,name,kindcode,stamp,previous=None,mixed=False):
+   primary=product=='VPWW53';title='気象特別警報・警報・注意報' if primary else '気象警報・注意報（Ｒ０６）（暴風）'
+   q=make_q(kind=product,name=name,status=status,code=kindcode,title=title)
+   r=j.roots(q)[0];h=j.child(r,'Head');b=j.child(r,'Body')
+   j.child(h,'Title').text='新潟県'+('気象警報・注意報' if primary else '暴風（雪）警報・注意報')
+   j.child(h,'ReportDateTime').text=stamp;ET.SubElement(h,'TargetDateTime').text=stamp
+   ET.SubElement(h,'InfoKind').text='気象警報・注意報';head=ET.SubElement(h,'Headline');ET.SubElement(head,'Text').text='佐渡では、暴風雪に警戒してください。' if status=='発表' else '佐渡では、風雪に注意してください。'
+   item=j.child(j.child(b,'Warning'),'Item')
+   if mixed:
+    k=ET.SubElement(item,'Kind')
+    for tag,val in [('Name','大雪注意報'),('Code','12'),('Status','発表')]:ET.SubElement(k,tag).text=val
+   if previous:
+    lk=ET.SubElement(j.child(item,'Kind'),'LastKind');ET.SubElement(lk,'Name').text=previous[0];ET.SubElement(lk,'Code').text=previous[1]
+   if primary:ET.SubElement(b,'Notice').text='［危険警報・氾濫特別警報の発表状況］\nなし'
+   q['date']=stamp;q['body']=compact_xml(ET.tostring(r,encoding='unicode'));return q
+  earlier='2026-12-25T12:00:00+09:00';later='2026-12-25T14:00:00+09:00'
+  a=form('VPWW53','発表','暴風雪警報','02',earlier,mixed=True)
+  b=form('VPWW58','発表','暴風雪警報','02',earlier)
+  c=form('VPWW58',j.DOWNGRADE,'風雪注意報','13',later,('暴風雪警報','02'))
+  bad=form('VPWW58',j.DOWNGRADE,'風雪注意報','13',later,('暴風警報','05'))
+  self.assertEqual(j.wind_edition_identity(a),j.wind_edition_identity(b))
+  self.assertEqual(j.explicit_prior_wind_warning_keys(c),{j.track_key(j.warning_facts(b)[0][0])})
+  self.assertFalse(j.explicit_prior_wind_warning_keys(bad));self.assertFalse(j.explicit_prior_wind_warning_keys(form('VPWW58',j.DOWNGRADE,'風雪注意報','13',later)))
+  with tempfile.TemporaryDirectory() as d:
+   st=Path(d);ka,kb,kc=[p.archive(st,x) for x in (a,b,c)]
+   db={'a':row(a,ka),'b':row(b,kb),'c':row(c,kc)}
+   for v in db.values():v['jma_system']={'mode':'warning_ai'}
+   self.assertEqual(p.archive_parallel_warning_details(st,db,NOW),1)
+   self.assertEqual(p.archive_unlinked_warning_transitions(st,db,[],NOW)['archived'],1)
+   initial=copy.deepcopy(db)
+   p.atomic_save(st/'queue.json',db);self.assertTrue(p.known_later_warning_transition(a,st))
+   no_parallel=copy.deepcopy(db);no_parallel['a'].pop('jma_parallel_detail_keys')
+   self.assertEqual(p.archive_resolved_historical_warnings(st,no_parallel,[],NOW)['resolved'],0)
+   public={'event_id':'related','category':'災害','event_name':'暴風雪警報','articles':[p.event_article(a)]}
+   self.assertEqual(p.archive_resolved_historical_warnings(st,copy.deepcopy(db),[public],NOW)['resolved'],0)
+   bad_time=copy.deepcopy(db);bad_time['c']['jma_warning_transition']['report_at']='2026-12-25T14:01:00+09:00'
+   self.assertEqual(p.archive_resolved_historical_warnings(st,bad_time,[],NOW)['resolved'],0)
+   self.assertEqual(p.archive_resolved_historical_warnings(st,db,[],NOW)['resolved'],1)
+   self.assertEqual(db['a']['state'],'jma_system_tracked');self.assertEqual(db['a']['jma_historical_warning']['verified_wind_parallel_body_key'],kb)
+   self.assertEqual(p.body(st,ka),a);self.assertEqual(p.body(st,kc),c)
+   self.assertEqual(p.archive_resolved_historical_warnings(st,db,[],NOW)['resolved'],0)

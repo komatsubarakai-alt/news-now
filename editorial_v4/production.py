@@ -15,7 +15,7 @@ from api import dump
 from production_ai import ask
 from ai_audit import ResponseJournal
 from jma_warning_guard import guard_new_candidate
-from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, earthquake_bulletin_fact, earthquake_variant_fact, earthquake_revision_fact, earthquake_identity, warning_facts, parallel_warning_signature, specific_warning_identity, warning_downward_transition, historical_threshold_notice, warning_secondary_expansion, track_key as jma_track_key, product as jma_product, FEEDS as JMA_FEEDS
+from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, earthquake_bulletin_fact, earthquake_variant_fact, earthquake_revision_fact, earthquake_identity, warning_facts, parallel_warning_signature, specific_warning_identity, warning_downward_transition, explicit_prior_wind_warning_keys, historical_threshold_notice, warning_secondary_expansion, track_key as jma_track_key, product as jma_product, FEEDS as JMA_FEEDS
 from jma_backfill import reserved as reserved_jma_backfill
 from pending_peer import PendingPeers, _egov_pair_hint
 from legacy_migration import migrate_legacy,bridge_legacy,legacy_stats
@@ -692,7 +692,7 @@ def archive_unlinked_warning_transitions(state,db,events,now):
      else:detail=candidate_detail
      break
   if not detail:continue
-  stamp=max(date_time(f['report_at']) for f in detail['changes']);keys=set(detail['track_keys']);u=q['source_url']
+  stamp=max(date_time(f['report_at']) for f in detail['changes']);keys=set(detail['track_keys'])|explicit_prior_wind_warning_keys(q);u=q['source_url']
   if stamp>now:continue
   # A possible related public case is never silently closed by this private
   # route. Keep it available for source-specific tracking/update.
@@ -726,7 +726,12 @@ def known_later_warning_transition(q,state):
  for v in load(state/'queue.json',{}).values():
   t=v.get('jma_warning_transition') or {};stamp=date_time(t.get('report_at'))
   if not stamp or t.get('decision')!='official_downward_transition_private':continue
-  if any(k in current and current[k]<stamp and (stamp-current[k]).total_seconds()<=7*86400 for k in t.get('track_keys',[])):return True
+  keys=set(t.get('track_keys',[]))
+  if not keys.intersection(current) and jma_product(v.get('row',{}).get('feed'),v.get('row',{}).get('url'))=='VPWW58':
+   later=body(state,t.get('body_key')) if t.get('body_key') else None
+   proof=warning_downward_transition(later) if later else None
+   if proof and all(date_time(f['report_at'])==stamp for f in proof['changes']) and set(proof['track_keys'])==keys:keys|=explicit_prior_wind_warning_keys(later)
+  if any(k in current and current[k]<stamp and (stamp-current[k]).total_seconds()<=7*86400 for k in keys):return True
  return False
 
 # Archive historical warning issuances only with complete, later, exact
@@ -743,7 +748,11 @@ def archive_resolved_historical_warnings(state,db,events,now):
   for v in group:
    t=v.get('jma_warning_transition') or {};stamp=date_time(t.get('report_at'))
    if v.get('state')=='jma_system_tracked' and t.get('decision')=='official_downward_transition_private' and stamp and stamp<=now:
-    later[key]=(stamp,set(t.get('track_keys',[])));break
+    aliases=set()
+    if jma_product(v.get('row',{}).get('feed'),v.get('row',{}).get('url'))=='VPWW58':
+     old=body(state,key);proof=warning_downward_transition(old) if old else None
+     if proof and all(date_time(f['report_at'])==stamp for f in proof['changes']) and set(proof['track_keys'])==set(t.get('track_keys',[])):aliases=explicit_prior_wind_warning_keys(old)
+    later[key]=(stamp,set(t.get('track_keys',[]))|aliases,aliases);break
  if not later:return {'resolved':0,'audited':0}
  # Existing public related-case guard mirrors the earlier release rule.
  official=[];unknown=[];generic=[];weather=re.compile(r'警報|注意報|大雨|豪雨|洪水|大雪|暴風|高波|波浪|竜巻|土砂災害|高潮|冠水|浸水|落雷|強風|台風')
@@ -777,21 +786,39 @@ def archive_resolved_historical_warnings(state,db,events,now):
   if not signature:continue
   facts=warning_facts(q)
   new=[f for f in facts[0] if f['status']=='発表']
+  # Ordinary advisory issues are already represented fully in the original
+  # warning facts. For a mixed wind bulletin, share only an independently
+  # proved corresponding hazard-specific original and an explicit LastKind
+  # downgrade; other mixed alert types never inherit this exception.
+  mixed_wind=None
+  if not plan and code=='VPWW53' and any('注意報' in f['kind'] for f in new):
+   serious=[f for f in new if '警報' in f['kind'] and '注意報' not in f['kind']]
+   if serious and all((f['kind'],f['kind_code']) in (('暴風雪警報','02'),('暴風警報','05')) for f in serious):
+    sig=specific_warning_identity(q,'VPWW58')
+    for sk in {k for v in group for k in v.get('jma_parallel_detail_keys',[])}:
+     sr=by_key.get(sk,[]);sq=body(state,sk) if sr else None
+     if not sig or not sq or jma_product(sq.get('feed'),sq.get('source_url'))!='VPWW58' or specific_warning_identity(sq,'VPWW58')!=sig:continue
+     if not all(v.get('state')=='jma_system_tracked' and (v.get('jma_parallel_warning_detail') or {}).get('canonical_body_key')==key for v in sr):continue
+     if mixed_wind is not None:mixed_wind=None;break
+     mixed_wind=sk
+    if mixed_wind:new=serious
   if not new or any(f['status'] in ('解除','警報から注意報') for f in facts[0]) or any('警報' not in f['kind'] or '注意報' in f['kind'] or '特別警報' in f['kind'] or '危険警報' in f['kind'] for f in new):continue
   needed={jma_track_key(f) for f in new};stamp=date_time(new[0]['report_at']);office=new[0]['office'];u=q['source_url']
   if not stamp or stamp>=now or any(date_time(f['report_at'])!=stamp or f['office']!=office for f in new):continue
   if any(src==u or k&needed and abs((t-stamp).total_seconds())<=7*86400 for t,k,src in official) or any(src==u or abs((t-stamp).total_seconds())<=7*86400 for t,src in unknown) or any(src==u or abs((t-stamp).total_seconds())<=3*86400 for t,src in generic):continue
   matches=[]
-  for lk,(when,keys) in sorted(later.items(),key=lambda a:a[1][0]):
+  for lk,(when,keys,verified_aliases) in sorted(later.items(),key=lambda a:a[1][0]):
    if not 0<(when-stamp).total_seconds()<=7*86400 or not needed.issubset(keys):continue
    if lk not in proofs:
     old=body(state,lk);proofs[lk]=warning_downward_transition(old) if old else None
    proof=proofs[lk]
    if not proof:continue
    actual={jma_track_key(f) for f in proof['changes'] if f['office']==office and date_time(f['report_at'])==when}
-   if needed.issubset(actual):matches.append((lk,when));break
+   aliases=verified_aliases if all(f['office']==office and date_time(f['report_at'])==when for f in proof['changes']) else set()
+   if mixed_wind and not needed.issubset(aliases):continue
+   if needed.issubset(actual|aliases):matches.append((lk,when,aliases));break
   if not matches:continue
-  later_key,when=matches[0]
+  later_key,when,aliases=matches[0]
   for v in group:
    if plan:
     v['ninth_warning_exact_audit']={'run':_NINTH_RUN,'sequence':seq,'before':copy.deepcopy(v.get('answer')),'raw_answer':copy.deepcopy(v.get('raw_answer')),'at':now.isoformat()}
@@ -800,6 +827,8 @@ def archive_resolved_historical_warnings(state,db,events,now):
    if v.get('jma_ai_lane') or v.get('raw_answer'):v['jma_ai_ever']=True
    v.pop('jma_ai_lane',None)
    v.update(state='jma_system_tracked',reason='jma_resolved_historical_warning',jma_historical_warning={'original_body_key':key,'later_body_key':later_key,'issue_at':stamp.isoformat(),'downward_at':when.isoformat(),'track_keys':sorted(needed),'public_case_matches':[],'verified_at':now.isoformat()});result['resolved']+=1
+   if mixed_wind:v['jma_historical_warning']['verified_wind_parallel_body_key']=mixed_wind
+   if aliases&needed:v['jma_historical_warning']['explicit_last_kind_keys']=sorted(aliases&needed)
  return result
 
 def apply_outbox(events,public,outbox):
