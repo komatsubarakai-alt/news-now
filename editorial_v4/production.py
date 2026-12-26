@@ -1505,8 +1505,54 @@ _REVIEWED_ORDINARY_WARNING_SEQUENCES=(
  (('6cb432af8a9e59ea22060a30c5c2b61d94f7c0c04a2307a297cd5d8166ad8718','9fde337b1d49a4f09d5a9fea3d466069aa54a1e6eb3a33362496374f403e35e2'),('45bd9055789e39aa75f1b612a789225f7472b95d43387648ad0f726b4c4a806a','166f8656464eb983d588308a2741feacfcbbd76e906c551f97b644bb0b9d536f'),('VPWW53','VPWW58'),'578c75b7c6f7e9b156d6fb6141086dc925fcc0b9de13940edc8deeb95dadf0bb','78364901bfeea138d43a5ccbbce20d856a16a02c87125c7f21b25ed0fc47a645','VPWW58','秋田地方気象台','暴風雪警報','風雪注意報','警報から注意報',18,('秋田',),r'暴風雪|風雪|暴風|強風'),
  (('c9f8b80531364d7c17f5d37d5236baa976c8c35dccf031e016d9b5ca76af1a32','182042795b5da39e443c95bfb9b40a7557bcba54caa14d68ec43a902c29806b2'),('56e3643ad39dde0041393f7be6a33a2db80790e2ffce5c77ac1bffa1f3684bd1','6a2ed083be4dfc3a7a54396bef785ea43c70bf47c949bb8048f50ba64eda3e38'),('VPWW53','VPWW54'),'94460b1870b040aac887dea252e5892b77183723547888cd2c147d3570862881','20c1e6e3f91361454ea45f6e91340825e6922cac1f2a2d5e7aadcc163d15e2c1','VPWW60','帯広測候所','大雪警報','大雪警報','解除',18,('十勝','帯広','浦幌'),r'大雪|降雪|積雪|雪害|なだれ'),
 )
+# Exact reviewed general bulletin pair: every active snow-warning area
+# was explicitly downgraded later that day. The ongoing historical threshold
+# notice is identical, not evidence of a new quake or actual snow damage.
+_REVIEWED_NAGANO_SNOW_PAIR=(
+ ('53047921f1e7e3e0f5772dbab2ca06f92c27e9b78c52db19003135e2410d6469','062ef00fc6768b24848859f37ac4dfa2c149ad235eddced1a0dc7df12677d831','2026-12-26T07:16:00+09:00'),
+ ('30b6c4593e60a09027de031d46ded6cfa0325c778955112be7bab46d1ca4188f','55b042fdfb66668773e1b09f0c2cf73a982173ec9235f2c0a165efb98ca4ef54','2026-12-26T15:11:00+09:00'),
+)
+def archive_reviewed_nagano_snow_transition(state,db,events,now):
+ pair=_REVIEWED_NAGANO_SNOW_PAIR;rows=[];qq=[]
+ for k,dg,stamp in pair:
+  group=[v for v in db.values() if v.get('body_key')==k]
+  if len(group)!=1:return 0
+  v=group[0]
+  if not (v.get('state')=='ready' or v.get('state')=='review' and v.get('reason')=='jma_large_verified_body_needs_structured_adjudication') or any(v.get(x) for x in ('answer','raw_answer','event_id','previous_event_id','editorial_correction')):return 0
+  q=body(state,k)
+  if not q or payload_id(q)!=k or hashlib.sha256(q.get('body','').encode()).hexdigest()!=dg or jma_product(q.get('feed'),q.get('source_url'))!='VPWW53':return 0
+  rows.append(v);qq.append(q)
+ first,last=qq;old=warning_facts(first);a=historical_threshold_notice(first);b=historical_threshold_notice(last)
+ if not old or not a or not b or a[0]!=b[0] or a[2]!=b[2] or a[1]!=pair[0][2] or b[1]!=pair[1][2]:return 0
+ dates=[date_time(x[2]) for x in pair]
+ if not all(dates) or not dates[0]<dates[1]<=now:return 0
+ down=warning_downward_transition(last,repeated_notice=b)
+ if not down:return 0
+ active=[f for f in old[0] if '警報' in f['kind'] and '注意報' not in f['kind']]
+ changed=down['changes'];keys={jma_track_key(f) for f in active}
+ if len(active)!=19 or len(keys)!=19 or sum(f['status']=='発表' for f in active)!=11 or any(f['kind']!='大雪警報' or f['status'] not in ('発表','継続') or f['office']!='長野地方気象台' or f['report_at']!=pair[0][2] for f in active):return 0
+ if any(f['status'] not in ('発表','継続','発表警報・注意報はなし') or f['status']=='発表' and f['kind']!='大雪警報' for f in old[0]):return 0
+ if len(changed)!=19 or set(down['track_keys'])!=keys or any(f['kind']!='大雪注意報' or f['status']!='警報から注意報' or f['office']!='長野地方気象台' or f['report_at']!=pair[1][2] for f in changed):return 0
+ if any(f['status'] not in ('警報から注意報','発表警報・注意報はなし') for f in down['facts']):return 0
+ refs={u for q in qq for u in q.get('source_refs',[q['source_url']])}
+ places=('長野','中野市','大町市','飯山','白馬','小谷村','木島平','野沢温泉','信濃町','飯綱','鬼無里','戸隠','山ノ内','大北地域','小川村','栄村','高山村')
+ # Search all retained event text, including infrastructure impact, not just
+ # exact source links, before choosing a private historical route.
+ for e in events:
+  if e.get('merged_into'):continue
+  if any(a.get('url') in refs for a in e.get('articles',[])):return 0
+  if e.get('category') in ('災害','地域・インフラ','インフラ・地域'):
+   desc=json.dumps(e,ensure_ascii=False)
+   if re.search(r'大雪|降雪|積雪|雪害|なだれ|吹雪',desc) and any(place in desc for place in places):return 0
+ for v in rows:
+  if v.get('jma_ai_lane'):v['jma_ai_ever']=True
+  v.pop('jma_ai_lane',None)
+ rows[0].update(state='jma_system_tracked',reason='jma_reviewed_ordinary_warning_sequence',jma_historical_warning={'original_body_key':pair[0][0],'later_body_key':pair[1][0],'issue_at':dates[0].isoformat(),'downward_at':dates[1].isoformat(),'track_keys':sorted(keys),'historical_notice':a[2],'public_case_matches':[],'verified_at':now.isoformat()})
+ rows[1].update(state='jma_system_tracked',reason='jma_warning_downward_transition_private',jma_warning_transition={'body_key':pair[1][0],'report_at':dates[1].isoformat(),'track_keys':sorted(keys),'public_case_matches':[],'decision':'official_downward_transition_private','checked_at':now.isoformat(),'previous_identical_threshold_notice':{'prior_body_key':pair[0][0],'prior_report_at':a[1],'office':a[0]}})
+ return 2
+
 def archive_reviewed_ordinary_warning_sequences(state,db,events,now):
- n=0
+ n=archive_reviewed_nagano_snow_transition(state,db,events,now)
  for keys,digests,products,final,final_digest,final_product,office,severe,lower,transition,count,places,hazard in _REVIEWED_ORDINARY_WARNING_SEQUENCES:
   allkeys=(*keys,final);groups={k:[v for v in db.values() if v.get('body_key')==k] for k in allkeys}
   if any(len(g)!=1 for g in groups.values()):continue

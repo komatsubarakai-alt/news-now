@@ -309,3 +309,33 @@ class ReviewedFinalWarningStatus(unittest.TestCase):
    missing=copy.deepcopy(db);missing.pop(proofs[0][0]);self.assertEqual(p.archive_reviewed_final_warning_status(st,missing,[],NOW),0)
    edited=copy.deepcopy(db);edited[targets[0][0]]['raw_answer']={'keep':True};self.assertEqual(p.archive_reviewed_final_warning_status(st,edited,[],NOW),0)
    self.assertTrue(all(v['state']=='ready' for v in db.values()))
+
+class ReviewedNaganoSnowTransition(unittest.TestCase):
+ def test_exact_pair_private_and_related_case_protected(self):
+  import hashlib
+  def doc(stamp,down=False,missing=False):
+   r=ET.Element('Report');c=add(r,'Control');h=add(r,'Head');b=add(r,'Body')
+   title='気象特別警報・警報・注意報';office='長野地方気象台'
+   add(c,'Title',title);add(c,'Status','通常');add(c,'EditorialOffice',office);add(c,'PublishingOffice',office)
+   add(h,'ReportDateTime',stamp);add(h,'InfoType','発表');add(add(h,'Headline'),'Text','大雪警報・注意報')
+   w=add(b,'Warning',type='市町村等')
+   for i in range(18 if missing else 19):
+    item=add(w,'Item');kind=add(item,'Kind');add(kind,'Name','大雪注意報' if down else '大雪警報');add(kind,'Code','12' if down else '06');add(kind,'Status','警報から注意報' if down else '発表' if i<11 else '継続');area=add(item,'Area');add(area,'Name','長野'+str(i));add(area,'Code',str(200000+i));add(item,'ChangeStatus','警報・注意報種別に変化有' if down else '変化無')
+   add(b,'Notice','［危険警報・氾濫特別警報の発表状況］\nなし\n［お知らせ］\n令和８年４月１８日に発生した長野県北部の地震で、揺れの大きかった大町市については、土砂災害に関する警報等の発表基準について通常より引き下げた暫定基準で運用しています。')
+   url='https://www.data.jma.go.jp/developer/xml/data/20261226'+('061132' if down else '071608')+'_0_VPWW53_200000.xml'
+   return {'feed':'jma_extra','publisher':'気象庁','body_kind':'official_xml','rss_title':title,'source_url':url,'source_refs':[url],'date':stamp,'body':compact_xml(ET.tostring(r,encoding='unicode'))}
+  def pin(qq):return tuple((p.payload_id(q),hashlib.sha256(q['body'].encode()).hexdigest(),q['date']) for q in qq)
+  q=doc('2026-12-26T07:16:00+09:00');z=doc('2026-12-26T15:11:00+09:00',True);stamp=datetime(2026,12,26,10,tzinfo=timezone.utc);pair=pin([q,z]);a,b=[x[0] for x in pair]
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'_REVIEWED_NAGANO_SNOW_PAIR',pair):
+   st=Path(d);p.archive(st,q);p.archive(st,z);db={'a':{'body_key':a,'state':'review','reason':'jma_large_verified_body_needs_structured_adjudication','jma_ai_lane':True},'b':{'body_key':b,'state':'ready','jma_ai_lane':True}}
+   self.assertEqual(p.archive_reviewed_nagano_snow_transition(st,{'a':db['a']},[],stamp),0)
+   changed=copy.deepcopy(db);changed['b']['answer']={'keep':True};self.assertEqual(p.archive_reviewed_nagano_snow_transition(st,changed,[],stamp),0)
+   for category in ('災害','地域・インフラ','インフラ・地域'):
+    self.assertEqual(p.archive_reviewed_nagano_snow_transition(st,db,[{'category':category,'event_name':'長野の大雪','articles':[]}],stamp),0)
+   self.assertEqual(p.archive_reviewed_nagano_snow_transition(st,db,[{'category':'その他','articles':[{'url':q['source_url']}]}],stamp),0)
+   self.assertEqual(p.archive_reviewed_nagano_snow_transition(st,db,[],stamp),2)
+   self.assertEqual(db['a']['jma_historical_warning']['later_body_key'],b);self.assertEqual(len(db['b']['jma_warning_transition']['track_keys']),19);self.assertEqual(p.body(st,a),q);self.assertEqual(p.body(st,b),z)
+   self.assertTrue(db['a']['jma_ai_ever']);self.assertEqual(p.archive_reviewed_nagano_snow_transition(st,db,[],stamp),0)
+  bad=doc(z['date'],True,True);pair=pin([q,bad])
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'_REVIEWED_NAGANO_SNOW_PAIR',pair):
+   st=Path(d);p.archive(st,q);p.archive(st,bad);db={k:{'body_key':k,'state':'ready'} for k,_,_ in pair};self.assertEqual(p.archive_reviewed_nagano_snow_transition(st,db,[],stamp),0)
