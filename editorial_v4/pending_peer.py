@@ -74,12 +74,60 @@ def _egov_case(q):
     # Preserve all candidates where the official name is absent or ambiguous.
     return ids[0],grams if len(grams)>=2 or law_names else None
 
+def _egov_distinct_subject(q):
+    """Independent official identity/category/legal anchors. The own ID is
+    the first official labeled field; referenced earlier IDs are preserved
+    so a re-publication is never mechanically declared unrelated."""
+    if q.get("feed") not in ("egov_list","egov_result") or q.get("body_kind")!="publisher_article_body":return None
+    try:
+        u=urlsplit(q.get("source_url",""));params=parse_qs(u.query)
+    except (ValueError,TypeError):return None
+    ids=params.get("id",[])
+    if (u.scheme,u.netloc,u.path)!=("https","public-comment.e-gov.go.jp","/servlet/Public") or len(ids)!=1 or not re.fullmatch(r"[0-9]{9}",ids[0]) or params.get("CLASSNAME") not in (["PCMMSTDETAIL"],["PCM1040"]):return None
+    body=q.get("body","");rss=q.get("rss_title","")
+    if not rss or not body.startswith(rss+" "):return None
+    first=re.search(r"カテゴリー\s+([^。]{1,40}?)\s+案件番号\s*([0-9]{9})\s+定めようとする命令などの題名",body)
+    if not first or first[2]!=ids[0]:return None
+    cats=set(first[1].split())
+    if len(cats)!=1:return None
+    refs=set(re.findall(r"(?<![0-9])[0-9]{9}(?![0-9])",body))
+    field=re.search(r"根拠法令条項\s+(.+?)\s+行政手続法に基づく手続か",body)
+    if not field:return None
+    lawtext=unicodedata.normalize("NFKC",field[1])
+    laws=set(re.findall(r"([一-龯ぁ-んァ-ヶー]{2,30}法)(?=施行令|施行規則|[（(]|第|\s|$)",lawtext))
+    topic=unicodedata.normalize("NFKC",rss)
+    topic=re.sub(r"(?:に関する|に対する|についての)?(?:御|ご)?意見(?:の)?(?:募集|公募)(?:の実施|の結果|結果)?(?:について)?$","",topic)
+    topic=re.sub(r"に関する|の一部を改正する|法令解釈通達|施行規則|施行令|省令案|省令|改訂案|取りまとめ|に係る|について|\（案\）|\(案\)"," ",topic)
+    terms=set()
+    for chunk in re.findall(r"[一-龯ぁ-んァ-ヶーA-Za-z0-9]+",topic):
+        terms.update(chunk[i:i+4] for i in range(len(chunk)-3))
+    terms.update('law:'+x for x in laws)
+    return ids[0],refs,cats,laws,terms
+
+def _egov_distinct_pair(a,b):
+    left,right=_egov_distinct_subject(a),_egov_distinct_subject(b)
+    if not left or not right:return None
+    i,refs,cat,laws,topic=left;j,rrefs,rcat,rlaws,rtopic=right
+    if i==j or i in rrefs or j in refs or (refs-{i})&(rrefs-{j}):return None
+    if not topic or not rtopic or topic&rtopic:return None
+    # Same legal subject is deliberately left for AI, even with distinct
+    # case IDs/clauses. Unrelated law names or independently named topics
+    # in different official categories support a conservative negative.
+    if laws and rlaws:return False if not laws&rlaws else None
+    if cat.isdisjoint(rcat):return False
+    return None
+
 def _egov_pair_hint(a,b):
+    left_detail,right_detail=_egov_distinct_subject(a),_egov_distinct_subject(b)
+    if left_detail and right_detail:
+        i,refs=left_detail[:2];j,rrefs=right_detail[:2]
+        if i==j:return True
+        if i in rrefs or j in refs or (refs-{i})&(rrefs-{j}):return None
     left,right=_egov_case(a),_egov_case(b)
-    if left is None or right is None:return None
+    if left is None or right is None:return _egov_distinct_pair(a,b)
     if left[0]==right[0]:return True
     if left[1] is not None and right[1] is not None and not left[1]&right[1]:return False
-    return None
+    return _egov_distinct_pair(a,b)
 
 def _candidate(a,b):
     # URL identity is only a retrieval hint. All matched pairs still need

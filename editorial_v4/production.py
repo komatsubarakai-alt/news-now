@@ -1238,6 +1238,27 @@ def _exact_audit(state,seq,stage,run='51846645145'):
   return i,a
  except (KeyError,ValueError,TypeError,StopIteration):return None
 
+def audit_tenth_exclusion_category(state,db,now):
+ # One raw output mislabels a routine forecast as disaster. The existing
+ # normalizer already kept both paired rows out of scope. Retain its exact
+ # original and record the operator-confirmed correction without republishing.
+ run='51879833904';key='9acd556b6b2e1414db5473cfbecdc35120009c83d2bd7acc767b59ef2c0fdee6'
+ group=[v for v in db.values() if v.get('body_key')==key]
+ if len(group)!=2 or any(v.get('state')!='excluded' or v.get('event_id') or v.get('editorial_correction') for v in group):return 0
+ audit=_exact_audit(state,1,'classification',run=run);q=body(state,key)
+ if not audit or not q:return 0
+ inp,reply=audit
+ if payload_id(inp)!=key or any(inp.get(k)!=q.get(k) for k in ('body','source_url','date','feed','rss_title')):return 0
+ raw=reply.get(inp.get('id'))
+ if not isinstance(raw,dict) or (raw.get('fact_basis'),raw.get('category'),raw.get('relation'),raw.get('case_id'))!=('routine_forecast','災害','not_applicable',''):return 0
+ if any(v.get('raw_answer')!=raw for v in group):return 0
+ normal=c.editorial_answer(raw,inp,inp.get('evidence_candidates',{}))
+ if not normal or normal.get('category')!='対象外' or normal.get('route')!='out_of_scope' or any(v.get('answer')!=normal for v in group):return 0
+ for v in group:
+  v['tenth_exclusion_audit']={'run':run,'sequence':1,'raw_category':'災害','verified_category':'対象外','normalized_before':copy.deepcopy(normal),'checked_at':now.isoformat(),'decision':'raw_category_corrected_by_existing_exclusion_guard'}
+  v['editorial_correction']='2026-12-26-tenth-audit'
+ return 1
+
 def correct_verified_tracking_event(state,db,events,public,outbox,spec,now,*,run='51846645145'):
  seq,key,eid,case,source_facts,fields=spec
  group=[v for v in db.values() if v.get('body_key')==key]
@@ -1653,7 +1674,8 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  if audited_visible or audited_classification:
   atomic_save(state/'queue.json',db);atomic_save(state/'publication_outbox.json',outbox);persist()
   if audited_visible:atomic_save('events.json',events);atomic_save('public_events.json',public)
- corrected+=audited_visible+audited_classification
+ tenth_exclusion=audit_tenth_exclusion_category(state,db,now);corrected+=audited_visible+audited_classification+tenth_exclusion
+ if tenth_exclusion:atomic_save(state/'queue.json',db);persist()
  operator_revised=operator_verified_revised_egov(state,db,events,public,outbox,now)
  operator_published=operator_verified_policy(state,db,events,public,outbox,now)+operator_revised
  if operator_published:
@@ -1748,7 +1770,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
     large_review+=1
  jma_stats['large_verified_review']=large_review
  atomic_save(state/'queue.json',db);atomic_save(state/'body_fingerprints.json',fingerprints);atomic_save(state/'publication_outbox.json',outbox);persist()  # Save every verified full body and machine outbox before any AI cost.
- stats={'mode':'collect' if collect else 'operator_only' if operator_fetch else 'ai_only','feed_counts':{k:sum(r['feed']==k for r in rows) for k in AUTO_KEYS} if collect else {},'failed_feeds':{k:reader.failure_reason.get(REGISTRY[k][1],'unknown') for k in failed},'parse_failed':[x['feed'] for x in issues],'verified_this_run':len(result['payload']),'ai_classified':0,'published_updates':recovered_updates,'audit_corrected_answers':corrected,'audit_withdrawn_public_events':withdrawn,'audit_repaired_public_events':audited_visible,'audit_repaired_classifications':audited_classification,'fifth_audit_repaired_public':fifth_visible,'fifth_audit_quake_requeued':fifth_rows,'operator_verified_publications':operator_published,'operator_verified_revision_updates':operator_revised,'legacy_operator_manual_review':operator_legacy_stats,'legacy_operator_duplicates_merged':legacy_duplicate_merged,'legacy_operator_fact_repaired':legacy_fact_repaired,'legacy_operator_source_added':manual_added,'legacy_operator_publication_updates':operator_legacy_published,'legacy_migration':legacy,'jma_system':jma_stats,'jma_pairing':jma_pair_stats,'jma_machine_publication':machine_stats,'jma_collection_requests':120-reader.jma_left if collect and hasattr(reader,'jma_left') else 0,'general_collection_requests':120-reader.other_left if collect and hasattr(reader,'other_left') else 0,'jma_ai_classified':0,'jma_ai_attempted':0,'jma_ai_calls':0}
+ stats={'mode':'collect' if collect else 'operator_only' if operator_fetch else 'ai_only','feed_counts':{k:sum(r['feed']==k for r in rows) for k in AUTO_KEYS} if collect else {},'failed_feeds':{k:reader.failure_reason.get(REGISTRY[k][1],'unknown') for k in failed},'parse_failed':[x['feed'] for x in issues],'verified_this_run':len(result['payload']),'ai_classified':0,'published_updates':recovered_updates,'audit_corrected_answers':corrected,'audit_withdrawn_public_events':withdrawn,'audit_repaired_public_events':audited_visible,'audit_repaired_classifications':audited_classification,'tenth_exclusion_category_audited':tenth_exclusion,'fifth_audit_repaired_public':fifth_visible,'fifth_audit_quake_requeued':fifth_rows,'operator_verified_publications':operator_published,'operator_verified_revision_updates':operator_revised,'legacy_operator_manual_review':operator_legacy_stats,'legacy_operator_duplicates_merged':legacy_duplicate_merged,'legacy_operator_fact_repaired':legacy_fact_repaired,'legacy_operator_source_added':manual_added,'legacy_operator_publication_updates':operator_legacy_published,'legacy_migration':legacy,'jma_system':jma_stats,'jma_pairing':jma_pair_stats,'jma_machine_publication':machine_stats,'jma_collection_requests':120-reader.jma_left if collect and hasattr(reader,'jma_left') else 0,'general_collection_requests':120-reader.other_left if collect and hasattr(reader,'other_left') else 0,'jma_ai_classified':0,'jma_ai_attempted':0,'jma_ai_calls':0}
  policy_revision=hashlib.sha256((c.SINGLE_PROMPT+c.PAIR_PROMPT+IDENTITY_RULES+'peer-review-v1-compact-tracking-evidence-and-jma-id').encode()).hexdigest()
  body_loader=lambda key:body(state,key)
  stats['review_retries']={'scheduled':0}
