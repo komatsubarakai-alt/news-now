@@ -86,3 +86,20 @@ class ForecastOnly(unittest.TestCase):
         self.assertFalse(j._forecast_narrative('現在、高波による被害が発生しました。'))
         self.assertFalse(j._forecast_narrative('低気圧が日本海にあって、北東へ進んでいます。'))
         self.assertTrue(j._forecast_narrative('低気圧が日本海にあって、北東へ進んでいます。','気象概況'))
+    def test_tide_prediction_tables_and_local_advisories(self):
+        from xml.etree import ElementTree as ET
+        for v in ('50','51'):
+            x=forecast(v);r=j.roots(x)[0];b=j.child(r,'Body')
+            if v=='50':
+                t=j.child(j.child(b,'Comment'),'Text')
+                t.text+='\n市町村毎の早期注意情報（警報級の可能性）、警報・注意報などの詳細については、気象庁ホームページをご覧ください。\n［潮位の予想］\n２６日に予想される最高潮位\n沿岸地方 標高 １．１メートル\n１２月２６日に予想される満潮時刻\n沿岸地方\n港 ０５時５０分 １５時２５分'
+            else:
+                m=ET.SubElement(b,'MeteorologicalInfos',{'type':'予想'});mi=ET.SubElement(m,'MeteorologicalInfo');ET.SubElement(mi,'Type').text='潮位の予想';t=ET.SubElement(mi,'Text');t.text='２６日に予想される最高潮位。１２月２６日に予想される満潮時刻。'
+            x['body']=compact_xml(ET.tostring(r,encoding='unicode'));self.assertTrue(j.forecast_explanation_only(x))
+            orig=t.text
+            for unsafe in ('高潮によって既に住宅が浸水した。','潮位を観測しました。','潮位の警報を発表しました。'):
+                t.text=orig+'\n'+unsafe;x['body']=compact_xml(ET.tostring(r,encoding='unicode'));self.assertFalse(j.forecast_explanation_only(x))
+        self.assertTrue(j._forecast_narrative('（山地は標高２００メートルを超える地域）','雪の予想'))
+        self.assertFalse(j._forecast_narrative('山地の住宅が浸水した','雪の予想'))
+        self.assertTrue(j._forecast_narrative('なお、交通機関の乱れなどが予想されますので、時間に余裕をもった行動を心がけてください。','防災事項'))
+        self.assertFalse(j._forecast_narrative('交通機関が運休となった。','防災事項'))
