@@ -299,3 +299,13 @@ class ReviewedCurrentWaveHistory(unittest.TestCase):
    protected=copy.deepcopy(db);protected[detail[0]]['raw_answer']={'keep':True}
    self.assertEqual(p.archive_reviewed_active_wave_history(st,protected,[],NOW),0)
    self.assertEqual(db[detail[0]]['state'],'ready')
+
+class ReviewedFinalWarningStatus(unittest.TestCase):
+ def test_incomplete_proofs_and_existing_answers_are_not_overwritten(self):
+  spec=p._REVIEWED_FINAL_WARNING_GROUPS[0];targets,proofs,office,places=spec
+  db={k:{'body_key':k,'state':'ready'} for k,_ in (*targets,*proofs)}
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'_REVIEWED_FINAL_WARNING_GROUPS',(spec,)),patch.object(p,'body',return_value=None):
+   st=Path(d);self.assertEqual(p.archive_reviewed_final_warning_status(st,db,[],NOW),0)
+   missing=copy.deepcopy(db);missing.pop(proofs[0][0]);self.assertEqual(p.archive_reviewed_final_warning_status(st,missing,[],NOW),0)
+   edited=copy.deepcopy(db);edited[targets[0][0]]['raw_answer']={'keep':True};self.assertEqual(p.archive_reviewed_final_warning_status(st,edited,[],NOW),0)
+   self.assertTrue(all(v['state']=='ready' for v in db.values()))
