@@ -15,7 +15,7 @@ from api import dump
 from production_ai import ask
 from ai_audit import ResponseJournal
 from jma_warning_guard import guard_new_candidate
-from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, earthquake_bulletin_fact, earthquake_variant_fact, earthquake_revision_fact, earthquake_identity, warning_facts, warning_downward_transition, historical_threshold_notice, warning_secondary_expansion, track_key as jma_track_key, FEEDS as JMA_FEEDS
+from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, earthquake_bulletin_fact, earthquake_variant_fact, earthquake_revision_fact, earthquake_identity, warning_facts, parallel_warning_signature, warning_downward_transition, historical_threshold_notice, warning_secondary_expansion, track_key as jma_track_key, FEEDS as JMA_FEEDS
 from jma_backfill import reserved as reserved_jma_backfill
 from pending_peer import PendingPeers, _egov_pair_hint
 from legacy_migration import migrate_legacy,bridge_legacy,legacy_stats
@@ -569,6 +569,35 @@ def resolve_quake_variants(state,db,events,public,outbox,now):
 # Precise official status-only archive: a warning downgrade/release is not a
 # new disaster. Preserve the complete official transition and avoid paying for
 # a guess at a nonexistent public case. Relevant published cases stay queued.
+def archive_parallel_warning_details(state,db,now):
+ # A duplicate status judgment is unnecessary when both entire official
+ # editions have equal scope, time and all status facts. Leave the canonical
+ # original on its existing editorial path. Extra quantity forecasts are
+ # saved, not rewritten or dropped, and cannot independently create an event.
+ by_sig={}
+ for key in {v.get('body_key') for v in db.values() if v.get('row',{}).get('feed')=='jma_extra' and v.get('state') in ('ready','review') and v.get('jma_system',{}).get('mode')=='warning_ai' and v.get('body_key')}:
+  group=[v for v in db.values() if v.get('body_key')==key]
+  if any(v.get('state') not in ('ready','review') or v.get('state')=='review' and v.get('reason')!='jma_large_verified_body_needs_structured_adjudication' or any(v.get(k) for k in ('raw_answer','answer','editorial_correction','previous_event_id','event_id')) for v in group):continue
+  q=body(state,key)
+  if not q:continue
+  sig=parallel_warning_signature(q)
+  if not sig:continue
+  code='53' if '_VPWW53_' in q['source_url'] else '54'
+  if code=='53' and (len(q['body'])>32000 or any(v['state']!='ready' for v in group)):continue
+  by_sig.setdefault(sig,{}).setdefault(code,[]).append((key,group))
+ n=0
+ for sig,editions in by_sig.items():
+  if len(editions.get('53',[]))!=1 or len(editions.get('54',[]))!=1:continue
+  (primary,pg),(secondary,sg)=editions['53'][0],editions['54'][0]
+  for v in pg:
+   v['jma_parallel_detail_keys']=sorted(set(v.get('jma_parallel_detail_keys',[]))|{secondary})
+  for v in sg:
+   v['jma_parallel_warning_detail']={'canonical_body_key':primary,'office':sig[0],'report_at':sig[1],'status_facts_digest':sig[-1],'at':now.isoformat(),'prior_reason':v.get('reason')}
+   if v.get('jma_ai_lane'):v['jma_ai_ever']=True
+   v.pop('jma_ai_lane',None)
+   v.update(state='jma_system_tracked',reason='jma_parallel_warning_detail');n+=1
+ return n
+
 def archive_unlinked_warning_transitions(state,db,events,now):
  groups={}
  for v in db.values():
@@ -1270,6 +1299,8 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  downward=archive_unlinked_warning_transitions(state,db,events,now)
  jma_stats['warning_transition_private']=downward['archived']-downward.get('expansion_archived',0);jma_stats['warning_expansion_private']=downward.get('expansion_archived',0);jma_stats['warning_transition_public_case_held']=downward['public_case_held']
  jma_stats['waiting_after']-=downward['archived'];jma_stats['jma_waiting_after']-=downward['archived'];jma_stats['reduced']+=downward['archived'];jma_stats['cumulative_system_tracked']+=downward['archived']
+ parallel=archive_parallel_warning_details(state,db,now);jma_stats['parallel_warning_detail']=parallel
+ jma_stats['waiting_after']-=parallel;jma_stats['jma_waiting_after']-=parallel;jma_stats['reduced']+=parallel;jma_stats['cumulative_system_tracked']+=parallel
  machine_stats=machine_quake_publications(state,db,events,public,outbox,now)
  recovered_updates+=machine_stats['published_updates']
  machine_stats['earlier_bulletins_archived']=archive_confirmed_quake_bulletins(state,db,events,now)
