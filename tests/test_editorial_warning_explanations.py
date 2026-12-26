@@ -215,3 +215,12 @@ class ReviewedEarlierExplanations(unittest.TestCase):
    self.assertEqual(p.archive_reviewed_prior_explanations(st,db,[{'category':'災害','event_name':'東京都の地震','articles':[]}],NOW),2)
    self.assertTrue(db['a']['jma_explanatory_context']['warning_release_not_inferred']);self.assertEqual(db['a']['jma_explanatory_context']['later_body_key'],end)
    self.assertEqual(p.archive_reviewed_prior_explanations(st,db,[],NOW),0)
+
+class ReviewedShimaneWave(unittest.TestCase):
+ def test_original_and_exact_later_warning_transition_required(self):
+  keys=p._SHIMANE_WAVE_KEYS;db={k:{'body_key':k,'state':'ready'} for k in keys};db[keys[3]]={'body_key':keys[3],'state':'jma_system_tracked','jma_warning_transition':{'decision':'official_downward_transition_private','public_case_matches':[]}}
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'body',return_value=None):
+   st=Path(d);self.assertEqual(p.archive_reviewed_shimane_wave(st,db,[],NOW),0)
+   missing=copy.deepcopy(db);missing.pop(keys[2]);self.assertEqual(p.archive_reviewed_shimane_wave(st,missing,[],NOW),0)
+   edited=copy.deepcopy(db);edited[keys[1]]['raw_answer']={'keep':True};self.assertEqual(p.archive_reviewed_shimane_wave(st,edited,[],NOW),0)
+   unrelated=copy.deepcopy(db);unrelated[keys[3]]['jma_warning_transition']['public_case_matches']=['public-case'];self.assertEqual(p.archive_reviewed_shimane_wave(st,unrelated,[],NOW),0)

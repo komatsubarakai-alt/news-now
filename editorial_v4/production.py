@@ -1436,6 +1436,55 @@ def archive_reviewed_prior_explanations(state,db,events,now):
    v.pop('jma_ai_lane',None);v.update(state='jma_system_tracked',reason='jma_reviewed_earlier_explanatory_context',jma_explanatory_context={'original_body_key':key,'later_body_key':latest,'intermediate_body_key':intermediate,'official_event_id':eid,'report_at':a[2].isoformat(),'later_report_at':z[2].isoformat(),'headline':a[1],'later_headline':z[1],'observations':facts,'warning_release_not_inferred':True,'checked_at':now.isoformat()});n+=1
  return n
 
+
+# Official Shimane wave warning issuance (two general formats and one
+# wave-specific report), with all seven area keys subsequently downgraded.
+# A January earthquake threshold notice is not a December earthquake.
+_SHIMANE_WAVE_KEYS=('583c8dad27d91f1c92ceb7e6dc54c02f16f6cd402241cb497c9f172a2af1372c','909ca60036b9526ac11cc8b1364e910f0e416db6ba7e0f9bd9cd87ac41756471','58abcc9bd33bee31c82ae06cbdb762295b6a6fb54d5672244ac1f2f4c9b973a3','08109a8e53b3e0b2a3b28eff23bcf2df9bb7a090e8607cfcdd8d1d79ac5e4e7a')
+_SHIMANE_WAVE_DIGESTS=('bacdec7c1ff45a6d34fd6fb9dfecd3108b7791176450a8ec8f67759e5865ea0b','c01d45dcc7321841d8d3539607bae018949fe0ad3a4c1de64c4f0123e76d7949','2b2442eb45a70e4bbf8a004ba390634de32e59983e27ef2ed7bc0b34b49ca063','18d73c532d765fad510bcf0ad3c39009ac8a20b307d09b8aa43d0fe49b57b083')
+def archive_reviewed_shimane_wave(state,db,events,now):
+ keys=_SHIMANE_WAVE_KEYS;rows={k:[v for v in db.values() if v.get('body_key')==k] for k in keys}
+ if any(len(g)!=1 for g in rows.values()):return 0
+ vs=[rows[k][0] for k in keys]
+ if any(not (v.get('state')=='ready' or v.get('state')=='review' and v.get('reason')=='jma_large_verified_body_needs_structured_adjudication' or v.get('state')=='jma_system_tracked' and v.get('reason')=='jma_reviewed_shimane_wave') or any(v.get(x) for x in ('answer','raw_answer','event_id','previous_event_id','editorial_correction')) for v in vs[:3]):return 0
+ saved=vs[3].get('jma_warning_transition') or {}
+ if vs[3].get('state')!='jma_system_tracked' or saved.get('decision')!='official_downward_transition_private' or saved.get('public_case_matches')!=[]:return 0
+ qq=[body(state,k) for k in keys]
+ if any(not q or payload_id(q)!=k or hashlib.sha256(q.get('body','').encode()).hexdigest()!=dg or jma_product(q.get('feed'),q.get('source_url'))!=prod for q,k,dg,prod in zip(qq,keys,_SHIMANE_WAVE_DIGESTS,('VPWW53','VPWW54','VPWW59','VPWW59'))):return 0
+ wf=[warning_facts(q) for q in qq]
+ if any(not x for x in wf):return 0
+ if sorted(json.dumps(f,sort_keys=True) for f in wf[0][0])!=sorted(json.dumps(f,sort_keys=True) for f in wf[1][0]):return 0
+ def stamps(q):
+  rr=jma_roots(q)
+  if len(rr)!=1:return None
+  c,h,b=(jma_child(rr[0],x) for x in ('Control','Head','Body'))
+  if any(x is None for x in (c,h,b)) or jma_val(c,'PublishingOffice')!='松江地方気象台' or jma_val(c,'Status')!='通常' or jma_val(h,'InfoType')!='発表':return None
+  note=jma_child(b,'Notice');return (jma_val(h,'ReportDateTime'),(note.text or '').strip() if note is not None else '')
+ ss=[stamps(q) for q in qq]
+ if not all(ss) or ss[0]!=ss[1] or ss[0][0]!=ss[2][0] or ss[0][0]!='2026-12-25T21:23:00+09:00' or ss[3][0]!='2026-12-26T10:25:00+09:00' or date_time(ss[3][0])>now:return 0
+ note=ss[0][1]
+ if not all(x in note for x in ('危険警報・氾濫特別警報の発表状況','なし','令和８年１月６日の島根県東部の地震','暫定基準で運用しています')) or ss[2][1] or ss[3][1]:return 0
+ issued=[]
+ for fset in wf[:3]:
+  active=[f for f in fset[0] if '警報' in f['kind'] and '注意報' not in f['kind']]
+  if len(active)!=7 or any(f['kind']!='波浪警報' or f['status']!='発表' for f in active):return 0
+  if any(f['status'] not in ('発表','継続','発表警報・注意報はなし') or f['status']=='発表' and f['kind']!='波浪警報' for f in fset[0]):return 0
+  issued.append({jma_track_key(f) for f in active})
+ d=warning_downward_transition(qq[3]);needed=issued[0]
+ if len(needed)!=7 or any(x!=needed for x in issued) or not d or set(d['track_keys'])!=needed or set(saved.get('track_keys',[]))!=needed or date_time(saved.get('report_at'))!=date_time(ss[3][0]) or any(f['kind']!='波浪注意報' or f['status']!='警報から注意報' for f in d['changes']):return 0
+ refs={u for q in qq for u in q.get('source_refs',[q['source_url']])}
+ for e in events:
+  if e.get('merged_into'):continue
+  if any(a.get('url') in refs for a in e.get('articles',[])):return 0
+  text=e.get('event_name','')+' '+e.get('summary','')+' '+' '.join(a.get('title','') for a in e.get('articles',[]))
+  if e.get('category')=='災害' and re.search(r'高波|波浪|高潮|海難|船舶事故',text) and re.search(r'島根|隠岐|海士町|西ノ島|知夫村',text):return 0
+ n=0
+ for key,v in zip(keys[:3],vs[:3]):
+  if v.get('state')=='jma_system_tracked':continue
+  if v.get('jma_ai_lane'):v['jma_ai_ever']=True
+  v.pop('jma_ai_lane',None);v.update(state='jma_system_tracked',reason='jma_reviewed_shimane_wave',jma_historical_warning={'original_body_key':key,'later_body_key':keys[3],'issue_at':ss[0][0],'downward_at':ss[3][0],'track_keys':sorted(needed),'historical_notice':note,'public_case_matches':[],'verified_at':now.isoformat()});n+=1
+ return n
+
 # Exact reviewed VFVO51 periodic monitoring reports. An unchanged
 # warning/forecast level and ongoing measurements are not a new disaster
 # unless a related public case exists or the body reports a new event.
@@ -2380,8 +2429,8 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  jma_stats['waiting_after']-=downward['archived'];jma_stats['jma_waiting_after']-=downward['archived'];jma_stats['reduced']+=downward['archived'];jma_stats['cumulative_system_tracked']+=downward['archived']
  parallel=archive_parallel_warning_details(state,db,now);jma_stats['parallel_warning_detail']=parallel
  jma_stats['waiting_after']-=parallel;jma_stats['jma_waiting_after']-=parallel;jma_stats['reduced']+=parallel;jma_stats['cumulative_system_tracked']+=parallel
- historical=archive_resolved_historical_warnings(state,db,events,now);jma_stats['resolved_historical_warning']=historical['resolved'];jma_stats['ninth_warning_audited']=historical['audited'];reviewed_explanations=archive_reviewed_warning_explanations(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now,yaeyama=True)+archive_iwate_reviewed_mixed_downgrade(state,db,events,now);jma_stats['reviewed_warning_explanations']=reviewed_explanations;rain_observations=archive_reviewed_rain_observations(state,db,events,now);jma_stats['reviewed_rain_observations']=rain_observations;rain_warning_explanations=archive_reviewed_rain_warning_explanations(state,db,events,now);jma_stats['reviewed_rain_warning_explanations']=rain_warning_explanations;jma_stats['reviewed_volcano_monitoring']=archive_reviewed_volcano_monitoring(state,db,events,now);jma_stats['reviewed_context_endings']=archive_reviewed_context_endings(state,db,events,now);jma_stats['reviewed_prior_explanations']=archive_reviewed_prior_explanations(state,db,events,now)
- jma_stats['waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations'];jma_stats['jma_waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations'];jma_stats['reduced']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations'];jma_stats['cumulative_system_tracked']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations']
+ historical=archive_resolved_historical_warnings(state,db,events,now);jma_stats['resolved_historical_warning']=historical['resolved'];jma_stats['ninth_warning_audited']=historical['audited'];reviewed_explanations=archive_reviewed_warning_explanations(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now,yaeyama=True)+archive_iwate_reviewed_mixed_downgrade(state,db,events,now);jma_stats['reviewed_warning_explanations']=reviewed_explanations;rain_observations=archive_reviewed_rain_observations(state,db,events,now);jma_stats['reviewed_rain_observations']=rain_observations;rain_warning_explanations=archive_reviewed_rain_warning_explanations(state,db,events,now);jma_stats['reviewed_rain_warning_explanations']=rain_warning_explanations;jma_stats['reviewed_volcano_monitoring']=archive_reviewed_volcano_monitoring(state,db,events,now);jma_stats['reviewed_context_endings']=archive_reviewed_context_endings(state,db,events,now);jma_stats['reviewed_prior_explanations']=archive_reviewed_prior_explanations(state,db,events,now);jma_stats['reviewed_shimane_wave']=archive_reviewed_shimane_wave(state,db,events,now)
+ jma_stats['waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations']+jma_stats['reviewed_shimane_wave'];jma_stats['jma_waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations']+jma_stats['reviewed_shimane_wave'];jma_stats['reduced']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations']+jma_stats['reviewed_shimane_wave'];jma_stats['cumulative_system_tracked']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations']+jma_stats['reviewed_shimane_wave']
  machine_stats=machine_quake_publications(state,db,events,public,outbox,now);volcano_published=machine_reviewed_suwanose_eruption(state,db,events,public,outbox,now);machine_stats['published_updates']+=volcano_published;machine_stats['published_rows']+=3*volcano_published;machine_stats['reviewed_eruption_published']=volcano_published;surge_published=machine_reviewed_nemuro_surge(state,db,events,public,outbox,now);machine_stats['published_updates']+=surge_published;machine_stats['published_rows']+=surge_published;machine_stats['reviewed_level4_surge_published']=surge_published;sak_published=machine_reviewed_sakurajima_activity(state,db,events,public,outbox,now);machine_stats['published_updates']+=sak_published;machine_stats['published_rows']+=2*sak_published;machine_stats['reviewed_sakurajima_activity_published']=sak_published;aso_published=machine_reviewed_aso_activity(state,db,events,public,outbox,now);machine_stats['published_updates']+=aso_published;machine_stats['published_rows']+=aso_published;machine_stats['reviewed_aso_activity_published']=aso_published
  recovered_updates+=machine_stats['published_updates']
  machine_stats['earlier_bulletins_archived']=archive_confirmed_quake_bulletins(state,db,events,now)
