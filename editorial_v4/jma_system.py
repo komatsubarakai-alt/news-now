@@ -24,7 +24,7 @@ DOWNGRADE='警報から注意報'
 QUANTITY_ONLY='警報・注意報種別に変化無、量的予想事項等に変化有'
 STATUSES={'発表','継続','解除','発表警報・注意報はなし',DOWNGRADE}
 NO_WARNING='発表警報・注意報はなし'
-PARSER_VERSION=17
+PARSER_VERSION=18
 # Seven exact original records manually reviewed against official XML; each
 # contains only advisory states and no serious warning issuance/downgrade.
 OPERATOR_ADVISORY_KEYS={
@@ -101,7 +101,7 @@ def _forecast_only_clause(x):
 
 # Ordinary synoptic motion is background for predictions, not an observed
 # local incident or measured impact. Keep the original weather explanation.
-_SYNOPTIC_MOTION=re.compile(r'^(?:また、)?(?:前線を伴った)?(?:別の)?(?:低気圧が[^。0-9]{1,24}にあって、?|低気圧は[^。0-9]{1,24}を|[^。0-9]{1,18}には低気圧があって|低気圧が前線を伴って、?[^。0-9]{1,18}を)(?:発達しながら)?(?:北北東|東北東|北東|北西|南東|南西|北|東|西|南)(?:より)?(?:へ|に)進んでいます$')
+_SYNOPTIC_MOTION=re.compile(r'^(?:また、)?(?:前線を伴った|前線を伴う)?(?:別の)?(?:低気圧が[^。0-9]{1,24}にあって、?|低気圧は[^。0-9]{1,24}を|[^。0-9]{1,18}には低気圧があって|低気圧が前線を伴って、?[^。0-9]{1,18}を)(?:発達しながら)?(?:北北東|東北東|北東|北西|南東|南西|北|東|西|南)(?:より)?(?:へ|に)進んでいます$')
 _FUTURE_LOW_PRESSURE=re.compile(r'今後、(?:別の)?低気圧が[^。0-9]{1,20}で発生して、')
 def _forecast_text_blocked(text):
     # These exact constructions describe forecast assumptions, not a
@@ -313,23 +313,26 @@ def qualitative_marine_forecast_context(q):
     if found[0]!=found[1] or not forecast_explanation_only(q,marine_office=found[0][0]):return None
     return [{'office':found[0][0],'report_at':found[0][1],'kind':'qualitative_marine_context','text':t} for t in sorted(found[0][2])]
 
-# Observed snow values are NOT forecast-only. The two reviewed offices
+# Observed snow values are NOT forecast-only. The reviewed offices
 # have a matching old/new closure bulletin, no confirmed incident, and known
 # station/value sets. The reviewed maxima are a safety guard for this
 # private routing rule, not official warning thresholds. Larger/unseen
 # values, new warnings, actual harm, and unknown text stay on the AI lane.
 _SNOW_CONTEXT_OFFICES={
  '前橋地方気象台':('群馬県','100000',{'42121':('草津',28,25),'42046':('みなかみ町藤原',7,4)}),
- '宇都宮地方気象台':('栃木県','090000',{'41166':('奥日光中禅寺湖畔',29,27),'41116':('日光市土呂部',8,5),'41011':('那須高原',4,2),'41277':('宇都宮',4,3)})}
+ '宇都宮地方気象台':('栃木県','090000',{'41166':('奥日光中禅寺湖畔',29,27),'41116':('日光市土呂部',8,5),'41011':('那須高原',4,2),'41277':('宇都宮',4,3)}),
+ '長野地方気象台':('長野県','200000',{'48216':('上田市菅平',36,35),'48331':('軽井沢',34,34),'48191':('大町',26,25),'48531':('木曽町開田高原',20,20),'48141':('白馬',19,18),'48061':('信濃町',16,15),'48491':('諏訪',16,15),'48156':('長野市箱清水',14,13),'48361':('松本市沢村',14,13),'48097':('小谷',12,11)})}
 _SNOW_OBS_HEADER=re.compile(r'^([0-9]{1,2})日([0-9]{2})時現在の主な地点の実況・解析は以下のとおりです。$')
 _SNOW_OBS_LINE=re.compile(r'^([^0-9。]{1,30})[ ]+([0-9]{1,3})センチ$')
 _SNOW_OBS_KINDS={'24時間降雪量(アメダスによる速報値)':('SnowfallDepthPart','SnowfallDepth','24時間の降雪深さ',1),'積雪の深さ(アメダスによる速報値)':('SnowDepthPart','SnowDepth','積雪深',2)}
-def snow_observation_context(q):
+def snow_observation_context(q,repeated_notice=None):
     if product(q.get('feed'),q.get('source_url')) not in ('VPFJ50','VPFJ51'):return None
     rr=roots(q)
     if len(rr)!=2:return None
     norm=lambda v:unicodedata.normalize('NFKC',v or '').strip()
     plain=None;structured=None;identity=[]
+    note=forecast_threshold_notice(q) if repeated_notice else None
+    if repeated_notice and note!=repeated_notice:return None
     for r in rr:
         c,h,b=(child(r,x) for x in ('Control','Head','Body'))
         if any(x is None for x in (c,h,b)) or val(c,'Status')!='通常' or val(h,'InfoType')!='発表':return None
@@ -340,7 +343,9 @@ def snow_observation_context(q):
         title=val(c,'Title');event=val(h,'EventID');serial=val(h,'Serial')
         head=child(h,'Headline');headline=norm(val(head,'Text')) if head is not None else ''
         end_risk=area+'では、警報級の大雪となる可能性は低くなりました'
-        if not (headline==end_risk+'。' or re.fullmatch(re.escape(end_risk)+r'が、[0-9]{1,2}日はなだれに注意してください。',headline)):return None
+        if office=='長野地方気象台':
+            if not note or not re.fullmatch(r'長野県の警報級の可能性は低くなりましたが、[0-9]{1,2}日明け方にかけて、引き続き大雪や路面の凍結による交通障害に注意してください。',headline):return None
+        elif not (headline==end_risk+'。' or re.fullmatch(re.escape(end_risk)+r'が、[0-9]{1,2}日はなだれに注意してください。',headline)):return None
         if not event or not serial or norm(val(h,'Title'))!=area+'気象解説情報(大雪)':return None
         identity.append((office,stamp,event,serial,headline))
         if title=='府県気象情報':
@@ -348,7 +353,9 @@ def snow_observation_context(q):
             notice=child(b,'Notice');comment=child(b,'Comment')
             if (notice is not None and ((notice.text or '').strip() or len(notice))) or comment is None or [local(x) for x in comment]!=['Text']:return None
             sections={};section=None
-            for line in norm(val(comment,'Text')).splitlines():
+            raw=norm(val(comment,'Text'))
+            if note:raw=_NOTICE_HEADING.split(raw)[0]
+            for line in raw.splitlines():
                 line=line.strip()
                 if not line:continue
                 if line.startswith('[') and line.endswith(']'):
@@ -381,6 +388,10 @@ def snow_observation_context(q):
                     sec=mapping[typ]
                     if sec in sections or any(local(n) in ('Station','SnowfallDepthPart','SnowDepthPart') for n in info.iter()):return None
                     props=[n for n in info.iter() if local(n)=='Property']
+                    if note and typ=='付加情報':
+                        notices=[n for n in props if val(n,'Type')=='お知らせ']
+                        if len(notices)!=1 or [local(n) for n in notices[0]]!=['Type','Text'] or norm(val(notices[0],'Text'))!=note[2]:return None
+                        props=[n for n in props if n not in notices]
                     if len(props)!=1 or val(props[0],'Type')!=sec or [local(n) for n in props[0]]!=['Type','Text']:return None
                     sections[sec]=[x.strip() for x in norm(val(props[0],'Text')).splitlines() if x.strip()]
                     continue
@@ -418,7 +429,8 @@ def snow_observation_context(q):
     if len(identity)!=2 or identity[0]!=identity[1] or not plain or not structured or not plain[1] or plain[0]!=structured[0] or plain[1]!=set(structured[1]):return None
     sec=plain[0];area=_SNOW_CONTEXT_OFFICES[identity[0][0]][0]
     if not all(k in sec for k in ('気象概況','補足事項')) or not all(_forecast_narrative('\n'.join(t),k) for k,t in sec.items()):return None
-    if not any(area+'では、警報級の大雪となる可能性は低くなりました。' in t for t in sec['気象概況']) or sec['補足事項']!=['今後発表する防災気象情報に留意してください。','これで、「'+area+'気象解説情報(大雪)」は終了します。']:return None
+    lowered=any(area+'では、警報級の大雪となる可能性は低くなりました。' in t for t in sec['気象概況']) or (area=='長野県' and any(re.fullmatch(r'長野県の警報級の可能性は低くなりましたが、[0-9]{1,2}日明け方にかけて、断続的に雪が降るでしょう。',t) for t in sec['気象概況']))
+    if not lowered or sec['補足事項']!=['今後発表する防災気象情報に留意してください。','これで、「'+area+'気象解説情報(大雪)」は終了します。']:return None
     if {x[1] for x in plain[1]}!=set(_SNOW_OBS_KINDS):return None
     return [structured[1][k] for k in sorted(structured[1])]
 
@@ -866,6 +878,8 @@ def triage(state,db,body,*,now,prefiltered=0):
                 rec={'mode':'forecast_explanation','facts':[],'historical_notice_prior_body_key':prior[1],'historical_notice_digest':sha256(note[2].encode()).hexdigest()}
             elif (marine:=qualitative_marine_forecast_context(q)):rec={'mode':'qualitative_marine_context','facts':marine}
             elif (snow:=snow_observation_context(q)):rec={'mode':'snow_observation_context','facts':snow}
+            elif (note:=notes_by_key.get(key)) and (prior:=earliest[(note[0],note[2])]) and time_of(prior[0])<time_of(note[1]) and (snow:=snow_observation_context(q,note)):
+                rec={'mode':'snow_observation_context','facts':snow,'historical_notice_prior_body_key':prior[1],'historical_notice_digest':sha256(note[2].encode()).hexdigest()}
             elif (tornado:=tornado_risk_only(q)):rec={'mode':'tornado_risk','facts':tornado}
             elif (quake:=earthquake_fact(q)):rec={'mode':'earthquake_machine_candidate','facts':[],'earthquake':quake}
             elif outcome:

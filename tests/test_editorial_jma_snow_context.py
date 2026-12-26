@@ -67,4 +67,40 @@ class SnowContext(unittest.TestCase):
             if mode=='warning':raw.text=raw.text.replace(HEAD,'大雪警報を発表しました。')
             if mode=='unpaired':rs=rs[:1]
             self.assertIsNone(j.snow_observation_context(q(rs)),mode)
+    def test_historical_notice_requires_prior_immutable_document(self):
+        from hashlib import sha256
+        from unittest.mock import patch
+        note='令和8年4月18日に発生した長野県北部の地震で、揺れの大きかった大町市については、土砂災害に関する警報等の発表基準について通常より引き下げた暫定基準で運用しています。'
+        risk='長野県の警報級の可能性は低くなりましたが、21日明け方にかけて、断続的に雪が降るでしょう。'
+        heading='長野県の警報級の可能性は低くなりましたが、21日明け方にかけて、引き続き大雪や路面の凍結による交通障害に注意してください。'
+        def nagano(stamp,when,day,hour):
+            rs=pair()
+            for r in rs:
+                for eln in r.iter():
+                    if eln.text:
+                        eln.text=eln.text.replace(HEAD,risk).replace('群馬県','長野県').replace('前橋地方気象台','長野地方気象台').replace('草津','上田市菅平').replace('42121','48216').replace(STAMP,stamp).replace(WHEN,when).replace(OBS_HEADER,f'{day}日{hour}時現在の主な地点の実況・解析は以下のとおりです。')
+                j.child(j.child(j.child(r,'Head'),'Headline'),'Text').text=heading
+            old,new=rs
+            j.child(j.child(j.child(old,'Body'),'Comment'),'Text').text+='\n［お知らせ］\n'+note
+            info=next(x for x in j.child(new,'Body') if x.get('type')=='付加情報')
+            mi=el(info,'MeteorologicalInfo');el(mi,'DateTime',stamp);pr=el(el(el(mi,'Item'),'Kind'),'Property');el(pr,'Type','お知らせ');el(pr,'Text',note)
+            qs=q(rs);qs['date']=stamp;qs['source_url']=URL.replace('100000','200000').replace('20261220192550','20261220'+hour+'2550');qs['source_refs']=[qs['source_url'],qs['source_url'].replace('VPFJ51','VPFJ50')]
+            return qs
+        early=nagano('2026-12-21T03:25:00+09:00','2026-12-21T03:00:00+09:00','21','03')
+        late=nagano(STAMP,WHEN,'21','04')
+        with tempfile.TemporaryDirectory() as d,patch.object(j,'_HISTORICAL_FORECAST_NOTES',{'長野地方気象台':sha256(note.encode()).hexdigest()}):
+            state=Path(d);k1=p.archive(state,early);k2=p.archive(state,late)
+            db={'a':{'row':{'feed':'jma_extra','url':late['source_url']},'state':'ready','body_key':k2}}
+            self.assertIsNone(j.snow_observation_context(late))
+            self.assertEqual(j.triage(state,db,p.body,now=STAMP).get('snow_observation_context',0),0)
+        with tempfile.TemporaryDirectory() as d,patch.object(j,'_HISTORICAL_FORECAST_NOTES',{'長野地方気象台':sha256(note.encode()).hexdigest()}):
+            state=Path(d);k1=p.archive(state,early);k2=p.archive(state,late)
+            db={'a':{'row':{'feed':'jma_extra','url':late['source_url']},'state':'ready','body_key':k2},'b':{'row':{'feed':'jma_extra','url':early['source_url']},'state':'ready','body_key':k1}}
+            result=j.triage(state,db,p.body,now=STAMP)
+            self.assertEqual(result['snow_observation_context'],1)
+            self.assertEqual(db['a']['state'],'jma_system_tracked')
+            self.assertEqual(db['b']['state'],'ready')
+            saved=json.loads((state/'jma_system_records'/(k2+'.v'+str(j.PARSER_VERSION)+'.json')).read_text())
+            self.assertEqual(saved['historical_notice_prior_body_key'],k1)
+            self.assertEqual(len(saved['facts']),2)
 if __name__=='__main__':unittest.main()
