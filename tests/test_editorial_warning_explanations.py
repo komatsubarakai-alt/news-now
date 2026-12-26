@@ -127,3 +127,30 @@ class RainWarningExplanations(unittest.TestCase):
    self.assertEqual(p.archive_reviewed_rain_warning_explanations(st,db,[],NOW),4)
    self.assertEqual(len(db['b0']['jma_rain_warning_context']['observed_rain']),6);self.assertIn('地盤の緩んでいる',db['b0']['jma_rain_warning_context']['ground_context'])
    self.assertEqual(p.archive_reviewed_rain_warning_explanations(st,db,[],NOW),0)
+
+class MiyakoClosedWave(unittest.TestCase):
+ def test_finite_mixed_warning_and_explanation_require_complete_proof(self):
+  key,downkey,explkey='i','d','e'
+  q=content()
+  q['body']=q['body'].replace('沖縄気象台','宮古島地方気象台').replace('FJPOK260024','FJPWB260023')
+  issue=dict(q,source_url='issue');end=dict(q,source_url='down')
+  facts=[];ended=[]
+  for i in range(6):
+   shape={'office':'宮古島地方気象台','area_type':'市町村等','area_code':str(473000+i),'phenomenon':'波浪'}
+   facts.append(dict(shape,kind='波浪警報',status='発表',report_at=ISSUE))
+   facts.append(dict(shape,kind='雷注意報',status='解除',report_at=ISSUE))
+   facts.append(dict(shape,kind='強風注意報',status='継続',report_at=ISSUE))
+   ended.append(dict(shape,kind='波浪注意報',status='警報から注意報',report_at=END))
+  tracks={p.jma_track_key(f) for f in ended}
+  ledger={k+str(i):{'body_key':k,'state':'ready','jma_ai_lane':True} for k in (key,downkey,explkey) for i in range(2)}
+  for k in ('d0','d1'):ledger[k].update(state='jma_system_tracked',jma_warning_transition={'decision':'official_downward_transition_private','track_keys':list(tracks),'report_at':END,'public_case_matches':[]})
+  orig={key:issue,downkey:end,explkey:q};obs=[{'station':str(i)} for i in range(4)]
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'_MIYAKO_WAVE_ISSUE',key),patch.object(p,'_MIYAKO_WAVE_END',downkey),patch.object(p,'_MIYAKO_WAVE_EXPLANATION',explkey),patch.object(p,'body',side_effect=lambda state,k:orig.get(k)),patch.object(p,'payload_id',side_effect=lambda v:next(k for k,x in orig.items() if x is v)),patch.object(p,'warning_facts',return_value=(facts,'ai')),patch.object(p,'warning_downward_transition',return_value={'changes':ended,'track_keys':list(tracks)}),patch.object(p,'_paired_wind_measurements',return_value=obs):
+   st=Path(d)
+   bad=copy.deepcopy(ledger);bad['d0']['jma_warning_transition']['track_keys']=[];self.assertEqual(p.archive_miyako_closed_wave(st,bad,[],NOW),0)
+   bad=copy.deepcopy(ledger);bad['e0']['editorial_correction']='preserve';self.assertEqual(p.archive_miyako_closed_wave(st,bad,[],NOW),0)
+   public={'category':'災害','articles':[{'url':q['source_url'],'published':STAMP}]}
+   self.assertEqual(p.archive_miyako_closed_wave(st,copy.deepcopy(ledger),[public],NOW),0)
+   self.assertEqual(p.archive_miyako_closed_wave(st,ledger,[],NOW),4)
+   self.assertEqual(ledger['e0']['jma_warning_explanation']['observed_wind'],obs)
+   self.assertEqual(p.archive_miyako_closed_wave(st,ledger,[],NOW),0)
