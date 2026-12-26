@@ -262,3 +262,12 @@ class ReviewedIshikariDowngrade(unittest.TestCase):
    st=Path(d);self.assertEqual(p.archive_reviewed_ishikari_mixed(st,db,[],NOW),0)
    missing=copy.deepcopy(db);missing.pop(keys[2]);self.assertEqual(p.archive_reviewed_ishikari_mixed(st,missing,[],NOW),0)
    wrong=copy.deepcopy(db);wrong[keys[1]]['jma_parallel_warning_detail']['canonical_body_key']='different';self.assertEqual(p.archive_reviewed_ishikari_mixed(st,wrong,[],NOW),0)
+
+class ReviewedOshimaHistory(unittest.TestCase):
+ def test_missing_hazard_specific_proof_or_ai_answer_keeps_waiting(self):
+  keys=p._OSHIMA_WARNING_KEYS;db={k:{'body_key':k,'state':'ready'} for k in keys}
+  for i in (7,8):db[keys[i]].update(state='jma_system_tracked',jma_warning_transition={'decision':'official_downward_transition_private','public_case_matches':[]})
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'body',return_value=None):
+   st=Path(d);self.assertEqual(p.archive_reviewed_oshima_history(st,db,[],NOW),0)
+   missing=copy.deepcopy(db);missing.pop(keys[8]);self.assertEqual(p.archive_reviewed_oshima_history(st,missing,[],NOW),0)
+   edited=copy.deepcopy(db);edited[keys[0]]['raw_answer']={'keep':True};self.assertEqual(p.archive_reviewed_oshima_history(st,edited,[],NOW),0)
