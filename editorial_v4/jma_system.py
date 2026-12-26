@@ -24,7 +24,7 @@ DOWNGRADE='警報から注意報'
 QUANTITY_ONLY='警報・注意報種別に変化無、量的予想事項等に変化有'
 STATUSES={'発表','継続','解除','発表警報・注意報はなし',DOWNGRADE}
 NO_WARNING='発表警報・注意報はなし'
-PARSER_VERSION=21
+PARSER_VERSION=22
 # Seven exact original records manually reviewed against official XML; each
 # contains only advisory states and no serious warning issuance/downgrade.
 OPERATOR_ADVISORY_KEYS={
@@ -91,13 +91,14 @@ _TIDE_HEIGHT_TABLE=re.compile(r'^[^0-9。]{1,40}\s+標高\s+-?[0-9]+(?:\.[0-9]+)
 _TIDE_TIME_TABLE=re.compile(r'^[^0-9。]{1,40}\s+(?:[01]?[0-9]|2[0-3])時[0-5][0-9]分(?:\s+(?:[01]?[0-9]|2[0-3])時[0-5][0-9]分)?$')
 _MOUNTAIN_DEFINITION=re.compile(r'^(?:\(山地は|※山地:)標高[0-9]{2,4}メートルを超える地域\)?$')
 _ROUTINE_FORECAST_REFERENCE='市町村毎の早期注意情報(警報級の可能性)、警報・注意報などの詳細については、気象庁ホームページをご覧ください'
-_FORECAST_LIMIT=re.compile(r'^(?:「[^」]{1,90}気象(?:解説)?情報[^」]{0,60}」は、本号限りです|これで、?「?[^」]{1,90}気象(?:解説)?情報[^」]{0,60}」?は終了します|[^。]{1,90}気象(?:解説)?情報\([^。]{1,30}\)はこれで終了します)$')
+_FORECAST_LIMIT=re.compile(r'^(?:「[^」]{1,90}気象(?:解説)?情報[^」]{0,60}」は、本号限りです|これで、?「?[^」]{1,90}気象(?:解説)?情報[^」]{0,60}」?(?:は|を)終了します|[^。]{1,90}気象(?:解説)?情報\([^。]{1,30}\)はこれで終了します)$')
 _SNOW_AREA_TABLE=re.compile(r'^[^0-9。]{1,35}\(標高[0-9]{2,4}メートル以上\)\s+[0-9]{1,3}センチ$')
 _SNOW_TABLE_SCOPE=re.compile(r'^[0-9]{1,3}センチ以上を予想する地域を記載しています$')
 _TRAVEL_ADVICE=re.compile(r'^(?:(?:なお|また)、)?(?:雪による交通機関への影響|交通機関の乱れなど)が予想されますので、?時間に余裕を(?:持った|もった)行動を心がけてください$')
+_COMPOUND_RISK_LOWER=re.compile(r'^(?:[^。]{1,20}では、)?落雷や竜巻などの激しい突風が発生するおそれはなくなり、警報級の大雨となる可能性は低くなりました$')
 _FORECAST_RISK_LOWER=re.compile(r'^(?:[^。]{1,20}では、?)?警報級の(?:大雪|大雨|高波|高潮|暴風|暴風雪)となる可能性は低くなりました$')
 def _forecast_only_clause(x):
-    return bool(_FUTURE_END.search(x) or _FORECAST_LABEL.fullmatch(x) or _WIND_FORECAST_LABEL.fullmatch(x) or _FORECAST_RISK_END.fullmatch(x) or _FORECAST_RISK_LOWER.fullmatch(x) or _FORECAST_HANDOVER.fullmatch(x) or x in ('年末の移動時期と重なります','これで情報を終了します'))
+    return bool(_FUTURE_END.search(x) or _FORECAST_LABEL.fullmatch(x) or _WIND_FORECAST_LABEL.fullmatch(x) or _FORECAST_RISK_END.fullmatch(x) or _FORECAST_RISK_LOWER.fullmatch(x) or _COMPOUND_RISK_LOWER.fullmatch(x) or _FORECAST_HANDOVER.fullmatch(x) or x in ('年末の移動時期と重なります','これで情報を終了します'))
 
 # Ordinary synoptic motion is background for predictions, not an observed
 # local incident or measured impact. Keep the original weather explanation.
@@ -133,7 +134,7 @@ def _forecast_narrative(text,section='',marine_office=None,atmospheric_office=No
     if not text or _forecast_text_blocked(text):return False
     clauses=[x.strip() for x in re.split(r'[。\n]+',text) if x.strip()]
     return bool(clauses) and all(_forecast_only_clause(x) or (marine_office and _marine_context_clause(x,marine_office,section)) or (atmospheric_office and _atmospheric_context_clause(x,atmospheric_office,section)) or
-        (section=='気象概況' and _SYNOPTIC_MOTION.fullmatch(x)) or
+        (section=='気象概況' and (_SYNOPTIC_MOTION.fullmatch(x) or re.fullmatch(r'発達した雨雲は、[^。0-9]{1,20}の(?:東|西|南|北)海上に遠ざかっています',x))) or
         (section=='防災事項' and (_TRAVEL_ADVICE.fullmatch(x) or x=='注意事項:積雪や路面凍結による交通障害、農作物や農業施設の管理')) or
         (section=='補足事項' and (x==_ROUTINE_FORECAST_REFERENCE or _FORECAST_LIMIT.fullmatch(x) or x=='今後、注意報級または警報級の可能性を見込む場合は発表します')) or
         (section in ('雪の予想','予想') and (_MOUNTAIN_DEFINITION.fullmatch(x) or _SNOW_TABLE_SCOPE.fullmatch(x))) or

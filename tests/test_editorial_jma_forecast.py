@@ -216,3 +216,11 @@ class DatedPressureForecast(unittest.TestCase):
         self.assertFalse(j._forecast_narrative(text.replace('低気圧が','土砂災害が'),'気象概況'))
         self.assertFalse(j._forecast_narrative(text+'住宅の浸水が確認された。','気象概況'))
         self.assertFalse(j._forecast_narrative(text.replace('伊豆諸島付近を通過する','住宅で浸水が発生したため対応する'),'気象概況'))
+
+class CompoundRiskLower(unittest.TestCase):
+ def test_conditional_risk_end_is_not_a_reported_incident(self):
+  self.assertTrue(j._forecast_narrative('宮古島地方では、落雷や竜巻などの激しい突風が発生するおそれはなくなり、警報級の大雨となる可能性は低くなりました。'))
+  self.assertTrue(j._forecast_narrative('発達した雨雲は、宮古島地方の東海上に遠ざかっています。','気象概況'))
+  self.assertTrue(j._forecast_narrative('これで「宮古島地方気象解説情報（大雨・落雷・突風）」を終了します。','補足事項'))
+  self.assertFalse(j._forecast_narrative('宮古島地方では、竜巻が発生しました。'))
+  self.assertFalse(j._forecast_narrative('発達した雨雲は、宮古島地方の東海上に遠ざかっています。住宅に被害が出ました。','気象概況'))
