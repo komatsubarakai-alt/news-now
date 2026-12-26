@@ -103,3 +103,32 @@ class ForecastOnly(unittest.TestCase):
         self.assertFalse(j._forecast_narrative('山地の住宅が浸水した','雪の予想'))
         self.assertTrue(j._forecast_narrative('なお、交通機関の乱れなどが予想されますので、時間に余裕をもった行動を心がけてください。','防災事項'))
         self.assertFalse(j._forecast_narrative('交通機関が運休となった。','防災事項'))
+    def test_historical_notice_requires_earlier_verified_identical_pair(self):
+        from xml.etree import ElementTree as ET
+        from hashlib import sha256
+        from unittest.mock import patch
+        import json,unicodedata
+        notice='令和８年の地震後の暫定基準で運用しています。'
+        office='金沢地方気象台'
+        def pair(stamp,idx,changed=False):
+            texts=[]
+            for v in ('50','51'):
+                q=forecast(v);r=j.roots(q)[0];c=j.child(r,'Control');h=j.child(r,'Head');b=j.child(r,'Body')
+                ET.SubElement(c,'PublishingOffice').text=office;ET.SubElement(h,'ReportDateTime').text=stamp
+                n=notice if not changed else notice+'新たな変更'
+                if v=='50':j.child(j.child(b,'Comment'),'Text').text+='\n［お知らせ］\n'+n
+                else:
+                    m=ET.SubElement(b,'MeteorologicalInfos',{'type':'付加情報'});mi=ET.SubElement(m,'MeteorologicalInfo');ET.SubElement(mi,'Type').text='お知らせ';ET.SubElement(mi,'Text').text=n
+                texts.append(compact_xml(ET.tostring(r,encoding='unicode')))
+            q['body']='\n'.join(texts);q['date']=stamp;q['source_url']=f'https://www.data.jma.go.jp/developer/xml/data/20261225080032_{idx}_VPFJ51_170000.xml';return q
+        with tempfile.TemporaryDirectory() as d,patch.object(j,'_HISTORICAL_FORECAST_NOTES',{office:sha256(unicodedata.normalize('NFKC',notice).encode()).hexdigest()}):
+            state=Path(d);qs=[pair('2026-12-25T16:00:00+09:00',1),pair('2026-12-25T17:00:00+09:00',2),pair('2026-12-25T18:00:00+09:00',3,True)]
+            keys=[p.archive(state,q) for q in qs];db={k:{'row':{'feed':'jma_extra','url':q['source_url']},'state':'ready','body_key':k} for k,q in zip(keys,qs)}
+            self.assertFalse(j.forecast_explanation_only(qs[1]))
+            self.assertIsNone(j.forecast_threshold_notice(qs[2]))
+            result=j.triage(state,db,p.body,now=D)
+            self.assertEqual(result['forecast_explanation'],1)
+            self.assertEqual([db[k]['state'] for k in keys],['ready','jma_routine','ready'])
+            rec=json.loads((state/'jma_system_records'/(keys[1]+'.v'+str(j.PARSER_VERSION)+'.json')).read_text())
+            self.assertEqual(rec['historical_notice_prior_body_key'],keys[0])
+            self.assertEqual(p.body(state,keys[1]),qs[1])
