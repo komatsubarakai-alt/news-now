@@ -156,3 +156,16 @@ class MiyakoClosedWave(unittest.TestCase):
    self.assertEqual(ledger['r06']['jma_warning_explanation']['warning_change'],'detailed_issue')
    self.assertEqual(ledger['e0']['jma_warning_explanation']['observed_wind'],obs)
    self.assertEqual(p.archive_miyako_closed_wave(st,ledger,[],NOW),0)
+
+class IwateFiniteProof(unittest.TestCase):
+ def test_incomplete_or_edited_finite_set_is_not_reclassified(self):
+  current=p._IWATE_MIXED_CURRENT;prior=p._IWATE_MIXED_PRIOR;r06=p._IWATE_MIXED_R06
+  ledger={k:{'body_key':k,'state':'jma_system_tracked' if k in (*prior,r06) else 'ready'} for k in (*current,*prior,r06)}
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'body',return_value=None):
+   st=Path(d)
+   missing=copy.deepcopy(ledger);missing.pop(r06)
+   self.assertEqual(p.archive_iwate_reviewed_mixed_downgrade(st,missing,[],NOW),0)
+   edited=copy.deepcopy(ledger);edited[current[0]]['editorial_correction']='keep'
+   self.assertEqual(p.archive_iwate_reviewed_mixed_downgrade(st,edited,[],NOW),0)
+   self.assertEqual(p.archive_iwate_reviewed_mixed_downgrade(st,ledger,[],NOW),0)
+   self.assertTrue(all(v['state']=='ready' for k,v in ledger.items() if k in current))
