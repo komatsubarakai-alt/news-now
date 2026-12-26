@@ -1355,6 +1355,10 @@ def archive_reviewed_context_endings(state,db,events,now):
 # no weather damage. Exact reviewed later editions and real measurements
 # are required; public related cases remain on the editorial lane.
 _REVIEWED_PRIOR_EXPLANATIONS={
+ '28c81cbf45f03910aa36180b3ba78fc0c036c3eb3284e859fbf6c6226ed8920e':('bfb28d87b1eabd3957d145a85c301958f5b419ad102d3250421fab78dcbb67b1','2cd9ae5bda29966d8755236e494d58abd00e366b8bb4a20baf5ea9a244912aa4','972f573de55078d9453360f53111a0450b472fa3a98ebf35548915f6fa54269e','水戸地方気象台','FJPTD260021','5','6',0,('茨城','水戸')),
+ '1e24d0752d9f00155a3c9c211b616314241bdd0dcbdb8649a99faef7700f6543':('011bb4e9b4f946b48c32cc6651a52ffef3a5cbd298af7ef9b7d99ab995850052','5cce2fc5f2b7a8795f1c797ea496a0e54a4f1dbdbf469adc1ff478095d9de28b','1301bbc75dd68dc771b48b85166ee8d86ba6bb21caeba8cff57e61a86536fba3','銚子地方気象台','FJPTE260030','2','6',0,('千葉','銚子')),
+ 'c4b45c89c31ff12a3148098ca334d6fa570ce9c525aa0ed78a8e6b9f3599e37f':('acb763a6115ce251470941173824db66fbc541d997b11442d18f2bbc415b8074','2dc860c1033bbe37be225c67ddd3aca6305c280cd01108b04b279dcca4e5d82b','510249d206ebe129ffe6577fcb7bd26bb7686b555e1fdd667f17a7fba73bab0b','長崎地方気象台','FJPFE260027','1','4',0,('長崎','壱岐','対馬','五島')),
+ 'c63871694ce6aa529d86b0dc5a5dd42406d5fa752388eaa55c3fd776ab766014':('6f99fd1291923b3292e7d26952947774b12746e0d9727528d784c788ee026085','2dc860c1033bbe37be225c67ddd3aca6305c280cd01108b04b279dcca4e5d82b','510249d206ebe129ffe6577fcb7bd26bb7686b555e1fdd667f17a7fba73bab0b','長崎地方気象台','FJPFE260027','2','4',0,('長崎','壱岐','対馬','五島')),
  '0ceb6b36b0fc540b6d7372a8a4c2d3949ae1a80e93edac17634aab945d28f65e':('be1275f6c8e9cf9c972c56fd357ca2fbff39b7f5348b06ba171f7deb3515254b','c4a614e62a576ebf72c7cde808dc4bf7cfefa270440800e4371291f4c0e4ff79','38e19697b5e6f9da0a2bb1538c09030c73c72ccf07eda9ddaa74f463848c1bc1','甲府地方気象台','FJPTH260023','5','6',3,('山梨','甲府','河口湖')),
  '197e547600792b1c1458ed9dda66ec9a7af3736abce30e940788071ac328aefa':('d73d01e45c933e01130c71190e4cac59f04c49e08d09a34eb439d3b556aef596','c4a614e62a576ebf72c7cde808dc4bf7cfefa270440800e4371291f4c0e4ff79','38e19697b5e6f9da0a2bb1538c09030c73c72ccf07eda9ddaa74f463848c1bc1','甲府地方気象台','FJPTH260023','2','6',0,('山梨','甲府','河口湖')),
  '2e84d2e9bb2fa5cb556f05e68b91de77c07155b3979c27c646ffc97353925c4f':('bfb9b1e0c852f17ba2ae731bfd323af660a58c974d251fc7a382c496893a5073','35a962433097aa2949dfbf65ed007f1bbe1189cfefab152d38093f2774f24db9','88b936da00230998598f581198c36bfe250a7099506cdfebcf3fa885c7c7da8a','長野地方気象台','FJPTG260032','2','6',0,('長野','大町','軽井沢','上田','諏訪')),
@@ -1369,7 +1373,14 @@ _REVIEWED_PRIOR_EXPLANATIONS={
 def _reviewed_explanation_pair(q,office,eid,serial):
  if jma_product(q.get('feed'),q.get('source_url')) not in ('VPFJ50','VPFJ51'):return None
  refs=set(q.get('source_refs',[]))
- if len(refs)!=2 or q.get('source_url') not in refs or q['source_url'].replace('VPFJ50','VPFJ51') not in refs or q['source_url'].replace('VPFJ51','VPFJ50') not in refs:return None
+ if len(refs)!=2 or q.get('source_url') not in refs:return None
+ # Both products may be uploaded one second apart (same report ID/serial
+ # and exact pinned digests are independently required by the caller).
+ parts=[re.fullmatch(r'https://www\.data\.jma\.go\.jp/developer/xml/data/([0-9]{14})_0_VPFJ(50|51)_([0-9]{6})\.xml',u) for u in refs]
+ if not all(parts) or {x[2] for x in parts}!={'50','51'} or len({x[3] for x in parts})!=1:return None
+ try:
+  if abs((datetime.strptime(parts[0][1],'%Y%m%d%H%M%S')-datetime.strptime(parts[1][1],'%Y%m%d%H%M%S')).total_seconds())>2:return None
+ except ValueError:return None
  rr=jma_roots(q);forms={};heads=[];stamps=[]
  if len(rr)!=2:return None
  for r in rr:
@@ -1390,7 +1401,17 @@ def archive_reviewed_prior_explanations(state,db,events,now):
   q=body(state,key);end=body(state,latest)
   if not q or not end or payload_id(q)!=key or payload_id(end)!=latest or hashlib.sha256(q.get('body','').encode()).hexdigest()!=digest or hashlib.sha256(end.get('body','').encode()).hexdigest()!=latest_digest:continue
   a=_reviewed_explanation_pair(q,office,eid,serial);z=_reviewed_explanation_pair(end,office,eid,latest_serial)
-  if not a or not z or not int(serial)<int(latest_serial) or not a[2]<z[2]<=now or '終了します' not in z[3] or '可能性は低くなりました' not in z[1]:continue
+  if not a or not z or not int(serial)<int(latest_serial) or not a[2]<z[2]<=now or '終了します' not in z[3]:continue
+  intermediate=None
+  if eid=='FJPFE260027':
+   # Separate later proof is required for the earlier storm risk because
+   # the last report only mentions thunder and gust risk.
+   middle='1342553b448e8ac0210aaf6e990da2c05cc5b80e99cee5ad05943df895f03efa';mr=[v for v in db.values() if v.get('body_key')==middle];mq=body(state,middle)
+   if len(mr)!=2 or any(v.get('state')!='jma_routine' or v.get('reason')!='jma_forecast_explanation' for v in mr) or not mq or payload_id(mq)!=middle or hashlib.sha256(mq.get('body','').encode()).hexdigest()!='0488d62517f74f98dafc4a78f5785faf5be13466c1c57a01bdb57cce73e6b3ec':continue
+   m=_reviewed_explanation_pair(mq,office,eid,'3')
+   if not m or not a[2]<m[2]<z[2] or '暴風のおそれはなくなりました' not in m[1] or '落雷や竜巻などの激しい突風のおそれはなくなりました' not in z[1]:continue
+   intermediate=middle
+  elif '可能性は低くなりました' not in z[1]:continue
   new=a[0]['府県気象解説情報'];blocks=[x for x in new if x.get('type')=='観測実況'];facts=[];bad=False
   if len(blocks)!=(1 if count else 0):continue
   for block in blocks:
@@ -1407,10 +1428,12 @@ def archive_reviewed_prior_explanations(state,db,events,now):
     facts.append({'station':jma_val(st,'Name'),'station_code':jma_val(st,'Code'),'element':unicodedata.normalize('NFKC',elem.get('type','')),'observed_at':when,'value_cm':int(elem.text)})
   if bad or len(facts)!=count:continue
   refs=set(q['source_refs'])|set(end['source_refs'])
-  if any((e.get('category')=='災害' and re.search(r'大雪|降雪|積雪|高波|波浪|寒波|暴風|強風|風雪|凍結|なだれ|気象警報|大雨|落雷|突風|竜巻|停電|冠水|浸水',e.get('event_name','')+' '+e.get('summary','')+' '+' '.join(x.get('title','') for x in e.get('articles',[]))) and any(a in (e.get('event_name','')+' '+e.get('summary','')+' '+' '.join(x.get('title','') for x in e.get('articles',[]))) for a in aliases)) or any(x.get('url') in refs for x in e.get('articles',[])) for e in events if not e.get('merged_into')):continue
+  if intermediate:refs.update(mq['source_refs'])
+  hazard_pattern=r'暴風|強風|落雷|突風|竜巻' if eid=='FJPFE260027' else r'大雪|降雪|積雪|寒波|風雪|凍結|なだれ'+(r'|高波|波浪' if eid=='FJPTK260049' else '')
+  if any((e.get('category')=='災害' and re.search(hazard_pattern,e.get('event_name','')+' '+e.get('summary','')+' '+' '.join(x.get('title','') for x in e.get('articles',[]))) and any(a in (e.get('event_name','')+' '+e.get('summary','')+' '+' '.join(x.get('title','') for x in e.get('articles',[]))) for a in aliases)) or any(x.get('url') in refs for x in e.get('articles',[])) for e in events if not e.get('merged_into')):continue
   for v in group:
    if v.get('jma_ai_lane'):v['jma_ai_ever']=True
-   v.pop('jma_ai_lane',None);v.update(state='jma_system_tracked',reason='jma_reviewed_earlier_explanatory_context',jma_explanatory_context={'original_body_key':key,'later_body_key':latest,'official_event_id':eid,'report_at':a[2].isoformat(),'later_report_at':z[2].isoformat(),'headline':a[1],'later_headline':z[1],'observations':facts,'warning_release_not_inferred':True,'checked_at':now.isoformat()});n+=1
+   v.pop('jma_ai_lane',None);v.update(state='jma_system_tracked',reason='jma_reviewed_earlier_explanatory_context',jma_explanatory_context={'original_body_key':key,'later_body_key':latest,'intermediate_body_key':intermediate,'official_event_id':eid,'report_at':a[2].isoformat(),'later_report_at':z[2].isoformat(),'headline':a[1],'later_headline':z[1],'observations':facts,'warning_release_not_inferred':True,'checked_at':now.isoformat()});n+=1
  return n
 
 # Exact reviewed VFVO51 periodic monitoring reports. An unchanged
