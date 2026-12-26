@@ -56,14 +56,23 @@ def _egov_case(q):
     # Remove standard amendment wording, gazette numbering and purely
     # syntactic glue, preserving the named instruments and substantive topic.
     subject=re.sub(r"\([^)]*(?:令和|平成|昭和)[^)]*第[^)]*号[^)]*\)"," ",subject)
-    generic=("厚生労働大臣が指定する","厚生労働大臣の指定する","厚生労働大臣が定める","厚生労働大臣の定める","厚生労働省","の一部を改正する","の一部改正","に関する法律","法律施行規則","法律施行令","施行規則","施行令",
+    # Formal dated departmental document references and the words describing
+    # the procedure are not the legal subject. Remove only the complete
+    # specific official reference forms before building topic grams.
+    subject=re.sub(r"\([^)]*(?:令和|平成|昭和)[0-9]+年[0-9]+月[0-9]+日付[^)]*\)"," ",subject)
+    subject=re.sub(r"(?:令和|平成|昭和)[0-9]+年[0-9]+月[0-9]+日付[一-龯ぁ-んァ-ヶー0-9]+[-−ー][0-9]+(?:ほか[0-9]+課共同)?"," ",subject)
+    generic=("厚生労働大臣が指定する","厚生労働大臣の指定する","厚生労働大臣が定める","厚生労働大臣の定める","厚生労働省","法令解釈通達","関係通達","基本通達","の制定","の取扱い","の一部を改正する","の一部改正","に関する法律","法律施行規則","法律施行令","施行規則","施行令",
              "内閣府令","厚生労働省令","デジタル庁令","総務省令","省令","政令","告示","命令",
              "に規定する","を定める","に関する","及び","について","案")
     for token in generic:subject=subject.replace(token," ")
     chunks=re.findall(r"[一-龯ぁ-んァ-ヶーa-zA-Z0-9]+",subject)
     grams={chunk[i:i+4] for chunk in chunks for i in range(len(chunk)-3)}
-    # Short or absent names are insufficient to exclude a candidate.
-    return ids[0],grams if len(grams)>=2 else None
+    # Explicit short legal instrument names such as 医療法 remain a complete
+    # official subject even when they have fewer than two four-character grams.
+    law_names={chunk for chunk in chunks if re.fullmatch(r"[一-龯]{2,14}法",chunk)}
+    grams.update("law:"+law for law in law_names)
+    # Preserve all candidates where the official name is absent or ambiguous.
+    return ids[0],grams if len(grams)>=2 or law_names else None
 
 def _egov_pair_hint(a,b):
     left,right=_egov_case(a),_egov_case(b)
