@@ -179,3 +179,29 @@ class ForecastOnly(unittest.TestCase):
         q=paired();self.assertFalse(j.forecast_explanation_only(q));facts=j.qualitative_marine_forecast_context(q);self.assertIsNotNone(facts);self.assertEqual(facts[0]['kind'],'qualitative_marine_context');self.assertIsNone(j.qualitative_marine_forecast_context(paired(True)))
         with tempfile.TemporaryDirectory() as d:
             state=Path(d);key=p.archive(state,q);db={'a':{'row':{'feed':'jma_extra'},'state':'ready','body_key':key}};stats=j.triage(state,db,p.body,now=D);self.assertEqual(stats['qualitative_marine_context'],1);self.assertEqual(db['a']['state'],'jma_system_tracked');self.assertEqual(p.body(state,key),q)
+
+class AtmosphericContext(unittest.TestCase):
+    def test_exact_paired_atmospheric_context_retains_observed_text_and_holds_warnings(self):
+        from xml.etree import ElementTree as ET
+        text='沖縄本島地方では、前線の影響で大気の状態が非常に不安定となっています。沖縄本島地方では、激しい雨の降っている所があります。'
+        def pair(extra='',mismatch=False):
+            parts=[]
+            for v in ('50','51'):
+                x=forecast(v);r=j.roots(x)[0];c,h,b=(j.child(r,k) for k in ('Control','Head','Body'))
+                ET.SubElement(c,'PublishingOffice').text='沖縄気象台';ET.SubElement(h,'ReportDateTime').text=x['date']
+                if v=='50':
+                    j.child(j.child(b,'Comment'),'Text').text+='\n［防災事項］\n'+text+extra
+                else:
+                    m=ET.SubElement(b,'MeteorologicalInfos',{'type':'防災事項'});mi=ET.SubElement(m,'MeteorologicalInfo');ET.SubElement(mi,'Type').text='防災事項';ET.SubElement(mi,'Text').text=text.split('。')[0]+'。' if mismatch else text+extra
+                parts.append(compact_xml(ET.tostring(r,encoding='unicode')))
+            x['body']='\n'.join(parts);x['source_url']='https://www.data.jma.go.jp/developer/xml/data/20261225080032_0_VPFJ51_471000.xml';return x
+        q=pair();facts=j.qualitative_atmospheric_forecast_context(q)
+        self.assertFalse(j.forecast_explanation_only(q));self.assertEqual(len(facts),2);self.assertTrue(all(f['kind']=='qualitative_atmospheric_context' for f in facts))
+        self.assertIsNone(j.qualitative_atmospheric_forecast_context(pair(extra='大雨警報を発表しました。')))
+        self.assertIsNone(j.qualitative_atmospheric_forecast_context(pair(extra='住宅が浸水した。')))
+        self.assertIsNone(j.qualitative_atmospheric_forecast_context(pair(extra='最大雨量３０ミリを観測しました。')))
+        self.assertIsNone(j.qualitative_atmospheric_forecast_context(pair(mismatch=True)))
+        with tempfile.TemporaryDirectory() as d:
+            state=Path(d);key=p.archive(state,q);db={'a':{'row':{'feed':'jma_extra'},'state':'ready','body_key':key}}
+            stat=j.triage(state,db,p.body,now=D)
+            self.assertEqual(stat['qualitative_atmospheric_context'],1);self.assertEqual(db['a']['state'],'jma_system_tracked');self.assertEqual(p.body(state,key),q)
