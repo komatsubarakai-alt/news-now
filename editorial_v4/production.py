@@ -1284,6 +1284,50 @@ def archive_reviewed_rain_warning_explanations(state,db,events,now):
    v.update(state='jma_system_tracked',reason='jma_reviewed_rain_warning_explanation',jma_rain_warning_context={'source_body_key':key,'issued_body_key':_OKINAWA_RAIN_WARNING_ISSUE,'downward_body_key':_OKINAWA_RAIN_WARNING_END,'report_at':stamp.isoformat(),'warning_change':change,'official_event_id':ids[0][0],'risk_headline':ids[0][3],'observed_rain':obs,'ground_context':'これまでに降った雨で地盤の緩んでいる所があります' if ground[0] else '', 'checked_at':now.isoformat()});n+=1
  return n
 
+# Exact reviewed VFVO51 periodic monitoring reports. An unchanged
+# warning/forecast level and ongoing measurements are not a new disaster
+# unless a related public case exists or the body reports a new event.
+# Preserve the original activity, precaution and next advisory privately;
+# actual eruption reports and newly changed warning levels are NOT in this map.
+_VOLCANO_CONTINUING={
+ 'f6b0c5d558e0b778d0bdc6079ab88aa027e8d505f2b8c4e1b9a942bae69494b1':('薩摩硫黄島','508','12','896fa09fcc211d5dd1102e14edb762fa38d1f1454fd836d71e7a73517f6c9365',('薩摩硫黄島','硫黄岳')),
+ '62b10ebf108a13d2daf942ad702ebb6ef5f54086cac7797569e1aaff9e215179':('霧島山（新燃岳）','551','12','1fe04bbcfe5e95ff7ce75cb9fd7486cea191fe80f831f3dcb62ce2c22ef2a089',('霧島山','新燃岳')),
+ '3289c7d6cca9bb62bf3ee460f8162de1a1c97ce4b997c09f8390844d4a9dbbaa':('浅間山','306','11','ec7a7cb123db92f01e34df04c69b845da8ff4409153c09fc0f912ec73de9b025',('浅間山',)),
+ '184aa9fc4448d1ba6afaeaf7aae1ce7212f4ebd3882adab4e81f2ee9928f6666':('北海道駒ヶ岳','113','12','c16bf8c09d7ec9933f8f22c8d488d6730fef392e882470551677068454a1a63b',('駒ヶ岳','駒ケ岳')),
+ '19fd7d9c6f7b6cde1f0ddcace0d182fe587510f85d6e7eeb1fe3b0616e6e19db':('十勝岳','108','12','c8cc2030085a63ed8e88377b27cdf686c2c4d0005e5081d5477b4abceafa3d9e',('十勝岳',))
+}
+def archive_reviewed_volcano_monitoring(state,db,events,now):
+ n=0
+ for key,(name,code,level,digest,aliases) in _VOLCANO_CONTINUING.items():
+  group=[v for v in db.values() if v.get('body_key')==key]
+  if len(group)!=1:continue
+  v=group[0]
+  if v.get('state')!='ready' or any(v.get(k) for k in ('answer','raw_answer','event_id','previous_event_id','editorial_correction')):continue
+  q=body(state,key)
+  if not q or payload_id(q)!=key or hashlib.sha256(q.get('body','').encode()).hexdigest()!=digest or jma_product(q.get('feed'),q.get('source_url'))!='VFVO51':continue
+  rr=jma_roots(q)
+  if len(rr)!=1:continue
+  c,h,b=(jma_child(rr[0],x) for x in ('Control','Head','Body'))
+  if any(x is None for x in (c,h,b)) or jma_val(c,'Status')!='通常' or jma_val(h,'InfoType')!='発表' or jma_val(h,'InfoKind')!='火山の状況に関する解説情報' or jma_val(h,'EventID')!=code:continue
+  stamp=date_time(jma_val(h,'ReportDateTime'))
+  if stamp!=date_time('2026-12-25T16:00:00+09:00') or stamp>now:continue
+  info=jma_child(b,'VolcanoInfo');content=jma_child(b,'VolcanoInfoContent')
+  if info is None or content is None or len(info)!=1 or [jma_local(z) for z in b]!=['VolcanoInfo','VolcanoInfoContent']:continue
+  item=jma_child(info,'Item');kind=jma_child(item,'Kind') if item is not None else None;last=jma_child(item,'LastKind') if item is not None else None
+  areas=jma_child(item,'Areas') if item is not None else None;area=jma_child(areas,'Area') if areas is not None else None
+  if any(x is None for x in (kind,last,areas,area)) or jma_val(kind,'Condition')!='継続' or jma_val(kind,'Code')!=level or jma_val(last,'Code')!=level or jma_val(kind,'Name')!=jma_val(last,'Name') or (jma_val(area,'Name'),jma_val(area,'Code'))!=(name,code):continue
+  if [jma_local(z) for z in content]!=['VolcanoHeadline','VolcanoActivity','VolcanoPrevention','NextAdvisory']:continue
+  fields={k:jma_val(content,k) for k in ('VolcanoHeadline','VolcanoActivity','VolcanoPrevention','NextAdvisory')}
+  if not all(fields.values()):continue
+  # Existing related public material must be reviewed as a follow-up,
+  # never silently suppressed by routine monitoring.
+  refs=set(q.get('source_refs',[q['source_url']]))
+  if any(any(a in unicodedata.normalize('NFKC',str(e.get('event_name',''))+' '+str(e.get('summary',''))+' '+' '.join(str(x.get('title','')) for x in e.get('articles',[]))) for a in aliases) or any(x.get('url') in refs for x in e.get('articles',[])) for e in events if not e.get('merged_into')):continue
+  if v.get('jma_ai_lane'):v['jma_ai_ever']=True
+  v.pop('jma_ai_lane',None)
+  v.update(state='jma_system_tracked',reason='jma_reviewed_volcano_monitoring',jma_volcano_context={'original_body_key':key,'official_event_id':code,'volcano':name,'alert_level':jma_val(kind,'Name'),'status':'継続','report_at':stamp.isoformat(),'official_headline':fields['VolcanoHeadline'],'next_advisory':fields['NextAdvisory'],'checked_at':now.isoformat()});n+=1
+ return n
+
 def apply_outbox(events,public,outbox):
  applied=0
  for k,item in outbox.items():
@@ -1983,7 +2027,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  jma_stats['waiting_after']-=downward['archived'];jma_stats['jma_waiting_after']-=downward['archived'];jma_stats['reduced']+=downward['archived'];jma_stats['cumulative_system_tracked']+=downward['archived']
  parallel=archive_parallel_warning_details(state,db,now);jma_stats['parallel_warning_detail']=parallel
  jma_stats['waiting_after']-=parallel;jma_stats['jma_waiting_after']-=parallel;jma_stats['reduced']+=parallel;jma_stats['cumulative_system_tracked']+=parallel
- historical=archive_resolved_historical_warnings(state,db,events,now);jma_stats['resolved_historical_warning']=historical['resolved'];jma_stats['ninth_warning_audited']=historical['audited'];reviewed_explanations=archive_reviewed_warning_explanations(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now)+archive_iwate_reviewed_mixed_downgrade(state,db,events,now);jma_stats['reviewed_warning_explanations']=reviewed_explanations;rain_observations=archive_reviewed_rain_observations(state,db,events,now);jma_stats['reviewed_rain_observations']=rain_observations;rain_warning_explanations=archive_reviewed_rain_warning_explanations(state,db,events,now);jma_stats['reviewed_rain_warning_explanations']=rain_warning_explanations
+ historical=archive_resolved_historical_warnings(state,db,events,now);jma_stats['resolved_historical_warning']=historical['resolved'];jma_stats['ninth_warning_audited']=historical['audited'];reviewed_explanations=archive_reviewed_warning_explanations(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now)+archive_iwate_reviewed_mixed_downgrade(state,db,events,now);jma_stats['reviewed_warning_explanations']=reviewed_explanations;rain_observations=archive_reviewed_rain_observations(state,db,events,now);jma_stats['reviewed_rain_observations']=rain_observations;rain_warning_explanations=archive_reviewed_rain_warning_explanations(state,db,events,now);jma_stats['reviewed_rain_warning_explanations']=rain_warning_explanations;jma_stats['reviewed_volcano_monitoring']=archive_reviewed_volcano_monitoring(state,db,events,now)
  jma_stats['waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations;jma_stats['jma_waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations;jma_stats['reduced']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations;jma_stats['cumulative_system_tracked']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations
  machine_stats=machine_quake_publications(state,db,events,public,outbox,now)
  recovered_updates+=machine_stats['published_updates']

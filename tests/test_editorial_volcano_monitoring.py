@@ -1,0 +1,21 @@
+import copy,hashlib,tempfile,unittest,sys
+from pathlib import Path
+from unittest.mock import patch
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'editorial_v4'))
+import production as p
+from jma_edition import compact_xml
+
+class ReviewedVolcanoMonitoring(unittest.TestCase):
+ def test_exact_continuation_keeps_original_and_related_cases(self):
+  now=p.date_time('2026-12-26T13:00:00+09:00')
+  url='https://www.data.jma.go.jp/developer/xml/data/20261225070003_0_VFVO51_016000.xml'
+  raw='<Report><Control><Status>通常</Status></Control><Head><InfoType>発表</InfoType><InfoKind>火山の状況に関する解説情報</InfoKind><EventID>108</EventID><ReportDateTime>2026-12-25T16:00:00+09:00</ReportDateTime></Head><Body><VolcanoInfo><Item><Kind><Name>レベル２</Name><Code>12</Code><Condition>継続</Condition></Kind><LastKind><Name>レベル２</Name><Code>12</Code></LastKind><Areas><Area><Name>十勝岳</Name><Code>108</Code></Area></Areas></Item></VolcanoInfo><VolcanoInfoContent><VolcanoHeadline>継続</VolcanoHeadline><VolcanoActivity>活動は継続しています。</VolcanoActivity><VolcanoPrevention>警戒してください。</VolcanoPrevention><NextAdvisory>次回発表予定。</NextAdvisory></VolcanoInfoContent></Body></Report>'
+  q={'feed':'jma_eqvol','rss_title':'火山の状況に関する解説情報','body_kind':'official_xml','publisher':'気象庁','source_url':url,'source_refs':[url],'date':'2026-12-25T16:00:00+09:00','body':compact_xml(raw)}
+  key=p.payload_id(q);pin={key:('十勝岳','108','12',hashlib.sha256(q['body'].encode()).hexdigest(),('十勝岳',))}
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'_VOLCANO_CONTINUING',pin):
+   state=Path(d);p.archive(state,q);db={'a':{'body_key':key,'state':'ready','jma_ai_lane':True}}
+   self.assertEqual(p.archive_reviewed_volcano_monitoring(state,copy.deepcopy(db),[{'event_name':'十勝岳の活動','articles':[]}],now),0)
+   edited=copy.deepcopy(db);edited['a']['raw_answer']={'keep':True};self.assertEqual(p.archive_reviewed_volcano_monitoring(state,edited,[],now),0)
+   self.assertEqual(p.archive_reviewed_volcano_monitoring(state,db,[],now),1)
+   self.assertEqual(db['a']['jma_volcano_context']['status'],'継続');self.assertEqual(p.body(state,key),q)
+   self.assertEqual(p.archive_reviewed_volcano_monitoring(state,db,[],now),0)
