@@ -1,30 +1,31 @@
 {
-  "mode": "ai_only",
+  "mode": "operator_only",
   "feed_counts": {},
   "failed_feeds": {},
   "parse_failed": [],
-  "verified_this_run": 0,
-  "ai_classified": 1,
-  "published_updates": 0,
-  "audit_corrected_answers": 0,
+  "verified_this_run": 3,
+  "ai_classified": 0,
+  "published_updates": 1,
+  "audit_corrected_answers": 1,
   "audit_withdrawn_public_events": 0,
   "audit_repaired_public_events": 0,
   "audit_repaired_classifications": 0,
+  "tenth_exclusion_category_audited": 1,
   "fifth_audit_repaired_public": 0,
   "fifth_audit_quake_requeued": 0,
   "operator_verified_publications": 0,
   "operator_verified_revision_updates": 0,
   "legacy_operator_manual_review": {
     "total": 116,
-    "waiting": 21,
-    "official_evidence_linked": 11,
-    "source_verified": 7,
+    "waiting": 19,
+    "official_evidence_linked": 13,
+    "source_verified": 10,
     "manual_direct_source_existing_cases": 84
   },
   "legacy_operator_duplicates_merged": 0,
   "legacy_operator_fact_repaired": 0,
-  "legacy_operator_source_added": 0,
-  "legacy_operator_publication_updates": 0,
+  "legacy_operator_source_added": 3,
+  "legacy_operator_publication_updates": 1,
   "legacy_migration": {
     "legacy_unique_articles": 6353,
     "legacy_states": {
@@ -56,13 +57,13 @@
     "linked_this_run": 0
   },
   "jma_system": {
-    "waiting_before": 2607,
-    "jma_waiting_before": 464,
+    "waiting_before": 2591,
+    "jma_waiting_before": 448,
     "routine_feed_only": 0,
-    "ai_candidates": 315,
-    "jma_waiting_after": 450,
-    "waiting_after": 2593,
-    "reduced": 14,
+    "ai_candidates": 300,
+    "jma_waiting_after": 448,
+    "waiting_after": 2591,
+    "reduced": 0,
     "tracked_case_keys": 9293,
     "cumulative_routine": 791,
     "cumulative_system_tracked": 4904,
@@ -70,10 +71,10 @@
     "warning_expansion_private": 0,
     "warning_transition_public_case_held": 0,
     "parallel_warning_detail": 0,
-    "resolved_historical_warning": 4,
+    "resolved_historical_warning": 0,
     "ninth_warning_audited": 0,
-    "reviewed_warning_explanations": 6,
-    "reviewed_rain_observations": 4,
+    "reviewed_warning_explanations": 0,
+    "reviewed_rain_observations": 0,
     "large_verified_review": 0
   },
   "jma_pairing": {
@@ -95,30 +96,22 @@
   },
   "jma_collection_requests": 0,
   "general_collection_requests": 0,
-  "jma_ai_classified": 1,
-  "jma_ai_attempted": 1,
-  "jma_ai_calls": 1,
+  "jma_ai_classified": 0,
+  "jma_ai_attempted": 0,
+  "jma_ai_calls": 0,
   "review_retries": {
-    "scheduled": 0,
-    "baselined": 0,
-    "unchanged": 0,
-    "protected": 23,
-    "missing_body": 0,
-    "deferred": 0,
-    "reclassified": 0,
-    "tracking_only": 0
+    "scheduled": 0
   },
   "pair_audit_repair": {
     "pairs": 0,
     "requeued": 0
   },
   "tracking_audit_requeue": 0,
-  "budget_deferred": true,
   "dormancy_updates": 0,
-  "ai_responses_archived": 8,
+  "ai_responses_archived": 0,
   "queue": {
     "jma_system_tracked": 4904,
-    "accepted": 86,
+    "accepted": 89,
     "excluded": 10,
     "jma_routine": 791,
     "ready": 1380,
@@ -128,9 +121,9 @@
     "legacy_held": 6353,
     "operator_source_verified": 1
   },
-  "event_count": 135,
-  "public_count": 122,
-  "last_run_at": "2026-12-26T01:50:47.140440+00:00",
+  "event_count": 136,
+  "public_count": 123,
+  "last_run_at": "2026-12-26T01:59:22.222008+00:00",
   "egov_ingress": {
     "status": "not_requested",
     "imported": 0
@@ -176,6 +169,6 @@
     "new_intake": 445,
     "new_waiting": 188
   },
-  "run_id": "51879833904",
-  "ai_enabled": true
+  "run_id": "51880718889",
+  "ai_enabled": false
 }
