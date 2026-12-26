@@ -17,7 +17,7 @@ from ai_audit import ResponseJournal
 from jma_warning_guard import guard_new_candidate
 from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, earthquake_bulletin_fact, earthquake_variant_fact, earthquake_revision_fact, earthquake_identity, warning_facts, warning_downward_transition, historical_threshold_notice, warning_secondary_expansion, track_key as jma_track_key, FEEDS as JMA_FEEDS
 from jma_backfill import reserved as reserved_jma_backfill
-from pending_peer import PendingPeers
+from pending_peer import PendingPeers, _egov_pair_hint
 from legacy_migration import migrate_legacy,bridge_legacy,legacy_stats
 import operator_legacy as legacy_operator
 from jma_pairs import pair_ready as jma_pair_ready
@@ -95,6 +95,10 @@ def classify(q,ask_fn):
  return raw,normalized
 def compare_full(q,old,ask_fn):
  # Different authoritative JMA EventIDs are decisive, never ask AI to merge them.
+ # The same exact official consultation-body test is valid for an
+ # already-published candidate. Previously only pending-peer retrieval used
+ # it, so the same unrelated ministry boilerplate was sent to AI twice.
+ if _egov_pair_hint(q,old) is False:return {'same_event':'no','earlier_id':'','later_id':'','relation':'different','evidence_a':[],'evidence_b':[]}
  qid,oid=earthquake_identity(q),earthquake_identity(old)
  if qid and oid and qid!=oid:return {'same_event':'no','earlier_id':'','later_id':'','relation':'different','evidence_a':[],'evidence_b':[]}
  pr={a['id']:c.proof_candidates(a) for a in (old,q)}

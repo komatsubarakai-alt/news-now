@@ -114,6 +114,23 @@ class Tests(unittest.TestCase):
         self.assertTrue(_candidate(a,earlier))
         self.assertIsNone(_egov_pair_hint(dict(a,body='別の内容 '+a['body']),b))
         self.assertIsNone(_egov_pair_hint(dict(a,body=a['body']+' 関連案件番号 300090077'),b))
+    def test_deboilerplate_on_existing_official_cases_never_prunes_same_subject(self):
+        from production import compare_full
+        from unittest.mock import Mock
+        def off(key,num,subject):
+            x=q(key,23)
+            x.update(feed='egov_result',source_url=f'https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCM1040&id={num}&Mode=1',
+                body=f'案件番号 {num} 定めようとする命令などの題名 {subject} 根拠法令条項 架空法',rss_title=subject)
+            return x
+        a=off('a','123456789','厚生労働大臣が指定する特殊材料製品の一部を改正する件')
+        b=off('b','987654321','厚生労働大臣が定める給与評価基準の一部改正')
+        self.assertIs(_egov_pair_hint(a,b),False)
+        ask=Mock(side_effect=AssertionError('paid'))
+        self.assertEqual(compare_full(a,b,ask)['same_event'],'no');ask.assert_not_called()
+        similar=off('c','987654320','厚生労働大臣が指定する特殊材料製品の一部改正')
+        self.assertIsNone(_egov_pair_hint(a,similar))
+        self.assertIs(_egov_pair_hint(a,dict(b,source_url=a['source_url'],body=a['body'])),True)
+        self.assertIsNone(_egov_pair_hint(a,dict(b,body=b['body']+' 関連案件番号 123456789')))
     def test_cache_invalidated_when_body_changes(self):
         self.verdict="different"
         self.peers.resolve("a",A)
