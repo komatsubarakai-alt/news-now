@@ -71,3 +71,12 @@ class PRTimesSystem(unittest.TestCase):
   self.assertEqual(stats['machine_excluded_this_run'],0)
   self.assertEqual(db['one']['state'],'ready')
   self.assertEqual(len(db['one']['prtimes_machine_history']),1)
+
+ def test_official_or_offline_is_not_a_discount_and_new_channel_is_protected(self):
+  a=q('オフィシャル先行受付開始','会費・料金は税込。購入いただけます。期間中。')
+  self.assertIsNone(s.explain(a))
+  b=q('音楽フェス オフィシャル先行受付開始','チケット先行情報、公演概要、会場、料金は税込。')
+  self.assertEqual(s.explain(b)['reason'],'routine_entertainment_event')
+  for title in ('新店オープン記念10%OFFキャンペーン','新しいECオープン記念10%OFFキャンペーン'):
+   x=q(title,'実施期間:期間限定で通常価格より10%OFF。対象商品を購入いただけます。','キャンペーン')
+   self.assertIsNone(s.explain(x))

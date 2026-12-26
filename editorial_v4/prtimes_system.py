@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from tracking_v1 import date_time
 
 FEED='prtimes'
-VERSION=1
+VERSION=2
 WAITING={'waiting_body','ready','classified','review'}
 PROTECTED=('raw_answer','answer','event_id','previous_event_id','editorial_correction')
 def normalize(s):
@@ -21,8 +21,9 @@ def normalize(s):
 # A false positive here only keeps the normal AI route; it never excludes.
 MATERIAL=re.compile(
     r'資金調達|第三者割当増資|資本業務提携|株式譲渡|株式取得|会社分割|吸収合併|事業譲渡|買収|M&A|'
-    r'新会社|新会社設立|新事業|新規事業|新ブランド|事業開始|事業参入|新拠点|新工場|新店舗|'
+    r'新会社|新会社設立|新法人|法人設立|共同出資|合弁会社を設立|事業承継|新事業|新規事業|新ブランド|事業開始|事業参入|新拠点|新工場|新店舗|'
     r'営業開始|営業終了|閉店|廃止|撤退|事業停止|サービス終了|事業再編|破産|民事再生|会社更生|'
+    r'グランドオープン|新規オープン|店舗をオープン|開店|新店|開館|供用開始|開通|竣工|着工|施設整備|'
     r'受注|落札|入札|公共事業|契約を締結|協定を締結|業務提携|事業提携|共同事業|'
     r'業務停止|行政処分|法改正|法律改正|制度改正|条例改正|条例制定|公募|パブリックコメント|'
     r'リコール|自主回収|製品回収|製品不具合|事故が発生|事故を受け|負傷者|死傷者|'
@@ -35,7 +36,7 @@ MATERIAL=re.compile(
     r'新たな(?:制度|拠点|施設|事業|サービス)を(?:設立|開始|開設)|'
     r'(?:政策|制度|公共施設|組織体制)(?:の)?(?:新設|変更|改正|廃止)',re.I)
 TITLE_PROTECT=re.compile(r'決算|業績修正|人事異動|役員人事|社長交代|新体制|経営統合|'
-                         r'新設|移転|開業|開院|閉鎖|事業開始|サービス開始|取引時間|'
+                         r'新設|移転|開業|開院|閉鎖|事業開始|サービス開始|取引時間|オープン記念|開店記念|'
                          r'行政|官公庁|自治体|政策|制度|発災|警報|災害|事故|逮捕|'
                          r'障害|復旧|倒産|破産|価格改定|事業拡大')
 META=re.compile(r'すべての画像\s+種類\s+(経営情報|商品サービス|イベント|キャンペーン|調査レポート|その他)\s+ビジネスカテゴリ\s+')
@@ -57,12 +58,19 @@ def explain(q):
     if kind not in ('イベント','商品サービス','キャンペーン'):return None
     # Promotional consumer sales: both scheduling and explicit sale/
     # promotion language must appear in the verified full body.
-    promo=any_of(t,('POP UP','POPUP','ポップアップ','催事','キャンペーン','フェア','SALE','セール','半額','割引','OFF','オフ','初売り','福袋','数量限定'))
+    promo=any_of(t,('POP UP','POPUP','ポップアップ','催事','キャンペーン','フェア','SALE','セール','半額','割引','初売り','福袋','数量限定','新色','限定カラー'))
+    if not promo:
+        discount=re.search(r'\d{1,3}\s*%\s*(?:OFF|オフ)',t,re.I)
+        if discount:promo=discount.group()
     if promo:
         date=any_of(b,('開催期間','販売期間','実施期間','期間:','期間：','期間限定','開催日時','期間中','日間限定','数量限定','までの'))
         sale=any_of(b,('数量限定販売','期間限定販売','販売いたします','販売します','購入いただ','購入された','購入した方','購入者','特典','通常価格','税込','対象商品','割引','OFF','オフ','お買物券','福袋'))
         if date and sale:return {'reason':'consumer_promotion','type':kind,'anchors':[promo,date,sale]}
     if kind=='イベント' and '再放送' in t and 'ウェビナー' in t and '再放送します' in b and '参加申込' in b:return {'reason':'routine_event_or_course','type':kind,'anchors':['再放送','ウェビナー','再放送します','参加申込']}
+    if kind=='イベント' and any(x in t for x in ('公演','ライブ','フェス','ふぇす','イベント','マーケット','展覧会','展示')):
+        overview=any_of(b,('公演概要','開催概要','開催日程','開演','開催期間'))
+        ticket=any_of(b,('チケット販売','チケット先行','チケット:','チケット：','入場券','入場料','観覧料'))
+        if overview and ticket and '会場' in b:return {'reason':'routine_entertainment_event','type':kind,'anchors':[overview,ticket,'会場']}
     # Open lectures/appearances are not a new policy or business decision.
     event=any_of(t,('登壇','セミナー','ウェビナー','講座','講演会'))
     if event:
@@ -97,8 +105,14 @@ def triage(db,load_body,now):
             if v.get('state')!='excluded' or not isinstance(prior,dict) or not str(v.get('reason','')).startswith('prtimes_machine_') or any(v.get(x) for x in PROTECTED):continue
             q=load_body(key);proof=explain(q) if q else None
             valid=bool(proof and prior.get('body_key')==key and prior.get('body_digest')==hashlib.sha256(q['body'].encode()).hexdigest() and all(prior.get(x)==proof.get(x) for x in ('reason','type','anchors')))
-            if valid:proof_checked+=1;continue
-            v.setdefault('prtimes_machine_history',[]).append(prior);v.pop('prtimes_machine',None);v.update(state='ready' if q else 'review',reason='prtimes_machine_requeued_for_review' if q else 'prtimes_machine_source_missing');requeued+=1
+            if valid:
+                proof_checked+=1
+                if prior.get('version')!=VERSION:v['prtimes_machine']=prior|{'version':VERSION,'rechecked_at':now}
+                continue
+            v.setdefault('prtimes_machine_history',[]).append(prior)
+            if proof and q and prior.get('version')!=VERSION and prior.get('body_key')==key and prior.get('body_digest')==hashlib.sha256(q['body'].encode()).hexdigest():
+                v['prtimes_machine']=proof|{'body_key':key,'body_digest':prior['body_digest'],'version':VERSION,'checked_at':now};v['reason']='prtimes_machine_'+proof['reason'];proof_checked+=1;continue
+            v.pop('prtimes_machine',None);v.update(state='ready' if q else 'review',reason='prtimes_machine_requeued_for_review' if q else 'prtimes_machine_source_missing');requeued+=1
         if any(v.get('row',{}).get('feed')!=FEED or v.get('state')!='ready' or v.get('reason')=='prtimes_machine_requeued_for_review' or any(v.get(x) for x in PROTECTED) for v in group):continue
         q=load_body(key)
         if not q or any(v['row'].get('url')!=q.get('source_url') or normalize(v['row'].get('title'))!=normalize(q.get('rss_title')) or not date_time(v['row'].get('date')) or date_time(v['row'].get('date'))!=date_time(q.get('date')) for v in group):continue
