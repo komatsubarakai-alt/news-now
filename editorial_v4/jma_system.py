@@ -24,7 +24,7 @@ DOWNGRADE='警報から注意報'
 QUANTITY_ONLY='警報・注意報種別に変化無、量的予想事項等に変化有'
 STATUSES={'発表','継続','解除','発表警報・注意報はなし',DOWNGRADE}
 NO_WARNING='発表警報・注意報はなし'
-PARSER_VERSION=10
+PARSER_VERSION=11
 # Seven exact original records manually reviewed against official XML; each
 # contains only advisory states and no serious warning issuance/downgrade.
 OPERATOR_ADVISORY_KEYS={
@@ -74,17 +74,24 @@ _FORECAST_FAMILIES={
  'VPZJ51':('全般気象情報','全般気象解説情報')}
 _FUTURE_END=re.compile(r'(?:見込みです|見込まれます|でしょう|予想されます|おそれがあります|可能性があります|注意してください|警戒してください|留意してください|備えてください|安全確保に努めてください|発表する予定です|予想される[^。]*多い所で[,、]?|予想される[^。]*[（(]多い所[）)])$')
 _NOT_FORECAST=re.compile(r'実況|観測|実測|記録|現在|すでに|既に|発生しました|発生した|発生して|被害が発生|被害が出|被害を確認|警報を発表しました|警報を発表して|警報が発表|発表された|発表されました|警報を解除|解除され|発令|避難指示|負傷者|けが人|死者|浸水した|浸水して|冠水した|冠水して|通行止めとな|運休とな|停電が発生')
-_SECTION={'気象概況','防災事項','補足事項','雪の予想','雨の予想','風の予想','波の予想','高潮の予想','気温の予想'}
+_SECTION={'気象概況','防災事項','補足事項','雪の予想','雨の予想','風の予想','波の予想','高潮の予想','潮位の予想','気温の予想'}
 _TABLE=re.compile(r'^[^0-9。]{1,50}\s+[0-9]+(?:\.[0-9]+)?\s*(?:センチ|ミリ|メートル|度|ヘクトパスカル|メートル毎秒|メートル/秒)(?:\s+うねりを伴う)?$')
 
 # Exact routine wording observed in both officially paired formats. A
 # forecast bulletin's own termination is not an observed disaster ending or
 # warning cancellation; no actual warning release may pass this rule.
-_FORECAST_LABEL=re.compile(r'^(?:[0-9]{1,2}日に)?予想される波の高さ$')
-_WIND_FORECAST_LABEL=re.compile(r'^(?:(?:[0-9]{1,2}日に|[0-9]{1,2}日から[0-9]{1,2}日にかけて))?予想される最大風速\(最大瞬間風速\)$')
+_FORECAST_LABEL=re.compile(r'^(?:(?:[0-9]{1,2}日に|[0-9]{1,2}日から[0-9]{1,2}日にかけて))?予想される波の高さ$')
+_WIND_FORECAST_LABEL=re.compile(r'^(?:(?:[0-9]{1,2}日に|[0-9]{1,2}日から[0-9]{1,2}日にかけて))?予想される(?:風向・)?最大風速\(最大瞬間風速\)$')
 _WIND_FORECAST_TABLE=re.compile(r'^[^0-9。]{1,50}\s+[0-9]+(?:\.[0-9]+)?\s*メートル(?:毎秒|/秒)?\s*\([0-9]+(?:\.[0-9]+)?\s*メートル(?:毎秒|/秒)?\)$')
 _FORECAST_RISK_END=re.compile(r'^(?:[^。]{1,24}では、)?(?:落雷や竜巻などの激しい突風|落雷|竜巻などの激しい突風|大雪|高波|大雨)のおそれはなくなりました$')
 _FORECAST_HANDOVER=re.compile(r'^この情報は「[^」]{1,90}気象(?:解説)?情報[^」]{0,60}」を引き継ぐものです$')
+_TIDE_HEIGHT_LABEL=re.compile(r'^(?:[0-9]{1,2}日に)?予想される最高潮位$')
+_TIDE_TIME_LABEL=re.compile(r'^(?:(?:[0-9]{1,2}月)?[0-9]{1,2}日に)?予想される満潮時刻$')
+_TIDE_HEIGHT_TABLE=re.compile(r'^[^0-9。]{1,40}\s+標高\s+-?[0-9]+(?:\.[0-9]+)?メートル$')
+_TIDE_TIME_TABLE=re.compile(r'^[^0-9。]{1,40}\s+(?:[01]?[0-9]|2[0-3])時[0-5][0-9]分(?:\s+(?:[01]?[0-9]|2[0-3])時[0-5][0-9]分)?$')
+_MOUNTAIN_DEFINITION=re.compile(r'^(?:\(山地は|※山地:)標高[0-9]{2,4}メートルを超える地域\)?$')
+_ROUTINE_FORECAST_REFERENCE='市町村毎の早期注意情報(警報級の可能性)、警報・注意報などの詳細については、気象庁ホームページをご覧ください'
+_TRAVEL_ADVICE=re.compile(r'^(?:なお、)?(?:雪による交通機関への影響|交通機関の乱れなど)が予想されますので、時間に余裕を(?:持った|もった)行動を心がけてください$')
 def _forecast_only_clause(x):
     return bool(_FUTURE_END.search(x) or _FORECAST_LABEL.fullmatch(x) or _WIND_FORECAST_LABEL.fullmatch(x) or _FORECAST_RISK_END.fullmatch(x) or _FORECAST_HANDOVER.fullmatch(x) or x in ('年末の移動時期と重なります','これで情報を終了します'))
 
@@ -105,7 +112,10 @@ def _forecast_narrative(text,section=''):
     clauses=[x.strip() for x in re.split(r'[。\n]+',text) if x.strip()]
     return bool(clauses) and all(_forecast_only_clause(x) or
         (section=='気象概況' and _SYNOPTIC_MOTION.fullmatch(x)) or
-        (section=='防災事項' and x=='雪による交通機関への影響が予想されますので、時間に余裕を持った行動を心がけてください') for x in clauses)
+        (section=='防災事項' and _TRAVEL_ADVICE.fullmatch(x)) or
+        (section=='補足事項' and x==_ROUTINE_FORECAST_REFERENCE) or
+        (section in ('雪の予想','予想') and _MOUNTAIN_DEFINITION.fullmatch(x)) or
+        (section=='潮位の予想' and (_TIDE_HEIGHT_LABEL.fullmatch(x) or _TIDE_TIME_LABEL.fullmatch(x))) for x in clauses)
 
 def forecast_explanation_only(q):
     code=product(q.get('feed'),q.get('source_url'))
@@ -123,15 +133,21 @@ def forecast_explanation_only(q):
             notice=child(b,'Notice');comment=child(b,'Comment')
             if notice is not None and ((notice.text or '').strip() or len(notice)):return False
             if comment is None or any(local(x)!='Text' for x in comment):return False
-            raw=val(comment,'Text');section='';forecast_seen=False
+            raw=val(comment,'Text');section='';forecast_seen=False;tide_table=''
             if not raw or _forecast_text_blocked(raw):return False
             for line in unicodedata.normalize('NFKC',raw).splitlines():
                 line=line.strip()
                 if not line:continue
                 if line.startswith('[') and line.endswith(']'):
-                    section=line[1:-1]
+                    section=line[1:-1];tide_table=''
                     if section not in _SECTION:return False
                     if section.endswith('の予想'):forecast_seen=True
+                elif section=='潮位の予想':
+                    if _TIDE_HEIGHT_LABEL.fullmatch(line):tide_table='height'
+                    elif _TIDE_TIME_LABEL.fullmatch(line):tide_table='time'
+                    elif tide_table=='height' and _TIDE_HEIGHT_TABLE.fullmatch(line):continue
+                    elif tide_table=='time' and (_TIDE_TIME_TABLE.fullmatch(line) or re.fullmatch(r'[一-龯ぁ-んァ-ヶー・]{2,20}地方',line)):continue
+                    elif not _forecast_narrative(line,section):return False
                 elif section.endswith('の予想') and _TABLE.fullmatch(line):continue
                 elif section=='風の予想' and _WIND_FORECAST_TABLE.fullmatch(line):continue
                 elif not section or not _forecast_narrative(line,section):return False
@@ -147,8 +163,11 @@ def forecast_explanation_only(q):
             texts=[]
             for info in meteor:
                 section={'概況':'気象概況','防災事項':'防災事項','付加情報':'補足事項'}.get(info.get('type'),'')
-                for n in info.iter():
-                    if local(n)=='Text' and (n.text or '').strip():texts.append(((n.text or '').strip(),section))
+                for node in info.iter():
+                    ns=[n for n in node if local(n)=='Text' and (n.text or '').strip()]
+                    if not ns:continue
+                    local_section=val(node,'Type') or section
+                    for n in ns:texts.append(((n.text or '').strip(),local_section))
             if not texts or any(not _forecast_narrative(x,section) for x,section in texts):return False
             if not any(x.get('type')=='予想' for x in meteor) and not any('見込みです' in x or 'おそれ' in x for x,_ in texts):return False
     return True
