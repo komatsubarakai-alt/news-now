@@ -179,3 +179,19 @@ class YaeyamaFiniteWave(unittest.TestCase):
    self.assertEqual(p.archive_miyako_closed_wave(state,missing,[],NOW,yaeyama=True),0)
    self.assertEqual(p.archive_miyako_closed_wave(state,ledger,[],NOW,yaeyama=True),0)
    self.assertTrue(all(v['state']=='ready' for v in ledger.values() if v['body_key']!=ids[1]))
+
+class ReviewedContextEndings(unittest.TestCase):
+ def test_finite_ending_keeps_original_and_never_infers_warning_release(self):
+  import hashlib
+  rs=[];stamp='2026-12-25T23:00:00+09:00'
+  for v in ('50','51'):
+   r=ET.Element('Report');c=add(r,'Control');h=add(r,'Head');b=add(r,'Body');add(c,'Title','府県気象情報' if v=='50' else '府県気象解説情報');add(c,'PublishingOffice','気象庁');add(c,'Status','通常');add(h,'EventID','FJPTK260051');add(h,'Serial','4');add(h,'ReportDateTime',stamp);add(h,'InfoType','発表');add(add(h,'Headline'),'Text','伊豆諸島では可能性は低くなりました。');add(add(b,'Comment' if v=='50' else 'MeteorologicalInfos'),'Text','これで解説情報は終了します。');rs.append(r)
+  url='https://www.data.jma.go.jp/developer/xml/data/20261225140018_0_VPFJ51_130000.xml';q={'feed':'jma_extra','publisher':'気象庁','body_kind':'official_xml','rss_title':'府県気象解説情報','source_url':url,'source_refs':[url,url.replace('VPFJ51','VPFJ50')],'date':stamp,'body':'\n'.join(compact_xml(ET.tostring(r,encoding='unicode')) for r in rs)};key=p.payload_id(q);pin={key:(hashlib.sha256(q['body'].encode()).hexdigest(),'気象庁','FJPTK260051','4',stamp,'130000','20261225140018',('伊豆諸島',),'none')}
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'_REVIEWED_CONTEXT_ENDINGS',pin):
+   st=Path(d);p.archive(st,q);db={k:{'body_key':key,'state':'ready','jma_ai_lane':True} for k in ('a','b')}
+   self.assertEqual(p.archive_reviewed_context_endings(st,{'a':db['a']},[],NOW),0)
+   self.assertEqual(p.archive_reviewed_context_endings(st,db,[{'category':'災害','event_name':'伊豆諸島の大雨','articles':[]}],NOW),0)
+   edited=copy.deepcopy(db);edited['b']['answer']={'keep':True};self.assertEqual(p.archive_reviewed_context_endings(st,edited,[],NOW),0)
+   self.assertEqual(p.archive_reviewed_context_endings(st,db,[],NOW),2)
+   self.assertTrue(db['a']['jma_explanatory_context']['warning_release_not_inferred']);self.assertEqual(p.body(st,key),q)
+   self.assertEqual(p.archive_reviewed_context_endings(st,db,[],NOW),0)
