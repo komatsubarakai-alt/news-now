@@ -582,7 +582,8 @@ def archive_parallel_warning_details(state,db,now):
   if not q:continue
   code=jma_product(q.get('feed'),q.get('source_url'))
   if code not in ('VPWW53','VPWW54','VPWW58','VPWW59','VPWW60'):continue
-  if code=='VPWW53' and (len(q['body'])>32000 or any(v['state']!='ready' for v in group)):continue
+  # Even if the canonical body itself still requires large-body review,
+  # the matching supplementary judgment need not remain a second review.
   sig=parallel_warning_signature(q)
   if sig:by_sig.setdefault(sig,{}).setdefault(code,[]).append((key,group))
   for extra in ('VPWW58','VPWW59','VPWW60') if code=='VPWW53' else (code,):

@@ -372,11 +372,16 @@ def parallel_warning_signature(q):
     head=child(h,'Headline');notice=child(b,'Notice')
     if head is None or notice is None or len(notice):return None
     text=val(head,'Text');ntext=unicodedata.normalize('NFKC',(notice.text or '').strip())
-    if not text or _TRANSITION_IMPACT.search(text) or not re.fullmatch(r'\[危険警報・氾濫特別警報の発表状況\]\s*なし(?:\s*\[お知らせ\]\s*なし)?',ntext):return None
+    if not text or _TRANSITION_IMPACT.search(text):return None
+    plain_notice=bool(re.fullmatch(r'\[危険警報・氾濫特別警報の発表状況\]\s*なし(?:\s*\[お知らせ\]\s*なし)?',ntext))
+    # The complete Aomori historical earthquake threshold notice appears
+    # identically in both original status editions; retain it on the canonical.
+    same_known_notice=val(c,'PublishingOffice')=='青森地方気象台' and sha256(ntext.encode()).hexdigest()=='90251f1c6c1bf12342fa68a91f9506deebf19e7a7d999f56fbbe933abc231980'
+    if not (plain_notice or same_known_notice):return None
     if any(local(n) not in ('Warning','Notice','MeteorologicalInfos') for n in b):return None
     if any(local(n)=='MeteorologicalInfos' and not (n.get('type') or '').startswith('量的予想時系列') for n in b):return None
     if any(local(n) in ('Observation','Observed','Actual') for n in b.iter()):return None
-    if any((n.text or '').strip() and (local(n)=='Text' or local(n)=='Sentence' and (n.text or '').strip() not in ('以後も注意報級','以後も警報級')) for n in b.iter()):return None
+    if any((n.text or '').strip() and (local(n)=='Text' or local(n)=='Sentence' and (n.text or '').strip() not in ('以後も注意報級','以後も警報級','以後も注意報級未満')) for n in b.iter()):return None
     encoded=json.dumps(sorted(json.dumps(f,sort_keys=True,ensure_ascii=False) for f in result[0]),ensure_ascii=False)
     return (val(c,'PublishingOffice'),val(h,'ReportDateTime'),val(h,'Title'),text,ntext,sha256(encoded.encode()).hexdigest())
 
@@ -385,7 +390,7 @@ def parallel_warning_signature(q):
 # preserve every supplementary original (including quantitative details).
 _SPECIFIC_EDITION_COMMON={'Body','Warning','Item','Area','Name','Code','Kind','Status','ChangeStatus','Base','Local','AreaName','Property','Type','Significancy','SignificancyPart','LastKind','FullStatus','EditingMark'}
 _SPECIFIC_EDITIONS={
- 'VPWW58':('暴風','暴風（雪）',r'暴風|強風|風雪',{('暴風警報','05'),('強風注意報','15')},{'WindDirection','WindDirectionPart','WindSpeed','WindSpeedPart'}),
+ 'VPWW58':('暴風','暴風（雪）',r'暴風|強風|風雪',{('暴風警報','05'),('強風注意報','15'),('暴風雪警報','02'),('風雪注意報','13')},{'WindDirection','WindDirectionPart','WindSpeed','WindSpeedPart'}),
  'VPWW59':('波浪','波浪',r'波浪|高波',{('波浪警報','07'),('波浪注意報','16')},{'WaveHeight','WaveHeightPart'}),
  'VPWW60':('大雪','大雪',r'大雪',{('大雪警報','06'),('大雪注意報','12')},{'SnowfallDepth','SnowfallDepthPart','Addition','Note'}),
 }
