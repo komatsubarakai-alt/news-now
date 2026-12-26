@@ -7,7 +7,7 @@
   "structured_jma_retained_this_run": 0,
   "jma_body_failures_this_run": {},
   "ai_classified": 0,
-  "published_updates": 0,
+  "published_updates": 1,
   "audit_corrected_answers": 0,
   "audit_withdrawn_public_events": 0,
   "audit_repaired_public_events": 0,
@@ -59,19 +59,19 @@
     "linked_this_run": 0
   },
   "jma_system": {
-    "waiting_before": 2877,
-    "jma_waiting_before": 301,
+    "waiting_before": 2921,
+    "jma_waiting_before": 285,
     "routine_feed_only": 0,
-    "ai_candidates": 81,
-    "jma_waiting_after": 301,
-    "waiting_after": 2877,
-    "reduced": 0,
-    "tracked_case_keys": 9738,
+    "ai_candidates": 98,
+    "jma_waiting_after": 284,
+    "waiting_after": 2920,
+    "reduced": 1,
+    "tracked_case_keys": 9844,
     "cumulative_routine": 867,
-    "cumulative_system_tracked": 5223,
+    "cumulative_system_tracked": 5323,
     "warning_transition_private": 0,
     "warning_expansion_private": 0,
-    "warning_transition_public_case_held": 0,
+    "warning_transition_public_case_held": 7,
     "parallel_warning_detail": 0,
     "resolved_historical_warning": 0,
     "ninth_warning_audited": 0,
@@ -89,16 +89,17 @@
     "reviewed_oshima_history": 0,
     "reviewed_active_wave_history": 0,
     "reviewed_final_warning_status": 0,
+    "reviewed_ishikari_transport_related": 1,
     "large_verified_review": 0
   },
   "jma_pairing": {
     "pairs": 0,
     "member_rows": 0,
-    "over_full_body_limit": 0
+    "over_full_body_limit": 1
   },
   "jma_machine_publication": {
-    "published_updates": 0,
-    "published_rows": 0,
+    "published_updates": 1,
+    "published_rows": 2,
     "ai_fallback_rows": 0,
     "reviewed_eruption_published": 0,
     "reviewed_level4_surge_published": 0,
@@ -108,6 +109,7 @@
     "reviewed_aso_activity_published": 0,
     "reviewed_short_snow_published": 0,
     "reviewed_okinawa_wave_published": 0,
+    "reviewed_ishikari_transport_published": 1,
     "earlier_bulletins_archived": 0,
     "earlier_hypocenters_archived": 0,
     "minor_tsunami_forecasts_tracked": 0,
@@ -122,25 +124,24 @@
   "jma_ai_attempted": 0,
   "jma_ai_calls": 0,
   "prtimes_system": {
-    "waiting_before": 1314,
-    "machine_excluded_this_run": 4,
-    "machine_reasons_this_run": {
-      "routine_entertainment_event": 4
-    },
-    "machine_proofs_rechecked": 34,
-    "machine_requeued_this_run": 2,
-    "total": 1812,
-    "waiting_body": 460,
-    "waiting_ai": 1312,
+    "waiting_before": 1345,
+    "machine_excluded_this_run": 0,
+    "machine_reasons_this_run": {},
+    "machine_proofs_rechecked": 44,
+    "machine_requeued_this_run": 0,
+    "total": 1877,
+    "waiting_body": 486,
+    "waiting_ai": 1345,
     "waiting_followup": 0,
     "review": 0,
     "published": 2,
-    "machine_excluded_total": 38,
+    "machine_excluded_total": 44,
     "machine_reasons_total": {
       "routine_entertainment_event": 6,
-      "consumer_promotion": 27,
+      "consumer_promotion": 29,
       "routine_event_or_course": 3,
-      "routine_entertainment_distribution": 2
+      "routine_entertainment_distribution": 2,
+      "routine_media_release": 4
     },
     "other_excluded": 0
   },
@@ -158,19 +159,19 @@
   "dormancy_updates": 0,
   "ai_responses_archived": 0,
   "queue": {
-    "jma_system_tracked": 5223,
-    "accepted": 120,
-    "excluded": 48,
+    "jma_system_tracked": 5323,
+    "accepted": 122,
+    "excluded": 54,
     "jma_routine": 867,
-    "waiting_body": 1305,
-    "ready": 1569,
+    "waiting_body": 1261,
+    "ready": 1656,
     "classified": 1,
     "legacy_held": 6353,
     "operator_source_verified": 1
   },
-  "event_count": 144,
-  "public_count": 131,
-  "last_run_at": "2026-12-26T06:25:28.274701+00:00",
+  "event_count": 145,
+  "public_count": 132,
+  "last_run_at": "2026-12-26T07:13:15.424195+00:00",
   "egov_ingress": {
     "status": "not_requested",
     "imported": 0
@@ -211,9 +212,9 @@
     "ai_entered_cumulative": 1027,
     "source_failed_by_reason": {},
     "review_by_reason": {},
-    "new_intake": 724,
-    "new_waiting": 301
+    "new_intake": 807,
+    "new_waiting": 284
   },
-  "run_id": "51908824459",
+  "run_id": "51913820590",
   "ai_enabled": false
 }
