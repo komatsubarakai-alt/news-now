@@ -15,7 +15,7 @@ from api import dump
 from production_ai import ask
 from ai_audit import ResponseJournal
 from jma_warning_guard import guard_new_candidate
-from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, earthquake_bulletin_fact, earthquake_variant_fact, earthquake_revision_fact, earthquake_identity, warning_facts, parallel_warning_signature, specific_warning_identity, warning_downward_transition, explicit_prior_wind_warning_keys, historical_threshold_notice, warning_secondary_expansion, track_key as jma_track_key, product as jma_product, FEEDS as JMA_FEEDS
+from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, earthquake_bulletin_fact, earthquake_variant_fact, earthquake_revision_fact, earthquake_identity, warning_facts, parallel_warning_signature, specific_warning_identity, warning_downward_transition, explicit_prior_wind_warning_keys, historical_threshold_notice, roots as jma_roots, local as jma_local, child as jma_child, val as jma_val, warning_secondary_expansion, track_key as jma_track_key, product as jma_product, FEEDS as JMA_FEEDS
 from jma_backfill import reserved as reserved_jma_backfill
 from pending_peer import PendingPeers, _egov_pair_hint
 from legacy_migration import migrate_legacy,bridge_legacy,legacy_stats
@@ -831,6 +831,130 @@ def archive_resolved_historical_warnings(state,db,events,now):
    if aliases&needed:v['jma_historical_warning']['explicit_last_kind_keys']=sorted(aliases&needed)
  return result
 
+# Exact original explanatory pairs reviewed by the operator. They add
+# forecast/caution and actual wind measurements to already verified official
+# warning lifecycle records, not another independent disaster event.
+_OKINAWA_WAVE_ISSUE='6be6e5e0c0cf42235b3fe93f3082f0dfb95e93d01a834c642974b767ccd6fe76'
+_OKINAWA_WAVE_END='33ccdcf8cd3d5a6dc1bed7244d30a5579260fc3bad2319a34fc851a2903e0bbb'
+_OKINAWA_WAVE_EXPLANATIONS={
+ '7444cd502a483021524fc38ca6b39e91144625cd49aee1db115005a0b98836e0':('FJPOK260024','4','issued',0,(_OKINAWA_WAVE_END,)),
+ '645f24be323755bab61cfecf14b1480fb035bb7dfd4e1b443eb871def1ce8c57':('FJPOK260024','5','downgraded',10,(_OKINAWA_WAVE_END,)),
+ 'dd9a9b39362a66ad8451b7f0d1c3bdba05af0911bd6cb3b2d6323d10ec23ed3d':('CJPOK260033','5','downgraded',10,(_OKINAWA_WAVE_END,'c25ab53e1ec547383e4da2952fd371a82ac27dda7e5b8acae3d603ff7cbf2cc3','c023ea61fee433e82385e1645d89d1da95f1fba31f779588400f00e814164802')),
+}
+_OKINAWA_WAVE_COUNTS={_OKINAWA_WAVE_END:45,'c25ab53e1ec547383e4da2952fd371a82ac27dda7e5b8acae3d603ff7cbf2cc3':6,'c023ea61fee433e82385e1645d89d1da95f1fba31f779588400f00e814164802':9}
+def _paired_wind_measurements(q):
+ roots=jma_roots(q)
+ if len(roots)!=2:return None
+ old=next((r for r in roots if jma_val(jma_child(r,'Control'),'Title') in ('府県気象情報','地方気象情報')),None)
+ new=next((r for r in roots if jma_val(jma_child(r,'Control'),'Title') in ('府県気象解説情報','地方気象解説情報')),None)
+ if old is None or new is None:return None
+ norm=lambda x:unicodedata.normalize('NFKC',x or '').strip()
+ raw=norm(jma_val(jma_child(jma_child(old,'Body'),'Comment'),'Text'))
+ m=re.search(r'(?m)^\[風の実況\]\s*$(.*?)(?=^\[|\Z)',raw,re.S|re.M)
+ blocks=[x for x in jma_child(new,'Body') if x.get('type')=='観測実況']
+ if not m:return [] if not blocks else None
+ if len(blocks)!=1:return None
+ # Reconcile every station/speed/direction/minute, including gusts, with
+ # the independent plain format. Full original narratives remain archived.
+ observed=set();name=''
+ for line in m[1].splitlines():
+  line=line.strip()
+  if not line or 'アメダスによる速報値' in line or line.endswith('地方'):continue
+  t=re.fullmatch(r'(最大風速|最大瞬間風速)\s+([0-9]+(?:\.[0-9]+)?)メートル\s+([北東南西]+)\s+\(([0-9]{1,2})日([0-9]{2})時([0-9]{2})分\)',line)
+  if t:
+   if not name:return None
+   key=(name,t[1],float(t[2]),t[3],int(t[4]),int(t[5]),int(t[6]))
+   if key in observed:return None
+   observed.add(key)
+  elif re.fullmatch(r'[^0-9。]{1,30}',line):name=line
+  else:return None
+ typed={}
+ for item in blocks[0].iter():
+  if jma_local(item)!='Item':continue
+  st=jma_child(item,'Station')
+  if st is None:continue
+  name=jma_val(st,'Name');code=jma_val(st,'Code')
+  if not name or not code.isdigit() or jma_val(st,'Location')!='沖縄県':return None
+  k=jma_child(item,'Kind')
+  for prop in k:
+   if jma_local(prop)!='Property' or jma_val(prop,'Type')!='風の実況':return None
+   part=jma_child(prop,'WindPart')
+   if part is None:return None
+   speed=jma_child(part,'WindSpeed');direction=jma_child(part,'WindDirection');when=jma_val(part,'Time')
+   if speed is None or direction is None or speed.get('unit')!='m/s' or speed.get('type') not in ('最大風速','最大瞬間風速') or not re.fullmatch(r'[0-9]+(?:\.[0-9]+)?',speed.text or ''):return None
+   mt=re.fullmatch(r'[0-9]{4}-[0-9]{2}-([0-9]{2})T([0-9]{2}):([0-9]{2}):00\+09:00',when)
+   if not mt or not date_time(when):return None
+   key=(name,speed.get('type'),float(speed.text),direction.text,int(mt[1]),int(mt[2]),int(mt[3]))
+   if key in typed:return None
+   typed[key]={'station':name,'station_code':code,'measure':speed.get('type'),'speed_mps':float(speed.text),'direction':direction.text,'observed_at':when}
+ if set(typed)!=observed:return None
+ return [typed[k] for k in sorted(typed)]
+
+def archive_reviewed_warning_explanations(state,db,events,now):
+ by_key={}
+ for v in db.values():
+  if v.get('body_key'):by_key.setdefault(v['body_key'],[]).append(v)
+ n=0
+ for key,(eid,serial,change,count,proofs) in _OKINAWA_WAVE_EXPLANATIONS.items():
+  group=by_key.get(key,[])
+  if not group or len(group)!=2 or any(v.get('state')!='ready' or any(v.get(x) for x in ('answer','raw_answer','event_id','previous_event_id','editorial_correction')) for v in group):continue
+  q=body(state,key)
+  if not q or payload_id(q)!=key:continue
+  roots=jma_roots(q)
+  if len(roots)!=2:continue
+  identity=[]
+  for r in roots:
+   c,h=jma_child(r,'Control'),jma_child(r,'Head')
+   if c is None or h is None or jma_val(c,'PublishingOffice')!='沖縄気象台' or jma_val(c,'Status')!='通常' or jma_val(h,'InfoType')!='発表':break
+   identity.append((jma_val(h,'EventID'),jma_val(h,'Serial'),jma_val(h,'ReportDateTime'),jma_val(jma_child(h,'Headline'),'Text')))
+  if len(identity)!=2 or identity[0]!=identity[1] or identity[0][:2]!=(eid,serial):continue
+  stamp=date_time(identity[0][2])
+  if not stamp or stamp>now:continue
+  measured=_paired_wind_measurements(q)
+  if measured is None or len(measured)!=count:continue
+  verified={};allkeys=set()
+  for pk in proofs:
+   old=body(state,pk);rows=by_key.get(pk,[])
+   if not old or not rows or any(v.get('state')!='jma_system_tracked' or (v.get('jma_warning_transition') or {}).get('decision')!='official_downward_transition_private' for v in rows):break
+   d=warning_downward_transition(old)
+   if not d or len(d['changes'])!=_OKINAWA_WAVE_COUNTS[pk] or any(f['status']!='警報から注意報' or f['kind']!='波浪注意報' for f in d['changes']):break
+   when=date_time(d['changes'][0]['report_at'])
+   if not when or when>now or any(date_time(f['report_at'])!=when for f in d['changes']):break
+   if any(set(v['jma_warning_transition'].get('track_keys',[]))!=set(d['track_keys']) or v['jma_warning_transition'].get('public_case_matches')!=[] or date_time(v['jma_warning_transition'].get('report_at'))!=when for v in rows):break
+   if change=='downgraded' and not 0<=(stamp-when).total_seconds()<=7200:break
+   if change=='issued' and not 0<(when-stamp).total_seconds()<=86400:break
+   verified[pk]=when.isoformat();allkeys.update(d['track_keys'])
+  if len(verified)!=len(proofs):continue
+  # Confirm the initial 45-area issue and entire later set; regional
+  # closure also independently names and proves the other two islands.
+  prior=body(state,_OKINAWA_WAVE_ISSUE);priorrows=by_key.get(_OKINAWA_WAVE_ISSUE,[])
+  if not prior or not priorrows or any(v.get('state')!='jma_system_tracked' or v.get('reason')!='jma_resolved_historical_warning' for v in priorrows):continue
+  facts=warning_facts(prior)
+  if not facts or not parallel_warning_signature(prior):continue
+  issued=[f for f in facts[0] if f['status']=='発表']
+  if len(issued)!=45 or any(f['kind']!='波浪警報' for f in issued) or not {jma_track_key(f) for f in issued}.issubset(allkeys):continue
+  initial=date_time(issued[0]['report_at'])
+  if not initial or not 0<=(stamp-initial).total_seconds()<=86400:continue
+  conflict=False
+  for e in events:
+   if e.get('category')!='災害' or e.get('merged_into') or e.get('publication_status')=='held':continue
+   for a in e.get('articles',[]):
+    url=a.get('url','');at=date_time(a.get('published'))
+    if url in q.get('source_refs',[]) or url==q.get('source_url'):conflict=True;break
+    if not at or abs((at-stamp).total_seconds())>7*86400:continue
+    if 'www.data.jma.go.jp/developer/xml/data/' in url and re.search(r'_VPWW(?:53|54|55|56|57|58|59|60|61)_',url):
+     existing=body(state,a.get('verified_body_key')) if a.get('verified_body_key') else None
+     ef=warning_facts(existing) if existing and existing.get('source_url')==url else None
+     if not ef or {jma_track_key(f) for f in ef[0] if f['phenomenon']}&allkeys:conflict=True;break
+    elif abs((at-stamp).total_seconds())<=3*86400 and re.search(r'警報|注意報|高波|波浪|暴風|台風',e.get('event_name','')+' '+a.get('title','')):conflict=True;break
+   if conflict:break
+  if conflict:continue
+  for v in group:
+   if v.get('jma_ai_lane'):v['jma_ai_ever']=True
+   v.pop('jma_ai_lane',None)
+   v.update(state='jma_system_tracked',reason='jma_reviewed_warning_explanation',jma_warning_explanation={'original_body_key':key,'issued_body_key':_OKINAWA_WAVE_ISSUE,'downward_sources':verified,'report_at':stamp.isoformat(),'official_event_id':eid,'warning_change':change,'observed_wind':measured,'checked_at':now.isoformat()});n+=1
+ return n
+
 def apply_outbox(events,public,outbox):
  applied=0
  for k,item in outbox.items():
@@ -1486,8 +1610,8 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  jma_stats['waiting_after']-=downward['archived'];jma_stats['jma_waiting_after']-=downward['archived'];jma_stats['reduced']+=downward['archived'];jma_stats['cumulative_system_tracked']+=downward['archived']
  parallel=archive_parallel_warning_details(state,db,now);jma_stats['parallel_warning_detail']=parallel
  jma_stats['waiting_after']-=parallel;jma_stats['jma_waiting_after']-=parallel;jma_stats['reduced']+=parallel;jma_stats['cumulative_system_tracked']+=parallel
- historical=archive_resolved_historical_warnings(state,db,events,now);jma_stats['resolved_historical_warning']=historical['resolved'];jma_stats['ninth_warning_audited']=historical['audited']
- jma_stats['waiting_after']-=historical['resolved'];jma_stats['jma_waiting_after']-=historical['resolved'];jma_stats['reduced']+=historical['resolved'];jma_stats['cumulative_system_tracked']+=historical['resolved']
+ historical=archive_resolved_historical_warnings(state,db,events,now);jma_stats['resolved_historical_warning']=historical['resolved'];jma_stats['ninth_warning_audited']=historical['audited'];reviewed_explanations=archive_reviewed_warning_explanations(state,db,events,now);jma_stats['reviewed_warning_explanations']=reviewed_explanations
+ jma_stats['waiting_after']-=historical['resolved']+reviewed_explanations;jma_stats['jma_waiting_after']-=historical['resolved']+reviewed_explanations;jma_stats['reduced']+=historical['resolved']+reviewed_explanations;jma_stats['cumulative_system_tracked']+=historical['resolved']+reviewed_explanations
  machine_stats=machine_quake_publications(state,db,events,public,outbox,now)
  recovered_updates+=machine_stats['published_updates']
  machine_stats['earlier_bulletins_archived']=archive_confirmed_quake_bulletins(state,db,events,now)
