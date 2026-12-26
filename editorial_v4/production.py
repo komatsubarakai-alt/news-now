@@ -1306,6 +1306,24 @@ def legacy_operator_publications(state,db,events,public,outbox,now):
     apply_report(e,[prior,a],report,now,initial=True);e['v1_enriched']=True
     if publish(e,None):mark(key,eid,'operator_verified_momijidai_housing','accepted');count+=1
    except UpdateHeld:pass
+ # Old zoo closure, removal order and animal relocation are the same
+ # continuing issue; verified municipal updates support the current status.
+ # The older multi-topic press conference is private corroboration only.
+ if all(u in found for u in (legacy_operator.SCHOOL_URL,*legacy_operator.SAFARI_URLS)):
+  (ka,qa),(kb,qb)=[found[u] for u in legacy_operator.SAFARI_URLS];oldkey,oldq=found[legacy_operator.SCHOOL_URL];a,b=event_article(qa),event_article(qb)
+  ident='ノースサファリサッポロ';eid=str(uuid.uuid5(uuid.NAMESPACE_URL,'news-now:north-safari-removal-relocation-2026'))
+  matching=[e for e in events if e['event_id']==eid or ident in e.get('event_name','') or 'ノースサファリ' in e.get('event_name','') or any(x['url'] in (a['url'],b['url']) for x in e.get('articles',[]))]
+  p0=('サクセス観光側の請求が棄却','ノースサファリサッポロ');p1=('11月20日付けで履行催告','22棟の建築物が残存','冬期間の移動は現実的に難しい');p2=('京極町','実際の動きについては承知しておりません','動物の移送は重要')
+  if len(matching)==1 and matching[0].get('publication_status')!='held' and all(any(x.get('url')==art['url'] and x.get('verified_body_key')==k for x in matching[0].get('articles',[])) for art,k in ((a,ka),(b,kb))):
+   mark(ka,matching[0]['event_id'],'operator_verified_north_safari','accepted');mark(kb,matching[0]['event_id'],'operator_verified_north_safari','accepted')
+  elif not matching and all(x in oldq['body'] for x in p0) and all(x in qa['body'] for x in p1) and all(x in qb['body'] for x in p2) and not any(excluded(x,load_corrections()) for x in (a,b)):
+   e={'event_id':eid,'event_name':'旧ノースサファリサッポロの施設撤去・動物移送','category':'企業・組織','tracking_value':'high','created_at':date_time(qa['date']).isoformat(),'articles':[]}
+   text='札幌市は11月24日の市長会見で、旧ノースサファリサッポロの撤去期限を過ぎても22棟が残り、11月20日に運営会社へ履行を促したと説明した。冬期の動物移送は難しいものの、春以降も見据えた具体的な計画を事業者に求める。12月18日、市長は京極町で取り沙汰された動物の受入れについて詳細を承知していないと答え、移送先の早期確定は重要と述べた。撤去・移送の完了は確認されていない。'
+   report={'relation':'new_event','confidence':'high','multi_event':False,'event_id':'','meaningful_change':False,'current_stage':'除却命令の履行催告・動物移送計画の確認','summary':text,'latest':text,'next_watch':'建物の撤去状況、移送計画・移送先、札幌市の行政対応を確認する。','completed':False,'completion_quote':'','evidence_urls':[a['url'],b['url']],'identity_matches':[{'incoming_url':b['url'],'existing_url':a['url'],'anchors':[{'kind':'case','value':ident,'incoming_quote':ident,'existing_quote':ident},{'kind':'entity','value':'サクセス観光','incoming_quote':'サクセス観光','existing_quote':'サクセス観光'}]}],'event_identity':{'value':ident,'url':a['url'],'quote':ident},'progress_evidence':[],'schedules':[]}
+   try:
+    apply_report(e,[a,b],report,now,initial=True);e['v1_enriched']=True
+    if publish(e,None):mark(ka,eid,'operator_verified_north_safari','accepted');mark(kb,eid,'operator_verified_north_safari','accepted');count+=1
+   except UpdateHeld:pass
  # Any unresolved manually selected source remains explicit private review.
  for url,(key,q) in found.items():
   for v in db.values():
