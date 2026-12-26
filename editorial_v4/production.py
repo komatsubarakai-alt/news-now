@@ -3167,11 +3167,21 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  stats['queue']=dict(__import__('collections').Counter(x['state'] for x in db.values()))
  stats['event_count']=len(events);stats['public_count']=len(public);stats['last_run_at']=stamp
  atomic_save('editorial_health.json',stats);return stats
+def scheduled_collection_already_done(health,now,run_id,trigger):
+ # A delayed GitHub schedule must not repeat an already successful collection
+ # in the same clock hour. Explicit workflow_dispatch remains available.
+ if trigger!='schedule' or not run_id or health.get('mode')!='collect' or not health.get('run_id') or health.get('run_id')==run_id or health.get('failed_feeds') or health.get('parse_failed') or health.get('processing_stopped'):return False
+ stamp=date_time(health.get('last_run_at'))
+ if not stamp or stamp>now:return False
+ return stamp.replace(minute=0,second=0,microsecond=0)==now.astimezone(timezone.utc).replace(minute=0,second=0,microsecond=0)
+
 if __name__=='__main__':
+ mode=os.environ.get('NEWSNOW_MODE','collect')
+ if mode=='collect' and scheduled_collection_already_done(load('editorial_collection_health.json',{}),datetime.now(timezone.utc),os.environ.get('GITHUB_RUN_ID',''),os.environ.get('GITHUB_EVENT_NAME','')):
+  print('COLLECTION-SKIP: verified collection already completed in this clock hour',flush=True);sys.exit(0)
  from state_repo import checkout,commit
  token=os.environ.pop('NEWS_NOW_STATE_TOKEN','');dst,branch=checkout(Path(os.environ['RUNNER_TEMP'])/'news-now-private-state',token)
  def save():commit(dst,branch,token)
- mode=os.environ.get('NEWSNOW_MODE','collect')
  if mode not in ('collect','ai_only','operator_only'):raise ValueError('invalid_production_mode')
  state=dst/'newsnow-v4';incoming={'status':'not_requested','imported':0}
  from jma_backfill import sync as sync_jma_backfill,cohort_status

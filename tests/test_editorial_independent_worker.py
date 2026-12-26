@@ -82,3 +82,14 @@ class IndependentWorker(unittest.TestCase):
         self.assertIn('default: false',worker)
         self.assertIn('group: sapporo-news-collector',collector);self.assertIn('group: sapporo-news-collector',worker)
 if __name__=='__main__':unittest.main()
+
+class ScheduledCollectionGuard(unittest.TestCase):
+    def test_delayed_schedule_does_not_duplicate_completed_slot(self):
+        now=datetime(2026,12,26,5,56,tzinfo=timezone.utc)
+        confirmed={'mode':'collect','run_id':'817','last_run_at':'2026-12-26T05:50:01+00:00','failed_feeds':{},'parse_failed':[]}
+        self.assertTrue(p.scheduled_collection_already_done(confirmed,now,'818','schedule'))
+        self.assertFalse(p.scheduled_collection_already_done(confirmed,now,'818','workflow_dispatch'))
+        self.assertFalse(p.scheduled_collection_already_done(confirmed,now+timedelta(hours=1),'819','schedule'))
+        self.assertFalse(p.scheduled_collection_already_done(confirmed|{'failed_feeds':{'jma_extra':'timeout'}},now,'818','schedule'))
+        self.assertFalse(p.scheduled_collection_already_done(confirmed|{'last_run_at':'2026-12-26T05:57:00+00:00'},now,'818','schedule'))
+        self.assertFalse(p.scheduled_collection_already_done({},now,'818','schedule'))
