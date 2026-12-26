@@ -59,20 +59,20 @@
     "linked_this_run": 0
   },
   "jma_system": {
-    "waiting_before": 3098,
-    "jma_waiting_before": 362,
+    "waiting_before": 3094,
+    "jma_waiting_before": 358,
     "routine_feed_only": 0,
-    "ai_candidates": 160,
+    "ai_candidates": 157,
     "jma_waiting_after": 358,
     "waiting_after": 3094,
-    "reduced": 4,
+    "reduced": 0,
     "tracked_case_keys": 10289,
     "cumulative_routine": 910,
     "cumulative_system_tracked": 5569,
     "warning_transition_private": 0,
     "warning_expansion_private": 0,
-    "warning_transition_public_case_held": 16,
-    "parallel_warning_detail": 4,
+    "warning_transition_public_case_held": 14,
+    "parallel_warning_detail": 0,
     "resolved_historical_warning": 0,
     "ninth_warning_audited": 0,
     "reviewed_warning_explanations": 0,
@@ -95,7 +95,7 @@
   "jma_pairing": {
     "pairs": 0,
     "member_rows": 0,
-    "over_full_body_limit": 1
+    "over_full_body_limit": 0
   },
   "jma_machine_publication": {
     "published_updates": 0,
@@ -121,7 +121,7 @@
   "jma_collection_requests": 0,
   "general_collection_requests": 0,
   "jma_ai_classified": 0,
-  "jma_ai_attempted": 0,
+  "jma_ai_attempted": 1,
   "jma_ai_calls": 0,
   "prtimes_system": {
     "waiting_before": 1391,
@@ -158,13 +158,21 @@
   "prtimes_ai_attempted": 0,
   "prtimes_ai_calls": 0,
   "review_retries": {
-    "scheduled": 0
+    "scheduled": 0,
+    "baselined": 0,
+    "unchanged": 0,
+    "protected": 7,
+    "missing_body": 0,
+    "deferred": 0,
+    "reclassified": 0,
+    "tracking_only": 0
   },
   "pair_audit_repair": {
     "pairs": 0,
     "requeued": 0
   },
   "tracking_audit_requeue": 0,
+  "budget_deferred": true,
   "dormancy_updates": 0,
   "ai_responses_archived": 0,
   "queue": {
@@ -181,7 +189,7 @@
   },
   "event_count": 146,
   "public_count": 133,
-  "last_run_at": "2026-12-26T10:23:20.466280+00:00",
+  "last_run_at": "2026-12-26T10:34:19.928500+00:00",
   "egov_ingress": {
     "status": "not_requested",
     "imported": 0
@@ -225,6 +233,6 @@
     "new_intake": 1171,
     "new_waiting": 358
   },
-  "run_id": "51934025013",
-  "ai_enabled": false
+  "run_id": "51935250285",
+  "ai_enabled": true
 }
