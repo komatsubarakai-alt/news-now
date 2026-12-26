@@ -24,7 +24,7 @@ DOWNGRADE='警報から注意報'
 QUANTITY_ONLY='警報・注意報種別に変化無、量的予想事項等に変化有'
 STATUSES={'発表','継続','解除','発表警報・注意報はなし',DOWNGRADE}
 NO_WARNING='発表警報・注意報はなし'
-PARSER_VERSION=14
+PARSER_VERSION=15
 # Seven exact original records manually reviewed against official XML; each
 # contains only advisory states and no serious warning issuance/downgrade.
 OPERATOR_ADVISORY_KEYS={
@@ -94,13 +94,14 @@ _ROUTINE_FORECAST_REFERENCE='市町村毎の早期注意情報(警報級の可�
 _FORECAST_LIMIT=re.compile(r'^(?:「[^」]{1,90}気象(?:解説)?情報[^」]{0,60}」は、本号限りです|これで、?「?[^」]{1,90}気象(?:解説)?情報[^」]{0,60}」?は終了します|[^。]{1,90}気象(?:解説)?情報\([^。]{1,30}\)はこれで終了します)$')
 _SNOW_AREA_TABLE=re.compile(r'^[^0-9。]{1,35}\(標高[0-9]{2,4}メートル以上\)\s+[0-9]{1,3}センチ$')
 _SNOW_TABLE_SCOPE=re.compile(r'^[0-9]{1,3}センチ以上を予想する地域を記載しています$')
-_TRAVEL_ADVICE=re.compile(r'^(?:なお、)?(?:雪による交通機関への影響|交通機関の乱れなど)が予想されますので、時間に余裕を(?:持った|もった)行動を心がけてください$')
+_TRAVEL_ADVICE=re.compile(r'^(?:(?:なお|また)、)?(?:雪による交通機関への影響|交通機関の乱れなど)が予想されますので、?時間に余裕を(?:持った|もった)行動を心がけてください$')
+_FORECAST_RISK_LOWER=re.compile(r'^(?:[^。]{1,20}では、)?警報級の(?:大雪|大雨|高波|高潮|暴風|暴風雪)となる可能性は低くなりました$')
 def _forecast_only_clause(x):
-    return bool(_FUTURE_END.search(x) or _FORECAST_LABEL.fullmatch(x) or _WIND_FORECAST_LABEL.fullmatch(x) or _FORECAST_RISK_END.fullmatch(x) or _FORECAST_HANDOVER.fullmatch(x) or x in ('年末の移動時期と重なります','これで情報を終了します'))
+    return bool(_FUTURE_END.search(x) or _FORECAST_LABEL.fullmatch(x) or _WIND_FORECAST_LABEL.fullmatch(x) or _FORECAST_RISK_END.fullmatch(x) or _FORECAST_RISK_LOWER.fullmatch(x) or _FORECAST_HANDOVER.fullmatch(x) or x in ('年末の移動時期と重なります','これで情報を終了します'))
 
 # Ordinary synoptic motion is background for predictions, not an observed
 # local incident or measured impact. Keep the original weather explanation.
-_SYNOPTIC_MOTION=re.compile(r'^(?:また、)?(?:前線を伴った)?(?:別の)?(?:低気圧が[^。0-9]{1,24}にあって、|低気圧は[^。0-9]{1,24}を|[^。0-9]{1,18}には低気圧があって)(?:発達しながら)?(?:北北東|東北東|北東|北西|南東|南西|北|東|西|南)(?:より)?(?:へ|に)進んでいます$')
+_SYNOPTIC_MOTION=re.compile(r'^(?:また、)?(?:前線を伴った)?(?:別の)?(?:低気圧が[^。0-9]{1,24}にあって、?|低気圧は[^。0-9]{1,24}を|[^。0-9]{1,18}には低気圧があって|低気圧が前線を伴って、?[^。0-9]{1,18}を)(?:発達しながら)?(?:北北東|東北東|北東|北西|南東|南西|北|東|西|南)(?:より)?(?:へ|に)進んでいます$')
 _FUTURE_LOW_PRESSURE=re.compile(r'今後、(?:別の)?低気圧が[^。0-9]{1,20}で発生して、')
 def _forecast_text_blocked(text):
     # These exact constructions describe forecast assumptions, not a
@@ -124,6 +125,8 @@ def _forecast_narrative(text,section=''):
 # new notice, changed text, different office or absent earlier body is not
 # silently treated as routine. Both full paired source editions must agree.
 _HISTORICAL_FORECAST_NOTES={
+ '甲府地方気象台':'c6c15b22b9a7b84470a92846d0b67e3640fbf8fbdf87f9046ad406f7869253bc',
+ '銚子地方気象台':'bafdf75ab090e0d4e99f21afef0d15b4e875744b369a65916addccf08c0a7281',
  '長野地方気象台':'60d1684d33b801f96e23904938a418e528e00e825efcb7aebb750674bf048510',
  '金沢地方気象台':'f28ad1292036a58ae32274b6096a7e49c5f432e70bcd90a3bf5ff32c7f046847',
  '鹿児島地方気象台':'2fc655c3d3d9840b63369d738126edb113d546da6711c7e90e4ce8d13ffb3102'}
@@ -676,7 +679,7 @@ def triage(state,db,body,*,now,prefiltered=0):
     # known issue remains on the ordinary path unless independently proved.
     notes_by_key={};earliest={}
     for k in {v.get('body_key') for v in db.values() if v.get('body_key') and v.get('row',{}).get('feed')=='jma_extra' and
-              re.search(r'_VPFJ5[01]_(?:170000|200000|460100)\.xml$',v.get('row',{}).get('url',''))}:
+              re.search(r'_VPFJ5[01]_(?:120000|170000|190000|200000|460100)\.xml$',v.get('row',{}).get('url',''))}:
         original=body(state,k)
         note=forecast_threshold_notice(original)
         if not note:continue
