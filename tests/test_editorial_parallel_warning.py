@@ -39,3 +39,39 @@ class ParallelWarning(unittest.TestCase):
    self.assertEqual(p.body(st,ka),a);self.assertEqual(p.body(st,kb),b);self.assertEqual(p.archive_parallel_warning_details(st,db,NOW),0)
    backup['b']['raw_answer']={'original':'keep'}
    self.assertEqual(p.archive_parallel_warning_details(st,backup,NOW),0)
+
+ def test_wind_subset_requires_same_issuance_full_coverage_and_no_new_fact(self):
+  def wind(kind,change='発表',area='150010',extra='',headline='佐渡では、暴風に警戒してください。'):
+   primary=kind=='VPWW53'
+   q=make_q(kind=kind,name='暴風警報',status=change,code='05',area=area,title='気象特別警報・警報・注意報' if primary else '気象警報・注意報（Ｒ０６）（暴風）')
+   r=j.roots(q)[0];h=j.child(r,'Head');b=j.child(r,'Body');j.child(h,'Title').text='新潟県'+('気象警報・注意報' if primary else '暴風（雪）警報・注意報')
+   ET.SubElement(h,'InfoKind').text='気象警報・注意報';ET.SubElement(h,'TargetDateTime').text=q['date']
+   head=ET.SubElement(h,'Headline');ET.SubElement(head,'Text').text=headline
+   w=j.child(b,'Warning');i=ET.SubElement(w,'Item');k=ET.SubElement(i,'Kind');ET.SubElement(k,'Name').text='雷注意報' if primary else '';ET.SubElement(k,'Code').text='14' if primary else '';ET.SubElement(k,'Status').text='継続' if primary else j.NO_WARNING
+   a=ET.SubElement(i,'Area');ET.SubElement(a,'Name').text='中越';ET.SubElement(a,'Code').text='150020'
+   if primary:ET.SubElement(b,'Notice').text='［危険警報・氾濫特別警報の発表状況］\nなし'
+   if extra:ET.SubElement(b,'Text').text=extra
+   q['body']=compact_xml(ET.tostring(r,encoding='unicode'));return q
+  a,b=wind('VPWW53'),wind('VPWW58')
+  self.assertIsNotNone(j.wind_edition_identity(a));self.assertEqual(j.wind_edition_identity(a),j.wind_edition_identity(b))
+  self.assertNotEqual(j.wind_edition_identity(a),j.wind_edition_identity(wind('VPWW58','解除')))
+  self.assertNotEqual(j.wind_edition_identity(a),j.wind_edition_identity(wind('VPWW58',area='150030')))
+  self.assertIsNone(j.wind_edition_identity(wind('VPWW58',extra='被害が発生した')))
+  self.assertNotEqual(j.wind_edition_identity(a),j.wind_edition_identity(wind('VPWW58',headline='佐渡では、警戒してください。')))
+  with tempfile.TemporaryDirectory() as d:
+   st=Path(d);ka,kb=p.archive(st,a),p.archive(st,b);db={'a':row(a,ka),'b':row(b,kb)}
+   for v in db.values():v['jma_system']={'mode':'warning_ai'}
+   self.assertEqual(p.archive_parallel_warning_details(st,db,NOW),1)
+   self.assertEqual(db['a']['state'],'ready');self.assertEqual(db['b']['state'],'jma_system_tracked');self.assertEqual(db['b']['jma_parallel_warning_detail']['supplementary_product'],'VPWW58')
+   self.assertEqual(db['a']['jma_parallel_detail_keys'],[kb]);self.assertEqual(p.body(st,kb),b);self.assertEqual(p.archive_parallel_warning_details(st,db,NOW),0)
+
+ def test_wave_snow_exact_scope_and_no_unrecognized_note(self):
+  for code,label,kind,kcode in [('VPWW59','波浪','波浪警報','07'),('VPWW60','大雪','大雪警報','06')]:
+   with self.subTest(code=code):
+    def build(specific,extra=''):
+     q=make_q(kind=code if specific else 'VPWW53',name=kind,status='発表',code=kcode,title='気象警報・注意報（Ｒ０６）（'+label+'）' if specific else '気象特別警報・警報・注意報')
+     r=j.roots(q)[0];h=j.child(r,'Head');b=j.child(r,'Body');j.child(h,'Title').text='新潟県'+(label+'警報・注意報' if specific else '気象警報・注意報');ET.SubElement(h,'InfoKind').text='気象警報・注意報';ET.SubElement(h,'TargetDateTime').text=q['date'];head=ET.SubElement(h,'Headline');ET.SubElement(head,'Text').text=label+'に警戒してください。'
+     if not specific:ET.SubElement(b,'Notice').text='［危険警報・氾濫特別警報の発表状況］\nなし'
+     if extra:ET.SubElement(j.child(j.child(b,'Warning'),'Item'),'Note').text=extra
+     q['body']=compact_xml(ET.tostring(r,encoding='unicode'));return q
+    a,b=build(False),build(True);self.assertIsNotNone(j.specific_warning_identity(a,code));self.assertEqual(j.specific_warning_identity(a,code),j.specific_warning_identity(b,code));self.assertIsNone(j.specific_warning_identity(build(True,'新たな地滑りの現地情報'),code));self.assertIsNone(j.specific_warning_identity(b,'VPWW58'))

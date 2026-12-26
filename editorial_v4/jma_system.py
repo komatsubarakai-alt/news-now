@@ -337,6 +337,54 @@ def parallel_warning_signature(q):
     encoded=json.dumps(sorted(json.dumps(f,sort_keys=True,ensure_ascii=False) for f in result[0]),ensure_ascii=False)
     return (val(c,'PublishingOffice'),val(h,'ReportDateTime'),val(h,'Title'),text,ntext,sha256(encoded.encode()).hexdigest())
 
+# R06 hazard-specific editions can duplicate the corresponding subset of
+# the same VPWW53 issuance. Require exact coverage and known product pairs;
+# preserve every supplementary original (including quantitative details).
+_SPECIFIC_EDITION_COMMON={'Body','Warning','Item','Area','Name','Code','Kind','Status','ChangeStatus','Base','Local','AreaName','Property','Type','Significancy','SignificancyPart','LastKind','FullStatus','EditingMark'}
+_SPECIFIC_EDITIONS={
+ 'VPWW58':('暴風','暴風（雪）',r'暴風|強風|風雪',{('暴風警報','05'),('強風注意報','15')},{'WindDirection','WindDirectionPart','WindSpeed','WindSpeedPart'}),
+ 'VPWW59':('波浪','波浪',r'波浪|高波',{('波浪警報','07'),('波浪注意報','16')},{'WaveHeight','WaveHeightPart'}),
+ 'VPWW60':('大雪','大雪',r'大雪',{('大雪警報','06'),('大雪注意報','12')},{'SnowfallDepth','SnowfallDepthPart','Addition','Note'}),
+}
+
+def specific_warning_identity(q,specific):
+    code=product(q.get('feed'),q.get('source_url'))
+    if specific not in _SPECIFIC_EDITIONS or code not in ('VPWW53',specific):return None
+    label,suffix,hazard,kinds,tags=_SPECIFIC_EDITIONS[specific]
+    result=warning_facts(q)
+    if not result or result[1]!='ai':return None
+    rr=roots(q)
+    if len(rr)!=1:return None
+    r=rr[0];c,h,b=(child(r,x) for x in ('Control','Head','Body'))
+    title=val(h,'Title');head=child(h,'Headline');headline=val(head,'Text') if head is not None else ''
+    if not headline or _TRANSITION_IMPACT.search(headline):return None
+    if not time_of(q.get('date')) or abs((time_of(q['date'])-time_of(val(h,'ReportDateTime'))).total_seconds())>180:return None
+    if val(h,'InfoKind')!='気象警報・注意報' or val(h,'ReportDateTime')!=val(h,'TargetDateTime'):return None
+    if code=='VPWW53':
+        if not parallel_warning_signature(q) or not title.endswith('気象警報・注意報'):return None
+        region=title[:-len('気象警報・注意報')]
+        if any(re.search(hazard,f['kind']) and (f['kind'],f['kind_code']) not in kinds for f in result[0]):return None
+    else:
+        expected='気象警報・注意報（Ｒ０６）（'+label+'）';ending=suffix+'警報・注意報'
+        if q.get('rss_title')!=expected or val(c,'Title')!=expected or not title.endswith(ending):return None
+        region=title[:-len(ending)]
+        if not all(local(n)=='Warning' for n in b):return None
+        if any(local(n) not in _SPECIFIC_EDITION_COMMON|tags or _TRANSITION_IMPACT.search(n.text or '') for n in b.iter()):return None
+        if any(f['status']!=NO_WARNING and (f['kind'],f['kind_code']) not in kinds for f in result[0]):return None
+        if any((val(n,'Name'),val(n,'Code')) not in kinds for n in b.iter() if local(n)=='LastKind'):return None
+        if any((n.text or '').strip()!='降雪による交通障害' for n in b.iter() if local(n)=='Note'):return None
+    if not region:return None
+    def area(f):return (f['area_type'],f['area_code'],f['area'])
+    areas={area(f) for f in result[0]};facts={(*area(f),f['kind'],f['kind_code'],f['status']) for f in result[0] if (f['kind'],f['kind_code']) in kinds}
+    if not facts:return None
+    if code==specific:
+        absent={area(f) for f in result[0] if f['status']==NO_WARNING};present={f[:3] for f in facts}
+        if absent&present or (absent|present)!=areas:return None
+    sig=sha256(json.dumps([sorted(areas),sorted(facts)],ensure_ascii=False).encode()).hexdigest()
+    return (val(c,'PublishingOffice'),val(h,'ReportDateTime'),region,headline,sig)
+
+def wind_edition_identity(q):return specific_warning_identity(q,'VPWW58')
+
 def historical_threshold_notice(q):
     """A narrow structural recognition of an existing earthquake-related
     threshold operation notice, not a new quake or changed threshold."""
