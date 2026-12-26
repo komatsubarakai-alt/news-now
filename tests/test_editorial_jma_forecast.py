@@ -132,3 +132,26 @@ class ForecastOnly(unittest.TestCase):
             rec=json.loads((state/'jma_system_records'/(keys[1]+'.v'+str(j.PARSER_VERSION)+'.json')).read_text())
             self.assertEqual(rec['historical_notice_prior_body_key'],keys[0])
             self.assertEqual(p.body(state,keys[1]),qs[1])
+    def test_future_table_and_bulletin_limit_language(self):
+        from xml.etree import ElementTree as ET
+        for v in ('50','51'):
+            x=forecast(v,head='高潮にも十分注意が必要です。');r=j.roots(x)[0];b=j.child(r,'Body')
+            tail='この情報は、「福岡県気象解説情報（強い寒気）」を引き継ぐものです。\n「福岡県気象解説情報（雪）」は、本号限りです。\n今後、注意報級または警報級の可能性を見込む場合は発表します。'
+            if v=='50':
+                t=j.child(j.child(b,'Comment'),'Text');t.text+='\n［雪の予想］\n西部の山地（標高５００メートル以上） ５センチ\n５センチ以上を予想する地域を記載しています。\n［補足事項］\n'+tail
+            else:
+                m=ET.SubElement(b,'MeteorologicalInfos',{'type':'付加情報'});mi=ET.SubElement(m,'MeteorologicalInfo');ET.SubElement(mi,'Type').text='補足事項';t=ET.SubElement(mi,'Text');t.text=tail
+            x['body']=compact_xml(ET.tostring(r,encoding='unicode'));self.assertTrue(j.forecast_explanation_only(x))
+            t.text+='\n大雪警報を解除しました。';x['body']=compact_xml(ET.tostring(r,encoding='unicode'));self.assertFalse(j.forecast_explanation_only(x))
+    def test_exact_paired_tide_closure_keeps_future_risk_not_actual_damage(self):
+        from xml.sax.saxutils import escape
+        def pair(changed=False):
+            area='石川県';head=area+'の沿岸では、２８日頃にかけて潮位上昇による海岸や河口付近の低い土地への浸水や冠水のおそれがあります。';caution='海岸や河口付近の低い土地への浸水や冠水に注意してください。';end='今後発表する時系列情報に留意してください。\n石川県気象解説情報（高い潮位）はこれで終了します。';texts=[]
+            for v in ('50','51'):
+                q=forecast(v);title='府県気象情報' if v=='50' else '府県気象解説情報';kind='同一現象用平文情報' if v=='50' else '気象解説情報';other=end+('住宅が浸水した。' if changed and v=='51' else '')
+                if v=='50':b='<Comment><Text>［防災事項］\n'+escape(caution)+'\n\n［補足事項］\n'+escape(end)+'</Text></Comment>'
+                else:b=''.join('<MeteorologicalInfos type="'+typ+'"><MeteorologicalInfo><Type>'+name+'</Type><Text>'+escape(txt)+'</Text></MeteorologicalInfo></MeteorologicalInfos>' for typ,name,txt in [('防災事項','防災事項',caution),('付加情報','補足事項',other)])
+                raw=f'<Report><Control><Title>{title}</Title><PublishingOffice>金沢地方気象台</PublishingOffice><Status>通常</Status></Control><Head><ReportDateTime>{D}</ReportDateTime><InfoType>発表</InfoType><InfoKind>{kind}</InfoKind><Headline><Text>{head}</Text></Headline></Head><Body>{b}</Body></Report>';texts.append(compact_xml(raw))
+            q['body']='\n'.join(texts);return q
+        self.assertTrue(j.forecast_explanation_only(pair()));self.assertFalse(j.forecast_explanation_only(pair(True)))
+        q=pair();q['body']=q['body'].split('\n名前表=')[0];self.assertFalse(j._tide_forecast_closure(q))

@@ -24,7 +24,7 @@ DOWNGRADE='警報から注意報'
 QUANTITY_ONLY='警報・注意報種別に変化無、量的予想事項等に変化有'
 STATUSES={'発表','継続','解除','発表警報・注意報はなし',DOWNGRADE}
 NO_WARNING='発表警報・注意報はなし'
-PARSER_VERSION=13
+PARSER_VERSION=14
 # Seven exact original records manually reviewed against official XML; each
 # contains only advisory states and no serious warning issuance/downgrade.
 OPERATOR_ADVISORY_KEYS={
@@ -72,7 +72,7 @@ _FORECAST_FAMILIES={
  'VPCJ51':('地方気象情報','地方気象解説情報'),
  'VPZJ50':('全般気象情報','全般気象解説情報'),
  'VPZJ51':('全般気象情報','全般気象解説情報')}
-_FUTURE_END=re.compile(r'(?:見込みです|見込まれます|でしょう|予想されます|おそれがあります|可能性があります|注意してください|警戒してください|留意してください|備えてください|安全確保に努めてください|発表する予定です|予想される[^。]*多い所で[,、]?|予想される[^。]*[（(]多い所[）)])$')
+_FUTURE_END=re.compile(r'(?:見込みです|見込まれます|でしょう|予想されます|おそれがあります|可能性があります|注意してください|警戒してください|留意してください|備えてください|安全確保に努めてください|注意が必要です|警戒が必要です|発表する予定です|予想される[^。]*多い所で[,、]?|予想される[^。]*[（(]多い所[）)])$')
 _NOT_FORECAST=re.compile(r'実況|観測|実測|記録|現在|すでに|既に|発生しました|発生した|発生して|被害が発生|被害が出|被害を確認|警報を発表しました|警報を発表して|警報が発表|発表された|発表されました|警報を解除|解除され|発令|避難指示|負傷者|けが人|死者|浸水した|浸水して|冠水した|冠水して|通行止めとな|運休とな|停電が発生')
 _SECTION={'気象概況','防災事項','補足事項','雪の予想','雨の予想','風の予想','波の予想','高潮の予想','潮位の予想','気温の予想'}
 _TABLE=re.compile(r'^[^0-9。]{1,50}\s+[0-9]+(?:\.[0-9]+)?\s*(?:センチ|ミリ|メートル|度|ヘクトパスカル|メートル毎秒|メートル/秒)(?:\s+うねりを伴う)?$')
@@ -84,13 +84,16 @@ _FORECAST_LABEL=re.compile(r'^(?:(?:[0-9]{1,2}日に|[0-9]{1,2}日から[0-9]{1,
 _WIND_FORECAST_LABEL=re.compile(r'^(?:(?:[0-9]{1,2}日に|[0-9]{1,2}日から[0-9]{1,2}日にかけて))?予想される(?:風向・)?最大風速\(最大瞬間風速\)$')
 _WIND_FORECAST_TABLE=re.compile(r'^[^0-9。]{1,50}\s+[0-9]+(?:\.[0-9]+)?\s*メートル(?:毎秒|/秒)?\s*\([0-9]+(?:\.[0-9]+)?\s*メートル(?:毎秒|/秒)?\)$')
 _FORECAST_RISK_END=re.compile(r'^(?:[^。]{1,24}では、)?(?:落雷や竜巻などの激しい突風|落雷|竜巻などの激しい突風|大雪|高波|大雨)のおそれはなくなりました$')
-_FORECAST_HANDOVER=re.compile(r'^この情報は「[^」]{1,90}気象(?:解説)?情報[^」]{0,60}」を引き継ぐものです$')
+_FORECAST_HANDOVER=re.compile(r'^この情報は、?「[^」]{1,90}気象(?:解説)?情報[^」]{0,60}」を引き継ぐものです$')
 _TIDE_HEIGHT_LABEL=re.compile(r'^(?:[0-9]{1,2}日に)?予想される最高潮位$')
 _TIDE_TIME_LABEL=re.compile(r'^(?:(?:[0-9]{1,2}月)?[0-9]{1,2}日に)?予想される満潮時刻$')
 _TIDE_HEIGHT_TABLE=re.compile(r'^[^0-9。]{1,40}\s+標高\s+-?[0-9]+(?:\.[0-9]+)?メートル$')
 _TIDE_TIME_TABLE=re.compile(r'^[^0-9。]{1,40}\s+(?:[01]?[0-9]|2[0-3])時[0-5][0-9]分(?:\s+(?:[01]?[0-9]|2[0-3])時[0-5][0-9]分)?$')
 _MOUNTAIN_DEFINITION=re.compile(r'^(?:\(山地は|※山地:)標高[0-9]{2,4}メートルを超える地域\)?$')
 _ROUTINE_FORECAST_REFERENCE='市町村毎の早期注意情報(警報級の可能性)、警報・注意報などの詳細については、気象庁ホームページをご覧ください'
+_FORECAST_LIMIT=re.compile(r'^(?:「[^」]{1,90}気象(?:解説)?情報[^」]{0,60}」は、本号限りです|これで、?「?[^」]{1,90}気象(?:解説)?情報[^」]{0,60}」?は終了します|[^。]{1,90}気象(?:解説)?情報\([^。]{1,30}\)はこれで終了します)$')
+_SNOW_AREA_TABLE=re.compile(r'^[^0-9。]{1,35}\(標高[0-9]{2,4}メートル以上\)\s+[0-9]{1,3}センチ$')
+_SNOW_TABLE_SCOPE=re.compile(r'^[0-9]{1,3}センチ以上を予想する地域を記載しています$')
 _TRAVEL_ADVICE=re.compile(r'^(?:なお、)?(?:雪による交通機関への影響|交通機関の乱れなど)が予想されますので、時間に余裕を(?:持った|もった)行動を心がけてください$')
 def _forecast_only_clause(x):
     return bool(_FUTURE_END.search(x) or _FORECAST_LABEL.fullmatch(x) or _WIND_FORECAST_LABEL.fullmatch(x) or _FORECAST_RISK_END.fullmatch(x) or _FORECAST_HANDOVER.fullmatch(x) or x in ('年末の移動時期と重なります','これで情報を終了します'))
@@ -113,14 +116,15 @@ def _forecast_narrative(text,section=''):
     return bool(clauses) and all(_forecast_only_clause(x) or
         (section=='気象概況' and _SYNOPTIC_MOTION.fullmatch(x)) or
         (section=='防災事項' and (_TRAVEL_ADVICE.fullmatch(x) or x=='注意事項:積雪や路面凍結による交通障害、農作物や農業施設の管理')) or
-        (section=='補足事項' and x==_ROUTINE_FORECAST_REFERENCE) or
-        (section in ('雪の予想','予想') and _MOUNTAIN_DEFINITION.fullmatch(x)) or
+        (section=='補足事項' and (x==_ROUTINE_FORECAST_REFERENCE or _FORECAST_LIMIT.fullmatch(x) or x=='今後、注意報級または警報級の可能性を見込む場合は発表します')) or
+        (section in ('雪の予想','予想') and (_MOUNTAIN_DEFINITION.fullmatch(x) or _SNOW_TABLE_SCOPE.fullmatch(x))) or
         (section=='潮位の予想' and (_TIDE_HEIGHT_LABEL.fullmatch(x) or _TIDE_TIME_LABEL.fullmatch(x))) for x in clauses)
 
 # Two independently reviewed historical operating-standard notices. A
 # new notice, changed text, different office or absent earlier body is not
 # silently treated as routine. Both full paired source editions must agree.
 _HISTORICAL_FORECAST_NOTES={
+ '長野地方気象台':'60d1684d33b801f96e23904938a418e528e00e825efcb7aebb750674bf048510',
  '金沢地方気象台':'f28ad1292036a58ae32274b6096a7e49c5f432e70bcd90a3bf5ff32c7f046847',
  '鹿児島地方気象台':'2fc655c3d3d9840b63369d738126edb113d546da6711c7e90e4ce8d13ffb3102'}
 _NOTICE_HEADING=re.compile(r'^\[お知らせ\]\s*$',re.M)
@@ -157,9 +161,47 @@ def forecast_threshold_notice(q):
     if notes[0]!=notes[1] or set(titles)!=set(_FORECAST_FAMILIES[product(q.get('feed'),q.get('source_url'))]):return None
     return notes[0]
 
+def _tide_forecast_closure(q):
+    # Exact paired product text: the information series ends, but its
+    # explicit future coastal inundation risk remains. Not a warning release.
+    code=product(q.get('feed'),q.get('source_url'))
+    if code not in ('VPFJ50','VPFJ51') or len(roots(q))!=2:return False
+    identity=[];sections=[]
+    for r in roots(q):
+        c,h,b=(child(r,x) for x in ('Control','Head','Body'))
+        if any(x is None for x in (c,h,b)) or val(c,'Status')!='通常' or val(h,'InfoType')!='発表':return False
+        stamp=val(h,'ReportDateTime');office=val(c,'PublishingOffice');head=child(h,'Headline')
+        title=val(c,'Title');text=unicodedata.normalize('NFKC',val(head,'Text')) if head is not None else ''
+        if not office or not time_of(stamp) or _forecast_text_blocked(text):return False
+        m=re.fullmatch(r'([一-龯]{2,12}県)の沿岸では、[0-9]{1,2}日頃にかけて潮位上昇による海岸や河口付近の低い土地への浸水や冠水のおそれがあります。',text)
+        if not m:return False
+        area=m[1];expected=('海岸や河口付近の低い土地への浸水や冠水に注意してください。','今後発表する時系列情報に留意してください。\n'+area+'気象解説情報(高い潮位)はこれで終了します。')
+        if title=='府県気象情報':
+            if val(h,'InfoKind')!='同一現象用平文情報' or any(local(x) not in ('Notice','Comment') for x in b):return False
+            notice=child(b,'Notice');comment=child(b,'Comment')
+            if notice is not None and ((notice.text or '').strip() or len(notice)):return False
+            if comment is None or any(local(x)!='Text' for x in comment):return False
+            raw=unicodedata.normalize('NFKC',val(comment,'Text')).strip();parts=re.split(r'\n\s*\[補足事項\]\s*\n',raw)
+            if len(parts)!=2 or not parts[0].startswith('[防災事項]'):return False
+            actual=(parts[0][len('[防災事項]'):].strip(),parts[1].strip())
+        elif title=='府県気象解説情報':
+            if val(h,'InfoKind')!='気象解説情報' or len(b)!=2 or any(local(x)!='MeteorologicalInfos' for x in b):return False
+            blocks={}
+            for x in b:
+                if x.get('type') not in ('防災事項','付加情報') or x.get('type') in blocks or any(local(n) not in ('MeteorologicalInfos','MeteorologicalInfo','DateTime','Item','Kind','Property','Type','Text') for n in x.iter()):return False
+                vals=[unicodedata.normalize('NFKC',(n.text or '').strip()) for n in x.iter() if local(n)=='Text']
+                if len(vals)!=1:return False
+                blocks[x.get('type')]=vals[0]
+            actual=(blocks.get('防災事項'),blocks.get('付加情報'))
+        else:return False
+        if actual!=expected:return False
+        identity.append((office,stamp,text));sections.append(title)
+    return identity[0]==identity[1] and set(sections)=={'府県気象情報','府県気象解説情報'}
+
 def forecast_explanation_only(q,repeated_notice=None):
     code=product(q.get('feed'),q.get('source_url'))
     if q.get('feed')!='jma_extra' or code not in _FORECAST_FAMILIES:return False
+    if not repeated_notice and _tide_forecast_closure(q):return True
     titles=_FORECAST_FAMILIES[code];rr=roots(q)
     note=forecast_threshold_notice(q) if repeated_notice else None
     if repeated_notice and (not note or note!=repeated_notice):return False
@@ -193,6 +235,7 @@ def forecast_explanation_only(q,repeated_notice=None):
                     elif not _forecast_narrative(line,section):return False
                 elif section.endswith('の予想') and _TABLE.fullmatch(line):continue
                 elif section=='風の予想' and _WIND_FORECAST_TABLE.fullmatch(line):continue
+                elif section=='雪の予想' and _SNOW_AREA_TABLE.fullmatch(line):continue
                 elif not section or not _forecast_narrative(line,section):return False
             if not forecast_seen and not (section and ('の見込み' in raw or '見込みです' in raw or 'おそれ' in raw) and _forecast_narrative(val(headline,'Text'))):return False
         else:
@@ -628,7 +671,7 @@ def triage(state,db,body,*,now,prefiltered=0):
     # known issue remains on the ordinary path unless independently proved.
     notes_by_key={};earliest={}
     for k in {v.get('body_key') for v in db.values() if v.get('body_key') and v.get('row',{}).get('feed')=='jma_extra' and
-              re.search(r'_VPFJ5[01]_(?:170000|460100)\.xml$',v.get('row',{}).get('url',''))}:
+              re.search(r'_VPFJ5[01]_(?:170000|200000|460100)\.xml$',v.get('row',{}).get('url',''))}:
         original=body(state,k)
         note=forecast_threshold_notice(original)
         if not note:continue
