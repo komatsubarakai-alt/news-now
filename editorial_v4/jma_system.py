@@ -24,7 +24,7 @@ DOWNGRADE='警報から注意報'
 QUANTITY_ONLY='警報・注意報種別に変化無、量的予想事項等に変化有'
 STATUSES={'発表','継続','解除','発表警報・注意報はなし',DOWNGRADE}
 NO_WARNING='発表警報・注意報はなし'
-PARSER_VERSION=11
+PARSER_VERSION=12
 # Seven exact original records manually reviewed against official XML; each
 # contains only advisory states and no serious warning issuance/downgrade.
 OPERATOR_ADVISORY_KEYS={
@@ -178,13 +178,13 @@ def forecast_explanation_only(q):
 _TORNADO_AREA_TYPES={'竜巻注意情報（発表細分）','竜巻注意情報（一次細分区域等）','竜巻注意情報（市町村等をまとめた地域等）','竜巻注意情報（市町村等）'}
 _TORNADO_CAUTION_TEXT={'空の様子に注意してください','雷や急な風の変化など積乱雲が近づく兆しがある場合には、頑丈な建物内に移動するなど、安全確保に努めてください','落雷、ひょう、急な強い雨にも注意してください'}
 def tornado_risk_only(q):
-    if q.get('feed')!='jma_extra' or product(q.get('feed'),q.get('source_url')) not in ('VPHW50','VPHW51') or q.get('rss_title')!='竜巻注意情報':return None
+    if q.get('feed')!='jma_extra' or product(q.get('feed'),q.get('source_url')) not in ('VPHW50','VPHW51') or q.get('rss_title') not in ('竜巻注意情報','竜巻注意情報（目撃情報付き）'):return None
     rr=roots(q)
     if not rr:return None
     facts=[]
     for r in rr:
         c,h,b=(child(r,k) for k in ('Control','Head','Body'))
-        if any(x is None for x in (c,h,b)) or val(c,'Title')!='竜巻注意情報' or val(c,'Status')!='通常' or val(h,'InfoKind')!='竜巻注意情報' or val(h,'InfoType')!='発表':return None
+        if any(x is None for x in (c,h,b)) or val(c,'Title')!=q.get('rss_title') or val(c,'Status')!='通常' or val(h,'InfoKind')!='竜巻注意情報' or val(h,'InfoType')!='発表':return None
         if not re.fullmatch(r'.{0,32}(?:竜巻注意情報|気象防災速報[（(]竜巻注意[）)])',val(h,'Title')):return None
         office=val(c,'PublishingOffice');stamp=val(h,'ReportDateTime');valid=val(h,'ValidDateTime')
         if not office or not time_of(stamp) or not time_of(valid) or not time_of(q.get('date')) or not 0<(time_of(valid)-time_of(stamp)).total_seconds()<=7200 or abs((time_of(q['date'])-time_of(stamp)).total_seconds())>180:return None
@@ -265,6 +265,33 @@ def warning_facts(q):
 # The source is a warning status report, not proof of new disaster damage.
 # Only explicit downward transitions with no newly issued kind are eligible.
 _TRANSITION_IMPACT=re.compile(r'被害が発生|被害が出|被害を確認|冠水した|冠水して|浸水した|浸水して|地震が発生|竜巻が発生|土砂災害が発生|負傷者|けが人|死者|避難指示が発令')
+def parallel_warning_signature(q):
+    """Exact same official issue and status facts, independent product editions.
+
+    The longer H27 bulletin may add typed quantitative forecasts. Preserve
+    its full body; only the same status-change adjudication is shared.
+    """
+    code=product(q.get('feed'),q.get('source_url'))
+    if code not in ('VPWW53','VPWW54'):return None
+    result=warning_facts(q)
+    if not result or result[1]!='ai':return None
+    rr=roots(q)
+    if len(rr)!=1:return None
+    r=rr[0];c,h,b=(child(r,x) for x in ('Control','Head','Body'))
+    expected='気象特別警報・警報・注意報' if code=='VPWW53' else '気象警報・注意報（Ｈ２７）'
+    if q.get('rss_title')!=expected or val(c,'Title')!=expected or val(h,'InfoKind')!='気象警報・注意報':return None
+    if not time_of(q.get('date')) or abs((time_of(q['date'])-time_of(val(h,'ReportDateTime'))).total_seconds())>180:return None
+    head=child(h,'Headline');notice=child(b,'Notice')
+    if head is None or notice is None or len(notice):return None
+    text=val(head,'Text');ntext=unicodedata.normalize('NFKC',(notice.text or '').strip())
+    if not text or _TRANSITION_IMPACT.search(text) or not re.fullmatch(r'\[危険警報・氾濫特別警報の発表状況\]\s*なし(?:\s*\[お知らせ\]\s*なし)?',ntext):return None
+    if any(local(n) not in ('Warning','Notice','MeteorologicalInfos') for n in b):return None
+    if any(local(n)=='MeteorologicalInfos' and not (n.get('type') or '').startswith('量的予想時系列') for n in b):return None
+    if any(local(n) in ('Observation','Observed','Actual') for n in b.iter()):return None
+    if any((n.text or '').strip() and (local(n)=='Text' or local(n)=='Sentence' and (n.text or '').strip() not in ('以後も注意報級','以後も警報級')) for n in b.iter()):return None
+    encoded=json.dumps(sorted(json.dumps(f,sort_keys=True,ensure_ascii=False) for f in result[0]),ensure_ascii=False)
+    return (val(c,'PublishingOffice'),val(h,'ReportDateTime'),val(h,'Title'),text,ntext,sha256(encoded.encode()).hexdigest())
+
 def historical_threshold_notice(q):
     """A narrow structural recognition of an existing earthquake-related
     threshold operation notice, not a new quake or changed threshold."""

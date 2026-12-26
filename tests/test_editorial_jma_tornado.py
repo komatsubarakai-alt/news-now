@@ -18,3 +18,8 @@ class Tornado(unittest.TestCase):
   with tempfile.TemporaryDirectory() as d:
    st=Path(d);q=bulletin();key=p.archive(st,q);db={'r':{'row':{'feed':'jma_extra'},'state':'ready','body_key':key,'first_seen_at':'original'}}
    stats=j.triage(st,db,p.body,now=D);self.assertEqual(stats['tornado_risk'],1);self.assertEqual(db['r']['state'],'jma_system_tracked');self.assertEqual(p.body(st,key),q);self.assertEqual(db['r']['first_seen_at'],'original');self.assertEqual(j.triage(st,db,p.body,now=D)['reduced'],0)
+ def test_product_label_is_not_a_witness_without_actual_code(self):
+  from xml.etree import ElementTree as ET
+  for code,kind,ok in [('1','竜巻注意情報',True),('2','竜巻目撃情報',False)]:
+   x=bulletin(variant='51',code=code,kind=kind);r=j.roots(x)[0];j.child(j.child(r,'Control'),'Title').text='竜巻注意情報（目撃情報付き）';x['rss_title']='竜巻注意情報（目撃情報付き）';x['body']=compact_xml(ET.tostring(r,encoding='unicode'))
+   self.assertEqual(bool(j.tornado_risk_only(x)),ok)
