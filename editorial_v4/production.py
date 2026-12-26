@@ -156,6 +156,12 @@ def edit_report(q,answer,full_events,ask_fn):
  if q.get('feed') in ('egov_list','egov_result') and len(full_events)==1 and full_events[0].get('articles'):
   instructions+='\n既存案件が一致する場合だけsame_event。件名の一致だけで同一確定しない。公募番号が異なる場合は先行の再募集との明示関係など追加の公式根拠を必要とする。確証なしならuncertain・event_id空・identity_matches=[]。引用は短い原文部分2つまで。'
   return ask_fn({'model':c.entry.MODEL,'instructions':instructions,'input':dump(context),'text':{'format':egov_opening_schema(article['url'],article['title'],full_events[0])}})
+ if answer['route']=='new_candidate' and not full_events:
+  # The initial, single-source route must not use a follow-up-only example.
+  # Same-event is impossible without an existing candidate; keep uncertainty
+  # available and enforce the existing title-only schedule / completion proof.
+  instructions+='\n今回のroute=new_candidateかつexisting_events=[]の場合、同一の既存案件が無いことだけを保留理由にしない。本文で単一の追跡対象となる事実と名称が確認できればrelation=new_event、event_id=""、identity_matches=[]。根拠に矛盾・不足がある場合はuncertain。confidenceは根拠の強さで判断し、推測で上げない。単一の公式決定に複数施設が列挙されているだけでは必ずしも独立した複数案件ではない。複数の独立した決定か一つの全体決定かを本文で区別する。意味のある変化は実際の事実と完全一致根拠を示す。event_identity.valueは記事タイトルと引用の両方にある固有案件名。完結のcompletion_quoteとschedulesのquoteはタイトル内の完全一致引用だけ。タイトルに明示された日付と予定がなければschedules=[]とし、本文の日時は要約や確認事項に記載する。予定はlabel、quote、source_url、status（scheduled/completed/cancelled）の4キーのみ。タイトルに完結根拠が無い場合はcompleted=false、completion_quote=""。形式例のuncertain/lowや空の値をそのまま写さない。'
+  return ask_fn({'model':c.entry.MODEL,'instructions':instructions,'input':dump(context),'text':{'format':egov_opening_schema(article['url'],article['title'])}})
  return ask_fn({'model':c.entry.MODEL,'instructions':instructions,'input':dump(context)})
 def egov_promulgation_guard(q,reply,now):
  # The official verified field is distinct from a forecast, plan, or date
@@ -2527,6 +2533,58 @@ def apply_audit_corrections(state,db,events,public,outbox):
    public[:]=[x for x in public if x.get('event_id')!=AUDITED_PUBLIC_EVENT];changed=1
  return len(corrected),changed
 
+# Verified 12/27 00:30 paid run: exact original response and immutable source
+# proofs. No extra API calls; only the standard future retry can reassess.
+def repair_initial_route_audit(state,db):
+ directory=state/'ai_audit'/'51970486306-1'
+ targets={4:('tracking',7),8:('exclude',None),10:('classify',None),
+          11:('tracking',12),13:('tracking',15),16:('classify',None),
+          17:('classify',None),18:('tracking',19),20:('classify',None),
+          21:('tracking',22),23:('exclude',None)}
+ def record(seq):
+  files=list(directory.glob(f'{seq:04d}-*.json'))
+  if len(files)!=1:return None,None,None
+  j=load(files[0],{})
+  if (j.get('run_id'),j.get('attempt'),j.get('sequence'))!=('51970486306','1',seq):return None,None,None
+  try:
+   req=json.loads(j['request']['input'])
+   ans=json.loads(next(x['text'] for o in j['response']['output'] for x in o.get('content',[]) if x.get('type')=='output_text'))
+  except (ValueError,KeyError,TypeError,StopIteration):return None,None,None
+  return j,req,ans
+ count=0
+ for seq,(action,track_seq) in targets.items():
+  j,req,ans=record(seq)
+  if not j or j.get('stage')!='classification' or not isinstance(req,dict):continue
+  key=payload_id(req);q=body(state,key)
+  if not q or any(q.get(k)!=req.get(k) for k in ('source_url','date','rss_title','body')):continue
+  raw=ans.get(req.get('id')) if isinstance(ans,dict) else None
+  if not isinstance(raw,dict):continue
+  group=[v for v in db.values() if v.get('body_key')==key]
+  if not group or any(v.get('initial_route_audit') or v.get('editorial_correction') or v.get('previous_event_id') or v.get('event_id') or v.get('raw_answer')!=raw or v.get('state') not in ('review','classified','excluded') for v in group):continue
+  if action=='tracking':
+   tj,tq,tr=record(track_seq)
+   if not tj or tj.get('stage')!='tracking' or tq.get('route')!='new_candidate' or tq.get('existing_events')!=[] or tq.get('current_article')!=source_full(event_article(q)):continue
+   if any(v.get('state')!='review' or v.get('reason')!='tracking_uncertain' or v.get('answer',{}).get('route')!='new_candidate' for v in group):continue
+  if action=='exclude':
+   if q.get('feed')!='prtimes' or raw.get('category')!='企業・組織' or raw.get('fact_basis')!='material_decision':continue
+   # Only the two responses with exact audit sequence and immutable original
+   # body; ordinary consumer app release / entertainment teaser, no new
+   # concrete corporate organizational change in this report.
+   expected={8:('VRM Mate','Steam','リリース記念'),23:('次元舞想 D:STAGIA','ティザーサイト','シルエット')}
+   if not all(x in q['body'] for x in expected[seq]):continue
+   if any(v.get('state') not in ('review','classified') for v in group):continue
+  for v in group:
+   v['initial_route_audit']={'run':'51970486306','classification_sequence':seq,'tracking_sequence':track_seq,'action':action,'prior_state':v['state'],'prior_reason':v.get('reason'),'prior_answer':copy.deepcopy(v.get('answer')),'prior_peer_decision':copy.deepcopy(v.get('peer_decision'))}
+   if action=='exclude':
+    v['answer']=dict(v['answer'],category='対象外',route='out_of_scope',case_id='',peer_id='',source='not_needed',link='none',progress='not_applicable',reason='原本再照合：一般消費者向け製品発売・娯楽企画の通常告知のみ。')
+    v['state']='excluded';v['reason']='editorial_exclusion'
+   else:
+    v['state']='classified' if action=='tracking' else 'ready'
+    v.pop('reason',None)
+    v.pop('peer_decision',None)
+   count+=1
+ return count
+
 def requeue_audited_egov_tracking(state,db):
  # One independently audited reply had a correct fact/identity but low
  # confidence and two unsupported/malformed schedules. Preserve the original
@@ -3204,13 +3262,14 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  prtimes_stats=prtimes_system.triage(db,lambda key:body(state,key),stamp)
  atomic_save(state/'queue.json',db);atomic_save(state/'body_fingerprints.json',fingerprints);atomic_save(state/'publication_outbox.json',outbox);persist()  # Save every verified full body and machine outbox before any AI cost.
  stats={'mode':'collect' if collect else 'operator_only' if operator_fetch else 'ai_only','feed_counts':{k:sum(r['feed']==k for r in rows) for k in AUTO_KEYS} if collect else {},'failed_feeds':{k:reader.failure_reason.get(REGISTRY[k][1],'unknown') for k in failed},'parse_failed':[x['feed'] for x in issues],'verified_this_run':len(result['payload'])+sum(bool(rec.get('identity_verified')) for rec in result.get('structured_jma',{}).values()),'structured_jma_retained_this_run':len(result.get('structured_jma',{})),'jma_body_failures_this_run':jma_body_failures,'ai_classified':0,'published_updates':recovered_updates,'audit_corrected_answers':corrected,'audit_withdrawn_public_events':withdrawn,'audit_repaired_public_events':audited_visible,'audit_repaired_classifications':audited_classification,'tenth_exclusion_category_audited':tenth_exclusion,'fifth_audit_repaired_public':fifth_visible,'fifth_audit_quake_requeued':fifth_rows,'operator_verified_publications':operator_published,'operator_verified_revision_updates':operator_revised,'legacy_operator_manual_review':operator_legacy_stats,'legacy_operator_duplicates_merged':legacy_duplicate_merged,'legacy_operator_fact_repaired':legacy_fact_repaired,'legacy_operator_source_added':manual_added,'legacy_operator_publication_updates':operator_legacy_published,'legacy_migration':legacy,'jma_system':jma_stats,'jma_pairing':jma_pair_stats,'jma_machine_publication':machine_stats,'jma_collection_requests':120-reader.jma_left if collect and hasattr(reader,'jma_left') else 0,'general_collection_requests':120-reader.other_left if collect and hasattr(reader,'other_left') else 0,'jma_ai_classified':0,'jma_ai_attempted':0,'jma_ai_calls':0,'prtimes_system':prtimes_stats,'prtimes_ai_classified':0,'prtimes_ai_attempted':0,'prtimes_ai_calls':0}
- policy_revision=hashlib.sha256((c.SINGLE_PROMPT+c.PAIR_PROMPT+IDENTITY_RULES+'peer-review-v1-compact-tracking-evidence-and-jma-id').encode()).hexdigest()
+ policy_revision=hashlib.sha256((c.SINGLE_PROMPT+c.PAIR_PROMPT+IDENTITY_RULES+'peer-review-v2-initial-tracking-route-and-schema').encode()).hexdigest()
  body_loader=lambda key:body(state,key)
  stats['review_retries']={'scheduled':0}
  peers=PendingPeers(state,db,body,compare_full,ask_fn,persist=persist)
  stats['pair_audit_repair']=peers.repair_audited_negatives()
  stats['tracking_audit_requeue']=requeue_audited_egov_tracking(state,db)+requeue_second_egov_tracking_audit(state,db)+requeue_third_egov_tracking_audit(state,db)
- if stats['tracking_audit_requeue']:
+ stats['initial_route_audit_repaired']=repair_initial_route_audit(state,db)
+ if stats['tracking_audit_requeue'] or stats['initial_route_audit_repaired']:
   atomic_save(state/'queue.json',db);persist()
  if allow_ai:
   stats['review_retries']=prepare_review_retries(db,events,outbox,body_loader=body_loader,now=now,policy_revision=policy_revision)
