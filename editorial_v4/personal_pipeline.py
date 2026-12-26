@@ -19,9 +19,17 @@ def collect_snapshot(feeds):
   except (ValueError,TypeError,KeyError) as ex:issues.append({'feed':key,'reason':type(ex).__name__+': '+str(ex)})
  return rows,issues
 
-def prepare_personal(rows,fetch,catalog=(),*,max_items=100,archive_dir=None):
+def prepare_personal(rows,fetch,catalog=(),*,max_items=100,archive_dir=None,preserve_large_jma=False):
  if not isinstance(max_items,int) or not 1<=max_items<=10000:raise ValueError('bounded intake required')
- found={};bodies={};held=[];seen={};intake_aliases=defaultdict(list)
+ found={};bodies={};held=[];seen={};intake_aliases=defaultdict(list);structured_jma={};verified_rows={};structured_search=None
+ def retain(full_key,record,full,original):
+  from jma_backfill import source_payload
+  from connected_cases import CaseSearch
+  nonlocal structured_search
+  if structured_search is None:structured_search=CaseSearch(catalog)
+  q,exact=source_payload(original,record,full,structured_search);q['id']='jma_structured_'+full_key[:24]
+  structured_jma[full_key]={'digest':full_key,'input':q,'identity_verified':bool(exact),'body_digest':hashlib.sha256(q['body'].encode()).hexdigest()}
+  return exact
  for row in rows[:max_items]:
   # Only exact same source id, URL, title and date can reuse an earlier attempt.
   # The source and every original record reference are conserved.
@@ -32,8 +40,11 @@ def prepare_personal(rows,fetch,catalog=(),*,max_items=100,archive_dir=None):
   try:
    verified,body=verified_detail(row,fetch)
    projected=compact_xml(body) if verified['feed'].startswith('jma_') else body
-   if len(projected)>32000:raise ValueError('full_detail_over_existing_limit')
-   found[k]=verified;bodies[k]=body
+   if len(projected)>32000:
+    if preserve_large_jma and verified['feed'].startswith('jma_'):
+     retain(k,verified,body,row);continue
+    raise ValueError('full_detail_over_existing_limit')
+   found[k]=verified;bodies[k]=body;verified_rows[k]=row
   except Exception as ex:held.append({'feed':row.get('feed'),'url':row.get('url'),'reason':str(ex)[:160]})
  if len(rows)>max_items:held.append({'reason':'not_processed_item_limit','count':len(rows)-max_items})
  payload,records=prepare(found,catalog,bodies,expected_count=len(found),personal_mode=True) if found else ([],{})
@@ -72,17 +83,22 @@ def prepare_personal(rows,fetch,catalog=(),*,max_items=100,archive_dir=None):
   archive[rep]={'basis':basis,'representative':rep,'members':members,'source_refs':urls,
                 'original_records':{i:records[i] for i in members},'merged_body_within_limit':body_ok}
   if not body_ok:
-   held.append({'reason':'paired_full_details_over_limit','source_refs':urls,'count':len(members)})
+   if preserve_large_jma and all(records[i]['input']['feed'].startswith('jma_') for i in members):
+    for i in members:
+     h=records[i]['digest'];retain(h,found[h],bodies[h],verified_rows[h])
+   else:held.append({'reason':'paired_full_details_over_limit','source_refs':urls,'count':len(members)})
    continue
   ready.append(row);ready_records[rep]=deepcopy(records[rep]);ready_records[rep]['input']=row;ready_records[rep]['source_refs']=urls
   suppressed+=len(members)-1
  form=schema(ready)
  assert len(form['schema']['properties'])==len(ready)
  result={'payload':ready,'records':ready_records,'source_archive':archive,'held':held,
-         'intake_aliases':dict(intake_aliases),'summary':{'input_rows':len(rows),'verified_details':len(found),'ready':len(ready),
+         'intake_aliases':dict(intake_aliases),'summary':{'input_rows':len(rows),'verified_details':len(found)+sum(k not in found for k in structured_jma),'ready':len(ready),
          'exact_intake_repeats':sum(map(len,intake_aliases.values())),'duplicate_rows_with_sources_retained':suppressed,
          'paired_issuances':sum(x['basis']=='jma_same_issuance' and x['merged_body_within_limit'] for x in archive.values()),
          'ai_calls':0,'published':0},'may_publish':False}
+ if preserve_large_jma:
+  result['structured_jma']=structured_jma;result['summary']['structured_jma_retained']=len(structured_jma)
  if archive_dir is not None:
   from private_snapshot import write_snapshot
   write_snapshot(archive_dir,result)
