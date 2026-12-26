@@ -209,6 +209,9 @@ class ReviewedEarlierExplanations(unittest.TestCase):
    st=Path(d);p.archive(st,q);p.archive(st,z);db={k:{'body_key':key,'state':'ready','jma_ai_lane':True} for k in ('a','b')};db.update({k:{'body_key':end,'state':'jma_routine','reason':'jma_forecast_explanation'} for k in ('c','d')})
    no_later={k:v for k,v in db.items() if k!='d'};self.assertEqual(p.archive_reviewed_prior_explanations(st,no_later,[],NOW),0)
    self.assertEqual(p.archive_reviewed_prior_explanations(st,db,[{'category':'災害','event_name':'東京都の大雪','articles':[]}],NOW),0)
+   for k in ('c','d'):db[k].update(state='jma_system_tracked',reason='jma_reviewed_explanatory_end')
+   self.assertEqual(p.archive_reviewed_prior_explanations(st,db,[],NOW),0)
+   for k in ('c','d'):db[k]['jma_explanatory_context']={'original_body_key':end,'warning_release_not_inferred':True}
    self.assertEqual(p.archive_reviewed_prior_explanations(st,db,[{'category':'災害','event_name':'東京都の地震','articles':[]}],NOW),2)
    self.assertTrue(db['a']['jma_explanatory_context']['warning_release_not_inferred']);self.assertEqual(db['a']['jma_explanatory_context']['later_body_key'],end)
    self.assertEqual(p.archive_reviewed_prior_explanations(st,db,[],NOW),0)
