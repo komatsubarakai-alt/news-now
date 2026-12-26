@@ -906,6 +906,10 @@ def _paired_wind_measurements(q):
 _MIYAKO_WAVE_ISSUE='baeb7978b66f8a0b6e5ce90b17fd747dd5c8403367af21d80cfc346e99c2e527'
 _MIYAKO_WAVE_END='c25ab53e1ec547383e4da2952fd371a82ac27dda7e5b8acae3d603ff7cbf2cc3'
 _MIYAKO_WAVE_EXPLANATION='f9a05f13da6450dd1b434afb8ef6e0e371db648bb74248ca0492966abc5a2d22'
+_MIYAKO_WAVE_EXTRA={
+ '7ef09690383f437ad83b1cf7b34f299d3f901eed5f6a323232b2099396ac946a':('3','issued',2),
+ 'c750e52790f5658258f527659af2377585f1917faa214a0e7c166981c088ff19':('4','continuing',2),
+ '79eb30d20457498d666e161d77f2f57d9d090e642c3ffed45ce5f3b2e9d26f41':('','detailed_issue',1)}
 def archive_miyako_closed_wave(state,db,events,now):
  ids=(_MIYAKO_WAVE_ISSUE,_MIYAKO_WAVE_END,_MIYAKO_WAVE_EXPLANATION)
  by={k:[v for v in db.values() if v.get('body_key')==k] for k in ids}
@@ -956,6 +960,34 @@ def archive_miyako_closed_wave(state,db,events,now):
    v.pop('jma_ai_lane',None)
    context={'original_body_key':k,'issued_body_key':ids[0],'downward_sources':{ids[1]:closed.isoformat()},'report_at':stamp.isoformat(),'official_event_id':identities[0][0],'warning_change':'downgraded','observed_wind':obs,'track_keys':sorted(keys),'checked_at':now.isoformat()}
    v.update(state='jma_system_tracked',reason=reason,jma_warning_explanation=context);n+=1
+ # Additional exact issued/continuing explanation pairs and the R06
+ # detailed issuance have the same completed lifecycle. They cannot close
+ # without the already matched issue/downward proofs above.
+ for k,(serial,kind,count) in _MIYAKO_WAVE_EXTRA.items():
+  group=[v for v in db.values() if v.get('body_key')==k]
+  if len(group)!=count or any(v.get('state')!='ready' or any(v.get(x) for x in ('answer','raw_answer','event_id','previous_event_id','editorial_correction')) for v in group):continue
+  q=body(state,k)
+  if not q or payload_id(q)!=k:continue
+  refs2=set(q.get('source_refs',[q['source_url']]))
+  if any(a.get('url') in refs2 for e in events if e.get('category')=='災害' and not e.get('merged_into') and e.get('publication_status')!='held' for a in e.get('articles',[])):continue
+  if kind=='detailed_issue':
+   wf=warning_facts(q)
+   if not wf or len(wf[0])!=6 or {jma_track_key(f) for f in wf[0]}!=keys or any(f['office']!='宮古島地方気象台' or f['kind']!='波浪警報' or f['status']!='発表' or date_time(f['report_at'])!=initial for f in wf[0]):continue
+   ident=('','',initial.isoformat(),'')
+  else:
+   jj=[]
+   for r in jma_roots(q):
+    c,h=jma_child(r,'Control'),jma_child(r,'Head')
+    if c is None or h is None or jma_val(c,'PublishingOffice')!='宮古島地方気象台' or jma_val(c,'Status')!='通常' or jma_val(h,'InfoType')!='発表':break
+    jj.append((jma_val(h,'EventID'),jma_val(h,'Serial'),jma_val(h,'ReportDateTime'),jma_val(jma_child(h,'Headline'),'Text')))
+   if len(jj)!=2 or jj[0]!=jj[1] or jj[0][:2]!=('FJPWB260023',serial) or _paired_wind_measurements(q)!=[]:continue
+   at=date_time(jj[0][2])
+   if not at or not initial<=at<closed:continue
+   ident=jj[0]
+  for v in group:
+   if v.get('jma_ai_lane'):v['jma_ai_ever']=True
+   v.pop('jma_ai_lane',None)
+   v.update(state='jma_system_tracked',reason='jma_reviewed_warning_explanation',jma_warning_explanation={'original_body_key':k,'issued_body_key':ids[0],'downward_sources':{ids[1]:closed.isoformat()},'report_at':ident[2],'official_event_id':ident[0],'warning_change':kind,'risk_headline':ident[3],'track_keys':sorted(keys),'checked_at':now.isoformat()});n+=1
  return n
 
 def archive_reviewed_warning_explanations(state,db,events,now):
