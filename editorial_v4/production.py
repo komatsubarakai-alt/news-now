@@ -20,6 +20,7 @@ from jma_backfill import reserved as reserved_jma_backfill
 from pending_peer import PendingPeers, _egov_pair_hint
 from legacy_migration import migrate_legacy,bridge_legacy,legacy_stats
 import operator_legacy as legacy_operator
+import prtimes_system
 from jma_pairs import pair_ready as jma_pair_ready
 from review_retry import prepare_review_retries,mark_review,retry_payload
 from ai_cost_control import BudgetExceeded
@@ -2992,6 +2993,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
   reserved=reserved_jma_backfill(state)
   ordered=[k for k in pending_order(db) if k not in reserved]
   if manual_legacy:ordered.sort(key=lambda k:not (db[k].get('operator_manual_source') and not db[k].get('attempts')))
+  ordered=prtimes_system.general_body_order(db,ordered)
   order=separate_body_order(db,ordered,reader.left,jma_limit=getattr(reader,"jma_left",None),other_limit=getattr(reader,"other_left",None));selected=[db[k]['row'] for k in order]
   result=prepare_personal(selected,reader,events,max_items=max(len(selected),1),archive_dir=state/'snapshots',preserve_large_jma=True)
  elif operator_fetch:
@@ -3044,7 +3046,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  for v in db.values():
   prior=by_body.get(v.get('body_key'))
   if v['state']=='ready' and prior:
-   for k in ('state','answer','raw_answer','event_id','reason','jma_system','jma_ai_lane','jma_ai_ever','jma_system_publication'):
+   for k in ('state','answer','raw_answer','event_id','reason','jma_system','jma_ai_lane','jma_ai_ever','jma_system_publication','prtimes_machine'):
     if k in prior:v[k]=copy.deepcopy(prior[k])
  jma_pair_stats=jma_pair_ready(state,db,body,archive)
  jma_stats=jma_triage(state,db,body,now=stamp,prefiltered=jma_prefiltered)
@@ -3077,8 +3079,9 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
     v.update(state='review',reason='jma_large_verified_body_needs_structured_adjudication')
     large_review+=1
  jma_stats['large_verified_review']=large_review
+ prtimes_stats=prtimes_system.triage(db,lambda key:body(state,key),stamp)
  atomic_save(state/'queue.json',db);atomic_save(state/'body_fingerprints.json',fingerprints);atomic_save(state/'publication_outbox.json',outbox);persist()  # Save every verified full body and machine outbox before any AI cost.
- stats={'mode':'collect' if collect else 'operator_only' if operator_fetch else 'ai_only','feed_counts':{k:sum(r['feed']==k for r in rows) for k in AUTO_KEYS} if collect else {},'failed_feeds':{k:reader.failure_reason.get(REGISTRY[k][1],'unknown') for k in failed},'parse_failed':[x['feed'] for x in issues],'verified_this_run':len(result['payload'])+sum(bool(rec.get('identity_verified')) for rec in result.get('structured_jma',{}).values()),'structured_jma_retained_this_run':len(result.get('structured_jma',{})),'jma_body_failures_this_run':jma_body_failures,'ai_classified':0,'published_updates':recovered_updates,'audit_corrected_answers':corrected,'audit_withdrawn_public_events':withdrawn,'audit_repaired_public_events':audited_visible,'audit_repaired_classifications':audited_classification,'tenth_exclusion_category_audited':tenth_exclusion,'fifth_audit_repaired_public':fifth_visible,'fifth_audit_quake_requeued':fifth_rows,'operator_verified_publications':operator_published,'operator_verified_revision_updates':operator_revised,'legacy_operator_manual_review':operator_legacy_stats,'legacy_operator_duplicates_merged':legacy_duplicate_merged,'legacy_operator_fact_repaired':legacy_fact_repaired,'legacy_operator_source_added':manual_added,'legacy_operator_publication_updates':operator_legacy_published,'legacy_migration':legacy,'jma_system':jma_stats,'jma_pairing':jma_pair_stats,'jma_machine_publication':machine_stats,'jma_collection_requests':120-reader.jma_left if collect and hasattr(reader,'jma_left') else 0,'general_collection_requests':120-reader.other_left if collect and hasattr(reader,'other_left') else 0,'jma_ai_classified':0,'jma_ai_attempted':0,'jma_ai_calls':0}
+ stats={'mode':'collect' if collect else 'operator_only' if operator_fetch else 'ai_only','feed_counts':{k:sum(r['feed']==k for r in rows) for k in AUTO_KEYS} if collect else {},'failed_feeds':{k:reader.failure_reason.get(REGISTRY[k][1],'unknown') for k in failed},'parse_failed':[x['feed'] for x in issues],'verified_this_run':len(result['payload'])+sum(bool(rec.get('identity_verified')) for rec in result.get('structured_jma',{}).values()),'structured_jma_retained_this_run':len(result.get('structured_jma',{})),'jma_body_failures_this_run':jma_body_failures,'ai_classified':0,'published_updates':recovered_updates,'audit_corrected_answers':corrected,'audit_withdrawn_public_events':withdrawn,'audit_repaired_public_events':audited_visible,'audit_repaired_classifications':audited_classification,'tenth_exclusion_category_audited':tenth_exclusion,'fifth_audit_repaired_public':fifth_visible,'fifth_audit_quake_requeued':fifth_rows,'operator_verified_publications':operator_published,'operator_verified_revision_updates':operator_revised,'legacy_operator_manual_review':operator_legacy_stats,'legacy_operator_duplicates_merged':legacy_duplicate_merged,'legacy_operator_fact_repaired':legacy_fact_repaired,'legacy_operator_source_added':manual_added,'legacy_operator_publication_updates':operator_legacy_published,'legacy_migration':legacy,'jma_system':jma_stats,'jma_pairing':jma_pair_stats,'jma_machine_publication':machine_stats,'jma_collection_requests':120-reader.jma_left if collect and hasattr(reader,'jma_left') else 0,'general_collection_requests':120-reader.other_left if collect and hasattr(reader,'other_left') else 0,'jma_ai_classified':0,'jma_ai_attempted':0,'jma_ai_calls':0,'prtimes_system':prtimes_stats,'prtimes_ai_classified':0,'prtimes_ai_attempted':0,'prtimes_ai_calls':0}
  policy_revision=hashlib.sha256((c.SINGLE_PROMPT+c.PAIR_PROMPT+IDENTITY_RULES+'peer-review-v1-compact-tracking-evidence-and-jma-id').encode()).hexdigest()
  body_loader=lambda key:body(state,key)
  stats['review_retries']={'scheduled':0}
@@ -3093,18 +3096,21 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
   def hold(group,q,reason):
    mark_review(group,q,db,events,outbox,body_loader=body_loader,now=now,policy_revision=policy_revision,reason=reason)
   processed=set()
-  for key,item in separate_ai_order(db,peers.order_key):
+  for key,item in prtimes_system.ai_order(db,peers.order_key):
    if item['state'] not in ('ready','classified') or not item.get('body_key') or item['body_key'] in processed:continue
    keybody=item['body_key'];processed.add(keybody);q=body(state,keybody)
    if q is None:raise ValueError('private_body_missing')
    group=[v for v in db.values() if v.get('body_key')==keybody]
    is_jma=q.get('feed') in JMA_FEEDS
+   is_prtimes=q.get('feed')=='prtimes'
    before_journal=journal.sequence
    if is_jma:stats['jma_ai_attempted']+=1
+   if is_prtimes:stats['prtimes_ai_attempted']+=1
    try:
     if item['state']=='ready':
      raw,a=classify(dict(q,case_candidates=quake_case_candidates(q,events,state)),ask_fn);stats['ai_classified']+=1
      if is_jma:stats['jma_ai_classified']+=1
+     if is_prtimes:stats['prtimes_ai_classified']+=1
      for v in group:v.update(state='classified',raw_answer=raw,answer=a)
      atomic_save(state/'queue.json',db);persist()
     else:a=item['answer']
@@ -3155,6 +3161,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
     stats['processing_stopped']=type(exc).__name__;break
    finally:
     if is_jma:stats['jma_ai_calls']+=journal.sequence-before_journal
+    if is_prtimes:stats['prtimes_ai_calls']+=journal.sequence-before_journal
  stats['dormancy_updates']=advance_dormancy(events,public,outbox,now)
  atomic_save(state/'queue.json',db);atomic_save(state/'publication_outbox.json',outbox)
  # Stage public files only after private durable save. Existing public data
@@ -3164,6 +3171,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
   atomic_save('events.json',events);atomic_save('public_events.json',public)
  legacy.update(legacy_stats(db))
  stats['ai_responses_archived']=journal.sequence
+ stats['prtimes_system'].update(prtimes_system.totals(db))
  stats['queue']=dict(__import__('collections').Counter(x['state'] for x in db.values()))
  stats['event_count']=len(events);stats['public_count']=len(public);stats['last_run_at']=stamp
  atomic_save('editorial_health.json',stats);return stats
