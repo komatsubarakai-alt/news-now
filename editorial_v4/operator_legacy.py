@@ -277,7 +277,7 @@ _REMAINING_REVIEW_RESULTS = {'759e7842c97b408bf49d2dca': ('verified_submission_p
  '14c150015679a619e1884a8e': ('source_conflict',
                               ['https://www.shintoku-town.jp/oshirase/3171/', 'https://kachimai.jp/article/index.php?no=2026100900581'],
                               '旧施設閉院は町公式で確認。10月9日別報道は12月見通しで旧報道の11月と不一致。公式再開日、運営者、本文確認まで保留。'),
- '7902d0ab50a5bf3cec7189db': ('identity_unverified', [], '同日同種の既存公園事件との一致が疑われるが、この報道の本文と当事者・場所が特定できない。誤統合を防止して保留。'),
+ '7902d0ab50a5bf3cec7189db': ('identity_unverified',['https://www.fnn.jp/articles/-/1130198','https://www.police.pref.hokkaido.lg.jp/map/map.html'], '10月9日既存公園事件をUHB正規配信原文で再確認したが、旧道新記事の本文は取得不可で当事者・場所を特定できない。北海道警察公式の10月9日原発表も未取得。誤統合を防止して保留。'),
  '1bec8c2c0ae8a8320214b627': ('excluded_no_actual_new_change',
                               ['https://www.train-times.net/article/jrhokkaido2027pre-1'],
                               '発行元本文全体は利用統計を材料に2027年または翌年の減便を独自予測している。減便の会社決定はない。実績統計・後日の正式発表は別途扱う。'),
@@ -291,9 +291,9 @@ _REMAINING_REVIEW_RESULTS = {'759e7842c97b408bf49d2dca': ('verified_submission_p
  '066af60b8d9a305921abb12b': ('excluded_no_actual_new_change',
                               ['https://www.uhb.jp/news/single.html?id=62740'],
                               '発行元の全本文は政治家の発言に対する反応と説明要求。道路予算の具体的な行政決定・変更は未確定。追跡対象の制度変更としない。'),
- 'a85dd5b47de48894d2457c36': ('verified_commentary_policy_pending',
-                              ['https://go2senkyo.com/seijika/186595/posts/1531206'],
-                              '議員自身の原文で決算委員会質問と市の一般的な答弁を確認した。制度創設・減免決定や具体的検討日程はない。市議会の正式記録で確認を継続。'),
+ 'a85dd5b47de48894d2457c36': ('excluded_no_actual_new_change',
+                              ['https://go2senkyo.com/seijika/186595/posts/1531206','https://go2senkyo.com/seijika/186595/posts/1531061','https://sapporo.gijiroku.com/voices/'],
+                              '旧記事と題名・公開日が一致する議員自身の10月10日原文全文と前日質問文を確認。一般的な市答弁と議員の要望のみで、制度創設・減免決定・具体的な検討日程なし。市議会記録の発言者指定検索も実施したが結果は令和6年5会議のみで、令和8年10月9日の公式記録未確認。個人の要望を追跡対象の政策決定とせず非掲載、将来の正式決定は別途評価。'),
  '68d6e5dfc53286bb8a89c28f': ('original_unavailable', [], '日経原本の全文未取得。長期滞在需要を扱う記事の掲載価値は本文なしで確定しない。'),
  '268e02569d0f966a769d6d9c': ('verified_rumor_and_later_reporting',
                               ['https://hre-net.com/real_estate/95216/', 'https://hre-net.com/real_estate/95680/', 'https://hre-net.com/real_estate/95943/'],
@@ -303,8 +303,8 @@ _REMAINING_REVIEW_RESULTS = {'759e7842c97b408bf49d2dca': ('verified_submission_p
                                'https://www.jrhokkaido.co.jp/CM/Info/press/pdf/20260520_KO_nexthotel.pdf'],
                               '原記事の主要情報は5月20日のJR北海道の3ホテル出店計画と市場分析。公式全ページで概略を確認。10月の新たな出店決定ではなく、計画資料を別検証。'),
  '1a306ad2d8cdb0b91a5d759c': ('identity_unverified',
-                              ['https://www.city.sapporo.jp/s048/155523.html'],
-                              '札幌市の施設・宿泊実績公表と既存民泊案件は確認。道新原記事の時点・具体数・増加要因の本文は未確認で同一性を断定しない。'),
+                              ['https://www.hokkaido-np.co.jp/article/1387120/','https://www.city.sapporo.jp/s048/155523.html','https://www.city.sapporo.jp/keizai/kanko/minpaku/documents/kensuu20261031.pdf'],
+                              '道新原記事URLを特定したが本文取得はrobots等の制限により不能。札幌市の10月31日付届出資料には3307件とあるが旧記事10月9日と異なる時点であり、既存報道の3126件の旧記事と同一性を断定しない。投資物件化・災害対応懸念や因果関係は証明できない。'),
  '11aaf8d390b802116bae0a6d': ('verified_official_observation_publication_pending',
                               ['https://www.city.sapporo.jp/s075/50114.html', 'https://newsdig.tbs.co.jp/articles/hbc/3005304'],
                               '札幌市南区公式リストNo28で10月11日6:50無意根山登山口付近の目撃を確認。HBC原記事は見出しと日時のみ。体長等を断定せず、公式観測事実を別経路で掲載判断。'),
@@ -429,7 +429,9 @@ def adjudicate_legacy(state,db,events,body,now,repo_root=Path('.')):
         if k not in records or k not in triage:continue
         v=triage[k];r=records[k]
         if r.get('status')!='waiting' or v.get('status')!='manual_review' or group_key(v['group'])!=k or (_hash(v['group']),review_revision(v))!=_REMAINING_REVIEW_REVISIONS.get(k):continue
-        if r.get('source_review_outcome')!=outcome:
+        if (r.get('source_review_outcome'),r.get('source_review_urls'),r.get('source_review_note'))!=(outcome,urls,note):
+            if r.get('source_review_outcome'):
+                r.setdefault('source_review_history',[]).append({f:deepcopy(r[f]) for f in ('source_review_outcome','source_review_urls','source_review_note','source_reviewed_at') if f in r})
             r.update(source_review_outcome=outcome,source_review_urls=urls,source_review_note=note,source_reviewed_at=now)
         if outcome=='excluded_no_actual_new_change':
             r.update(status='manual_direct_source_excluded',direct_source_urls=urls,verified_body_keys=[],note=note,reviewed_at=now,scope='manual full-source review; no new publication')

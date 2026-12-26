@@ -154,6 +154,19 @@ class OperatorLegacyTests(unittest.TestCase):
                 self.assertEqual(after['manual_direct_source_excluded'],0)
                 self.assertNotIn('source_review_outcome',p.load(st/l.LEDGER,{})['records'][a])
 
+                # A new manual finding on the same revision retains the
+                # complete prior review and is idempotent on subsequent runs.
+                old=p.load(st/l.LEDGER,{})['records'][b]
+                results[b]=('excluded_no_actual_new_change',['https://example.test/actual','https://example.test/official'],'verified no policy decision')
+                revised=l.adjudicate_legacy(st,{},[],p.body,'new-finding',repo_root=st)
+                self.assertEqual(revised['waiting'],1)
+                self.assertEqual(revised['manual_direct_source_excluded'],1)
+                new=p.load(st/l.LEDGER,{})['records'][b]
+                self.assertEqual(new['source_review_history'],[{f:old[f] for f in ('source_review_outcome','source_review_urls','source_review_note','source_reviewed_at')}])
+                self.assertEqual(new['source_review_outcome'],'excluded_no_actual_new_change')
+                l.adjudicate_legacy(st,{},[],p.body,'again',repo_root=st)
+                self.assertEqual(p.load(st/l.LEDGER,{})['records'][b],new)
+
     def test_bear_table_requires_exact_observation_row_and_page_revision(self):
         from personal_sources import verified_detail
         r=next(x for x in l.source_rows() if x['url']==l.BEAR_URL)
