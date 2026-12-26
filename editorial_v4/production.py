@@ -1180,6 +1180,25 @@ def legacy_operator_publications(state,db,events,public,outbox,now):
     apply_report(e,[a],report,now,initial=True);e['v1_enriched']=True
     if publish(e,None):mark(key,eid,'operator_verified_first_meeting','accepted');count+=1
    except UpdateHeld:pass
+ # City housing redevelopment: use scoped extracts from two independently
+ # verified full municipal originals. The multi-topic press conference had
+ # already corroborated a school-meal event; do not reassign its queue row.
+ if legacy_operator.MOMIJI_URL in found and legacy_operator.SCHOOL_URL in found:
+  key,q=found[legacy_operator.MOMIJI_URL];prior_key,prior_q=found[legacy_operator.SCHOOL_URL];a=event_article(q);prior=event_article(prior_q)
+  ident='もみじ台地域土地利用再編方針';eid=str(uuid.uuid5(uuid.NAMESPACE_URL,'news-now:momijidai-housing-redevelopment-2026'))
+  matching=[e for e in events if e['event_id']==eid or 'もみじ台' in e.get('event_name','') and any(x in e.get('event_name','') for x in ('再編','市営住宅','土地利用')) or any(x['url']==a['url'] for x in e.get('articles',[]))]
+  proof1=('もみじ台東公園跡地','6案を検討','総戸数を抑え階高を下げる','今後もさらに対話')
+  proof2=('第7回検討会議','11月20日','もみじ台東公園に建設する市営住宅レイアウトの方向性')
+  if len(matching)==1 and matching[0].get('publication_status')!='held' and any(x.get('url')==a['url'] and x.get('verified_body_key')==key for x in matching[0]['articles']) and any(x.get('url')==prior['url'] and x.get('verified_body_key')==prior_key for x in matching[0]['articles']):
+   mark(key,matching[0]['event_id'],'operator_verified_momijidai_housing','accepted')
+  elif not matching and all(t in prior_q['body'] for t in proof1) and all(t in q['body'] for t in proof2) and ident in q['body'] and not excluded(a,load_corrections()):
+   e={'event_id':eid,'event_name':'札幌市もみじ台地域土地利用再編方針・市営住宅整備','category':'地域・インフラ','tracking_value':'high','created_at':date_time(prior_q['date']).isoformat(),'articles':[]}
+   text='札幌市は10月7日の市長会見で、もみじ台東公園の一部を市営住宅の整備に使う案を説明した。住民の反対意見を受けて代替案を検討し、戸数と高さを抑える方向で対話を続けるとしている。11月20日の第7回検討会議では、公園に建設する住宅の配置や土地利用計画が検討資料として示された。工事着手や最終決定は確認されていない。'
+   report={'relation':'new_event','confidence':'high','multi_event':False,'event_id':'','meaningful_change':False,'current_stage':'再編案の検討・住民対話継続','summary':text,'latest':text,'next_watch':'住宅配置案の決定、住民説明と正式な再編方針の公表を確認する。','completed':False,'completion_quote':'','evidence_urls':[prior['url'],a['url']],'identity_matches':[{'incoming_url':a['url'],'existing_url':prior['url'],'anchors':[{'kind':'case','value':ident,'incoming_quote':ident,'existing_quote':ident},{'kind':'detail','value':'もみじ台東公園','incoming_quote':'もみじ台東公園','existing_quote':'もみじ台東公園'}]}],'event_identity':{'value':ident,'url':a['url'],'quote':ident},'progress_evidence':[],'schedules':[]}
+   try:
+    apply_report(e,[prior,a],report,now,initial=True);e['v1_enriched']=True
+    if publish(e,None):mark(key,eid,'operator_verified_momijidai_housing','accepted');count+=1
+   except UpdateHeld:pass
  # Any unresolved manually selected source remains explicit private review.
  for url,(key,q) in found.items():
   for v in db.values():

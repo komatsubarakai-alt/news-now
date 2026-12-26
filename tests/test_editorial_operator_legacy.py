@@ -10,10 +10,10 @@ from pending_triage import group_key
 class OperatorLegacyTests(unittest.TestCase):
     def test_finite_sources_are_only_existing_approved_hosts(self):
         db={};now='2026-12-26T00:00:00+09:00'
-        self.assertEqual(l.prepare_sources(db,p.merge_rows,now),4)
+        self.assertEqual(l.prepare_sources(db,p.merge_rows,now),5)
         self.assertTrue(all(x['operator_manual_source'] for x in db.values()))
         self.assertEqual(l.prepare_sources(db,p.merge_rows,now),0)
-        self.assertEqual(len(db),4)
+        self.assertEqual(len(db),5)
         self.assertFalse(any('news.google.com' in x['row']['url'] for x in db.values()))
     def test_operator_only_cannot_call_paid_ai(self):
         with tempfile.TemporaryDirectory() as d:
@@ -119,3 +119,13 @@ class OperatorLegacyTests(unittest.TestCase):
                 self.assertEqual(l.adjudicate_legacy(st,{},[event],p.body,'again',repo_root=st)['waiting'],0)
                 record['reason']='changed';p.atomic_save(st/'tracking_triage.json',{'items':{k:record}})
                 self.assertEqual(l.adjudicate_legacy(st,{},[event],p.body,'later',repo_root=st)['waiting'],1)
+
+    def test_momijidai_manual_source_requires_both_verified_originals(self):
+        with tempfile.TemporaryDirectory() as d:
+            st=Path(d);now=datetime(2026,12,26,tzinfo=timezone.utc);db={};rows={x['url']:x for x in l.source_rows()}
+            data={l.SCHOOL_URL:'もみじ台東公園跡地に市営団地を建設する案。6案を検討し、総戸数を抑え階高を下げる。今後もさらに対話を継続。もみじ台地域土地利用再編方針。', l.MOMIJI_URL:'もみじ台地域土地利用再編方針。第7回検討会議を11月20日に開催。もみじ台東公園に建設する市営住宅レイアウトの方向性。'}
+            for url,text in data.items():
+                r=rows[url];q={'feed':r['feed'],'publisher':r['publisher'],'source_url':url,'rss_title':r['title'],'date':r['date'],'body_kind':'publisher_article_body','body':text,'source_refs':[url]};key=p.archive(st,q);db[url]={'row':r,'state':'ready','body_key':key,'operator_manual_source':True}
+            original=copy.deepcopy(db);e=[];v=[];o={};self.assertEqual(p.legacy_operator_publications(st,{l.MOMIJI_URL:copy.deepcopy(db[l.MOMIJI_URL])},e,v,o,now),0);self.assertEqual(v,[])
+            self.assertEqual(p.legacy_operator_publications(st,db,e,v,o,now),1);self.assertEqual(len(v),1);self.assertEqual(v[0]['category'],'地域・インフラ');self.assertEqual(v[0]['article_count'],2);self.assertTrue(all(not a['description'] for a in v[0]['articles']));self.assertEqual(db[l.MOMIJI_URL]['state'],'accepted');self.assertNotEqual(db[l.SCHOOL_URL].get('event_id'),db[l.MOMIJI_URL]['event_id']);self.assertEqual(p.legacy_operator_publications(st,db,e,v,o,now),0)
+            existing={'event_id':'existing-momiji','event_name':'もみじ台地域市営住宅再編','category':'地域・インフラ','articles':[]};self.assertEqual(p.legacy_operator_publications(st,original,[existing],[copy.deepcopy(existing)],{},now),0)
