@@ -45,3 +45,16 @@ class ReviewedSurgeProof(unittest.TestCase):
    self.assertEqual(p.machine_reviewed_nemuro_surge(st,edited,events,public,outbox,now),0)
    self.assertEqual(p.machine_reviewed_nemuro_surge(st,ledger,events,public,outbox,now),0)
    self.assertEqual(public,[]);self.assertEqual(outbox,{})
+
+class ReviewedSakurajimaProgress(unittest.TestCase):
+ def test_unverified_or_edited_period_is_not_published(self):
+  now=p.date_time('2026-12-26T13:00:00+09:00')
+  keys=p._SAKURAJIMA_ACTIVITY_KEYS
+  ledger={k:{'body_key':k,'state':'ready'} for k in keys}
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'body',return_value=None):
+   st=Path(d);events=[];public=[];outbox={}
+   self.assertEqual(p.machine_reviewed_sakurajima_activity(st,{keys[1]:ledger[keys[1]]},events,public,outbox,now),0)
+   edited=copy.deepcopy(ledger);edited[keys[1]]['raw_answer']={'keep':True}
+   self.assertEqual(p.machine_reviewed_sakurajima_activity(st,edited,events,public,outbox,now),0)
+   self.assertEqual(p.machine_reviewed_sakurajima_activity(st,ledger,events,public,outbox,now),0)
+   self.assertEqual(public,[])
