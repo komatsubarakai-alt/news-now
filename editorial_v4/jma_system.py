@@ -652,13 +652,18 @@ def parallel_warning_signature(q):
     text=val(head,'Text');ntext=unicodedata.normalize('NFKC',(notice.text or '').strip())
     if not text or _TRANSITION_IMPACT.search(text):return None
     plain_notice=bool(re.fullmatch(r'\[危険警報・氾濫特別警報の発表状況\]\s*なし(?:\s*\[お知らせ\]\s*なし)?',ntext))
-    # These exact historical earthquake threshold notices were verified
+    # These exact historical threshold notices were verified
     # in both official status editions. The entire notice remains part of
     # the matching signature, and the canonical full body is never discarded.
     notice_digest=sha256(ntext.encode()).hexdigest()
     same_known_notice=(
         val(c,'PublishingOffice') in ('青森地方気象台','盛岡地方気象台') and notice_digest=='90251f1c6c1bf12342fa68a91f9506deebf19e7a7d999f56fbbe933abc231980'
         or val(c,'PublishingOffice')=='長野地方気象台' and notice_digest=='2276348bf26336cfd5aa2f222d940dbdc505327dfa950df2c9089a6d019e30fa'
+        or val(c,'PublishingOffice')=='松江地方気象台' and notice_digest=='f86160caf7c793d65ee6d1971e58c77038cd3f594bd76d7cf5f656cfce026a2e'
+        or val(c,'PublishingOffice')=='帯広測候所' and notice_digest=='53a2bafeb564145aaa5040fd6c22e6d3426f24db251879ebd6de32cb3734e828'
+        or val(c,'PublishingOffice')=='鳥取地方気象台' and notice_digest=='ce507b02e6cc26664177eb3ff08e6cd75424c4ec3d9ab0f6c9a0b662f57b5d19'
+        or val(c,'PublishingOffice')=='金沢地方気象台' and notice_digest=='f126810e83b1080dc1616ee2bfd7e7df53776c54abd4e60c836dd1e16671b14b'
+        or val(c,'PublishingOffice')=='名瀬測候所' and notice_digest=='b7da83c2d24aabab04faf74d349e4dbbce8fdd7ff57f32e2eff583c5e047e237'
     )
     if not (plain_notice or same_known_notice):return None
     if any(local(n) not in ('Warning','Notice','MeteorologicalInfos') for n in b):return None

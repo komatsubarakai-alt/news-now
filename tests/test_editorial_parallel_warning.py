@@ -169,3 +169,23 @@ class LateParallelWarning(unittest.TestCase):
    for other in (downgraded('VPWW54','150020'),downgraded('VPWW54',extra='被害が発生した')):
     key=p.archive(st,other);edited=copy.deepcopy(before);edited['b']=row(other,key);edited['b'].update(state='review',reason='jma_large_verified_body_needs_structured_adjudication',jma_system={'mode':'warning_ai'});self.assertEqual(p.archive_parallel_warning_details(st,edited,NOW),0)
    self.assertEqual(p.archive_parallel_warning_details(st,db,NOW),1);self.assertEqual(db['a']['jma_warning_transition'],before['a']['jma_warning_transition']);self.assertEqual(db['b']['jma_parallel_warning_detail']['canonical_body_key'],ka);self.assertEqual(p.body(st,kb),b);self.assertEqual(p.archive_parallel_warning_details(st,db,NOW),0)
+
+class ExactRegionalNoticePairs(unittest.TestCase):
+ def test_five_verified_unchanged_threshold_notices_only(self):
+  common='［危険警報・氾濫特別警報の発表状況］\nなし\n［お知らせ］\n'
+  examples={
+   '松江地方気象台':'令和８年１月６日の島根県東部の地震で、揺れの大きかった松江市や安来市では、土砂災害に関する警報等の発表基準について通常より引き下げた暫定基準で運用しています。',
+   '帯広測候所':'令和８年４月２７日の地震で、揺れの大きかった浦幌町では、土砂災害に関する警報等の発表基準について通常より引き下げた暫定基準で運用しています。',
+   '鳥取地方気象台':'令和８年１月６日の島根県東部の地震で揺れの大きかった境港市、日野町及び江府町では、土砂災害に関する警報等の発表基準について通常より引き下げた暫定基準で運用しています。',
+   '金沢地方気象台':'令和８年８月２７日からの大雨による河川の堤防損傷等の状況を考慮し、羽咋市では大雨に関する警報等の発表基準（流域雨量指数基準）を通常より引き下げた暫定基準で運用しています。\n令和６年能登半島地震に伴い、揺れの大きかった珠洲市では、土砂災害に関する警報等の発表基準について通常より引き下げた暫定基準で運用しています。',
+   '名瀬測候所':'令和７年７月３日の地震で揺れの大きかった十島村と、令和８年５月２０日の地震で揺れの大きかった与論町では、土砂災害に関する警報等の発表基準について通常より引き下げた暫定基準で運用しています。',
+  }
+  def make(code,office,note,area='150010',extra=''):
+   q=issue(code,area=area,extra=extra);r=j.roots(q)[0];j.child(j.child(r,'Control'),'PublishingOffice').text=office;j.child(j.child(r,'Body'),'Notice').text=common+note;q['body']=compact_xml(ET.tostring(r,encoding='unicode'));return q
+  for office,note in examples.items():
+   with self.subTest(office=office):
+    a,b=make('VPWW53',office,note),make('VPWW54',office,note);sig=j.parallel_warning_signature(a);self.assertIsNotNone(sig);self.assertEqual(sig,j.parallel_warning_signature(b));self.assertIsNone(j.parallel_warning_signature(make('VPWW54',office,note+'\n新しい災害が発生しました。')));self.assertIsNone(j.parallel_warning_signature(make('VPWW54','他の気象台',note)));self.assertIsNone(j.parallel_warning_signature(make('VPWW54',office,note,extra='冠水した')));self.assertNotEqual(sig,j.parallel_warning_signature(make('VPWW54',office,note,area='150020')))
+    with tempfile.TemporaryDirectory() as d:
+     st=Path(d);ka,kb=p.archive(st,a),p.archive(st,b);db={'a':row(a,ka),'b':row(b,kb)}
+     for v in db.values():v.update(state='review',reason='jma_large_verified_body_needs_structured_adjudication',jma_system={'mode':'warning_ai'})
+     self.assertEqual(p.archive_parallel_warning_details(st,db,NOW),1);self.assertEqual(db['a']['state'],'review');self.assertEqual(db['b']['state'],'jma_system_tracked');self.assertEqual(p.body(st,ka),a);self.assertEqual(p.body(st,kb),b)
