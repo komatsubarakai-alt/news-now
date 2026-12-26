@@ -232,3 +232,12 @@ class SynopticFormedPressure(unittest.TestCase):
    self.assertTrue(j._forecast_narrative(text,'気象概況'))
    self.assertFalse(j._forecast_narrative(text+'住家の被害が発生しました。','気象概況'))
   self.assertFalse(j._forecast_narrative('20日夜に対馬海峡で発生した事故が、21日にかけて九州北部地方へ進む見込みです。','気象概況'))
+
+class SnowTopographyAndFront(unittest.TestCase):
+ def test_precise_terrain_definition_and_synoptic_front(self):
+  front='前線が南西諸島付近から日本の南にのび、前線上の低気圧が日本の南と南西諸島付近にあって、ともに東北東に進んでいます。'
+  self.assertTrue(j._forecast_narrative(front,'気象概況'))
+  self.assertFalse(j._forecast_narrative(front+'被害が発生しました。','気象概況'))
+  self.assertTrue(j._forecast_narrative('※山地は標高500メートル以上の地域です。','雪の予想'))
+  self.assertFalse(j._forecast_narrative('※山地は標高500メートル以上の地域です。','防災事項'))
+  self.assertFalse(j._forecast_narrative('※山地は標高500メートル以上の地域です。住宅が倒壊しました。','雪の予想'))
