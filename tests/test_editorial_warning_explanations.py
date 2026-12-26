@@ -54,3 +54,36 @@ class ReviewedExplanations(unittest.TestCase):
    e={'category':'災害','articles':[{'url':q['source_url'],'published':STAMP}]};self.assertEqual(p.archive_reviewed_warning_explanations(st,copy.deepcopy(ledger),[e],NOW),0)
    self.assertEqual(p.archive_reviewed_warning_explanations(st,ledger,[],NOW),2)
    self.assertEqual(ledger['a']['state'],'jma_system_tracked');self.assertEqual(len(ledger['a']['jma_warning_explanation']['observed_wind']),2);self.assertEqual(p.archive_reviewed_warning_explanations(st,ledger,[],NOW),0)
+
+def rain_pair(region=False,changed=False):
+ rs=[]
+ for v in ('50','51'):
+  r=ET.Element('Report');c=add(r,'Control');h=add(r,'Head');b=add(r,'Body');prefix='地方' if region else '府県'
+  add(c,'Title',prefix+('気象情報' if v=='50' else '気象解説情報'));add(c,'PublishingOffice','沖縄気象台');add(c,'Status','通常')
+  add(h,'EventID','regional' if region else 'local');add(h,'Serial','1');add(h,'ReportDateTime',STAMP);add(h,'InfoType','発表');add(add(h,'Headline'),'Text','危険のおそれはなくなりました。')
+  vals=[('地点'+('甲乙丙丁戊己'[i]),str(91000+i),float(50+i)) for i in range(6)]
+  heading='降り始め（２０日００時）から２０日１０時まで'
+  if v=='50':add(add(b,'Comment'),'Text','［雨の実況］\n'+heading+'の降水量（アメダスによる速報値）\n'+'\n'.join(name+' '+str(value)+'ミリ' for name,code,value in vals))
+  else:
+   ob=add(b,'MeteorologicalInfos',type='観測実況');ts=add(ob,'TimeSeriesInfo');defs=add(ts,'TimeDefines');td=add(defs,'TimeDefine',timeId='1');add(td,'DateTime','2026-12-20T00:00:00+09:00');add(td,'Duration','PT10H');add(td,'Name',heading)
+   for name,code,value in vals:
+    if changed and name=='地点甲':value+=1
+    it=add(ts,'Item');kind=add(it,'Kind');pr=add(kind,'Property');add(pr,'Type','雨の実況');part=add(pr,'PrecipitationPart');add(part,'Sentence',str(value)+'ミリ');add(part,'Precipitation',str(value),refID='1',unit='mm',type='降水量');add(part,'Time','2026-12-20T10:00:00+09:00');st=add(it,'Station');add(st,'Name',name);add(st,'Code',code);add(st,'Location','沖縄県')
+  rs.append(r)
+ url='https://www.data.jma.go.jp/developer/xml/data/20261220150521_0_'+('VPCJ51' if region else 'VPFJ51')+'_471000.xml'
+ return {'feed':'jma_extra','publisher':'気象庁','body_kind':'official_xml','rss_title':prefix+'気象解説情報','source_url':url,'source_refs':[url,url.replace('51_','50_')],'date':STAMP,'body':'\n'.join(compact_xml(ET.tostring(r,encoding='unicode')) for r in rs)}
+
+class RainObservations(unittest.TestCase):
+ def test_paired_rain_period_values_and_cross_documents(self):
+  left,right=rain_pair(),rain_pair(True);facts=p._paired_rain_measurements(left)
+  self.assertEqual(len(facts),6);self.assertEqual(facts,p._paired_rain_measurements(right))
+  self.assertIsNone(p._paired_rain_measurements(rain_pair(changed=True)))
+  ka,kb=p.payload_id(left),p.payload_id(right)
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'_OKINAWA_RAIN_PAIRS',{ka:('local','1'),kb:('regional','1')}):
+   state=Path(d);p.archive(state,left);p.archive(state,right)
+   db={x+str(i):{'body_key':key,'state':'ready','jma_ai_lane':True} for x,key in [('a',ka),('b',kb)] for i in range(2)}
+   partial=copy.deepcopy(db);partial.pop('a0');self.assertEqual(p.archive_reviewed_rain_observations(state,partial,[],NOW),0)
+   bad=copy.deepcopy(db);bad['b0']['editorial_correction']='keep';self.assertEqual(p.archive_reviewed_rain_observations(state,bad,[],NOW),0)
+   public={'category':'災害','articles':[{'url':right['source_url'],'published':STAMP}]};self.assertEqual(p.archive_reviewed_rain_observations(state,copy.deepcopy(db),[public],NOW),0)
+   self.assertEqual(p.archive_reviewed_rain_observations(state,db,[],NOW),4)
+   self.assertEqual(db['a0']['jma_rain_context']['observed_rain'],facts);self.assertEqual(p.archive_reviewed_rain_observations(state,db,[],NOW),0)
