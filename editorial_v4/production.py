@@ -1559,6 +1559,7 @@ _REVIEWED_FORECAST_CONTEXT=(
  (('7f31114e10634d3caad26a2bb6a8d20da972ead7941948482588b1c61fd8450e',),('72f6d4ac8f83af9c92bd80e6fd0cbea3d6fd7ff21b5b48cc499f2ba6a79eb9b3',),'名古屋地方気象台','FJPGY260022','1','発表','2026-12-25T11:23:00+09:00',('愛知','知多','名古屋'),r'大雪|降雪|積雪|雪害','historical_notice'),
  (('6ae01422544ee41fa29645044f745b9f3c82d44c83b15d3e38f9ee9125997d16',),('d609a611ca3ab59cdfb86595aa48b3113e9f87e29235c915f1a9d01d7eb49285',),'鹿児島地方気象台','FJPKG260032','2','発表','2026-12-25T05:05:00+09:00',('鹿児島','薩摩','大隅'),r'大雪|降雪|積雪|雪害','historical_notice'),
  (('8763cebaa04c22021177dff3d70e13a9f4d063f4580c158844fa1350def0f9cf',),('3a144f3fcacf044956262eba7f725bf352ec519441e08658b7b2f033c4f806bd',),'金沢地方気象台','FJPNB260034','1','発表','2026-12-24T16:57:00+09:00',('石川','能登','珠洲','羽咋','金沢'),r'大雪|降雪|積雪|雪害|高波|波浪|落雷|竜巻|突風','historical_notice'),
+ (('94819737c39602b39087aa01048831a5864704000523f4b1c259f351d99d62d5',),('6274fc089cca54615d5b374799e351196e40719dd6a419be1d56b53825aa0a71',),'熊本地方気象台','FJPFD260035','1','発表','2026-12-24T11:36:00+09:00',('熊本','三角'),r'高潮|高い潮位|浸水|冠水','earthquake_coastal_vulnerability'),
 )
 def archive_reviewed_forecast_context(state,db,events,now):
  n=0
@@ -1585,6 +1586,9 @@ def archive_reviewed_forecast_context(state,db,events,now):
   if context_kind=='historical_notice':
    notes=[t for t in typed_text if '引き下げた暫定基準で運用しています' in t]
    if len(notes)!=1 or notes[0] not in plain or '［お知らせ］' not in plain:continue
+  elif context_kind=='earthquake_coastal_vulnerability':
+   notes=['令和８年熊本地震の影響により、熊本県の沿岸の一部では浸水や冠水の起きやすくなっている所があります。']
+   if notes[0] not in plain or not any(notes[0] in t for t in typed_text) or '［潮位の予想］' not in plain or 'この情報は、本号限りです。' not in plain:continue
   elif regional:
    notes=['沖縄地方では、前線の影響で大気の状態が非常に不安定となっています。']
    if notes[0] not in plain or notes[0] not in typed_text:continue
@@ -1595,7 +1599,7 @@ def archive_reviewed_forecast_context(state,db,events,now):
   for key,group in groups.items():
    for v in group:
     if v.get('jma_ai_lane'):v['jma_ai_ever']=True
-    v.pop('jma_ai_lane',None);v.update(state='jma_system_tracked',reason='jma_reviewed_forecast_context',jma_forecast_context={'original_body_key':key,'matching_body_keys':list(keys),'official_event_id':eid,'report_at':stamp,'headline':headlines[0],'forecast_only':not regional,'context_kind':context_kind,'context_text':notes[0],'checked_at':now.isoformat()});n+=1
+    v.pop('jma_ai_lane',None);v.update(state='jma_system_tracked',reason='jma_reviewed_forecast_context',jma_forecast_context={'original_body_key':key,'matching_body_keys':list(keys),'official_event_id':eid,'report_at':stamp,'headline':headlines[0],'forecast_only':not regional and context_kind!='earthquake_coastal_vulnerability','context_kind':context_kind,'context_text':notes[0],'checked_at':now.isoformat()});n+=1
  return n
 
 
@@ -2063,6 +2067,114 @@ def machine_reviewed_tottori_snow(state,db,events,public,outbox,now):
    if v.get('jma_ai_lane'):v['jma_ai_ever']=True
    v.pop('jma_ai_lane',None);v.update(state='accepted',event_id=eid,jma_system_publication=True,reason='jma_reviewed_short_snow_observation')
  return 1
+
+
+# One current, observed Okinawa rough-sea episode. Separate forecasts, ordinary
+# warning editions and revisions from actual observed weather; keep all original sources.
+_OKI_CURRENT_PAIRS=(
+ ('f0c3b191160344a624f48e4e8d0a0865fe3e3debafb784408d069af4373726d9', '31318abfab3a4d002cedf86b0a859107af3041fc93c2e0c25452d74c32d06bcd', '沖縄気象台', 'CJPOK260035', '4', '2026-12-26T04:35:00+09:00', 10, '沖縄本島地方'),
+ ('3fa84edbef073ff09f0c4dfc96fbac4adba6522d47d288c86495da3fc8a10eb9', 'ac30027ea8116c0c4c0eceb58f3c1cb209541947f513047f796163786437add2', '沖縄気象台', 'FJPOK260025', '2', '2026-12-26T04:27:00+09:00', 4, '沖縄本島地方'),
+ ('54d932e4f7379a3be4111901c5374a2446551007c025a5db219f94fc27497a89', '9338f462ee1a9cab7cd6f31320760b2fc760f0c9d2d2631f4ba25d8dc4cf11ef', '宮古島地方気象台', 'FJPWB260025', '3', '2026-12-26T04:26:00+09:00', 4, '宮古島地方'),
+ ('af10fdc7a8f8fc538902d959447c16b673b8280feb76645c66c82a92e6e86e2c', '41da9f9537e9915a734583e3ba68e83d7fb1d2db9f381d5b10781cab71d405d0', '石垣島地方気象台', 'FJPWC260025', '3', '2026-12-26T04:24:00+09:00', 4, '八重山地方'),
+ ('7493889a855595416b1346db3c6d97bc5e6b06f0a84ea7fb2bcbe050c67f5edc', 'ee0603611720ae86eaf03f2411f94f9b8fb39e4e8861f678f577bdd721109e8a', '石垣島地方気象台', 'FJPWC260025', '4', '2026-12-26T10:48:00+09:00', 4, '八重山地方'),
+ ('aa73027b3f3602489cd95e99f78c04465c0ce6814ad7a05c3d1dccca0a4f49c0', '4db2f154ebf5d417be227097799099289993c2a522ab869fd9a216891c7a93d1', '宮古島地方気象台', 'FJPWB260025', '4', '2026-12-26T10:47:00+09:00', 4, '宮古島地方'),
+)
+_OKI_CURRENT_CORRECTIONS=(
+ (('fe908133fec55a24947f57f3bb57d9d2c27edf893221fd9c925c84b36d8fa68c', '3155a3c9941d243e1e86ec21611ea68605b8b76e50114e7cf1c1e825f17f4f13'), ('fc928b683bef70df4ea07e844f28c63bc3e0e1caeeab2188e8c7e79464a88bc3', '144af379e34cf8bad929c68b6c27dfd625c76403002fa2aeefa9e3cdfc8d210d'), 'aa73027b3f3602489cd95e99f78c04465c0ce6814ad7a05c3d1dccca0a4f49c0', '宮古島地方気象台', 'FJPWB260025', '4', '2026-12-26T10:47:00+09:00', '宮古島地方'),
+ (('41b3137a758eb54491aa72bd26e0909c92bdd9661bb4cccbacfd3a60bcad32f1', '2ead304e02bec403eb4ac4399592c401f559862c8d869fdd6b211c3a4fc5d9f6'), ('6f399bb1e65fbebd4a2418b0b3f8dc7960a4a82b6b7f92c9b65d95c0ece211b7', '16623f6b85a9a758fee743268f8bf487ff2e321076e52446a06f72470ed2917f'), '7493889a855595416b1346db3c6d97bc5e6b06f0a84ea7fb2bcbe050c67f5edc', '石垣島地方気象台', 'FJPWC260025', '4', '2026-12-26T10:48:00+09:00', '八重山地方'),
+)
+_OKI_CURRENT_WARNINGS=(
+ ((('e6a6cf57e8752ffb797ad4c732919da267c2610b47caa3cd47c14ce337c40195', '06d9c8d62101cf79cef805ee9d35af1ef53d9000daf529a2c292e0ae37963952'),), ('c9a8270bf4c2c8affd1c21551c2832658b4843b0ef182bc15c046916ddf9fee9', '8d34e51a44fc212d159fbb17b78a848a715305eafea2d33cdb27a987655187e8'), '石垣島地方気象台', '2026-12-26T01:28:00+09:00', 9, '八重山地方'),
+ ((('bf93f50143dd6d895fa69325217172032490e280266cfa188d41beb93b13f264', '9b567a3da13c594c7ea7406c0572a1b929ad6c4bba945247cedababdd26c8416'),), ('96c35fb76e0fcc51ca89890d5e07fd197e9eb01585fd5da730ed2a72b3085785', '71492b705cec1860dd94a2a0388de3124b50f77833db63fdf24bcf5f5cb597ee'), '宮古島地方気象台', '2026-12-26T01:25:00+09:00', 6, '宮古島地方'),
+ ((('b5180837a7e9e05ed4a8d6f0370b319ea9d95d574befaefb526cf291b540c4cc', 'b0c5a67c6863786ba3fa5ec916efbac170de2a6a86b24ef7a5db0c151b21c0f3'), ('0f134d1c58c40875df3a3597737e9713f20805dc38d94a099086fdc6d206e15a', 'caf6db33c48e06bba803154c79290c8796caf58cb440d9cff1e64ef96c29ebe0')), ('cb2e27940bfa9a6dd2b0f9d45aa5b8befb5e7784d6c434ef92b733385801bb5e', 'aa63278cdabf8ab307e1a129a4c1767c0779712bdf59d603b9f8743abc11dfad'), '沖縄気象台', '2026-12-26T02:49:00+09:00', 45, '沖縄本島地方'),
+)
+
+def machine_reviewed_okinawa_wave(state,db,events,public,outbox,now):
+ qs={};groups={};obs={};places={};accepted=set();parallel=set()
+ protected=('answer','raw_answer','event_id','previous_event_id','editorial_correction')
+ def read(k,dg,n,already=False):
+  g=[v for v in db.values() if v.get('body_key')==k]
+  allowed=('jma_system_tracked',) if already else ('ready',)
+  if len(g)!=n or any(v.get('state') not in allowed or any(v.get(x) for x in protected) for v in g):return None
+  q=body(state,k)
+  if not q or payload_id(q)!=k or hashlib.sha256(q.get('body','').encode()).hexdigest()!=dg:return None
+  qs[k]=q;groups[k]=g;return q
+ for k,dg,office,eid,serial,stamp,count,place in _OKI_CURRENT_PAIRS:
+  q=read(k,dg,2)
+  forms=('地方気象情報','地方気象解説情報') if eid.startswith('CJP') else ('府県気象情報','府県気象解説情報')
+  pair=_reviewed_meteorological_pair(q,office,eid,serial,stamp,forms) if q else None
+  if not pair or date_time(stamp)>now or '大しけとなっています' not in pair[2] or '［波の予想］' not in pair[2]:return 0,0
+  facts=_paired_wind_measurements(q)
+  if facts is None or len(facts)!=count:return 0,0
+  obs[k]=facts;places[k]=place;accepted.add(k)
+ for (ka,da),(kb,dbb),prior,office,eid,serial,stamp,place in _OKI_CURRENT_CORRECTIONS:
+  a=read(ka,da,1);b=read(kb,dbb,1)
+  if not a or not b:return 0,0
+  head=[];plain=''
+  for q,title in ((a,'府県気象情報'),(b,'府県気象解説情報')):
+   rr=jma_roots(q)
+   if len(rr)!=1:return 0,0
+   c,h,bd=(jma_child(rr[0],x) for x in ('Control','Head','Body'))
+   if any(x is None for x in (c,h,bd)) or jma_val(c,'Title')!=title or jma_val(c,'PublishingOffice')!=office or jma_val(c,'Status')!='通常' or jma_val(h,'InfoType')!='訂正' or (jma_val(h,'EventID'),jma_val(h,'Serial'),jma_val(h,'ReportDateTime'))!=(eid,serial,stamp):return 0,0
+   head.append(jma_val(jma_child(h,'Headline'),'Text'))
+   if title=='府県気象情報':plain=jma_val(jma_child(bd,'Comment'),'Text')
+  combined=dict(b);combined['body']='\n'.join(jma_product(q['feed'],q['source_url'])+' '+q['source_url']+'\n'+q['body'] for q in (a,b))
+  if head[0]!=head[1] or '大しけとなっています' not in head[0] or '［気象概況］を追記しました。' not in plain or _paired_wind_measurements(combined)!=obs[prior]:return 0,0
+  places[ka]=places[kb]=place;accepted.update((ka,kb))
+ for general,(kd,dd),office,stamp,count,place in _OKI_CURRENT_WARNINGS:
+  detail=read(kd,dd,1)
+  if not detail:return 0,0
+  def wave(q):
+   facts,_=warning_facts(q)
+   items=[x for x in facts if x['kind']=='波浪警報']
+   if len(items)!=count or any(x['office']!=office or x['report_at']!=stamp or x['status']!='発表' for x in items):return None
+   return {jma_track_key(x) for x in items}
+  issued=wave(detail)
+  if not issued or len(issued)!=count:return 0,0
+  for k,dg in general:
+   old=k.startswith('0f134d1c')
+   q=read(k,dg,2 if len(general)==1 else 1,already=old)
+   if not q or wave(q)!=issued:return 0,0
+   parallel.add(k)
+  places[kd]=place;accepted.add(kd)
+ # All measured wind figures are independently reconciled between formats;
+ # the 6m wave height is forecast, not a measured value.
+ recent=obs[_OKI_CURRENT_PAIRS[4][0]]
+ if not any(x['station']=='与那国空港' and x['measure']=='最大瞬間風速' and x['speed_mps']==24.2 and x['observed_at']=='2026-12-26T04:29:00+09:00' for x in recent):return 0,0
+ root=_OKI_CURRENT_PAIRS[0][0];ordered=[root]+sorted(accepted-{root})
+ articles=[event_article(qs[k]) for k in ordered];seed=articles[0]
+ refs={u for q in qs.values() for u in q.get('source_refs',[q['source_url']])}
+ if any(any(a.get('url') in refs for a in e.get('articles',[])) or e.get('category')=='災害' and re.search(r'沖縄|先島|宮古島|八重山',e.get('event_name','')+' '+e.get('summary','')) and re.search(r'高波|波浪|大しけ|強風|暴風',e.get('event_name','')+' '+e.get('summary','')) for e in events if not e.get('merged_into')):return 0,0
+ if any(excluded(a,load_corrections()) for a in articles):return 0,0
+ eid=str(uuid.uuid5(uuid.NAMESPACE_URL,'news-now:jma:okinawa-wave:2026-12-26:CJPOK260035'))
+ if eid in outbox:return 0,0
+ summary='気象庁は12月26日未明、宮古島・八重山・沖縄本島地方に波浪警報を発表し、うねりを伴う大しけになっていると報告しました。26日10時までの観測では、与那国空港で最大瞬間風速24.2メートル毎秒を記録しました。26日に予想される波の高さは3地方で6メートルです。宮古島・八重山地方では夜遅くまで大しけが続く見込みです。船舶被害や交通障害が発生したという報告ではありません。'
+ e={'event_id':eid,'event_name':'沖縄本島・先島諸島の高波と大しけ（12月26日）','category':'災害','tracking_value':'medium','created_at':now.isoformat(),'articles':[]}
+ matches=[]
+ for k,a in zip(ordered[1:],articles[1:]):
+  place=places[k]
+  detail='高波に警戒'
+  if any(x not in article_content(seed) or x not in article_content(a) for x in (place,detail)):return 0,0
+  matches.append({'incoming_url':a['url'],'existing_url':seed['url'],'anchors':[{'kind':'case','value':place,'existing_quote':place,'incoming_quote':place},{'kind':'detail','value':detail,'existing_quote':detail,'incoming_quote':detail}]})
+ report={'relation':'new_event','confidence':'high','multi_event':False,'event_id':'','meaningful_change':False,'current_stage':'波浪警報発表・大しけ実況','summary':summary,'latest':summary,'next_watch':'波浪警報の変更や解除、気象庁の続報と船舶・交通への実際の影響','completed':False,'completion_quote':'','evidence_urls':[a['url'] for a in articles],'identity_matches':matches,'event_identity':{'value':'先島諸島','url':seed['url'],'quote':'先島諸島'},'progress_evidence':[],'schedules':[]}
+ try:
+  initial_report=dict(report,identity_matches=[],evidence_urls=[seed['url']])
+  apply_report(e,[seed],initial_report,now,initial=True)
+  apply_report(e,articles[1:],dict(report,relation='same_event',event_id=eid),now)
+  e['last_progress_source_at']=max(date_time(a.get('published')) for a in articles).isoformat();e['v1_enriched']=True;e['jma_rough_sea_identity']={'event_id':'CJPOK260035','affected_areas':['沖縄本島地方','宮古島地方','八重山地方'],'observations':recent,'wave_height_is_forecast':True}
+  validate_saved_update(None,e);pub=public_event(e)
+  if publication_issues(pub):return 0,0
+ except UpdateHeld:return 0,0
+ outbox[eid]={'base_digest':_hash(None),'event':pub,'status':'prepared'};path=state/'tracking'/(eid+'.json');path.parent.mkdir(exist_ok=True,parents=True);atomic_save(path,e);events.append(pub);public.append(pub)
+ n=0
+ for k,gg in groups.items():
+  for v in gg:
+   if v.get('state')=='jma_system_tracked':continue
+   if v.get('jma_ai_lane'):v['jma_ai_ever']=True
+   v.pop('jma_ai_lane',None)
+   if k in accepted:v.update(state='accepted',event_id=eid,jma_system_publication=True,reason='jma_reviewed_okinawa_rough_sea');n+=1
+   else:v.update(state='jma_system_tracked',reason='jma_reviewed_okinawa_wave_parallel',jma_bulletin_case={'event_id':eid,'original_body_key':k,'checked_at':now.isoformat()})
+ return 1,n
 
 def apply_outbox(events,public,outbox):
  applied=0
@@ -2765,7 +2877,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  jma_stats['waiting_after']-=parallel;jma_stats['jma_waiting_after']-=parallel;jma_stats['reduced']+=parallel;jma_stats['cumulative_system_tracked']+=parallel
  historical=archive_resolved_historical_warnings(state,db,events,now);jma_stats['resolved_historical_warning']=historical['resolved'];jma_stats['ninth_warning_audited']=historical['audited'];reviewed_explanations=archive_reviewed_warning_explanations(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now)+archive_miyako_closed_wave(state,db,events,now,yaeyama=True)+archive_iwate_reviewed_mixed_downgrade(state,db,events,now);jma_stats['reviewed_warning_explanations']=reviewed_explanations;rain_observations=archive_reviewed_rain_observations(state,db,events,now);jma_stats['reviewed_rain_observations']=rain_observations;rain_warning_explanations=archive_reviewed_rain_warning_explanations(state,db,events,now);jma_stats['reviewed_rain_warning_explanations']=rain_warning_explanations;jma_stats['reviewed_volcano_monitoring']=archive_reviewed_volcano_monitoring(state,db,events,now);jma_stats['reviewed_context_endings']=archive_reviewed_context_endings(state,db,events,now);jma_stats['reviewed_prior_explanations']=archive_reviewed_prior_explanations(state,db,events,now);jma_stats['reviewed_shimane_wave']=archive_reviewed_shimane_wave(state,db,events,now);jma_stats['reviewed_ordinary_warning_sequences']=archive_reviewed_ordinary_warning_sequences(state,db,events,now);jma_stats['reviewed_forecast_context']=archive_reviewed_forecast_context(state,db,events,now);jma_stats['reviewed_wind_context']=archive_reviewed_wind_context(state,db,events,now);jma_stats['reviewed_ishikari_mixed']=archive_reviewed_ishikari_mixed(state,db,events,now);jma_stats['reviewed_oshima_history']=archive_reviewed_oshima_history(state,db,events,now)
  jma_stats['waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations']+jma_stats['reviewed_shimane_wave']+jma_stats['reviewed_ordinary_warning_sequences']+jma_stats['reviewed_forecast_context']+jma_stats['reviewed_wind_context']+jma_stats['reviewed_ishikari_mixed']+jma_stats['reviewed_oshima_history'];jma_stats['jma_waiting_after']-=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations']+jma_stats['reviewed_shimane_wave']+jma_stats['reviewed_ordinary_warning_sequences']+jma_stats['reviewed_forecast_context']+jma_stats['reviewed_wind_context']+jma_stats['reviewed_ishikari_mixed']+jma_stats['reviewed_oshima_history'];jma_stats['reduced']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations']+jma_stats['reviewed_shimane_wave']+jma_stats['reviewed_ordinary_warning_sequences']+jma_stats['reviewed_forecast_context']+jma_stats['reviewed_wind_context']+jma_stats['reviewed_ishikari_mixed']+jma_stats['reviewed_oshima_history'];jma_stats['cumulative_system_tracked']+=historical['resolved']+reviewed_explanations+rain_observations+rain_warning_explanations+jma_stats['reviewed_volcano_monitoring']+jma_stats['reviewed_context_endings']+jma_stats['reviewed_prior_explanations']+jma_stats['reviewed_shimane_wave']+jma_stats['reviewed_ordinary_warning_sequences']+jma_stats['reviewed_forecast_context']+jma_stats['reviewed_wind_context']+jma_stats['reviewed_ishikari_mixed']+jma_stats['reviewed_oshima_history']
- machine_stats=machine_quake_publications(state,db,events,public,outbox,now);volcano_published=machine_reviewed_suwanose_eruption(state,db,events,public,outbox,now);machine_stats['published_updates']+=volcano_published;machine_stats['published_rows']+=3*volcano_published;machine_stats['reviewed_eruption_published']=volcano_published;surge_published=machine_reviewed_nemuro_surge(state,db,events,public,outbox,now);machine_stats['published_updates']+=surge_published;machine_stats['published_rows']+=surge_published;machine_stats['reviewed_level4_surge_published']=surge_published;surge_prior=machine_attach_nemuro_prior(state,db,events,public,outbox,now);machine_stats['published_updates']+=surge_prior;machine_stats['published_rows']+=surge_prior;machine_stats['reviewed_surge_prior_attached']=surge_prior;machine_stats['reviewed_surge_prior_parallel_rows']=2*surge_prior;sak_published=machine_reviewed_sakurajima_activity(state,db,events,public,outbox,now);machine_stats['published_updates']+=sak_published;machine_stats['published_rows']+=2*sak_published;machine_stats['reviewed_sakurajima_activity_published']=sak_published;aso_published=machine_reviewed_aso_activity(state,db,events,public,outbox,now);machine_stats['published_updates']+=aso_published;machine_stats['published_rows']+=aso_published;machine_stats['reviewed_aso_activity_published']=aso_published;tottori_snow=machine_reviewed_tottori_snow(state,db,events,public,outbox,now);machine_stats['published_updates']+=tottori_snow;machine_stats['published_rows']+=2*tottori_snow;machine_stats['reviewed_short_snow_published']=tottori_snow
+ machine_stats=machine_quake_publications(state,db,events,public,outbox,now);volcano_published=machine_reviewed_suwanose_eruption(state,db,events,public,outbox,now);machine_stats['published_updates']+=volcano_published;machine_stats['published_rows']+=3*volcano_published;machine_stats['reviewed_eruption_published']=volcano_published;surge_published=machine_reviewed_nemuro_surge(state,db,events,public,outbox,now);machine_stats['published_updates']+=surge_published;machine_stats['published_rows']+=surge_published;machine_stats['reviewed_level4_surge_published']=surge_published;surge_prior=machine_attach_nemuro_prior(state,db,events,public,outbox,now);machine_stats['published_updates']+=surge_prior;machine_stats['published_rows']+=surge_prior;machine_stats['reviewed_surge_prior_attached']=surge_prior;machine_stats['reviewed_surge_prior_parallel_rows']=2*surge_prior;sak_published=machine_reviewed_sakurajima_activity(state,db,events,public,outbox,now);machine_stats['published_updates']+=sak_published;machine_stats['published_rows']+=2*sak_published;machine_stats['reviewed_sakurajima_activity_published']=sak_published;aso_published=machine_reviewed_aso_activity(state,db,events,public,outbox,now);machine_stats['published_updates']+=aso_published;machine_stats['published_rows']+=aso_published;machine_stats['reviewed_aso_activity_published']=aso_published;tottori_snow=machine_reviewed_tottori_snow(state,db,events,public,outbox,now);machine_stats['published_updates']+=tottori_snow;machine_stats['published_rows']+=2*tottori_snow;machine_stats['reviewed_short_snow_published']=tottori_snow;oki_wave,oki_rows=machine_reviewed_okinawa_wave(state,db,events,public,outbox,now);machine_stats['published_updates']+=oki_wave;machine_stats['published_rows']+=oki_rows;machine_stats['reviewed_okinawa_wave_published']=oki_wave
  recovered_updates+=machine_stats['published_updates']
  machine_stats['earlier_bulletins_archived']=archive_confirmed_quake_bulletins(state,db,events,now)
  variants=resolve_quake_variants(state,db,events,public,outbox,now)

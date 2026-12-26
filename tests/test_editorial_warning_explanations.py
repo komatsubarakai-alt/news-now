@@ -271,3 +271,19 @@ class ReviewedOshimaHistory(unittest.TestCase):
    st=Path(d);self.assertEqual(p.archive_reviewed_oshima_history(st,db,[],NOW),0)
    missing=copy.deepcopy(db);missing.pop(keys[8]);self.assertEqual(p.archive_reviewed_oshima_history(st,missing,[],NOW),0)
    edited=copy.deepcopy(db);edited[keys[0]]['raw_answer']={'keep':True};self.assertEqual(p.archive_reviewed_oshima_history(st,edited,[],NOW),0)
+
+class ReviewedOkinawaRoughSea(unittest.TestCase):
+ def test_missing_original_or_protected_rows_do_not_publish(self):
+  groups={k:2 for k,*_ in p._OKI_CURRENT_PAIRS}
+  for a,b,*_ in p._OKI_CURRENT_CORRECTIONS:groups[a[0]]=groups[b[0]]=1
+  for general,detail,*_ in p._OKI_CURRENT_WARNINGS:
+   for k,_ in general:groups[k]=2 if len(general)==1 else 1
+   groups[detail[0]]=1
+  db={f'{k}-{n}':{'body_key':k,'state':'jma_system_tracked' if k.startswith('0f134d1c') else 'ready'} for k,count in groups.items() for n in range(count)}
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'body',return_value=None):
+   st=Path(d);ev=[];pub=[];outbox={}
+   self.assertEqual(p.machine_reviewed_okinawa_wave(st,db,ev,pub,outbox,NOW),(0,0))
+   edited=copy.deepcopy(db);edited[next(iter(edited))]['answer']={'keep':True}
+   self.assertEqual(p.machine_reviewed_okinawa_wave(st,edited,ev,pub,outbox,NOW),(0,0))
+   self.assertEqual((ev,pub,outbox),([],[],{}))
+   self.assertEqual(sum(v['state']=='ready' for v in db.values()),24)
