@@ -7,7 +7,9 @@ explicitly researched official URLs may enter the bounded recovery pass.
 from collections import Counter,defaultdict
 from datetime import datetime,timedelta,timezone
 from pathlib import Path
-import json,re,unicodedata
+import json,re,unicodedata,sys
+# Match the direct production-worker entry point; tests previously imported via PYTHONPATH.
+sys.path.append(str(Path(__file__).resolve().parents[1]))
 from urllib.parse import urlsplit
 from lxml import html
 from legacy_migration import SNAPSHOT,_identity,_host
