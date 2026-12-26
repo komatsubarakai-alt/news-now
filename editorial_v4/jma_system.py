@@ -24,7 +24,7 @@ DOWNGRADE='警報から注意報'
 QUANTITY_ONLY='警報・注意報種別に変化無、量的予想事項等に変化有'
 STATUSES={'発表','継続','解除','発表警報・注意報はなし',DOWNGRADE}
 NO_WARNING='発表警報・注意報はなし'
-PARSER_VERSION=23
+PARSER_VERSION=24
 # Seven exact original records manually reviewed against official XML; each
 # contains only advisory states and no serious warning issuance/downgrade.
 OPERATOR_ADVISORY_KEYS={
@@ -136,10 +136,10 @@ def _forecast_narrative(text,section='',marine_office=None,atmospheric_office=No
     if not text or _forecast_text_blocked(text):return False
     clauses=[x.strip() for x in re.split(r'[。\n]+',text) if x.strip()]
     return bool(clauses) and all(_forecast_only_clause(x) or (marine_office and _marine_context_clause(x,marine_office,section)) or (atmospheric_office and _atmospheric_context_clause(x,atmospheric_office,section)) or
-        (section=='気象概況' and (_SYNOPTIC_MOTION.fullmatch(x) or re.fullmatch(r'発達した雨雲は、[^。0-9]{1,20}の(?:東|西|南|北)海上に遠ざかっています',x))) or
+        (section=='気象概況' and (_SYNOPTIC_MOTION.fullmatch(x) or x=='前線が南西諸島付近から日本の南にのび、前線上の低気圧が日本の南と南西諸島付近にあって、ともに東北東に進んでいます' or re.fullmatch(r'発達した雨雲は、[^。0-9]{1,20}の(?:東|西|南|北)海上に遠ざかっています',x))) or
         (section=='防災事項' and (_TRAVEL_ADVICE.fullmatch(x) or x=='注意事項:積雪や路面凍結による交通障害、農作物や農業施設の管理')) or
         (section=='補足事項' and (x==_ROUTINE_FORECAST_REFERENCE or _FORECAST_LIMIT.fullmatch(x) or x=='今後、注意報級または警報級の可能性を見込む場合は発表します')) or
-        (section in ('雪の予想','予想') and (_MOUNTAIN_DEFINITION.fullmatch(x) or _SNOW_TABLE_SCOPE.fullmatch(x))) or
+        (section in ('雪の予想','予想') and (_MOUNTAIN_DEFINITION.fullmatch(x) or _SNOW_TABLE_SCOPE.fullmatch(x) or re.fullmatch(r'※山地は標高[0-9]{2,4}メートル以上の地域です',x))) or
         (section=='潮位の予想' and (_TIDE_HEIGHT_LABEL.fullmatch(x) or _TIDE_TIME_LABEL.fullmatch(x))) for x in clauses)
 
 # Two independently reviewed historical operating-standard notices. A
