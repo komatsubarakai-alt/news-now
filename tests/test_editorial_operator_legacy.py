@@ -10,10 +10,10 @@ from pending_triage import group_key
 class OperatorLegacyTests(unittest.TestCase):
     def test_finite_sources_are_only_existing_approved_hosts(self):
         db={};now='2026-12-26T00:00:00+09:00'
-        self.assertEqual(l.prepare_sources(db,p.merge_rows,now),5)
+        self.assertEqual(l.prepare_sources(db,p.merge_rows,now),7)
         self.assertTrue(all(x['operator_manual_source'] for x in db.values()))
         self.assertEqual(l.prepare_sources(db,p.merge_rows,now),0)
-        self.assertEqual(len(db),5)
+        self.assertEqual(len(db),7)
         self.assertFalse(any('news.google.com' in x['row']['url'] for x in db.values()))
     def test_operator_only_cannot_call_paid_ai(self):
         with tempfile.TemporaryDirectory() as d:
@@ -129,3 +129,12 @@ class OperatorLegacyTests(unittest.TestCase):
             original=copy.deepcopy(db);e=[];v=[];o={};self.assertEqual(p.legacy_operator_publications(st,{l.MOMIJI_URL:copy.deepcopy(db[l.MOMIJI_URL])},e,v,o,now),0);self.assertEqual(v,[])
             self.assertEqual(p.legacy_operator_publications(st,db,e,v,o,now),1);self.assertEqual(len(v),1);self.assertEqual(v[0]['category'],'地域・インフラ');self.assertEqual(v[0]['article_count'],2);self.assertTrue(all(not a['description'] for a in v[0]['articles']));self.assertEqual(db[l.MOMIJI_URL]['state'],'accepted');self.assertNotEqual(db[l.SCHOOL_URL].get('event_id'),db[l.MOMIJI_URL]['event_id']);self.assertEqual(p.legacy_operator_publications(st,db,e,v,o,now),0)
             existing={'event_id':'existing-momiji','event_name':'もみじ台地域市営住宅再編','category':'地域・インフラ','articles':[]};self.assertEqual(p.legacy_operator_publications(st,original,[existing],[copy.deepcopy(existing)],{},now),0)
+
+    def test_north_safari_one_case_only_with_all_official_evidence(self):
+        with tempfile.TemporaryDirectory() as d:
+            st=Path(d);now=datetime(2026,12,26,tzinfo=timezone.utc);rows={x['url']:x for x in l.source_rows()};db={}
+            data={l.SCHOOL_URL:'ノースサファリサッポロについて。サクセス観光側の請求が棄却された。', l.SAFARI_URLS[0]:'ノースサファリサッポロの運営会社サクセス観光に11月20日付けで履行催告。22棟の建築物が残存。冬期間の移動は現実的に難しい。', l.SAFARI_URLS[1]:'ノースサファリサッポロについて。京極町の動きは実際の動きについては承知しておりません。動物の移送は重要。サクセス観光。'}
+            for u,text in data.items():
+                r=rows[u];q={'feed':r['feed'],'publisher':r['publisher'],'source_url':u,'rss_title':r['title'],'date':r['date'],'body_kind':'publisher_article_body','body':text,'source_refs':[u]};key=p.archive(st,q);db[u]={'row':r,'state':'ready','body_key':key,'operator_manual_source':True}
+            e=[];v=[];o={};self.assertEqual(p.legacy_operator_publications(st,{u:copy.deepcopy(db[u]) for u in l.SAFARI_URLS},e,v,o,now),0)
+            self.assertEqual(p.legacy_operator_publications(st,db,e,v,o,now),1);self.assertEqual(len(v),1);self.assertEqual(v[0]['category'],'企業・組織');self.assertEqual(v[0]['article_count'],2);self.assertTrue(all(not a['description'] for a in v[0]['articles']));self.assertEqual(db[l.SAFARI_URLS[0]]['event_id'],db[l.SAFARI_URLS[1]]['event_id']);self.assertNotEqual(db[l.SCHOOL_URL].get('event_id'),db[l.SAFARI_URLS[0]]['event_id']);self.assertEqual(p.legacy_operator_publications(st,db,e,v,o,now),0)
