@@ -75,3 +75,17 @@ class ParallelWarning(unittest.TestCase):
      if extra:ET.SubElement(j.child(j.child(b,'Warning'),'Item'),'Note').text=extra
      q['body']=compact_xml(ET.tostring(r,encoding='unicode'));return q
     a,b=build(False),build(True);self.assertIsNotNone(j.specific_warning_identity(a,code));self.assertEqual(j.specific_warning_identity(a,code),j.specific_warning_identity(b,code));self.assertIsNone(j.specific_warning_identity(build(True,'新たな地滑りの現地情報'),code));self.assertIsNone(j.specific_warning_identity(b,'VPWW58'))
+
+ def test_large_canonical_review_preserved_and_only_exact_known_notice(self):
+  from hashlib import sha256
+  from unittest.mock import patch
+  notice='［危険警報・氾濫特別警報の発表状況］\nなし\n［お知らせ］\n令和７年１２月８日および令和８年６月２５日の地震で揺れの大きかった一部の市町村では、土砂災害に関する警報等の発表基準を通常より引き下げて運用しています。'
+  def make(code,extra=''):
+   q=issue(code);r=j.roots(q)[0];c=j.child(r,'Control');j.child(c,'PublishingOffice').text='青森地方気象台';b=j.child(r,'Body');j.child(b,'Notice').text=notice+extra
+   q['body']=compact_xml(ET.tostring(r,encoding='unicode'));return q
+  a,b=make('VPWW53'),make('VPWW54');self.assertIsNotNone(j.parallel_warning_signature(a));self.assertEqual(j.parallel_warning_signature(a),j.parallel_warning_signature(b));self.assertIsNone(j.parallel_warning_signature(make('VPWW54','\n新しい基準に変更')))
+  with tempfile.TemporaryDirectory() as d:
+   st=Path(d);ka,kb=p.archive(st,a),p.archive(st,b);db={'a':row(a,ka),'b':row(b,kb)}
+   for v in db.values():v.update(state='review',reason='jma_large_verified_body_needs_structured_adjudication',jma_system={'mode':'warning_ai'})
+   initial=copy.deepcopy(db);self.assertEqual(p.archive_parallel_warning_details(st,db,NOW),1);self.assertEqual(db['a']['state'],'review');self.assertEqual(db['a']['reason'],initial['a']['reason']);self.assertEqual(db['b']['state'],'jma_system_tracked');self.assertEqual(p.body(st,ka),a);self.assertEqual(p.body(st,kb),b)
+   initial['a']['raw_answer']={'previous':'retain'};self.assertEqual(p.archive_parallel_warning_details(st,initial,NOW),0)
