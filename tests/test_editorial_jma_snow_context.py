@@ -131,3 +131,17 @@ class RegionalSnowContext(unittest.TestCase):
                 self.assertEqual(j.triage(state,db,p.body,now=STAMP)['snow_observation_context'],1)
                 self.assertEqual(db['a']['state'],'jma_system_tracked')
                 self.assertEqual(p.body(state,key),item)
+
+class ReviewedPrefectureSnow(unittest.TestCase):
+    def test_pinned_prefecture_pair_retains_measurements_and_caution(self):
+        from unittest.mock import patch
+        from hashlib import sha256
+        item=q(pair())
+        pin={sha256(item['body'].encode()).hexdigest():('20261220192550','100000','前橋地方気象台','case','1',STAMP,2)}
+        with patch.object(j,'_PREFECTURE_SNOW_CLOSURES',pin):
+            facts=j.reviewed_prefecture_snow_context(item)
+            self.assertEqual({f['value_cm'] for f in facts if f['kind']=='snow_observation_context'},{25,28})
+            self.assertEqual([f['text'] for f in facts if f['kind']=='snow_advisory_context'],[HEAD])
+            self.assertIsNone(j.reviewed_prefecture_snow_context(dict(item,body=item['body']+' ')))
+            self.assertIsNone(j.reviewed_prefecture_snow_context(dict(item,source_refs=item['source_refs'][:1])))
+            self.assertIsNone(j.reviewed_prefecture_snow_context(dict(item,publisher='unknown')))

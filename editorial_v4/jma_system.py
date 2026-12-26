@@ -24,7 +24,7 @@ DOWNGRADE='警報から注意報'
 QUANTITY_ONLY='警報・注意報種別に変化無、量的予想事項等に変化有'
 STATUSES={'発表','継続','解除','発表警報・注意報はなし',DOWNGRADE}
 NO_WARNING='発表警報・注意報はなし'
-PARSER_VERSION=26
+PARSER_VERSION=27
 # Seven exact original records manually reviewed against official XML; each
 # contains only advisory states and no serious warning issuance/downgrade.
 OPERATOR_ADVISORY_KEYS={
@@ -382,6 +382,51 @@ def regional_snow_observation_context(q):
             if elem is None or elem.get('unit')!='cm' or not re.fullmatch(r'[0-9]+',elem.text or ''):return None
             facts.append({'kind':'snow_observation_context','office':'気象庁','report_at':stamp,'observed_at':val(part,'Time'),'station':val(st,'Name'),'station_code':val(st,'Code'),'location':val(st,'Location'),'element':unicodedata.normalize('NFKC',elem.get('type','')),'value_cm':int(elem.text)})
     if kinds!={'地方気象情報','地方気象解説情報'} or len(facts)!=count:return None
+    return facts
+
+# Exact prefectural risk-lowered bulletins reviewed against both complete
+# official forms. A caution about remaining snow is not confirmed harm;
+# actual measured depths are preserved, never treated as future predictions.
+_PREFECTURE_SNOW_CLOSURES={
+ '51fcebef4b5c01538e2cda17b41726d77adccf5c0988e964f694c1ec2f811e03':('20261221005426','140000','横浜地方気象台','FJPTF260029','8','2026-12-21T09:54:00+09:00',0),
+ '5f1493e1439b762517e4cb275f6e81c4c09593223b94933da118ff5e753ae033':('20261220212714','110000','熊谷地方気象台','FJPTC260024','7','2026-12-21T06:27:00+09:00',3),
+ '972f573de55078d9453360f53111a0450b472fa3a98ebf35548915f6fa54269e':('20261220205412','080000','水戸地方気象台','FJPTD260021','6','2026-12-21T05:54:00+09:00',0),
+ '09112c6c8975c57ac8dc5387a416ff6e8f94ff6ce6b196dee237a77381bc841c':('20261220202815','220000','静岡地方気象台','FJPGA260027','6','2026-12-21T05:28:00+09:00',1),
+}
+def reviewed_prefecture_snow_context(q):
+    if product(q.get('feed'),q.get('source_url')) not in ('VPFJ50','VPFJ51'):return None
+    pin=_PREFECTURE_SNOW_CLOSURES.get(sha256(q.get('body','').encode()).hexdigest())
+    if not pin:return None
+    issued,code,office,event,serial,stamp,count=pin
+    refs={f'https://www.data.jma.go.jp/developer/xml/data/{issued}_0_VPFJ{x}_{code}.xml' for x in ('50','51')}
+    if q.get('source_url') not in refs or set(q.get('source_refs',[]))!=refs:return None
+    rr=roots(q)
+    if len(rr)!=2:return None
+    heads=[];kinds=set();facts=[]
+    for r in rr:
+        c,h,b=(child(r,x) for x in ('Control','Head','Body'))
+        if any(x is None for x in (c,h,b)) or val(c,'PublishingOffice')!=office or val(c,'Status')!='通常' or val(h,'InfoType')!='発表' or (val(h,'EventID'),val(h,'Serial'),val(h,'ReportDateTime'))!=(event,serial,stamp):return None
+        head=child(h,'Headline')
+        if head is None:return None
+        heads.append(val(head,'Text'));kind=val(c,'Title');kinds.add(kind)
+        if kind!='府県気象解説情報':continue
+        blocks=[x for x in b if x.get('type')=='観測実況']
+        if len(blocks)!=(1 if count else 0):return None
+        for block in blocks:
+            for item in block.iter():
+                if local(item)!='Item':continue
+                st=child(item,'Station')
+                if st is None:continue
+                k=child(item,'Kind');pr=child(k,'Property') if k is not None else None
+                if pr is None or val(pr,'Type')!='雪の実況':return None
+                part=next((x for x in pr if local(x) in ('SnowfallDepthPart','SnowDepthPart')),None)
+                if part is None:return None
+                elem=next((x for x in part if local(x) in ('SnowfallDepth','SnowDepth')),None)
+                when=val(part,'Time')
+                if elem is None or elem.get('unit')!='cm' or not re.fullmatch(r'[0-9]+',elem.text or '') or not time_of(when):return None
+                facts.append({'kind':'snow_observation_context','office':office,'report_at':stamp,'observed_at':when,'station':val(st,'Name'),'station_code':val(st,'Code'),'location':val(st,'Location'),'element':unicodedata.normalize('NFKC',elem.get('type','')),'value_cm':int(elem.text)})
+    if kinds!={'府県気象情報','府県気象解説情報'} or len(facts)!=count or len(heads)!=2 or heads[0]!=heads[1] or not heads[0]:return None
+    facts.append({'kind':'snow_advisory_context','office':office,'report_at':stamp,'official_event_id':event,'text':heads[0]})
     return facts
 
 def snow_observation_context(q,repeated_notice=None):
@@ -981,7 +1026,7 @@ def triage(state,db,body,*,now,prefiltered=0):
                 rec={'mode':'forecast_explanation','facts':[],'historical_notice_prior_body_key':prior[1],'historical_notice_digest':sha256(note[2].encode()).hexdigest()}
             elif (marine:=qualitative_marine_forecast_context(q)):rec={'mode':'qualitative_marine_context','facts':marine}
             elif (atmosphere:=qualitative_atmospheric_forecast_context(q)):rec={'mode':'qualitative_atmospheric_context','facts':atmosphere}
-            elif (snow:=regional_snow_observation_context(q) or snow_observation_context(q)):rec={'mode':'snow_observation_context','facts':snow}
+            elif (snow:=regional_snow_observation_context(q) or reviewed_prefecture_snow_context(q) or snow_observation_context(q)):rec={'mode':'snow_observation_context','facts':snow}
             elif (note:=notes_by_key.get(key)) and (prior:=earliest[(note[0],note[2])]) and time_of(prior[0])<time_of(note[1]) and (snow:=snow_observation_context(q,note)):
                 rec={'mode':'snow_observation_context','facts':snow,'historical_notice_prior_body_key':prior[1],'historical_notice_digest':sha256(note[2].encode()).hexdigest()}
             elif (tornado:=tornado_risk_only(q)):rec={'mode':'tornado_risk','facts':tornado}
