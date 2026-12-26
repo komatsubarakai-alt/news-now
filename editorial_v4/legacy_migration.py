@@ -181,7 +181,7 @@ def bridge_legacy(state, db):
             q['source_url']!=row.get('url') or q.get('rss_title')!=row.get('title') or
             date_time(q.get('date'))!=date_time(row.get('date')) or
             q.get('publisher')!=row.get('publisher') or q.get('feed')!=feed or
-            canonical_url(feed,q['source_url'])!=q['source_url'] or q.get('date_kind')=='report_as_of'):
+            canonical_url(feed,q['source_url'])!=q['source_url'] or q.get('date_kind') in ('report_as_of','official_update_date_only')):
             continue
         by_token.setdefault(_match_token(row),[]).append((k,v,q))
     linked=0
