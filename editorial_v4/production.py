@@ -15,7 +15,7 @@ from api import dump
 from production_ai import ask
 from ai_audit import ResponseJournal
 from jma_warning_guard import guard_new_candidate
-from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, earthquake_bulletin_fact, earthquake_variant_fact, earthquake_revision_fact, earthquake_identity, warning_facts, parallel_warning_signature, warning_downward_transition, historical_threshold_notice, warning_secondary_expansion, track_key as jma_track_key, FEEDS as JMA_FEEDS
+from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, earthquake_bulletin_fact, earthquake_variant_fact, earthquake_revision_fact, earthquake_identity, warning_facts, parallel_warning_signature, specific_warning_identity, warning_downward_transition, historical_threshold_notice, warning_secondary_expansion, track_key as jma_track_key, product as jma_product, FEEDS as JMA_FEEDS
 from jma_backfill import reserved as reserved_jma_backfill
 from pending_peer import PendingPeers, _egov_pair_hint
 from legacy_migration import migrate_legacy,bridge_legacy,legacy_stats
@@ -574,25 +574,28 @@ def archive_parallel_warning_details(state,db,now):
  # editions have equal scope, time and all status facts. Leave the canonical
  # original on its existing editorial path. Extra quantity forecasts are
  # saved, not rewritten or dropped, and cannot independently create an event.
- by_sig={}
+ by_sig={};by_specific={}
  for key in {v.get('body_key') for v in db.values() if v.get('row',{}).get('feed')=='jma_extra' and v.get('state') in ('ready','review') and v.get('jma_system',{}).get('mode')=='warning_ai' and v.get('body_key')}:
   group=[v for v in db.values() if v.get('body_key')==key]
   if any(v.get('state') not in ('ready','review') or v.get('state')=='review' and v.get('reason')!='jma_large_verified_body_needs_structured_adjudication' or any(v.get(k) for k in ('raw_answer','answer','editorial_correction','previous_event_id','event_id')) for v in group):continue
   q=body(state,key)
   if not q:continue
+  code=jma_product(q.get('feed'),q.get('source_url'))
+  if code not in ('VPWW53','VPWW54','VPWW58','VPWW59','VPWW60'):continue
+  if code=='VPWW53' and (len(q['body'])>32000 or any(v['state']!='ready' for v in group)):continue
   sig=parallel_warning_signature(q)
-  if not sig:continue
-  code='53' if '_VPWW53_' in q['source_url'] else '54'
-  if code=='53' and (len(q['body'])>32000 or any(v['state']!='ready' for v in group)):continue
-  by_sig.setdefault(sig,{}).setdefault(code,[]).append((key,group))
+  if sig:by_sig.setdefault(sig,{}).setdefault(code,[]).append((key,group))
+  for extra in ('VPWW58','VPWW59','VPWW60') if code=='VPWW53' else (code,):
+   signature=specific_warning_identity(q,extra)
+   if signature:by_specific.setdefault((extra,signature),{}).setdefault(code,[]).append((key,group))
  n=0
- for sig,editions in by_sig.items():
-  if len(editions.get('53',[]))!=1 or len(editions.get('54',[]))!=1:continue
-  (primary,pg),(secondary,sg)=editions['53'][0],editions['54'][0]
+ for sig,editions,extra in [(sig,editions,'VPWW54') for sig,editions in by_sig.items()]+[(sig,editions,extra) for (extra,sig),editions in by_specific.items()]:
+  if len(editions.get('VPWW53',[]))!=1 or len(editions.get(extra,[]))!=1:continue
+  (primary,pg),(secondary,sg)=editions['VPWW53'][0],editions[extra][0]
   for v in pg:
    v['jma_parallel_detail_keys']=sorted(set(v.get('jma_parallel_detail_keys',[]))|{secondary})
   for v in sg:
-   v['jma_parallel_warning_detail']={'canonical_body_key':primary,'office':sig[0],'report_at':sig[1],'status_facts_digest':sig[-1],'at':now.isoformat(),'prior_reason':v.get('reason')}
+   v['jma_parallel_warning_detail']={'canonical_body_key':primary,'office':sig[0],'report_at':sig[1],'status_facts_digest':sig[-1],'supplementary_product':extra,'at':now.isoformat(),'prior_reason':v.get('reason')}
    if v.get('jma_ai_lane'):v['jma_ai_ever']=True
    v.pop('jma_ai_lane',None)
    v.update(state='jma_system_tracked',reason='jma_parallel_warning_detail');n+=1
