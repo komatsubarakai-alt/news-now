@@ -205,3 +205,14 @@ class AtmosphericContext(unittest.TestCase):
             state=Path(d);key=p.archive(state,q);db={'a':{'row':{'feed':'jma_extra'},'state':'ready','body_key':key}}
             stat=j.triage(state,db,p.body,now=D)
             self.assertEqual(stat['qualitative_atmospheric_context'],1);self.assertEqual(db['a']['state'],'jma_system_tracked');self.assertEqual(p.body(state,key),q)
+
+class DatedPressureForecast(unittest.TestCase):
+    def test_dated_hypothetical_formation_not_current_incident(self):
+        text='２３日夜までに東海道沖に低気圧が発生して東北東へ進み、２４日はじめにかけて伊豆諸島付近を通過する見込みです。'
+        self.assertTrue(j._forecast_narrative(text,'気象概況'))
+        self.assertTrue(j._forecast_narrative('東京地方では警報級の大雪となる可能性は低くなりました。','気象概況'))
+        self.assertFalse(j._forecast_narrative('東京地方では大雪警報を解除しました。','気象概況'))
+        self.assertFalse(j._forecast_narrative(text.replace('２３日夜までに','すでに'),'気象概況'))
+        self.assertFalse(j._forecast_narrative(text.replace('低気圧が','土砂災害が'),'気象概況'))
+        self.assertFalse(j._forecast_narrative(text+'住宅の浸水が確認された。','気象概況'))
+        self.assertFalse(j._forecast_narrative(text.replace('伊豆諸島付近を通過する','住宅で浸水が発生したため対応する'),'気象概況'))

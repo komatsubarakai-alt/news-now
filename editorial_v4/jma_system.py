@@ -24,7 +24,7 @@ DOWNGRADE='警報から注意報'
 QUANTITY_ONLY='警報・注意報種別に変化無、量的予想事項等に変化有'
 STATUSES={'発表','継続','解除','発表警報・注意報はなし',DOWNGRADE}
 NO_WARNING='発表警報・注意報はなし'
-PARSER_VERSION=19
+PARSER_VERSION=20
 # Seven exact original records manually reviewed against official XML; each
 # contains only advisory states and no serious warning issuance/downgrade.
 OPERATOR_ADVISORY_KEYS={
@@ -95,7 +95,7 @@ _FORECAST_LIMIT=re.compile(r'^(?:「[^」]{1,90}気象(?:解説)?情報[^」]{0,
 _SNOW_AREA_TABLE=re.compile(r'^[^0-9。]{1,35}\(標高[0-9]{2,4}メートル以上\)\s+[0-9]{1,3}センチ$')
 _SNOW_TABLE_SCOPE=re.compile(r'^[0-9]{1,3}センチ以上を予想する地域を記載しています$')
 _TRAVEL_ADVICE=re.compile(r'^(?:(?:なお|また)、)?(?:雪による交通機関への影響|交通機関の乱れなど)が予想されますので、?時間に余裕を(?:持った|もった)行動を心がけてください$')
-_FORECAST_RISK_LOWER=re.compile(r'^(?:[^。]{1,20}では、)?警報級の(?:大雪|大雨|高波|高潮|暴風|暴風雪)となる可能性は低くなりました$')
+_FORECAST_RISK_LOWER=re.compile(r'^(?:[^。]{1,20}では、?)?警報級の(?:大雪|大雨|高波|高潮|暴風|暴風雪)となる可能性は低くなりました$')
 def _forecast_only_clause(x):
     return bool(_FUTURE_END.search(x) or _FORECAST_LABEL.fullmatch(x) or _WIND_FORECAST_LABEL.fullmatch(x) or _FORECAST_RISK_END.fullmatch(x) or _FORECAST_RISK_LOWER.fullmatch(x) or _FORECAST_HANDOVER.fullmatch(x) or x in ('年末の移動時期と重なります','これで情報を終了します'))
 
@@ -103,12 +103,16 @@ def _forecast_only_clause(x):
 # local incident or measured impact. Keep the original weather explanation.
 _SYNOPTIC_MOTION=re.compile(r'^(?:また、)?(?:前線を伴った|前線を伴う)?(?:別の)?(?:低気圧が[^。0-9]{1,24}にあって、?|低気圧は[^。0-9]{1,24}を|[^。0-9]{1,18}には低気圧があって|低気圧が前線を伴って、?[^。0-9]{1,18}を)(?:発達しながら)?(?:北北東|東北東|北東|北西|南東|南西|北|東|西|南)(?:より)?(?:へ|に)進んでいます$')
 _FUTURE_LOW_PRESSURE=re.compile(r'今後、(?:別の)?低気圧が[^。0-9]{1,20}で発生して、')
+# Explicit forecast time-to-formation and subsequent path in the same
+# conditional clause; do not allow actual '発生して' incident narratives.
+_DATED_FUTURE_PRESSURE=re.compile(r'(?m)(?:^|(?<=[。\n]))[0-9]{1,2}日(?:夜|朝|昼|夕方|明け方)までに東海道沖に低気圧が発生して(?=(?:北北東|東北東|北東|北西|南東|南西|北|東|西|南)へ進み、[0-9]{1,2}日(?:はじめ|明け方|朝|昼前|夕方|夜)にかけて伊豆諸島付近を通過する見込みです(?:。|$))')
 def _forecast_text_blocked(text):
     # These exact constructions describe forecast assumptions, not a
     # presently observed impact. Other uses of 現在/発生して remain blocked.
     text=unicodedata.normalize('NFKC',text or '')
     text=text.replace('現在の予想以上','予想以上')
     text=_FUTURE_LOW_PRESSURE.sub('今後、低気圧が発生する予想で、',text)
+    text=_DATED_FUTURE_PRESSURE.sub(lambda m:m[0].replace('発生して','発生する予想で、'),text)
     return bool(_NOT_FORECAST.search(text))
 # Qualitative present marine conditions from the official forecast report
 # are not measurements or confirmed damage. Keep these exact present facts
