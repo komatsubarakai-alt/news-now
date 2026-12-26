@@ -41,3 +41,15 @@ class Bulk(unittest.TestCase):
    row={'feed':'sapporo_city','publisher':'札幌市','url':URL,'title':TITLE,'date':OLD['published'],'summary':''};merge_rows(db,[row],STAMP)
    a=assess(state,db,STAMP);self.assertEqual(a['metadata_only_candidates'][old]['reason'],'same_host_title_and_time_metadata_only');self.assertEqual(db['legacy:'+old]['state'],'legacy_held')
 if __name__=='__main__':unittest.main()
+
+
+class LegacyRecoveryEntrypoint(unittest.TestCase):
+    def test_script_direct_execution_reaches_unpaid_guard(self):
+        import os,subprocess
+        root=Path(__file__).resolve().parents[1]
+        env=dict(os.environ,NEWSNOW_AI_ENABLED='true',OPENAI_API_KEY='')
+        env.pop('PYTHONPATH',None)
+        result=subprocess.run([sys.executable,'-B','editorial_v4/legacy_bulk_recovery.py'],cwd=root,env=env,capture_output=True,text=True,timeout=30)
+        self.assertNotEqual(result.returncode,0)
+        self.assertIn('legacy_recovery_must_be_unpaid',result.stderr)
+        self.assertNotIn('ModuleNotFoundError',result.stderr)
