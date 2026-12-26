@@ -236,9 +236,29 @@ class ReviewedOrdinaryWarningSequences(unittest.TestCase):
 
 class ReviewedForecastContext(unittest.TestCase):
  def test_aomori_correction_pair_and_unmodified_ready_required(self):
-  spec=p._REVIEWED_FORECAST_CONTEXT[0];keys=spec[0];db={k:{'body_key':k,'state':'ready'} for k in keys}
+  spec=next(z for z in p._REVIEWED_FORECAST_CONTEXT if len(z[0])==2);keys=spec[0];db={k:{'body_key':k,'state':'ready'} for k in keys}
   with tempfile.TemporaryDirectory() as d,patch.object(p,'_REVIEWED_FORECAST_CONTEXT',(spec,)),patch.object(p,'body',return_value=None):
    st=Path(d);self.assertEqual(p.archive_reviewed_forecast_context(st,db,[],NOW),0)
    single=copy.deepcopy(db);single.pop(keys[1]);self.assertEqual(p.archive_reviewed_forecast_context(st,single,[],NOW),0)
    edited=copy.deepcopy(db);edited[keys[0]]['answer']={'keep':True};self.assertEqual(p.archive_reviewed_forecast_context(st,edited,[],NOW),0)
    self.assertTrue(all(v['state']=='ready' for v in db.values()))
+
+class ReviewedWindMissingContext(unittest.TestCase):
+ def test_missing_value_flag_is_retained_not_inferred(self):
+  def pair(typed_flag):
+   r0=ET.Element('Report');c=add(r0,'Control');add(c,'Title','府県気象情報');b=add(r0,'Body');add(add(b,'Comment'),'Text','［風の実況］\nアメダスによる速報値\n初山別\n最大風速 16.8メートル 西 ※欠測値を含む （１９日１４時２７分）\n［補足事項］\n情報を終了します。')
+   r1=ET.Element('Report');c=add(r1,'Control');add(c,'Title','府県気象解説情報');b=add(r1,'Body');block=add(b,'MeteorologicalInfos',type='観測実況');it=add(add(block,'TimeSeriesInfo'),'Item');k=add(it,'Kind');pr=add(k,'Property');add(pr,'Type','風の実況');pa=add(pr,'WindPart');add(pa,'WindDirection','西');add(pa,'WindSpeed','16.8',unit='m/s',type='最大風速');add(pa,'Time','2026-12-19T14:27:00+09:00');
+   if typed_flag:add(pa,'Remark','欠測あり')
+   st=add(it,'Station');add(st,'Name','初山別');add(st,'Code','12345');add(st,'Location','北海道')
+   return {'body_kind':'official_xml','publisher':'気象庁','body':'\n'.join(compact_xml(ET.tostring(r,encoding='unicode')) for r in (r0,r1))}
+  self.assertIsNone(p._paired_wind_measurements(pair(True),location='北海道'))
+  self.assertIsNone(p._paired_wind_measurements(pair(False),location='北海道',allow_missing=True))
+  facts=p._paired_wind_measurements(pair(True),location='北海道',allow_missing=True);self.assertEqual(len(facts),1);self.assertTrue(facts[0]['missing_values']);self.assertEqual(facts[0]['speed_mps'],16.8)
+
+class ReviewedIshikariDowngrade(unittest.TestCase):
+ def test_requires_parallel_and_explicit_later_transition(self):
+  keys=p._ISHIKARI_MIXED_KEYS;db={k:{'body_key':k,'state':'jma_system_tracked'} for k in keys};db[keys[0]]['state']='ready';db[keys[1]]['jma_parallel_warning_detail']={'canonical_body_key':keys[0]};db[keys[2]]['jma_warning_transition']={'decision':'official_downward_transition_private','public_case_matches':[]}
+  with tempfile.TemporaryDirectory() as d,patch.object(p,'body',return_value=None):
+   st=Path(d);self.assertEqual(p.archive_reviewed_ishikari_mixed(st,db,[],NOW),0)
+   missing=copy.deepcopy(db);missing.pop(keys[2]);self.assertEqual(p.archive_reviewed_ishikari_mixed(st,missing,[],NOW),0)
+   wrong=copy.deepcopy(db);wrong[keys[1]]['jma_parallel_warning_detail']['canonical_body_key']='different';self.assertEqual(p.archive_reviewed_ishikari_mixed(st,wrong,[],NOW),0)
