@@ -24,7 +24,7 @@ DOWNGRADE='警報から注意報'
 QUANTITY_ONLY='警報・注意報種別に変化無、量的予想事項等に変化有'
 STATUSES={'発表','継続','解除','発表警報・注意報はなし',DOWNGRADE}
 NO_WARNING='発表警報・注意報はなし'
-PARSER_VERSION=20
+PARSER_VERSION=21
 # Seven exact original records manually reviewed against official XML; each
 # contains only advisory states and no serious warning issuance/downgrade.
 OPERATOR_ADVISORY_KEYS={
@@ -339,6 +339,46 @@ _SNOW_CONTEXT_OFFICES={
 _SNOW_OBS_HEADER=re.compile(r'^([0-9]{1,2})日([0-9]{2})時現在の主な地点の実況・解析は以下のとおりです。$')
 _SNOW_OBS_LINE=re.compile(r'^([^0-9。]{1,30})[ ]+([0-9]{1,3})センチ$')
 _SNOW_OBS_KINDS={'24時間降雪量(アメダスによる速報値)':('SnowfallDepthPart','SnowfallDepth','24時間の降雪深さ',1),'積雪の深さ(アメダスによる速報値)':('SnowDepthPart','SnowDepth','積雪深',2)}
+# The official paired regional closure is a finite reviewed exception.
+# It includes real observations (not forecasts), but no reported disaster.
+# Pin the full immutable body, including all narrative, status, and forecast
+# fields, before preserving each typed measurement. Do not generalize to
+# later regional reports or treat a forecast bulletin ending as warning lift.
+_REGIONAL_SNOW_CLOSURE={
+ '1de35af472d3fdcdda1c9b5c8982b1b324addf150512db578f765753cbeaa0e0':
+ ('20261220210938','130000','CJPTK260038','7','2026-12-21T06:09:00+09:00',27)
+}
+def regional_snow_observation_context(q):
+    if product(q.get('feed'),q.get('source_url')) not in ('VPCJ50','VPCJ51'):return None
+    pin=_REGIONAL_SNOW_CLOSURE.get(sha256(q.get('body','').encode()).hexdigest())
+    if not pin:return None
+    issued,code,event,serial,stamp,count=pin
+    urls={f'https://www.data.jma.go.jp/developer/xml/data/{issued}_0_VPCJ{x}_{code}.xml' for x in ('50','51')}
+    if q.get('source_url') not in urls or set(q.get('source_refs',[]))!=urls:return None
+    rr=roots(q)
+    if len(rr)!=2:return None
+    kinds=set();facts=[]
+    for r in rr:
+        c,h,b=(child(r,x) for x in ('Control','Head','Body'))
+        if any(x is None for x in (c,h,b)) or val(c,'PublishingOffice')!='気象庁' or val(c,'Status')!='通常' or val(h,'InfoType')!='発表' or (val(h,'EventID'),val(h,'Serial'),val(h,'ReportDateTime'))!=(event,serial,stamp):return None
+        kind=val(c,'Title');kinds.add(kind)
+        if kind!='地方気象解説情報':continue
+        blocks=[x for x in b if x.get('type')=='観測実況']
+        if len(blocks)!=1:return None
+        for item in blocks[0].iter():
+            if local(item)!='Item':continue
+            st=child(item,'Station')
+            if st is None:continue
+            k=child(item,'Kind');pr=child(k,'Property') if k is not None else None
+            if pr is None or val(pr,'Type')!='雪の実況':return None
+            part=next((x for x in pr if local(x) in ('SnowfallDepthPart','SnowDepthPart')),None)
+            if part is None:return None
+            elem=next((x for x in part if local(x) in ('SnowfallDepth','SnowDepth')),None)
+            if elem is None or elem.get('unit')!='cm' or not re.fullmatch(r'[0-9]+',elem.text or ''):return None
+            facts.append({'kind':'snow_observation_context','office':'気象庁','report_at':stamp,'observed_at':val(part,'Time'),'station':val(st,'Name'),'station_code':val(st,'Code'),'location':val(st,'Location'),'element':unicodedata.normalize('NFKC',elem.get('type','')),'value_cm':int(elem.text)})
+    if kinds!={'地方気象情報','地方気象解説情報'} or len(facts)!=count:return None
+    return facts
+
 def snow_observation_context(q,repeated_notice=None):
     if product(q.get('feed'),q.get('source_url')) not in ('VPFJ50','VPFJ51'):return None
     rr=roots(q)
@@ -936,7 +976,7 @@ def triage(state,db,body,*,now,prefiltered=0):
                 rec={'mode':'forecast_explanation','facts':[],'historical_notice_prior_body_key':prior[1],'historical_notice_digest':sha256(note[2].encode()).hexdigest()}
             elif (marine:=qualitative_marine_forecast_context(q)):rec={'mode':'qualitative_marine_context','facts':marine}
             elif (atmosphere:=qualitative_atmospheric_forecast_context(q)):rec={'mode':'qualitative_atmospheric_context','facts':atmosphere}
-            elif (snow:=snow_observation_context(q)):rec={'mode':'snow_observation_context','facts':snow}
+            elif (snow:=regional_snow_observation_context(q) or snow_observation_context(q)):rec={'mode':'snow_observation_context','facts':snow}
             elif (note:=notes_by_key.get(key)) and (prior:=earliest[(note[0],note[2])]) and time_of(prior[0])<time_of(note[1]) and (snow:=snow_observation_context(q,note)):
                 rec={'mode':'snow_observation_context','facts':snow,'historical_notice_prior_body_key':prior[1],'historical_notice_digest':sha256(note[2].encode()).hexdigest()}
             elif (tornado:=tornado_risk_only(q)):rec={'mode':'tornado_risk','facts':tornado}
