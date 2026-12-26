@@ -227,7 +227,7 @@ class ReviewedShimaneWave(unittest.TestCase):
 
 class ReviewedOrdinaryWarningSequences(unittest.TestCase):
  def test_all_exact_inputs_and_later_proof_required(self):
-  spec=p._REVIEWED_ORDINARY_WARNING_SEQUENCES[1];keys,final=spec[0],spec[3];db={k:{'body_key':k,'state':'ready'} for k in keys};db[final]={'body_key':final,'state':'jma_system_tracked','jma_warning_transition':{'decision':'official_downward_transition_private','public_case_matches':[]}}
+  spec=next(z for z in p._REVIEWED_ORDINARY_WARNING_SEQUENCES if len(z[0])==2);keys,final=spec[0],spec[3];db={k:{'body_key':k,'state':'ready'} for k in keys};db[final]={'body_key':final,'state':'jma_system_tracked','jma_warning_transition':{'decision':'official_downward_transition_private','public_case_matches':[]}}
   with tempfile.TemporaryDirectory() as d,patch.object(p,'_REVIEWED_ORDINARY_WARNING_SEQUENCES',(spec,)),patch.object(p,'body',return_value=None):
    st=Path(d);self.assertEqual(p.archive_reviewed_ordinary_warning_sequences(st,db,[],NOW),0)
    missing=copy.deepcopy(db);missing.pop(keys[1]);self.assertEqual(p.archive_reviewed_ordinary_warning_sequences(st,missing,[],NOW),0)
