@@ -57,16 +57,20 @@
     "linked_this_run": 0
   },
   "jma_system": {
-    "waiting_before": 2738,
-    "jma_waiting_before": 479,
+    "waiting_before": 2789,
+    "jma_waiting_before": 455,
     "routine_feed_only": 0,
-    "ai_candidates": 236,
-    "jma_waiting_after": 479,
-    "waiting_after": 2738,
-    "reduced": 0,
+    "reconsidered_verified_bodies": 181,
+    "ai_candidates": 220,
+    "forecast_explanation": 8,
+    "snow_observation_context": 8,
+    "qualitative_marine_context": 4,
+    "jma_waiting_after": 435,
+    "waiting_after": 2769,
+    "reduced": 20,
     "tracked_case_keys": 9402,
-    "cumulative_routine": 854,
-    "cumulative_system_tracked": 4995,
+    "cumulative_routine": 862,
+    "cumulative_system_tracked": 5042,
     "warning_transition_private": 0,
     "warning_expansion_private": 0,
     "warning_transition_public_case_held": 0,
@@ -98,41 +102,33 @@
   "jma_collection_requests": 0,
   "general_collection_requests": 0,
   "jma_ai_classified": 0,
-  "jma_ai_attempted": 1,
+  "jma_ai_attempted": 0,
   "jma_ai_calls": 0,
   "review_retries": {
-    "scheduled": 0,
-    "baselined": 0,
-    "unchanged": 0,
-    "protected": 16,
-    "missing_body": 0,
-    "deferred": 0,
-    "reclassified": 0,
-    "tracking_only": 0
+    "scheduled": 0
   },
   "pair_audit_repair": {
     "pairs": 0,
     "requeued": 0
   },
   "tracking_audit_requeue": 0,
-  "budget_deferred": true,
   "dormancy_updates": 0,
   "ai_responses_archived": 0,
   "queue": {
-    "jma_system_tracked": 4995,
-    "accepted": 90,
+    "jma_system_tracked": 5042,
+    "accepted": 91,
     "excluded": 10,
-    "jma_routine": 854,
-    "ready": 1406,
+    "jma_routine": 862,
+    "ready": 1477,
     "review": 16,
-    "waiting_body": 1315,
+    "waiting_body": 1275,
     "classified": 1,
     "legacy_held": 6353,
     "operator_source_verified": 1
   },
-  "event_count": 137,
-  "public_count": 124,
-  "last_run_at": "2026-12-26T03:19:52.734619+00:00",
+  "event_count": 138,
+  "public_count": 125,
+  "last_run_at": "2026-12-26T03:59:10.884175+00:00",
   "egov_ingress": {
     "status": "not_requested",
     "imported": 0
@@ -155,12 +151,12 @@
   "jma_original_cohort": {
     "state": "established",
     "baseline": 5413,
-    "remaining": 173,
-    "processed": 5240,
+    "remaining": 153,
+    "processed": 5260,
     "outcomes": {
-      "machine_tracked_private": 4727,
-      "routine_forecast_archived": 462,
-      "waiting_ai": 157,
+      "machine_tracked_private": 4739,
+      "routine_forecast_archived": 470,
+      "waiting_ai": 137,
       "published_with_ai": 2,
       "published_without_ai": 47,
       "review": 16,
@@ -175,9 +171,9 @@
     "review_by_reason": {
       "jma_large_verified_body_needs_structured_adjudication": 16
     },
-    "new_intake": 631,
-    "new_waiting": 306
+    "new_intake": 643,
+    "new_waiting": 282
   },
-  "run_id": "51889440328",
-  "ai_enabled": true
+  "run_id": "51893554273",
+  "ai_enabled": false
 }
