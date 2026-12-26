@@ -1118,6 +1118,30 @@ def separate_body_order(db,order,limit,*,jma_limit=None,other_limit=None):
         take_o=min(len(other),limit-take_w);take_w=min(len(weather),limit-take_o)
     # Preserve retry fairness; body requests cannot exceed either source
     # cap or total cap. One guarded transport and the existing feeds.
+    # A continuous influx of zero-attempt bulletins otherwise starves older
+    # attempted records forever. Reserve at most one fifth of weather slots
+    # for records whose first-seen time is six hours older than the newest
+    # queued record. Rotate by attempts; keep four normal slots per old one.
+    # This changes scheduling only, never the request cap or source decision.
+    seen={k:time_of(db[k].get('first_seen_at')) for k in weather}
+    known=[v for v in seen.values() if v is not None]
+    if take_w>=5 and known:
+        newest=max(known)
+        older=[k for k in weather if seen[k] is not None and (newest-seen[k]).total_seconds()>=6*3600]
+        older.sort(key=lambda k:(db[k].get('attempts',0),seen[k],k))
+        reserve=older[:take_w//5]
+        reserved=set(reserve)
+        ordinary=iter(k for k in weather if k not in reserved)
+        old_iter=iter(reserve)
+        chosen=[]
+        for i in range(take_w):
+            if i%5==4 and reserve:
+                chosen.append(next(old_iter));reserve=reserve[1:]
+            else:
+                k=next(ordinary,None)
+                if k is not None:chosen.append(k)
+                elif reserve:chosen.append(next(old_iter));reserve=reserve[1:]
+        return chosen+other[:take_o]
     return weather[:take_w]+other[:take_o]
 
 def separate_ai_order(db,keyfn):

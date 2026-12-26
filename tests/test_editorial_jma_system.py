@@ -83,6 +83,28 @@ class Tests(unittest.TestCase):
         self.assertEqual(keys[:4],['0','10','11','1'])
         self.assertEqual(set(keys),set(db))
 
+    def test_weather_old_attempts_get_bounded_share_during_fresh_surge(self):
+        db={}
+        for i in range(40):
+            db[str(i)]={'state':'waiting_body','row':{'feed':'jma_extra','url':make_q()['source_url'],'date':DATE},'attempts':0,'first_seen_at':'2026-12-26T08:00:00Z'}
+        for i in range(40,60):
+            db[str(i)]={'state':'waiting_body','row':{'feed':'jma_extra','url':make_q()['source_url'],'date':DATE},'attempts':3+(i%2),'first_seen_at':'2026-12-25T20:00:00Z'}
+        for i in range(60,70):
+            db[str(i)]={'state':'waiting_body','row':{'feed':'prtimes','url':'https://prtimes.com/index.rdf','date':DATE},'attempts':0}
+        ids=j.separate_body_order(db,list(db),25,jma_limit=20,other_limit=5)
+        self.assertEqual(len(ids),25)
+        self.assertEqual(len(set(ids)),25)
+        older=[k for k in ids[:20] if int(k)>=40]
+        self.assertEqual(len(older),4)
+        self.assertEqual([ids[i] for i in (4,9,14,19)],older)
+        self.assertTrue(all(db[k]['attempts']==3 for k in older))
+        self.assertEqual(ids[20:],list(map(str,range(60,65))))
+        self.assertEqual(j.separate_body_order(db,list(db),5,jma_limit=0,other_limit=5),ids[20:])
+        for k in older:db[k]['attempts']+=1
+        later=j.separate_body_order(db,list(db),25,jma_limit=20,other_limit=5)
+        self.assertEqual(len(set(later)&set(older)),0)
+        self.assertEqual(len(later),25)
+
     def test_dedicated_request_limits_and_weather_pacing(self):
         from unittest.mock import patch
         from personal_reader import DedicatedJMAReader,PersonalReader
