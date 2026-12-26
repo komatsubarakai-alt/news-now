@@ -24,7 +24,7 @@ DOWNGRADE='警報から注意報'
 QUANTITY_ONLY='警報・注意報種別に変化無、量的予想事項等に変化有'
 STATUSES={'発表','継続','解除','発表警報・注意報はなし',DOWNGRADE}
 NO_WARNING='発表警報・注意報はなし'
-PARSER_VERSION=15
+PARSER_VERSION=16
 # Seven exact original records manually reviewed against official XML; each
 # contains only advisory states and no serious warning issuance/downgrade.
 OPERATOR_ADVISORY_KEYS={
@@ -110,11 +110,21 @@ def _forecast_text_blocked(text):
     text=text.replace('現在の予想以上','予想以上')
     text=_FUTURE_LOW_PRESSURE.sub('今後、低気圧が発生する予想で、',text)
     return bool(_NOT_FORECAST.search(text))
-def _forecast_narrative(text,section=''):
+# Qualitative present marine conditions from the official forecast report
+# are not measurements or confirmed damage. Keep these exact present facts
+# separately as machine-tracked weather context, never as future-only text.
+_MARINE_CONTEXT={
+ '宮古島地方気象台':(re.compile(r'^宮古島地方では、?北の風が強く、沿岸の海域ではうねりを伴いしけています$'),re.compile(r'^宮古島地方では、大陸の高気圧の張り出しに伴い、気圧の傾きが大きくなっています$')),
+ '沖縄気象台':(re.compile(r'^沿岸の海域では、沖縄本島地方と大東島地方は波が高く、先島諸島ではうねりを伴いしけています$'),),
+}
+def _marine_context_clause(x,office,section):
+    return section in ('','気象概況','防災事項') and any(p.fullmatch(x) for p in _MARINE_CONTEXT.get(office,()))
+
+def _forecast_narrative(text,section='',marine_office=None):
     text=unicodedata.normalize('NFKC',text or '').strip()
     if not text or _forecast_text_blocked(text):return False
     clauses=[x.strip() for x in re.split(r'[。\n]+',text) if x.strip()]
-    return bool(clauses) and all(_forecast_only_clause(x) or
+    return bool(clauses) and all(_forecast_only_clause(x) or (marine_office and _marine_context_clause(x,marine_office,section)) or
         (section=='気象概況' and _SYNOPTIC_MOTION.fullmatch(x)) or
         (section=='防災事項' and (_TRAVEL_ADVICE.fullmatch(x) or x=='注意事項:積雪や路面凍結による交通障害、農作物や農業施設の管理')) or
         (section=='補足事項' and (x==_ROUTINE_FORECAST_REFERENCE or _FORECAST_LIMIT.fullmatch(x) or x=='今後、注意報級または警報級の可能性を見込む場合は発表します')) or
@@ -201,7 +211,7 @@ def _tide_forecast_closure(q):
         identity.append((office,stamp,text));sections.append(title)
     return identity[0]==identity[1] and set(sections)=={'府県気象情報','府県気象解説情報'}
 
-def forecast_explanation_only(q,repeated_notice=None):
+def forecast_explanation_only(q,repeated_notice=None,marine_office=None):
     code=product(q.get('feed'),q.get('source_url'))
     if q.get('feed')!='jma_extra' or code not in _FORECAST_FAMILIES:return False
     if not repeated_notice and _tide_forecast_closure(q):return True
@@ -213,7 +223,7 @@ def forecast_explanation_only(q,repeated_notice=None):
         c,h,b=(child(r,k) for k in ('Control','Head','Body'))
         if any(x is None for x in (c,h,b)) or val(c,'Title') not in titles or val(c,'Status')!='通常' or val(h,'InfoType')!='発表':return False
         headline=child(h,'Headline')
-        if headline is None or not _forecast_narrative(val(headline,'Text')):return False
+        if headline is None or not _forecast_narrative(val(headline,'Text'),marine_office=marine_office):return False
         title=val(c,'Title')
         if title==titles[0]:
             if val(h,'InfoKind')!='同一現象用平文情報' or any(local(x) not in ('Notice','Comment') for x in b):return False
@@ -235,12 +245,12 @@ def forecast_explanation_only(q,repeated_notice=None):
                     elif _TIDE_TIME_LABEL.fullmatch(line):tide_table='time'
                     elif tide_table=='height' and _TIDE_HEIGHT_TABLE.fullmatch(line):continue
                     elif tide_table=='time' and (_TIDE_TIME_TABLE.fullmatch(line) or re.fullmatch(r'[一-龯ぁ-んァ-ヶー・]{2,20}地方',line)):continue
-                    elif not _forecast_narrative(line,section):return False
+                    elif not _forecast_narrative(line,section,marine_office):return False
                 elif section.endswith('の予想') and _TABLE.fullmatch(line):continue
                 elif section=='風の予想' and _WIND_FORECAST_TABLE.fullmatch(line):continue
                 elif section=='雪の予想' and _SNOW_AREA_TABLE.fullmatch(line):continue
-                elif not section or not _forecast_narrative(line,section):return False
-            if not forecast_seen and not (section and ('の見込み' in raw or '見込みです' in raw or 'おそれ' in raw) and _forecast_narrative(val(headline,'Text'))):return False
+                elif not section or not _forecast_narrative(line,section,marine_office):return False
+            if not forecast_seen and not (section and ('の見込み' in raw or '見込みです' in raw or 'おそれ' in raw) and _forecast_narrative(val(headline,'Text'),marine_office=marine_office)):return False
         else:
             if val(h,'InfoKind')!='気象解説情報':return False
             meteor=[x for x in b if local(x)=='MeteorologicalInfos']
@@ -259,9 +269,49 @@ def forecast_explanation_only(q,repeated_notice=None):
                     for n in ns:
                         if note and local_section=='お知らせ' and unicodedata.normalize('NFKC',(n.text or '').strip())==note[2]:continue
                         texts.append(((n.text or '').strip(),local_section))
-            if not texts or any(not _forecast_narrative(x,section) for x,section in texts):return False
+            if not texts or any(not _forecast_narrative(x,section,marine_office) for x,section in texts):return False
             if not any(x.get('type')=='予想' for x in meteor) and not any('見込みです' in x or 'おそれ' in x for x,_ in texts):return False
     return True
+
+def qualitative_marine_forecast_context(q):
+    # Both independent official format editions must contain identical
+    # qualitative context after only normalizing the optional comma. All
+    # other narrative and typed data still pass the existing strict forecast
+    # proof; actual observations/impacts and new forms stay queued.
+    rr=roots(q)
+    if len(rr)!=2:return None
+    found=[]
+    for r in rr:
+        c,h,b=(child(r,x) for x in ('Control','Head','Body'))
+        if any(x is None for x in (c,h,b)):return None
+        office=val(c,'PublishingOffice');stamp=val(h,'ReportDateTime')
+        if office not in _MARINE_CONTEXT or not time_of(stamp):return None
+        if q.get('source_url','').rsplit('_',1)[-1] not in ('471000.xml','473000.xml'):return None
+        lines=[]
+        head=child(h,'Headline')
+        if head is not None:lines.append((val(head,'Text'),''))
+        com=child(b,'Comment')
+        if com is not None:
+            section=''
+            for x in unicodedata.normalize('NFKC',val(com,'Text')).splitlines():
+                x=x.strip()
+                if x.startswith('[') and x.endswith(']'):section=x[1:-1]
+                elif x:lines.append((x,section))
+        else:
+            for n in b:
+                section={'概況':'気象概況','防災事項':'防災事項'}.get(n.get('type'),'')
+                for z in n.iter():
+                    t=val(z,'Text')
+                    if t:lines.append((t,val(z,'Type') or section))
+        facts=set()
+        for t,section in lines:
+            for x in re.split(r'[。\n]+',unicodedata.normalize('NFKC',t)):
+                x=x.strip()
+                if _marine_context_clause(x,office,section):facts.add(x.replace('宮古島地方では北','宮古島地方では、北'))
+        if not facts:return None
+        found.append((office,stamp,facts))
+    if found[0]!=found[1] or not forecast_explanation_only(q,marine_office=found[0][0]):return None
+    return [{'office':found[0][0],'report_at':found[0][1],'kind':'qualitative_marine_context','text':t} for t in sorted(found[0][2])]
 
 # The JMA technical specification distinguishes forecast-risk notices from
 # witnessed tornadoes. Only the exact non-witnessed form and its code 1,
@@ -705,6 +755,7 @@ def triage(state,db,body,*,now,prefiltered=0):
             elif forecast_explanation_only(q):rec={'mode':'forecast_explanation','facts':[]}
             elif (note:=notes_by_key.get(key)) and (prior:=earliest[(note[0],note[2])]) and time_of(prior[0])<time_of(note[1]) and forecast_explanation_only(q,note):
                 rec={'mode':'forecast_explanation','facts':[],'historical_notice_prior_body_key':prior[1],'historical_notice_digest':sha256(note[2].encode()).hexdigest()}
+            elif (marine:=qualitative_marine_forecast_context(q)):rec={'mode':'qualitative_marine_context','facts':marine}
             elif (tornado:=tornado_risk_only(q)):rec={'mode':'tornado_risk','facts':tornado}
             elif (quake:=earthquake_fact(q)):rec={'mode':'earthquake_machine_candidate','facts':[],'earthquake':quake}
             elif outcome:
@@ -735,9 +786,9 @@ def triage(state,db,body,*,now,prefiltered=0):
                 row['state']='ready'
                 stats['earthquake_machine_candidates']+=1
                 continue  # publish only via the existing quake identity gate
-            if was_review and mode not in ('routine_full','warning_system','forecast_explanation','tornado_risk'):
+            if was_review and mode not in ('routine_full','warning_system','forecast_explanation','tornado_risk','qualitative_marine_context'):
                 continue  # still held, no repeated paid retry or guessed new case
-            if mode in ('routine_full','warning_system','forecast_explanation','tornado_risk'):
+            if mode in ('routine_full','warning_system','forecast_explanation','tornado_risk','qualitative_marine_context'):
                 if was_review:
                     row['jma_machine_review_resolved_from']=row.get('reason')
                     if key in OPERATOR_ADVISORY_KEYS:row['operator_review']={'at':now,'decision':'official_advisory_private','source_body_key':key}
