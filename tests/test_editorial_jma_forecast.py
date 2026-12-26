@@ -224,3 +224,11 @@ class CompoundRiskLower(unittest.TestCase):
   self.assertTrue(j._forecast_narrative('これで「宮古島地方気象解説情報（大雨・落雷・突風）」を終了します。','補足事項'))
   self.assertFalse(j._forecast_narrative('宮古島地方では、竜巻が発生しました。'))
   self.assertFalse(j._forecast_narrative('発達した雨雲は、宮古島地方の東海上に遠ざかっています。住宅に被害が出ました。','気象概況'))
+
+class SynopticFormedPressure(unittest.TestCase):
+ def test_only_precise_low_pressure_movement_not_observed_impact(self):
+  for here,there in [('で','へ'),('に','に')]:
+   text=f'20日夜に対馬海峡{here}発生した低気圧が、21日にかけて九州北部地方{there}進む見込みです。'
+   self.assertTrue(j._forecast_narrative(text,'気象概況'))
+   self.assertFalse(j._forecast_narrative(text+'住家の被害が発生しました。','気象概況'))
+  self.assertFalse(j._forecast_narrative('20日夜に対馬海峡で発生した事故が、21日にかけて九州北部地方へ進む見込みです。','気象概況'))
