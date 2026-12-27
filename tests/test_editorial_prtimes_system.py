@@ -253,6 +253,27 @@ class PRTimesTitleOnly(unittest.TestCase):
    'ウェビナー開催予定と事業参入',
    '商品ランキングに掲載された会社が破産'):
    self.assertIsNone(s.title_proof(item(q(title,'本文'))['row']),title)
+ def test_approved_additional_title_rules(self):
+  examples=(('新しい保護フィルムが新登場','title_consumer_goods_v2'),('人気作品のファンイベント開催決定','title_routine_event_v2'),('製品紹介のレビュー動画公開','title_ads_content_v2'),('デザインアワードで優秀賞を受賞','title_routine_award_v2'),('年末年始限定の福箱を予約開始','title_more_content_v2'))
+  for title,reason in examples:
+   row=item(q(title,'本文'))['row'];self.assertEqual(s.title_proof(row)['reason'],reason)
+   for material in ('新会社設立','資本業務提携','事業参入','自治体主催','新技術','医療','通信障害','自主回収','価格改定','公式な制度改正','新規契約','公表した経済統計'):
+    self.assertIsNone(s.title_proof(row|{'title':title+'／'+material}),(title,material))
+   for mode in ('ready','waiting_body'):
+    one=item(q(title,'保存原文'));one['state']=mode
+    if mode=='waiting_body':one.pop('body_key')
+    original=copy.deepcopy(one);db={'one':one}
+    self.assertEqual(s.title_triage(db,'now')['title_excluded_this_run'],1)
+    self.assertEqual(one['row'],original['row']);self.assertEqual(one.get('body_key'),original.get('body_key'))
+    self.assertEqual(s.title_triage(db,'again')['title_excluded_this_run'],0)
+    self.assertEqual(s.title_triage(db,'again')['title_requeued_this_run'],0)
+  # Generic advertisements and new business functionality do not pass alone.
+  self.assertIsNone(s.title_proof(item(q('新しいMCPサーバーも提供 ― 業界誌に広告掲載','本文'))['row']))
+ def test_new_rules_preserve_prior_adjudication_and_ambiguous_revision(self):
+  a=item(q('新しい保護フィルムが新登場','本文'))
+  for peer in (copy.deepcopy(a)|{'raw_answer':{'keep':True}},copy.deepcopy(a)|{'state':'accepted','event_id':'prior'},copy.deepcopy(a)|{'row':a['row']|{'title':'新工場を建設する'}}):
+   db={'one':copy.deepcopy(a),'peer':peer};self.assertEqual(s.title_triage(db,'now')['title_excluded_this_run'],0)
+  old=item(q('年末年始セール開催','本文'));db={'old':old};s.title_triage(db,'old');proof=copy.deepcopy(old['prtimes_title_machine']);s.title_triage(db,'later');self.assertEqual(old['prtimes_title_machine'],proof)
  def test_preserve_preexisting_archive_and_recheck(self):
   a=q('年末年始セール開催','本文保全')
   one=item(a);two=copy.deepcopy(one);two.pop('body_key');two['state']='waiting_body'
