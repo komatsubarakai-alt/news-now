@@ -161,7 +161,12 @@ def _docomo_distinct_incidents(a,b):
     # day are not a single continuing outage. Never infer from RSS dates.
     p,r=_docomo_report_key(a),_docomo_report_key(b)
     if not p or not r or p[2]!=r[2] or p[0]==r[0]:return False
-    if not all('から継続中' in q.get('body','') and not re.search(r'訂正|発生日時を修正|発生日時の誤り',q.get('body','')) for q in (a,b)):return False
+    if not all(not re.search(r'訂正|発生日時を修正|発生日時の誤り',q.get('body','')) for q in (a,b)):return False
+    # A confirmed restoration report on its own explicitly different
+    # occurrence day also establishes the separate numbered incident chain.
+    # Require each reported day to match the occurrence day, plus either
+    # continuing status or verified same-day complete restoration.
+    if not all('から継続中' in q.get('body','') or (d and d[1] and d[0]==d[1]) for q,d in ((a,x),(b,y))):return False
     return all(re.sub(r'^\d{4}年','',z[0])==z[3] for z in (p,r))
 
 def _docomo_report_key(q):
