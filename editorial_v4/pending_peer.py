@@ -157,6 +157,29 @@ def _docomo_distinct_incidents(a,b):
     x,y=_docomo_incident_start(a),_docomo_incident_start(b)
     return bool(x and y and ((x[1] and x[1]<y[0]) or (y[1] and y[1]<x[0])))
 
+def _docomo_report_key(q):
+    if not _docomo_incident_start(q):return None
+    t=unicodedata.normalize('NFKC',q.get('body',''))
+    start=re.search(r'1\.\s*発生日時\s*(\d{4}年\d{1,2}月\d{1,2}日)[^ ]{0,16}?(午前|午後)(\d{1,2})時(\d{1,2})分から',t)
+    stamp=re.search(r'【(?:第[一二三四五六七八九十]+報|お詫び/復旧)】(.+?)について[（(](\d{1,2}月\d{1,2}日)(午前|午後)(\d{1,2})時(?:(\d{1,2})分)?時点[）)]',t)
+    if not start or not stamp or not all(x in t for x in ('対象サービスと影響','影響エリア 全国','5G SA','音声通話','データ通信','SMS')):return None
+    def mins(ap,h,m):return (int(h)%12+(12 if ap=='午後' else 0))*60+int(m or 0)
+    # Official explicit occurrence day, clock, identical normalized service
+    # and report date must all match before correcting ordering.
+    return (start[1],mins(*start.groups()[1:]),stamp[1],stamp[2],mins(stamp[3],stamp[4],stamp[5]))
+
+def normalize_docomo_pair(v,a,b,pr):
+    if not isinstance(v,dict) or v.get('same_event')!='yes' or v.get('relation') not in ('changed','unchanged','context'):return None
+    x,y=_docomo_report_key(a),_docomo_report_key(b)
+    if not x or not y or x[:4]!=y[:4] or x[4]==y[4]:return None
+    earlier,later=(a,b) if x[4]<y[4] else (b,a)
+    # Only repair absent ordering, never contradictory explicit IDs.
+    if v.get('earlier_id') not in ('',earlier['id']) or v.get('later_id') not in ('',later['id']):return None
+    out=dict(v,earlier_id=earlier['id'],later_id=later['id'])
+    clue='不正アクセスの形跡やサイバー攻撃を示す事象は確認されておりません'
+    if out['relation']=='unchanged' and clue not in earlier.get('body','') and clue in later.get('body',''):out['relation']='changed'
+    return out if c.accept_pair(out,a,b,pr) else None
+
 def _candidate(a,b):
     # URL identity is only a retrieval hint. All matched pairs still need
     # independently validated body evidence, never heading-only merging.
@@ -218,7 +241,7 @@ class PendingPeers:
             v=record.get("verdict")
             if record.get("pair")!=[left,right] or record.get("input_digest")!=identity or not c.accept_pair(v,a,b,pr):
                 raise ValueError("peer_comparison_cache_integrity")
-            return v
+            return normalize_docomo_pair(v,a,b,pr) or v
         # Existing compare_full(q,old,ask_fn) passes old as evidence_a.
         # Budget and response journal remain in the shared caller; failure is
         # not cached and never treated as a negative comparison.

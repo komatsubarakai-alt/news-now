@@ -17,7 +17,7 @@ from ai_audit import ResponseJournal
 from jma_warning_guard import guard_new_candidate
 from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, earthquake_bulletin_fact, earthquake_variant_fact, earthquake_revision_fact, earthquake_identity, warning_facts, parallel_warning_signature, specific_warning_identity, rain_specific_warning_signature, warning_downward_transition, explicit_prior_wind_warning_keys, historical_threshold_notice, roots as jma_roots, local as jma_local, child as jma_child, val as jma_val, warning_secondary_expansion, track_key as jma_track_key, product as jma_product, FEEDS as JMA_FEEDS
 from jma_backfill import reserved as reserved_jma_backfill
-from pending_peer import PendingPeers, _egov_pair_hint, _docomo_distinct_incidents
+from pending_peer import PendingPeers, _egov_pair_hint, _docomo_distinct_incidents, normalize_docomo_pair, _docomo_report_key
 from legacy_migration import migrate_legacy,bridge_legacy,legacy_stats
 import operator_legacy as legacy_operator
 import prtimes_system
@@ -98,6 +98,35 @@ def warning_change_hint(q):
   k=(f['office'],f['kind'],f['status'])
   counts[k]=counts.get(k,0)+1
  return [{'office':k[0],'kind':k[1],'status':k[2],'official_fact_count':n} for k,n in sorted(counts.items())]
+def _r06_explicit_uplift(q):
+ if q.get('feed')!='jma_extra' or q.get('body_kind')!='official_xml':return False
+ for root in jma_roots(q) or []:
+  ctl,b=(jma_child(root,x) for x in ('Control','Body'))
+  if ctl is None or b is None or 'Ｒ０６' not in jma_val(ctl,'Title'):continue
+  for w in b:
+   if jma_local(w)!='Warning':continue
+   for i in w:
+    for k in i:
+     if jma_local(k)!='Kind':continue
+     old=jma_child(k,'LastKind');name=jma_val(k,'Name')
+     if old is not None and name.endswith('警報') and jma_val(k,'Status')=='発表' and jma_val(old,'Name')==name[:-2]+'注意報':return True
+ return False
+
+def _audit_route_guard(q,raw,normalized):
+ txt=q.get('body','');route=normalized.get('route')
+ if q.get('feed')=='jma_extra' and q.get('body_kind')=='official_xml' and route=='out_of_scope' and '大しけとなっている所があります' in txt:
+  return dict(normalized,category='災害',route='unresolved',source='missing_fact',case_id='',link='none',progress='unknown',reason='公式本文に大しけの実況あり。予報のみではない。先行警報との対応は未確定。')
+ if _r06_explicit_uplift(q) and raw.get('relation')=='unknown':
+  return dict(normalized,category='災害',route='unresolved',source='missing_fact',case_id='',link='prior_missing',progress='changed',reason='公式R06の注意報から警報への明示的引上げ。既存の警戒状態の変化、案件ID未確定。')
+ if _docomo_report_key(q):
+  if '完全復旧' in txt and '正常にご利用いただけることを確認' in txt and raw.get('relation')=='unknown':
+   return dict(normalized,category='インフラ・地域',route='unresolved',source='missing_fact',case_id='',link='prior_missing',progress='changed',reason='公式本文に完全復旧を明記。先行事案の対応確認が必要。')
+  if re.search(r'第[一二三四五六七八九十]+報からの更新情報はありません',txt) and raw.get('fact_basis')=='actual_change' and raw.get('relation')=='prior_unchanged':
+   return dict(normalized,category='インフラ・地域',route='related_candidate',source='sufficient',link='prior_missing',progress='unchanged',case_id='',reason='公式の前報から更新なし。既知の障害継続報であり実変更ではない。')
+ if q.get('feed')=='prtimes' and route=='new_candidate' and 'ローダウンキット' in q.get('rss_title','') and all(x in txt for x in ('価格(税込)','品番','発売中')) and not any(x in txt for x in ('リコール','自主回収','製品事故','事業譲渡','事業買収')):
+  return dict(normalized,route='unresolved',source='missing_fact',case_id='',link='none',progress='unknown',reason='通常の車種専用用品の製品告知。社会的・組織的に重要な新事実の根拠を要確認。')
+ return normalized
+
 def classify(q,ask_fn):
  proof=c.proof_candidates(q)
  hint=warning_change_hint(q)
@@ -107,7 +136,7 @@ def classify(q,ask_fn):
  # The already verified official mixed/release status cannot be a first
  # report. Restrict only the relation enumeration, not publication proof.
  if hint and prior_status:fmt['schema']['properties'][q['id']]['properties']['relation']['enum']=['prior_changed','unknown']
- ans=ask_fn({'model':c.entry.MODEL,'instructions':c.SINGLE_PROMPT,'input':dump(q|{'evidence_candidates':proof}|({'official_quake_event_id':i} if (i:=earthquake_identity(q)) else {})|({'verified_warning_change':hint} if hint else {})),'text':{'format':fmt}})
+ ans=ask_fn({'model':c.entry.MODEL,'instructions':c.SINGLE_PROMPT+'\n【回答前の短い再確認】通常の物品・車種専用部品・用品の発売告知は重要な組織変更ではない。製品の価格・品番・発売日だけならordinary_promotion＋対象外。前報から更新なしはprior_report＋prior_unchanged。完全復旧はactual_change＋prior_changed（案件ID不明でも）。実況の大しけを見込みだけとしない。R06のLastKindが注意報でKindが警報の発表ならprior_changed。','input':dump(q|{'evidence_candidates':proof}|({'official_quake_event_id':i} if (i:=earthquake_identity(q)) else {})|({'verified_warning_change':hint} if hint else {})),'text':{'format':fmt}})
  raw=ans.get(q['id']);normalized=c.editorial_answer(raw,q,proof)
  if normalized is None:raise ValueError('format_or_evidence_invalid')
  normalized,_=guard_new_candidate(q,normalized)
@@ -121,7 +150,7 @@ def classify(q,ask_fn):
   # Official proof of changed warning status, not proof of a new disaster or
   # the identity of a prior public case. Never consume contradictory raw routes.
   normalized=dict(normalized,category='災害',route='unresolved',source='missing_fact',case_id='',link='none',progress='unknown',reason='公式警報変更を確認。単一先行案件は未確定。')
- return raw,normalized
+ return raw,_audit_route_guard(q,raw,normalized)
 def compare_full(q,old,ask_fn):
  # Different authoritative JMA EventIDs are decisive, never ask AI to merge them.
  # The same exact official consultation-body test is valid for an
@@ -131,8 +160,8 @@ def compare_full(q,old,ask_fn):
  qid,oid=earthquake_identity(q),earthquake_identity(old)
  if qid and oid and qid!=oid:return {'same_event':'no','earlier_id':'','later_id':'','relation':'different','evidence_a':[],'evidence_b':[]}
  pr={a['id']:c.proof_candidates(a) for a in (old,q)}
- res=ask_fn({'model':c.entry.MODEL,'instructions':c.PAIR_PROMPT+(' 通信障害では発生日時欄の発生日・復旧日時を必ず比較する。同じ通信会社・サービス・症状でも、復旧済みの別の日の障害と新たな障害発生は別事案。報告日時と発生日時を混同しない。' if all(v.get('feed')=='docomo_network' for v in (q,old)) else '')+' same_event=no または unknown の場合、earlier_id と later_id は必ず両方空文字。別案件には順序を付けない。'+(' 同じ災害に対する公式注意喚起の開始と、後日の終了決定・終了予定発表は新しい事実なのでchanged。実際の終了と終了予定の発表は区別する。同一と判定してchanged/unchanged/contextを選ぶ場合、先行と後続IDを必ず両方入力する。' if any('注意情報' in v.get('rss_title','') or '呼びかけ' in v.get('rss_title','') for v in (q,old)) else ''),'input':dump([a|{'evidence_candidates':pr[a['id']]}|({'official_quake_event_id':i} if (i:=earthquake_identity(a)) else {}) for a in (old,q)]),'text':{'format':c.pair_schema(old,q,pr)}})
- fixed=c.normalize_negative_pair(res,old,q,pr)
+ res=ask_fn({'model':c.entry.MODEL,'instructions':c.PAIR_PROMPT+(' 通信障害では発生日時欄の発生日・復旧日時を必ず比較する。同じ通信会社・サービス・症状でも、復旧済みの別の日の障害と新たな障害発生は別事案。報告日時と発生日時を混同しない。同一障害の明示報数・時刻から earlier_id/later_id を両方入力。離れた報数比較でその間に調査結果・復旧進展が加わっていれば、後報が直前報から更新なしでも unchanged にしない。' if all(v.get('feed')=='docomo_network' for v in (q,old)) else '')+' same_event=no または unknown の場合、earlier_id と later_id は必ず両方空文字。別案件には順序を付けない。'+(' 同じ災害に対する公式注意喚起の開始と、後日の終了決定・終了予定発表は新しい事実なのでchanged。実際の終了と終了予定の発表は区別する。同一と判定してchanged/unchanged/contextを選ぶ場合、先行と後続IDを必ず両方入力する。' if any('注意情報' in v.get('rss_title','') or '呼びかけ' in v.get('rss_title','') for v in (q,old)) else ''),'input':dump([a|{'evidence_candidates':pr[a['id']]}|({'official_quake_event_id':i} if (i:=earthquake_identity(a)) else {}) for a in (old,q)]),'text':{'format':c.pair_schema(old,q,pr)}})
+ fixed=normalize_docomo_pair(res,old,q,pr) or c.normalize_negative_pair(res,old,q,pr)
  if fixed is None:raise ValueError('pair_format_or_evidence_invalid')
  return fixed
 def egov_opening_schema(url,title=None,existing_event=None):
@@ -3142,6 +3171,56 @@ def repair_dec28_audit(state,db,events,public,outbox,now,policy_revision):
  stats['watch_updates']=sum(correct_verified_tracking_event(state,db,events,public,outbox,spec,now,run=_DEC28_RUN,exact_feed='sapporo_city') for spec in _DEC28_WATCH_SPECS)
  return stats
 
+def repair_dec28_second_audit(state,db,events,public,outbox,now,policy_revision):
+ # Immutable archived original+exact saved body, not a title-only withdrawal.
+ run='52140068835';stats={'classification_rows':0,'product_rows':0,'product_withdrawals':0,'pair_answers':0}
+ targets={1:('jma_extra','actual_change','unknown'),5:('docomo_network','actual_change','unknown'),14:('docomo_network','actual_change','prior_unchanged'),19:('jma_extra','routine_forecast','not_applicable')}
+ for seq,(feed,basis,rel) in targets.items():
+  audit=_exact_audit(state,seq,'classification',run=run)
+  if not audit:continue
+  req,answers=audit;key=payload_id(req);q=body(state,key);raw=answers.get(req.get('id'))
+  if not q or not raw or q.get('feed')!=feed or (raw.get('fact_basis'),raw.get('relation'))!=(basis,rel) or any(q.get(k)!=req.get(k) for k in ('source_url','date','rss_title','body','feed')):continue
+  group=[v for v in db.values() if v.get('body_key')==key]
+  if not group or any(v.get('dec28_second_audit') or v.get('event_id') or v.get('previous_event_id') or v.get('raw_answer')!=raw or v.get('state') not in ('excluded','review','classified','ready') for v in group):continue
+  proof=c.proof_candidates(req);ans=c.editorial_answer(raw,req,proof)
+  if ans is None:continue
+  fixed=_audit_route_guard(req,raw,ans)
+  if fixed==ans:continue
+  for v in group:
+   v['dec28_second_audit']={'run':run,'sequence':seq,'previous_answer':copy.deepcopy(v.get('answer')),'original_ai_answer':copy.deepcopy(raw),'corrected_fact_basis':{1:'actual_change',5:'actual_change',14:'prior_report',19:'uncertain'}[seq],'corrected_relation':{1:'prior_changed',5:'prior_changed',14:'prior_unchanged',19:'unknown'}[seq]}
+   v.update(state='review',reason='prior_case_missing',answer=fixed)
+   if isinstance(v.get('review_retry'),dict):v['review_retry']['policy_revision']=policy_revision
+   stats['classification_rows']+=1
+ seq=17;eid='0ab03904-d05c-5e5f-a567-1d27179ecb53';key='1ee127400e1624c55381ddaad86e7cdacb30d1be17a9b57118277b65fe24cec9'
+ audit=_exact_audit(state,seq,'classification',run=run);q=body(state,key)
+ if audit and q:
+  req,answers=audit;raw=answers.get(req.get('id'));group=[v for v in db.values() if v.get('body_key')==key]
+  if (raw and (raw.get('fact_basis'),raw.get('category'),raw.get('relation'),raw.get('case_id'))==('material_decision','企業・組織','first_report','') and payload_id(req)==key and all(q.get(k)==req.get(k) for k in ('source_url','date','rss_title','body','feed')) and q.get('feed')=='prtimes' and group and all(v.get('raw_answer')==raw and v.get('state')=='accepted' and v.get('event_id')==eid for v in group)):
+   e=next((v for v in events if v.get('event_id')==eid),None);pub=next((v for v in public if v.get('event_id')==eid),None);private=load(state/'tracking'/(eid+'.json'),None);o=outbox.get(eid)
+   if private and e and o and o.get('status')!='conflict' and all([a.get('verified_body_key') for a in item.get('articles',[])]==[key] and not item.get('merged_into') for item in (private,e,pub,o.get('event')) if item is not None):
+    note='車種専用ローダウンキットの価格・品番・発売案内のみ。重要な事業変更・事故等の根拠なし。'
+    for v in group:
+     v['dec28_second_audit']={'run':run,'sequence':seq,'previous_answer':copy.deepcopy(v.get('answer')),'original_ai_answer':copy.deepcopy(raw),'corrected_fact_basis':'ordinary_promotion'}
+     v['previous_event_id']=v.pop('event_id');v.update(state='excluded',reason='operator_verified_ordinary_promotion',answer=dict(v.get('answer') or {},category='対象外',route='out_of_scope',case_id='',peer_id='',link='none',source='not_needed',progress='not_applicable',reason=note));v.pop('peer_decision',None);stats['product_rows']+=1
+    e.update(publication_status='held',publication_reason=note);public[:]=[v for v in public if v.get('event_id')!=eid];o['status']='withdrawn_editorial';stats['product_withdrawals']=1
+ # Correct only three independently checked comparison answers, retaining the
+ # raw journal and repaired verdict in a separate private audit marker.
+ marker=state/'pair_audit_repairs'/(run+'-1.json')
+ if not marker.exists():
+  pairs=[]
+  for seq in (11,15,16):
+   a=_exact_audit(state,seq,'comparison',run=run)
+   if not a:continue
+   inputs,raw=a
+   if len(inputs)!=2 or any(not x.get('id','').startswith('peer_') for x in inputs):continue
+   stored=[body(state,x['id'][5:]) for x in inputs]
+   if any(not q or any(q.get(k)!=x.get(k) for k in ('source_url','date','rss_title','body','feed')) for q,x in zip(stored,inputs)):continue
+   proof={x['id']:c.proof_candidates(x) for x in inputs};fixed=normalize_docomo_pair(raw,*inputs,proof)
+   if fixed is not None and fixed!=raw:pairs.append({'sequence':seq,'original_response':raw,'corrected_verdict':fixed,'input_body_ids':[x['id'] for x in inputs]})
+  if len(pairs)==3:
+   marker.parent.mkdir(parents=True,exist_ok=True);atomic_save(marker,{'run':run,'pairs':pairs});stats['pair_answers']=3
+ return stats
+
 def fourth_audit_corrections(state,db,events,public,outbox,now):
  count=sum(correct_verified_tracking_event(state,db,events,public,outbox,spec,now) for spec in _FOURTH_TRACKING_AUDIT)
  key='ea04b6c9c357cf38838e575324a6eeb73186fe87bce6b81e2464f05443805c91'
@@ -3674,6 +3753,9 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  stats['sixth_tracking_audit_repaired']=correct_verified_tracking_event(state,db,events,public,outbox,_COPROS_TRACKING_SPEC,now,run=_SIXTH_INITIAL_RUN,exact_feed='prtimes')
  stats['seventh_initial_route_audit_repaired']=repair_seventh_initial_route_audit(state,db,now,policy_revision)
  stats['seventh_tracking_audit_repaired']=sum(correct_verified_tracking_event(state,db,events,public,outbox,spec,now,run=_SEVENTH_INITIAL_RUN,exact_feed=feed) for feed,spec in _SEVENTH_TRACKING_SPECS)
+ stats['dec28_second_audit_repaired']=repair_dec28_second_audit(state,db,events,public,outbox,now,policy_revision)
+ if any(stats['dec28_second_audit_repaired'].values()):
+  persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['dec28_second_audit_repaired']['product_withdrawals'])
  stats['dec28_audit_repaired']=repair_dec28_audit(state,db,events,public,outbox,now,policy_revision)
  if any(stats['dec28_audit_repaired'].values()):
   persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['dec28_audit_repaired']['website_withdrawals'] or stats['dec28_audit_repaired']['watch_updates'])
