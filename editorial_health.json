@@ -1,32 +1,13 @@
 {
-  "mode": "collect",
-  "feed_counts": {
-    "jma_extra": 6211,
-    "jma_eqvol": 337,
-    "fdma_disaster": 15,
-    "fdma_press": 15,
-    "kaiho": 15,
-    "mlit_press": 50,
-    "mlit_disaster": 50,
-    "maff": 35,
-    "prtimes": 200,
-    "atpress": 100,
-    "sapporo_city": 60,
-    "ebetsu_city": 99,
-    "chitose_city": 50,
-    "stv": 50,
-    "hbcv": 50,
-    "docomo_network": 15,
-    "docomo_press": 24,
-    "kddi_important": 5
-  },
+  "mode": "ai_only",
+  "feed_counts": {},
   "failed_feeds": {},
   "parse_failed": [],
-  "verified_this_run": 59,
-  "structured_jma_retained_this_run": 5,
+  "verified_this_run": 0,
+  "structured_jma_retained_this_run": 0,
   "jma_body_failures_this_run": {},
   "ai_classified": 0,
-  "published_updates": 2,
+  "published_updates": 0,
   "audit_corrected_answers": 0,
   "audit_withdrawn_public_events": 0,
   "audit_repaired_public_events": 0,
@@ -80,19 +61,16 @@
     "linked_this_run": 0
   },
   "jma_system": {
-    "waiting_before": 4311,
-    "jma_waiting_before": 291,
+    "waiting_before": 4296,
+    "jma_waiting_before": 276,
     "routine_feed_only": 0,
-    "ai_candidates": 269,
-    "new_verified_bodies": 15,
-    "warning_system": 11,
-    "earthquake_machine_candidates": 2,
-    "jma_waiting_after": 280,
-    "waiting_after": 4300,
-    "reduced": 11,
+    "ai_candidates": 267,
+    "jma_waiting_after": 276,
+    "waiting_after": 4296,
+    "reduced": 0,
     "tracked_case_keys": 10877,
     "cumulative_routine": 985,
-    "cumulative_system_tracked": 6930,
+    "cumulative_system_tracked": 6932,
     "warning_transition_private": 0,
     "warning_expansion_private": 0,
     "warning_transition_public_case_held": 50,
@@ -119,11 +97,11 @@
   "jma_pairing": {
     "pairs": 0,
     "member_rows": 0,
-    "over_full_body_limit": 3
+    "over_full_body_limit": 0
   },
   "jma_machine_publication": {
-    "published_updates": 2,
-    "published_rows": 2,
+    "published_updates": 0,
+    "published_rows": 0,
     "ai_fallback_rows": 0,
     "reviewed_eruption_published": 0,
     "reviewed_level4_surge_published": 0,
@@ -134,24 +112,24 @@
     "reviewed_short_snow_published": 0,
     "reviewed_okinawa_wave_published": 0,
     "reviewed_ishikari_transport_published": 0,
-    "earlier_bulletins_archived": 1,
-    "earlier_hypocenters_archived": 1,
+    "earlier_bulletins_archived": 0,
+    "earlier_hypocenters_archived": 0,
     "minor_tsunami_forecasts_tracked": 0,
     "long_period_observations_attached": 0,
     "audited_rows_resolved": 0,
     "aftershock_audit_rows_resolved": 0,
     "aftershock_actual_end_attached": 0
   },
-  "jma_collection_requests": 18,
-  "general_collection_requests": 120,
+  "jma_collection_requests": 0,
+  "general_collection_requests": 0,
   "jma_ai_classified": 0,
-  "jma_ai_attempted": 0,
+  "jma_ai_attempted": 1,
   "jma_ai_calls": 0,
   "prtimes_system": {
     "waiting_before": 2440,
-    "waiting_unique_before": 960,
-    "exact_body_alias_rows_this_run": 39,
-    "exact_body_keys_coalesced_this_run": 39,
+    "waiting_unique_before": 921,
+    "exact_body_alias_rows_this_run": 0,
+    "exact_body_keys_coalesced_this_run": 0,
     "machine_excluded_this_run": 0,
     "machine_reasons_this_run": {},
     "machine_proofs_rechecked": 176,
@@ -186,7 +164,14 @@
   "prtimes_ai_attempted": 0,
   "prtimes_ai_calls": 0,
   "review_retries": {
-    "scheduled": 0
+    "scheduled": 0,
+    "baselined": 0,
+    "unchanged": 3,
+    "protected": 7,
+    "missing_body": 0,
+    "deferred": 0,
+    "reclassified": 0,
+    "tracking_only": 0
   },
   "pair_audit_repair": {
     "pairs": 0,
@@ -201,6 +186,7 @@
   "sixth_tracking_audit_repaired": 0,
   "seventh_initial_route_audit_repaired": 0,
   "seventh_tracking_audit_repaired": 0,
+  "budget_deferred": true,
   "dormancy_updates": 0,
   "ai_responses_archived": 0,
   "queue": {
@@ -217,9 +203,9 @@
   },
   "event_count": 171,
   "public_count": 158,
-  "last_run_at": "2026-12-27T13:50:58.651204+00:00",
+  "last_run_at": "2026-12-27T13:54:59.229626+00:00",
   "egov_ingress": {
-    "status": "ok",
+    "status": "not_requested",
     "imported": 0
   },
   "jma_backfill": {
@@ -261,6 +247,6 @@
     "new_intake": 2566,
     "new_waiting": 276
   },
-  "run_id": "52118068567",
-  "ai_enabled": false
+  "run_id": "52118640635",
+  "ai_enabled": true
 }
