@@ -129,11 +129,40 @@ def _egov_pair_hint(a,b):
     if left[1] is not None and right[1] is not None and not left[1]&right[1]:return False
     return _egov_distinct_pair(a,b)
 
+def _docomo_incident_start(q):
+    """Exact official occurrence field, not the report or RSS timestamp."""
+    if q.get("feed")!="docomo_network" or q.get("body_kind")!="publisher_article_body":return None
+    try:u=urlsplit(q.get("source_url",""))
+    except (ValueError,TypeError):return None
+    if (u.scheme,u.netloc)!=("https","www.docomo.ne.jp") or not re.fullmatch(r"/info/network/[^/]+/pages/\d{6}_\d+_m\.html",u.path):return None
+    txt=unicodedata.normalize("NFKC",q.get("body",""))
+    # Read the first date in the exact 発生日時 section. A later report
+    # can have a different publication date but the same occurrence date.
+    spans=re.findall(r"1[.．]\s*発生日時\s*(\d{4})年(\d{1,2})月(\d{1,2})日",txt)
+    if len(spans)!=1:return None
+    try:start=datetime(*map(int,spans[0])).date()
+    except ValueError:return None
+    # Only a positively confirmed full restoration before another explicit
+    # occurrence establishes non-overlap; a later corrected date or a
+    # multi-day continuing outage must still reach the full-body AI gate.
+    ends=re.findall(r"1[.．]\s*発生日時\s*\d{4}年\d{1,2}月\d{1,2}日[^\n]{0,100}?から\s*(\d{4})年(\d{1,2})月(\d{1,2})日[^\n]{0,40}?まで",txt)
+    end=None
+    if len(ends)==1 and "完全復旧" in txt and "正常にご利用いただけることを確認" in txt:
+        try:end=datetime(*map(int,ends[0])).date()
+        except ValueError:return None
+        if end<start:return None
+    return start,end
+
+def _docomo_distinct_incidents(a,b):
+    x,y=_docomo_incident_start(a),_docomo_incident_start(b)
+    return bool(x and y and ((x[1] and x[1]<y[0]) or (y[1] and y[1]<x[0])))
+
 def _candidate(a,b):
     # URL identity is only a retrieval hint. All matched pairs still need
     # independently validated body evidence, never heading-only merging.
     if a.get("source_url") and a.get("source_url") == b.get("source_url"): return True
     if set(a.get("source_refs", ())) & set(b.get("source_refs", ())): return True
+    if _docomo_distinct_incidents(a,b):return False
     hint=_egov_pair_hint(a,b)
     if hint is not None:return hint
     # Original verified isolation heuristics (XML excluded from generic title match).
@@ -179,6 +208,7 @@ class PendingPeers:
     def _compare(self,k,l):
         left,right=sorted((k,l))
         a,b=self._q(left),self._q(right)
+        if _docomo_distinct_incidents(a,b):return {"same_event":"no","earlier_id":"","later_id":"","relation":"different","evidence_a":[],"evidence_b":[]}
         # Both complete inputs and exact proof contract are part of the identity.
         identity=_digest([_POLICY,left,right,a,b])
         path=self.cache_dir/(identity+".json")
@@ -260,6 +290,32 @@ class PendingPeers:
                 marker.parent.mkdir(parents=True,exist_ok=True);atomic_save(marker,stats)
             self.persist()
         return stats
+
+    def audit_docomo_distinct_pairs(self):
+        # Keep the original model response and old cache intact. The narrow
+        # official-date proof takes precedence before retrieving that cache.
+        # Record the independently reviewed verdicts, with the exact inputs.
+        run="52132531081-1"
+        marker=self.state/"pair_audit_repairs"/(run+".json")
+        if marker.exists():return 0
+        pairs=[]
+        for seq in (17,18):
+            matches=list((self.state/"ai_audit"/run).glob(f"{seq:04d}-*.json"))
+            if len(matches)!=1:continue
+            try:
+                r=json.loads(matches[0].read_text())
+                if (r.get("run_id"),r.get("attempt"),r.get("sequence"),r.get("stage"))!=("52132531081","1",seq,"comparison"):continue
+                inp=json.loads(r["request"]["input"])
+                if len(inp)!=2 or any(not x.get("id","").startswith("peer_") for x in inp):continue
+                a,b=[self._q(x["id"][5:]) for x in inp]
+                if any(any(x.get(k)!=q.get(k) for k in ("body","source_url","date","rss_title","feed")) for x,q in zip(inp,(a,b))):continue
+                out=json.loads(next(v["text"] for o in r["response"]["output"] for v in o.get("content",[]) if v.get("type")=="output_text"))
+                if out.get("same_event")!="yes" or out.get("relation")!="changed" or not _docomo_distinct_incidents(a,b):continue
+                pairs.append({"sequence":seq,"original_response":out,"input_body_ids":[a["id"],b["id"]],"corrected_verdict":{"same_event":"no","relation":"different","earlier_id":"","later_id":""},"proof":"confirmed_restoration_precedes_distinct_occurrence_date"})
+            except (OSError,ValueError,KeyError,TypeError,StopIteration):continue
+        if len(pairs)!=2:return 0
+        marker.parent.mkdir(parents=True,exist_ok=True);atomic_save(marker,{"run":run,"pairs":pairs});self.persist()
+        return len(pairs)
 
     def resolve(self,k,answer,*,resolve_relation=False):
         result={"answer":copy.deepcopy(answer),"reason":"","required_event_id":"","prior_body_keys":[]}
