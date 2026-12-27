@@ -155,3 +155,36 @@ class PRTimesSystem(unittest.TestCase):
    for material in ('新会社を設立する。','行政との協定を結ぶ。','新たな事業を始める。','新規契約を交わす。','配信権を取得。','行政処分の発表。','通信障害の復旧。'):
     self.assertIsNone(s.explain(a|{'body':a['body'].replace('すべての画像',material+' すべての画像')}),material)
    self.assertIsNone(s.explain(a|{'body_kind':'rss_summary'}))
+
+ def test_v6_verified_catalogue_specific_items_and_protection(self):
+  def cat(a,name):
+   return a|{'body':a['body'].replace('ビジネスカテゴリ その他','ビジネスカテゴリ '+name)}
+  book=cat(q('新刊絵本発売','定価:1,540円 発売日:2026年12月28日 判型:200mm ISBN:978-4-123456-00-1 発行所:テスト書店株式会社','商品サービス'),'雑誌・本・出版物')
+  book2=cat(q('エッセイ最新刊を発売','書誌情報 タイトル:新刊 著者:架空 定価:1870円 発売日:2026年12月24日 発行元:テスト出版','商品サービス'),'雑誌・本・出版物')
+  food=cat(q('限定菓子が新発売','商品概要 【商品名】お菓子 【価 格】1,495円(税込) 【内 容】4枚入 【発売日】2027年1月2日 常設店舗情報 店名:テスト店 営業時間:9時〜20時 会社概要 株式会社テスト 設立:2011年12月15日 本社所在地:東京都','商品サービス'),'食品・お菓子 ギフト・花')
+  color=cat(q('クロスの新色が登場','サイズ15cm×15cm の新色を含めた4カラー Amazonで詳細を見る 楽天市場で詳細を見る https://www.amazon.co.jp/stores/test https://www.rakuten.ne.jp/test','商品サービス'),'日用品・生活雑貨')
+  package=cat(q('HY商品1kgサイズ発売','新しい1kgサイズを発売。1kg・588gのすべての味。商品概要 内容量 1kg 価格 5480円 発売日 2026年12月22日 公式オンラインストア 栄養成分 会社概要 会社名:株式会社テスト 設立:2020年12月21日','商品サービス'),'ダイエット・健康食品・サプリメント')
+  for a,reason in [(book,'routine_book_catalogue_v6'),(book2,'routine_book_catalogue_v6'),(food,'routine_packaged_food_v6'),(color,'routine_colour_variant_v6'),(package,'routine_package_size_v6')]:
+   self.assertEqual(s.explain(a)['reason'],reason)
+   for fact in ('新店舗を開設しました。','市の公共事業を受注しました。','資金調達を実施。','自主回収を発表。','病気の治療を開始。','行政との協定を締結。','新しいストアを開設。','サービスの提供開始。','会社を設立した。','事業拡大を発表。','株式取得を行った。','新たな販路を確立。','不正アクセスを受けた。'):
+    # Material fact anywhere in the full body overrides the routine purpose.
+    modified=a|{'body':a['body'].replace('すべての画像',fact+' すべての画像')}
+    self.assertIsNone(s.explain(modified), (reason,fact))
+   self.assertIsNone(s.explain(a|{'body_kind':'rss_summary'}))
+   self.assertIsNone(s.explain(a|{'source_url':'https://other.example/main/html/rd/p/000000001.000000999.html'}))
+  for phrase in ('常設店舗情報','営業時間','4枚入','1,495円','発売日','商品名'):
+   self.assertIsNone(s.explain(food|{'body':food['body'].replace(phrase,'')}),phrase)
+  self.assertIsNone(s.explain(food|{'body':food['body'].replace('2011年12月15日','2026年12月15日')}))
+  self.assertIsNone(s.explain(food|{'body':food['body'].replace('会社概要','発表内容')}))
+  for phrase in ('定価','ISBN','発行所','発売日'):
+   self.assertIsNone(s.explain(book|{'body':book['body'].replace(phrase,'')}),phrase)
+  for phrase in ('楽天市場で詳細を見る','15cm×15cm'):
+   self.assertIsNone(s.explain(color|{'body':color['body'].replace(phrase,'')}),phrase)
+  self.assertIsNone(s.explain(package|{'body':package['body'].replace('1kg・588gのすべての味','新規処方の味')}))
+  # Integration: archive and queue remain intact; paid API is unavailable.
+  db={'one':item(food),'two':copy.deepcopy(item(food))}
+  stats=s.triage(db,lambda _:food,'now')
+  self.assertEqual(stats['machine_excluded_this_run'],2)
+  self.assertEqual(stats['waiting_ai_unique'],0)
+  self.assertEqual(s.triage(db,lambda _:food,'later')['machine_excluded_this_run'],0)
+  self.assertEqual(s.triage(db,lambda _:food,'later')['machine_requeued_this_run'],0)

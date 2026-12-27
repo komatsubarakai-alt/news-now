@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from tracking_v1 import date_time
 
 FEED='prtimes'
-VERSION=5
+VERSION=6
 WAITING={'waiting_body','ready','classified','review'}
 PROTECTED=('raw_answer','answer','event_id','previous_event_id','editorial_correction')
 def normalize(s):
@@ -108,6 +108,73 @@ def extra_proof(t,b,kind):
             if when and venue and ticket:return {'reason':'routine_entertainment_event','type':kind,'anchors':[when,venue,ticket]}
     return None
 
+# v6: distinguish a routine catalogue item from an actual corporate change.
+# A structured company-profile field is not a new announcement, but only
+# mask the label for a complete founding date at least two calendar years old.
+# All other text, including the rest of that profile, stays in the veto scan.
+def historical_profile_context(b,q):
+    stamp=date_time(q.get('date'))
+    if not stamp:return b
+    pattern=re.compile(r'(?<![\w])設立\s*[:：]\s*(\d{4})\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日|(?<![\w])設立\s*[:：]\s*(\d{4})-\d{2}-\d{2}')
+    def replace(m):
+        year=int(m[1] or m[2])
+        start=b.rfind('会社概要',max(0,m.start()-400),m.start())
+        if start < 0 or year>stamp.year-2:return m.group()
+        # Require a genuine structured profile with address/representative/name.
+        window=b[start:min(len(b),m.end()+250)]
+        if not re.search(r'会社名\s*[:：]|本社所在地\s*[:：]|所在地\s*[:：]|代表者\s*[:：]|代表取締役',window):return m.group()
+        return m.group().replace('設立','既存創業年',1)
+    return pattern.sub(replace,b)
+
+def v6_proof(t,b,kind,q):
+    if kind!='商品サービス' or MATERIAL.search(b) or TITLE_PROTECT.search(t) or EXTRA_PROTECT.search(t):return None
+    if EXTRA_PROTECT.search(historical_profile_context(b,q)):return None
+    # Extra veto for new marketplace, ownership, commercial rights, changes to
+    # an organization or material safety/health/public matters.
+    guard=r'新規(?:事業|展開|開始|開設|開業|参入|出店|契約|採用|サービス|提携|プロジェクト)|新会社|新事業|初出店|初進出|初参入|初上陸|初展開|初の販売|初めての販売|新たな販路|新しい販路|販売チャネル|独占|契約|資本(?:提携|参加|政策|増強)|株式(?:取得|譲渡|交換|売却|公開|上場)|取引停止|撤退|認証取得|認定取得|自主回収|回収対象|不具合|感染症|疾患|治療|診断|医薬|医療|患者|疾病|行政|自治体|官公庁|交通規制|防災|災害|事故|安全性|死亡|負傷|環境基準|制度|法令|政策|インフラ|公共|新たな(?:市場|会社|拠点|サービス|事業)|事業(?:を|の)?(?:開始|終了|拡大|縮小|再編)|ショップ(?:を|の)?(?:開設|開業)|ストア(?:を|の)?(?:開設|開業)'
+    if re.search(guard,t) or re.search(guard,historical_profile_context(b,q)):return None
+    meta=re.search(r'すべての画像\s+種類\s+商品サービス\s+ビジネスカテゴリ\s+([^\n]{1,100}?)\s+(?:キーワード|位置情報|関連リンク|ダウンロード)',b)
+    cat=meta[1] if meta else ''
+    if not cat or any(x in cat for x in ('政治・官公庁・地方自治体','医療・病院','医薬・製薬','交通・運輸','電気・ガス・資源・エネルギー','建設・土木')):return None
+    # Book catalogue, not a publishing venture: explicit bibliographic facts
+    # in a tight block, even when the press release omits an ISBN.
+    if '雑誌・本・出版物' in cat and re.search(r'(?:発売|刊行|重版)',t):
+        for m in re.finditer(r'書誌情報|書籍概要|書籍情報|書籍詳細|定価\s*[:：]',b):
+            block=b[max(0,m.start()-120):m.start()+400]
+            price=re.search(r'(?:定価|本体価格)\s*[:：]?\s*[\d,]+\s*円',block)
+            release=re.search(r'発売日\s*[:：]?\s*\d{4}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日',block)
+            publisher=re.search(r'(?:発行所|発行元|出版社)\s*[:：]\s*\S+',block)
+            detail=re.search(r'ISBN\s*[:：]?\s*[\d-]{10,20}',block,re.I) or (re.search(r'著者\s*[:：]',block) if 'タイトル' in block and '書誌情報' in block else None)
+            if price and release and publisher and detail:
+                return {'reason':'routine_book_catalogue_v6','type':kind,'anchors':[m.group(),price.group(),release.group(),publisher.group()[:24],detail.group()]}
+    # Packaged ordinary food item at an existing named permanent store.
+    if '食品・お菓子' in cat and re.search(r'発売|新登場',t) and '常設店舗情報' in b:
+        m=re.search(r'商品概要',b)
+        if m:
+            block=b[m.start():m.start()+450]
+            price=re.search(r'価\s*格[\]】\s:：]*[\d,]+\s*円',block)
+            detail=re.search(r'(?:内\s*容|内容量)[\]】\s:：]*\d+\s*(?:枚|個|袋|g|kg)(?:入|入り)?',block,re.I)
+            release=re.search(r'発売日[\]】\s:：]*\d{4}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日',block)
+            if price and detail and release and '商品名' in block and '営業時間' in b:
+                return {'reason':'routine_packaged_food_v6','type':kind,'anchors':['商品概要','商品名',price.group(),detail.group(),release.group(),'常設店舗情報','営業時間']}
+    # Pure colour variant of a household accessory in existing marketplaces.
+    if '日用品・生活雑貨' in cat and re.search(r'新色|新カラー|限定カラー',t) and re.search(r'登場|発売|追加',t):
+        if '新色' in b and 'サイズ' in b and re.search(r'\d+\s*cm\s*[×x]\s*\d+\s*cm',b,re.I) and 'カラー' in b and 'Amazonで詳細を見る' in b and '楽天市場で詳細を見る' in b and 'https://www.amazon.co.jp/' in b and 'https://www.rakuten.ne.jp/' in b:
+            return {'reason':'routine_colour_variant_v6','type':kind,'anchors':['新色','サイズ','カラー','Amazonで詳細を見る','楽天市場で詳細を見る']}
+    # Existing packaged nutrition SKU: only an explicitly new package size,
+    # not a launch of new product formulation or health services.
+    if 'ダイエット・健康食品・サプリメント' in cat and re.search(r'\d+(?:\.\d+)?\s*(?:kg|g)サイズ',t,re.I) and '発売' in t:
+        if re.search(r'新しい\d+(?:\.\d+)?\s*(?:kg|g)サイズ',b,re.I) and re.search(r'\d+(?:\.\d+)?\s*(?:kg|g)・\d+(?:\.\d+)?\s*(?:kg|g)のすべての味',b,re.I):
+            m=re.search(r'商品概要',b)
+            if m:
+                block=b[m.start():m.start()+450]
+                price=re.search(r'価格\s*[\d,]+\s*円',block)
+                detail=re.search(r'内容量\s*\d+(?:\.\d+)?\s*(?:kg|g)',block,re.I)
+                release=re.search(r'発売日\s*\d{4}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日',block)
+                if price and detail and release and '公式オンラインストア' in block and '栄養成分' in b:
+                    return {'reason':'routine_package_size_v6','type':kind,'anchors':['商品概要',price.group(),detail.group(),release.group(),'公式オンラインストア','栄養成分']}
+    return None
+
 def explain(q):
     """Return strict reason and proof anchors, or None (send to AI)."""
     if q.get('feed')!=FEED or q.get('body_kind')!='publisher_article_body':return None
@@ -163,7 +230,7 @@ def explain(q):
     # Existing educational activity, not a newly established program.
     if kind=='イベント' and any(x in t for x in ('看護学生','学生が','ふれあい体験')) and '授業科目' in b and 'の一環として' in b and '当日の授業' in b and '学生' in b:
         return {'reason':'routine_educational_activity','type':kind,'anchors':['授業科目','の一環として','当日の授業']}
-    return merchandise_proof(t,b,kind) or extra_proof(t,b,kind)
+    return merchandise_proof(t,b,kind) or extra_proof(t,b,kind) or v6_proof(t,b,kind,q)
 
 def totals(db):
     rows=[v for v in db.values() if v.get('row',{}).get('feed')==FEED]
