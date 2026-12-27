@@ -179,6 +179,13 @@ def normalize_docomo_pair(v,a,b,pr):
     if not isinstance(v,dict):return None
     if _docomo_distinct_incidents(a,b):
         out=dict(v,same_event='no',relation='different',earlier_id='',later_id='')
+        # The independently verified official incident dates settle identity.
+        # Preserve the raw journal, but remove repeated identical references
+        # from the normalized verdict; unknown/malformed references stay invalid.
+        for field in ('evidence_a','evidence_b'):
+            ids=out.get(field)
+            if not isinstance(ids,list) or not all(isinstance(i,str) for i in ids):return None
+            out[field]=list(dict.fromkeys(ids))
         return out if c.accept_pair(out,a,b,pr) else None
     if v.get('same_event')!='yes' or v.get('relation') not in ('changed','unchanged','context'):return None
     x,y=_docomo_report_key(a),_docomo_report_key(b)
