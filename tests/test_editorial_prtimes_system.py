@@ -131,6 +131,43 @@ class PRTimesSystem(unittest.TestCase):
   d={'a':item(a),'b':item(b)};d['b']['raw_answer']={'keep':True}
   self.assertEqual(s.triage(d,bodies.get,'now')['exact_body_keys_coalesced_this_run'],0)
 
+ def test_reemitted_exact_body_recovers_previously_moved_anchor(self):
+  a=q('新会社設立のお知らせ','新会社を設立しました。','経営情報')
+  b=a|{'date':'2026-12-27T03:00:00Z'}
+  ak,bk=p.payload_id(a),p.payload_id(b)
+  bodies={ak:a,bk:b}
+  db={'a':item(a),'b':item(b)}
+  self.assertEqual(s.triage(db,bodies.get,'first')['exact_body_keys_coalesced_this_run'],1)
+  self.assertEqual(db['b']['body_key'],ak)
+  # The feed emits the same body again after its original timestamp row was
+  # consolidated; the new row itself cannot anchor the old archive date.
+  new=item(b);new['row']['date']='2026-12-28T03:00:00Z'
+  db['new']=new
+  baseline=copy.deepcopy(db)
+  result=s.triage(db,bodies.get,'second')
+  self.assertEqual(result['exact_body_keys_coalesced_this_run'],1)
+  self.assertEqual(result['waiting_ai_unique'],1)
+  self.assertEqual(result['waiting_ai'],3)
+  self.assertEqual(result['machine_excluded_this_run'],0)
+  self.assertEqual(db['new']['body_key'],ak)
+  self.assertEqual(s.triage(db,bodies.get,'third')['exact_body_keys_coalesced_this_run'],0)
+  # Missing/altered receipt or original timestamp, changed actual body or
+  # publisher, and previous adjudication must all preserve separate queues.
+  for altered in ('missing','digest','wrong_key','date','canonical','protected','version','publisher','refs'):
+   d=copy.deepcopy(baseline);bs=copy.deepcopy(bodies)
+   rec=d['b']['prtimes_exact_body_aliases'][0]
+   if altered=='missing':d['b'].pop('prtimes_exact_body_aliases')
+   if altered=='digest':rec['body_digest']='bad'
+   if altered=='wrong_key':rec['original_body_key']='bad'
+   if altered=='date':d['b']['row']['date']='2026-12-29T03:00:00Z'
+   if altered=='canonical':rec['canonical_body_key']='bad'
+   if altered=='protected':d['new']['raw_answer']={'keep':True}
+   if altered=='version':bs[bk]['body']+='新たな業務提携を実施。'
+   if altered=='publisher':bs[bk]['publisher']='別企業'
+   if altered=='refs':bs[bk]['source_refs']=['https://example.org']
+   self.assertEqual(s.triage(d,bs.get,'later')['exact_body_keys_coalesced_this_run'],0,altered)
+   self.assertEqual(d['new']['body_key'],bk)
+
  def test_exact_duplicates_reduce_unique_ai_not_rows_when_material(self):
   a=q('新会社設立のお知らせ','新会社を設立しました。','経営情報')
   b=a|{'date':'2026-12-27T03:00:00Z'}
