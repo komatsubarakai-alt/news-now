@@ -3681,6 +3681,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
     key=payload_id(q);archive(state,q)
     db.setdefault('import:'+key,{'row':{'feed':q['feed'],'url':q['source_url'],'title':q['rss_title'],'date':q['date']},'first_seen_at':stamp,'state':'ready','body_key':key,'attempts':0})
   jma_prefiltered=prefilter_routines(db,stamp)
+  prtimes_titles=prtimes_system.title_triage(db,stamp)
   reserved=reserved_jma_backfill(state)
   ordered=[k for k in pending_order(db) if k not in reserved]
   if manual_legacy:ordered.sort(key=lambda k:not (db[k].get('operator_manual_source') and not db[k].get('attempts')))
@@ -3733,7 +3734,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  # An exact body already processed in a previous cycle needs no new AI.
  by_body={}
  for v in db.values():
-  if v.get('body_key') and v['state'] not in ('waiting_body','ready'):by_body[v['body_key']]=v
+  if v.get('body_key') and v['state'] not in ('waiting_body','ready') and not v.get('prtimes_title_machine'):by_body[v['body_key']]=v
  for v in db.values():
   prior=by_body.get(v.get('body_key'))
   if v['state']=='ready' and prior:
@@ -3773,6 +3774,8 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
     large_review+=1
  jma_stats['large_verified_review']=large_review
  prtimes_stats=prtimes_system.triage(db,lambda key:body(state,key),stamp)
+ prtimes_stats.update(prtimes_titles if collect else prtimes_system.title_triage(db,stamp))
+ prtimes_stats.update(prtimes_system.totals(db))
  atomic_save(state/'queue.json',db);atomic_save(state/'body_fingerprints.json',fingerprints);atomic_save(state/'publication_outbox.json',outbox);persist()  # Save every verified full body and machine outbox before any AI cost.
  stats={'mode':'collect' if collect else 'operator_only' if operator_fetch else 'ai_only','feed_counts':{k:sum(r['feed']==k for r in rows) for k in AUTO_KEYS} if collect else {},'failed_feeds':{k:reader.failure_reason.get(REGISTRY[k][1],'unknown') for k in failed},'parse_failed':[x['feed'] for x in issues],'verified_this_run':len(result['payload'])+sum(bool(rec.get('identity_verified')) for rec in result.get('structured_jma',{}).values()),'structured_jma_retained_this_run':len(result.get('structured_jma',{})),'jma_body_failures_this_run':jma_body_failures,'ai_classified':0,'published_updates':recovered_updates,'audit_corrected_answers':corrected,'audit_withdrawn_public_events':withdrawn,'audit_repaired_public_events':audited_visible,'audit_repaired_classifications':audited_classification,'tenth_exclusion_category_audited':tenth_exclusion,'fifth_audit_repaired_public':fifth_visible,'fifth_audit_quake_requeued':fifth_rows,'operator_verified_publications':operator_published,'operator_verified_revision_updates':operator_revised,'legacy_operator_manual_review':operator_legacy_stats,'legacy_operator_duplicates_merged':legacy_duplicate_merged,'legacy_operator_fact_repaired':legacy_fact_repaired,'legacy_operator_source_added':manual_added,'legacy_operator_publication_updates':operator_legacy_published,'legacy_migration':legacy,'jma_system':jma_stats,'jma_pairing':jma_pair_stats,'jma_machine_publication':machine_stats,'jma_collection_requests':120-reader.jma_left if collect and hasattr(reader,'jma_left') else 0,'general_collection_requests':120-reader.other_left if collect and hasattr(reader,'other_left') else 0,'jma_ai_classified':0,'jma_ai_attempted':0,'jma_ai_calls':0,'prtimes_system':prtimes_stats,'prtimes_ai_classified':0,'prtimes_ai_attempted':0,'prtimes_ai_calls':0}
  policy_revision=hashlib.sha256((c.SINGLE_PROMPT+c.PAIR_PROMPT+IDENTITY_RULES+'peer-review-v3-exact-title-and-warning-change').encode()).hexdigest()
