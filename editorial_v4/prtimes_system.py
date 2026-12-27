@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from tracking_v1 import date_time
 
 FEED='prtimes'
-VERSION=6
+VERSION=7
 WAITING={'waiting_body','ready','classified','review'}
 PROTECTED=('raw_answer','answer','event_id','previous_event_id','editorial_correction')
 def normalize(s):
@@ -240,36 +240,54 @@ def totals(db):
     unique=len({v['body_key'] for v in ready if v.get('body_key')})+sum(not v.get('body_key') for v in ready)
     return {'waiting_ai_unique':unique,'waiting_ai_duplicate_rows':len(ready)-unique,'total':len(rows),'waiting_body':counts['waiting_body'],'waiting_ai':counts['ready'],'waiting_followup':counts['classified'],'review':counts['review'],'published':counts['accepted'],'machine_excluded_total':sum(machine.values()),'machine_reasons_total':dict(machine),'other_excluded':counts['excluded']-sum(machine.values())}
 
-def group_verified(group,q):
+def group_rows_match(group,q):
     if not q or q.get('feed')!=FEED or not date_time(q.get('date')):return False
-    # RSS re-emits identical articles with updated feed timestamps. Every
-    # alias must match the exact URL and title of its verified stored body;
-    # at least one row must anchor the original archive date.
-    return (all(v['row'].get('url')==q.get('source_url') and normalize(v['row'].get('title'))==normalize(q.get('rss_title')) and date_time(v['row'].get('date')) for v in group)
-            and any(date_time(v['row'].get('date'))==date_time(q.get('date')) for v in group))
+    return all(v['row'].get('url')==q.get('source_url') and normalize(v['row'].get('title'))==normalize(q.get('rss_title')) and date_time(v['row'].get('date')) for v in group)
+
+def group_verified(group,q):
+    # A raw RSS timestamp may be repeated. The archive's own timestamp must
+    # still be represented in the group for an independent decision.
+    return group_rows_match(group,q) and any(date_time(v['row'].get('date'))==date_time(q.get('date')) for v in group)
 
 def eligible(group):
     return all(v.get('row',{}).get('feed')==FEED and v.get('state')=='ready' and v.get('reason')!='prtimes_machine_requeued_for_review' and not any(v.get(x) for x in PROTECTED) for v in group)
 
 def coalesce_exact(groups,load_body,now):
-    # Same URL AND exact publisher title, publisher, body text, source
+    # Same URL AND exact publisher title, publisher, body text and source
     # provenance. Never merge different revisions, missing bodies, or prior
     # adjudications. Preserve original archive keys on each affected row.
     candidates=defaultdict(list)
     for key,group in groups.items():
         if not eligible(group):continue
         q=load_body(key)
-        if not group_verified(group,q) or q.get('body_kind')!='publisher_article_body' or not isinstance(q.get('body'),str) or not q.get('publisher') or not q.get('rss_title') or len(q['body'])<250:continue
+        if not group_rows_match(group,q) or q.get('body_kind')!='publisher_article_body' or not isinstance(q.get('body'),str) or not q.get('publisher') or not q.get('rss_title') or len(q['body'])<250:continue
         u=urlsplit(q.get('source_url',''))
         if u.scheme!='https' or u.netloc not in ('prtimes.com','prtimes.jp') or not re.fullmatch(r'/main/html/rd/p/\d+\.\d+\.html',u.path):continue
         refs=q.get('source_refs') or [q['source_url']]
         if not isinstance(refs,list) or not all(isinstance(x,str) for x in refs):continue
-        candidates[(q['source_url'],q['rss_title'],q['publisher'],q['body'],tuple(refs))].append((date_time(q['date']),key))
-    moved=0;collapsed=0
+        candidates[(q['source_url'],q['rss_title'],q['publisher'],q['body'],tuple(refs))].append((date_time(q['date']),key,group_verified(group,q)))
+    moved,collapsed=0,0
     for identity, keys in candidates.items():
         if len(keys)<2:continue
-        keys.sort();canonical=keys[0][1];digest=hashlib.sha256(identity[3].encode()).hexdigest()
-        for _,key in keys[1:]:
+        anchored=sorted((stamp,key) for stamp,key,has_anchor in keys if has_anchor)
+        if not anchored:continue
+        canonical=anchored[0][1]
+        digest=hashlib.sha256(identity[3].encode()).hexdigest()
+        # When a previously consolidated duplicate is emitted again, its
+        # original timestamp row may already be attached to the canonical
+        # group. Recover the lost timestamp anchor ONLY from an immutable
+        # prior receipt on that exact original timestamp row, with both
+        # stored bodies independently verified and exactly identical above.
+        receipts=set()
+        for _,anchor_key in anchored:
+            for row in groups[anchor_key]:
+                row_date=date_time(row['row'].get('date'))
+                for receipt in row.get('prtimes_exact_body_aliases',[]):
+                    if not isinstance(receipt,dict):continue
+                    if receipt.get('canonical_body_key')==anchor_key and receipt.get('body_digest')==digest and receipt.get('verified_at'):
+                        receipts.add((row_date,receipt.get('original_body_key')))
+        mergeable=[key for stamp,key,has_anchor in keys if key!=canonical and (has_anchor or (stamp,key) in receipts)]
+        for key in sorted(mergeable):
             for v in groups[key]:
                 v.setdefault('prtimes_exact_body_aliases',[]).append({'original_body_key':key,'canonical_body_key':canonical,'body_digest':digest,'verified_at':now})
                 v['body_key']=canonical;moved+=1
