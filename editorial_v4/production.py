@@ -112,6 +112,10 @@ def _r06_explicit_uplift(q):
      if old is not None and name.endswith('警報') and jma_val(k,'Status')=='発表' and jma_val(old,'Name')=={'暴風雪警報':'風雪注意報','暴風警報':'強風注意報'}.get(name,name[:-2]+'注意報'):return True
  return False
 
+def _observed_numbered_weather(q):
+ txt=q.get('body','')
+ return q.get('feed')=='jma_extra' and q.get('body_kind')=='official_xml' and '気象解説情報' in txt and bool(re.search(r'第[０-９0-9一二三四五六七八九十]+号.{0,15}引き継',txt)) and (('雪の実況' in txt and '２４時間降雪量' in txt) or ('風の実況' in txt and '最大瞬間風速' in txt)) and any(x in txt for x in ('猛ふぶき','大しけ','警報級','大雪に警戒','暴風に'))
+
 def _mixed_snow_end(q):
  txt=q.get('body','')
  return q.get('feed')=='jma_extra' and q.get('body_kind')=='official_xml' and all(x in txt for x in ('雪の実況','２４時間降雪量','警報級の大雪となる可能性は低くなりました','気象解説情報','終了します'))
@@ -153,6 +157,8 @@ def _audit_route_guard(q,raw,normalized):
   return dict(normalized,category='災害',route='unresolved',source='missing_fact',case_id='',link='prior_missing',progress='changed',reason='十勝の大雪警報解除と降雪実況。別地域の高波案件とは紐付けない。')
  if q.get('feed')=='jma_extra' and q.get('body_kind')=='official_xml' and route=='out_of_scope' and '大しけとなっている所があります' in txt:
   return dict(normalized,category='災害',route='unresolved',source='missing_fact',case_id='',link='none',progress='unknown',reason='公式本文に大しけの実況あり。予報のみではない。先行警報との対応は未確定。')
+ if normalized.get('category') in ('対象外','未確定') and _observed_numbered_weather(q):
+  return dict(normalized,category='災害',route='unresolved',source='missing_fact',case_id='',link='none',progress='unknown',reason='気象解説に実測の風雪実況あり。先行報を引き継ぐだけでは同内容と断定できず、地域と現象の差分確認が必要。')
  if route=='out_of_scope' and _mixed_snow_end(q):
   return dict(normalized,category='災害',route='unresolved',source='missing_fact',case_id='',link='none',progress='unknown',reason='公式発表に降雪実況と警報級の危険度低下、解説の終了を明記。単なる予報ではない。具体的な被害・既存案件対応は未確定。')
  if _jma_prior_explicit_transition(q) and raw.get('relation')=='unknown':
@@ -3509,6 +3515,74 @@ def repair_dec28_sixth_audit(state,db,events,public,outbox,now):
  stats['tracking_answers']=1
  return stats
 
+def repair_dec28_seventh_audit(state,db,events,public,outbox,now,policy_revision):
+ # The original raw responses are immutable. Repair only exact previously
+ # adjudicated bodies, and do not overwrite newer decisions or other events.
+ run='52176747780';stats={'classification_rows':0,'classification_answers':0,'pair_answers':0,'tracking_answers':0,'withdrawals':0}
+ fields=('source_url','date','rss_title','body','feed')
+ specs={
+  10:('6a5cf25a9b14673a5c55b92b29e5d294b08ca76d895891f53e1d0db954525eae','existing_service','ordinary_promotion','対象外','not_applicable','通常の自転車用ヘルメットの新製品販売告知。既存サービスではなく通常商品販促。青切符導入は背景情報。'),
+  11:('e469511c2e838d4459b5d820221a9425a6ec125b785663f2296e82c1cf12a716','actual_change','actual_change','災害','prior_changed','島根県の大雪警報は県単位で継続、隠岐で発表。波浪警報は注意報に引下げ。過去地震の暫定基準の注記は今回の新規変更ではない。'),
+  12:('2e8a03bf87d732cafbb225bc4badb1aae7f560fb7c1f95bfb5af591acaf043c2','policy_milestone','existing_service','対象外','not_applicable','特定創業支援等事業の既存制度の概要・申請手続の案内。令和7年4月の位置付けは過去の事実で、今回の制度変更ではない。'),
+  15:('06d313f074777e0648320055fb58092f7cf45e793e24cb2b76fe3d65e6f80098','prior_report','uncertain','災害','unknown','釧路・根室の暴風雪・高波・大雪の第3号。実測された風・積雪量が記載され、前号を引き継ぐだけで同内容とは判断できない。沖縄の高波案件とは別地域。先行第2号との変化は未確定。'),
+ }
+ for seq,(key,old_basis,basis,category,relation,note) in specs.items():
+  audit=_exact_audit(state,seq,'classification',run=run);q=body(state,key)
+  if not audit or not q:continue
+  req,answers=audit;raw=answers.get(req.get('id'));group=[v for v in db.values() if v.get('body_key')==key]
+  if not(raw and raw.get('fact_basis')==old_basis and not raw.get('case_id') and payload_id(req)==key and all(q.get(k)==req.get(k) for k in fields) and group and all(v.get('raw_answer')==raw and v.get('state') in ('review','classified','ready','excluded') and not(v.get('event_id') or v.get('previous_event_id') or v.get('editorial_correction') or v.get('dec28_seventh_audit')) for v in group)):continue
+  proof=c.proof_candidates(req);ids=raw.get('evidence_ids',[])
+  if seq==11:
+   w=warning_facts(q)
+   if not w or not any(x['kind']=='大雪警報' and x['status']=='発表' and x['area']=='隠岐' for x in w[0]) or not any(x['kind']=='波浪注意報' and x['status']=='警報から注意報' for x in w[0]) or not any(x['kind']=='大雪警報' and x['status']=='継続' and x['area']=='島根県' for x in w[0]):continue
+   ids=[i for i,t in proof.items() if ('大雪に警戒' in t or '警報・注意報種別に変化有' in t)]
+  if seq==15:
+   if not _observed_numbered_weather(q):continue
+   ids=[i for i,t in proof.items() if any(x in t for x in ('雪の実況','風の実況','２４時間降雪量','羅臼','２７．３メートル','第２号'))]
+  if not ids:continue
+  corrected=dict(raw,category=category,fact_basis=basis,relation=relation,case_id='',reason=note,evidence_ids=ids)
+  answer=c.editorial_answer(corrected,req,proof)
+  if not answer:continue
+  if seq==11:answer=dict(answer,route='unresolved',source='missing_fact',link='prior_missing',progress='changed')
+  for v in group:
+   v['dec28_seventh_audit']={'run':run,'sequence':seq,'original_response':copy.deepcopy(raw),'previous_answer':copy.deepcopy(v.get('answer')),'corrected_response':corrected,'at':now.isoformat()}
+   v.update(answer=answer,state='excluded' if category=='対象外' else 'review',reason='operator_verified_'+basis if category=='対象外' else 'prior_case_missing' if seq==11 else 'unresolved')
+   if isinstance(v.get('review_retry'),dict):v['review_retry']['policy_revision']=policy_revision
+   stats['classification_rows']+=1
+  stats['classification_answers']+=1
+ # Pair decisions are archived with correctly allocated evidence A/B and
+ # chronology. The already completed public outage is not reopened.
+ marker=state/'pair_audit_repairs'/(run+'-1.json');existing=load(marker,{'run':run,'pairs':[]});pairs=existing['pairs'];done={v['sequence'] for v in pairs}
+ for seq in (3,4,9):
+  if seq in done:continue
+  a=_exact_audit(state,seq,'comparison',run=run)
+  if not a:continue
+  inputs,raw=a
+  if not isinstance(inputs,list) or len(inputs)!=2:continue
+  saved=[body(state,payload_id(q)) for q in inputs]
+  if any(not old or any(old.get(k)!=q.get(k) for k in fields) for q,old in zip(inputs,saved)):continue
+  fixed=docomo_verified_pair(*inputs,{q['id']:c.proof_candidates(q) for q in inputs})
+  if not fixed or fixed==raw:continue
+  pairs.append({'sequence':seq,'original_response':raw,'corrected_verdict':fixed,'input_body_ids':[q['id'] for q in inputs]});stats['pair_answers']+=1
+ if stats['pair_answers']:
+  marker.parent.mkdir(parents=True,exist_ok=True);atomic_save(marker,existing)
+ # Retrospective award congratulation and past-year support experience are
+ # not a dated new company decision. Withdraw only this exact single-body
+ # event and retain its immutable classification and tracking records.
+ key='e902dd2cf038906444620a5754672142c76c4b190d605b5128d3c103cf73be73';eid='6e01f1c6-f962-57e3-824a-16b722221dbe'
+ a=_exact_audit(state,5,'classification',run=run);t=_exact_audit(state,6,'tracking',run=run);q=body(state,key)
+ if not a or not t or not q:return stats
+ req,answers=a;ti,tr=t;raw=answers.get(req.get('id'));group=[v for v in db.values() if v.get('body_key')==key]
+ if not(raw and raw.get('fact_basis')=='material_decision' and raw.get('category')=='企業・組織' and raw.get('relation')=='first_report' and payload_id(req)==key and all(q.get(k)==req.get(k) for k in fields) and all(x in q['body'] for x in ('2002年から20年以上','改めてお祝いを申し上げます','2026年にはGPUノード2台とファイルサーバー2台を増設','今後も研究の進展に合わせた増設を予定')) and ti.get('current_article')==source_full(event_article(q)) and tr.get('relation')=='new_event' and group and all(v.get('raw_answer')==raw and v.get('state')=='accepted' and v.get('event_id')==eid and not v.get('dec28_seventh_audit') for v in group)):return stats
+ e=next((v for v in events if v.get('event_id')==eid),None);pub=next((v for v in public if v.get('event_id')==eid),None);priv=load(state/'tracking'/(eid+'.json'),None);o=outbox.get(eid)
+ if not (e and pub==e and priv and o and o.get('status') not in ('conflict','withdrawn_editorial') and all([x.get('verified_body_key') for x in v.get('articles',[])]==[key] and not v.get('merged_into') and v.get('latest')==tr.get('latest') for v in (e,pub,priv,o.get('event')) if v is not None)):return stats
+ note='受賞への祝辞と2002年以降の支援実績を紹介する広報。年内増設は実績紹介であり今回の新しい重要な決定・実施日・契約を確定できない。'
+ for v in group:
+  v['dec28_seventh_audit']={'run':run,'sequence':5,'tracking_sequence':6,'original_response':copy.deepcopy(raw),'original_tracking_response':copy.deepcopy(tr),'previous_answer':copy.deepcopy(v.get('answer')),'corrected_fact_basis':'other_non_event','at':now.isoformat()}
+  v['previous_event_id']=v.pop('event_id');v.update(state='excluded',reason='operator_verified_retrospective_promotion',answer=dict(v.get('answer') or {},category='対象外',route='out_of_scope',case_id='',peer_id='',link='none',source='not_needed',progress='not_applicable',reason=note));v.pop('peer_decision',None);stats['classification_rows']+=1
+ e.update(publication_status='held',publication_reason=note);public[:]=[v for v in public if v.get('event_id')!=eid];o['status']='withdrawn_editorial';stats['withdrawals']=1;stats['classification_answers']+=1;stats['tracking_answers']=1
+ return stats
+
 def fourth_audit_corrections(state,db,events,public,outbox,now):
  count=sum(correct_verified_tracking_event(state,db,events,public,outbox,spec,now) for spec in _FOURTH_TRACKING_AUDIT)
  key='ea04b6c9c357cf38838e575324a6eeb73186fe87bce6b81e2464f05443805c91'
@@ -4044,6 +4118,9 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  stats['sixth_tracking_audit_repaired']=correct_verified_tracking_event(state,db,events,public,outbox,_COPROS_TRACKING_SPEC,now,run=_SIXTH_INITIAL_RUN,exact_feed='prtimes')
  stats['seventh_initial_route_audit_repaired']=repair_seventh_initial_route_audit(state,db,now,policy_revision)
  stats['seventh_tracking_audit_repaired']=sum(correct_verified_tracking_event(state,db,events,public,outbox,spec,now,run=_SEVENTH_INITIAL_RUN,exact_feed=feed) for feed,spec in _SEVENTH_TRACKING_SPECS)
+ stats['dec28_seventh_audit_repaired']=repair_dec28_seventh_audit(state,db,events,public,outbox,now,policy_revision)
+ if any(stats['dec28_seventh_audit_repaired'].values()):
+  persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['dec28_seventh_audit_repaired']['withdrawals'])
  stats['dec28_sixth_audit_repaired']=repair_dec28_sixth_audit(state,db,events,public,outbox,now)
  if any(stats['dec28_sixth_audit_repaired'].values()):
   persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['dec28_sixth_audit_repaired']['tracking_answers'])
