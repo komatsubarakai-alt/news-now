@@ -112,11 +112,22 @@ def _r06_explicit_uplift(q):
      if old is not None and name.endswith('警報') and jma_val(k,'Status')=='発表' and jma_val(old,'Name')==name[:-2]+'注意報':return True
  return False
 
+def _mixed_snow_end(q):
+ txt=q.get('body','')
+ return q.get('feed')=='jma_extra' and q.get('body_kind')=='official_xml' and all(x in txt for x in ('雪の実況','２４時間降雪量','警報級の大雪となる可能性は低くなりました','気象解説情報','終了します'))
+
+def _routine_existing_software_update(q):
+ txt=q.get('body','')
+ # Existing product feature enhancement under unchanged plan, not a new
+ # commercial service/business. Keep ambiguous or material developments.
+ if q.get('feed')!='prtimes' or q.get('body_kind')!='publisher_article_body':return False
+ return all(x in txt for x in ('従来の','今回のアップデート','本機能','プランで','無料トライアル','機能')) and not re.search(r'新事業|新規事業|新会社|資金調達|買収|事業譲渡|資本業務提携|業務提携|新規契約|提供終了|撤退|行政処分|自主回収|システム障害|実証実験|新たな事業|新サービスの提供|新規サービスの提供',txt)
+
 def _audit_route_guard(q,raw,normalized):
  txt=q.get('body','');route=normalized.get('route')
  if q.get('feed')=='jma_extra' and q.get('body_kind')=='official_xml' and route=='out_of_scope' and '大しけとなっている所があります' in txt:
   return dict(normalized,category='災害',route='unresolved',source='missing_fact',case_id='',link='none',progress='unknown',reason='公式本文に大しけの実況あり。予報のみではない。先行警報との対応は未確定。')
- if q.get('feed')=='jma_extra' and q.get('body_kind')=='official_xml' and route=='out_of_scope' and all(x in txt for x in ('雪の実況','２４時間降雪量','警報級の大雪となる可能性は低くなりました','気象解説情報')) and '終了します' in txt:
+ if route=='out_of_scope' and _mixed_snow_end(q):
   return dict(normalized,category='災害',route='unresolved',source='missing_fact',case_id='',link='none',progress='unknown',reason='公式発表に降雪実況と警報級の危険度低下、解説の終了を明記。単なる予報ではない。具体的な被害・既存案件対応は未確定。')
  if _r06_explicit_uplift(q) and raw.get('relation')=='unknown':
   return dict(normalized,category='災害',route='unresolved',source='missing_fact',case_id='',link='prior_missing',progress='changed',reason='公式R06の注意報から警報への明示的引上げ。既存の警戒状態の変化、案件ID未確定。')
@@ -127,6 +138,8 @@ def _audit_route_guard(q,raw,normalized):
    return dict(normalized,category='インフラ・地域',route='related_candidate',source='sufficient',link='prior_missing',progress='unchanged',case_id='',reason='公式の前報から更新なし。既知の障害継続報であり実変更ではない。')
  if q.get('feed')=='prtimes' and route=='new_candidate' and 'ローダウンキット' in q.get('rss_title','') and all(x in txt for x in ('価格(税込)','品番','発売中')) and not any(x in txt for x in ('リコール','自主回収','製品事故','事業譲渡','事業買収')):
   return dict(normalized,route='unresolved',source='missing_fact',case_id='',link='none',progress='unknown',reason='通常の車種専用用品の製品告知。社会的・組織的に重要な新事実の根拠を要確認。')
+ if route=='new_candidate' and _routine_existing_software_update(q):
+  return dict(normalized,route='unresolved',source='missing_fact',case_id='',link='none',progress='unknown',reason='既存製品の機能アップデート。重要な事業・組織の新事実の根拠を要確認。')
  return normalized
 
 def classify(q,ask_fn):
@@ -138,7 +151,12 @@ def classify(q,ask_fn):
  # The already verified official mixed/release status cannot be a first
  # report. Restrict only the relation enumeration, not publication proof.
  if hint and prior_status:fmt['schema']['properties'][q['id']]['properties']['relation']['enum']=['prior_changed','unknown']
- ans=ask_fn({'model':c.entry.MODEL,'instructions':c.SINGLE_PROMPT+'\n【回答前の短い再確認】通常の物品・車種専用部品・用品の発売告知は重要な組織変更ではない。製品の価格・品番・発売日だけならordinary_promotion＋対象外。前報から更新なしはprior_report＋prior_unchanged。完全復旧はactual_change＋prior_changed（案件ID不明でも）。実況の大しけや降雪実況を見込みだけとしない。警報級の危険度低下と解説終了を含む実測報は前事案の関係を確認し、予報のみと誤除外しない。通信障害の後報に「前報から更新なし」とあれば、同じ部分復旧を再掲していてもprior_report＋prior_unchangedとする。R06のLastKindが注意報でKindが警報の発表ならprior_changed。','input':dump(q|{'evidence_candidates':proof}|({'official_quake_event_id':i} if (i:=earthquake_identity(q)) else {})|({'verified_warning_change':hint} if hint else {})),'text':{'format':fmt}})
+ fields=fmt['schema']['properties'][q['id']]['properties']
+ if _r06_explicit_uplift(q):
+  fields['relation']['enum']=['prior_changed'];fields['fact_basis']['enum']=['actual_change'];fields['category']['enum']=['災害']
+ if _mixed_snow_end(q):
+  fields['fact_basis']['enum']=['observed_event','actual_change','prior_report','uncertain'];fields['category']['enum']=['災害','未確定'];fields['relation']['enum']=['prior_changed','prior_context','prior_unchanged','unknown']
+ ans=ask_fn({'model':c.entry.MODEL,'instructions':c.SINGLE_PROMPT+'\n【回答前の短い再確認】通常の物品・車種専用部品・用品の発売告知は重要な組織変更ではない。製品の価格・品番・発売日だけならordinary_promotion＋対象外。前報から更新なしはprior_report＋prior_unchanged。完全復旧はactual_change＋prior_changed（案件ID不明でも）。実況の大しけや降雪実況を見込みだけとしない。警報級の危険度低下と解説終了を含む実測報は前事案の関係を確認し、予報のみと誤除外しない。通信障害の後報に「前報から更新なし」とあれば、同じ部分復旧を再掲していてもprior_report＋prior_unchangedとする。R06のLastKindが注意報でKindが警報の発表ならprior_changed。既存ソフトウェアの機能拡張・名称変更・既存料金プラン内のアップデートは新たな事業や独立サービス開始と区別し、重要な組織・事業の変更がなければexisting_service又はordinary_promotion、対象外。','input':dump(q|{'evidence_candidates':proof}|({'official_quake_event_id':i} if (i:=earthquake_identity(q)) else {})|({'verified_warning_change':hint} if hint else {})),'text':{'format':fmt}})
  raw=ans.get(q['id']);normalized=c.editorial_answer(raw,q,proof)
  if normalized is None:raise ValueError('format_or_evidence_invalid')
  normalized,_=guard_new_candidate(q,normalized)
@@ -3258,6 +3276,55 @@ def repair_dec28_third_audit(state,db,now,policy_revision):
    marker.parent.mkdir(parents=True,exist_ok=True);atomic_save(marker,{'run':run,'pairs':pairs});stats['pair_answers']=3
  return stats
 
+def repair_dec28_fourth_audit(state,db,events,public,outbox,now,policy_revision):
+ run='52154763691';stats={'classification_rows':0,'product_rows':0,'product_withdrawals':0,'pair_answers':0}
+ # Preserve the exact original journal after source equality.
+ for seq,basis,rel in ((1,'routine_forecast','not_applicable'),(13,'actual_change','unknown')):
+  audit=_exact_audit(state,seq,'classification',run=run)
+  if not audit:continue
+  req,answers=audit;key=payload_id(req);q=body(state,key);raw=answers.get(req.get('id'))
+  if not q or not raw or (raw.get('fact_basis'),raw.get('relation'))!=(basis,rel) or any(q.get(k)!=req.get(k) for k in ('source_url','date','rss_title','body','feed')):continue
+  if not (_mixed_snow_end(q) if seq==1 else _r06_explicit_uplift(q)):continue
+  group=[v for v in db.values() if v.get('body_key')==key]
+  if not group or any(v.get('dec28_fourth_audit') or v.get('event_id') or v.get('previous_event_id') or v.get('raw_answer')!=raw or v.get('state') not in ('excluded','review','classified','ready') for v in group):continue
+  ans=c.editorial_answer(raw,req,c.proof_candidates(req))
+  if ans is None:continue
+  fixed=_audit_route_guard(req,raw,ans)
+  if fixed==ans:continue
+  for v in group:
+   v['dec28_fourth_audit']={'run':run,'sequence':seq,'previous_answer':copy.deepcopy(v.get('answer')),'original_ai_answer':copy.deepcopy(raw),'corrected_fact_basis':'uncertain' if seq==1 else 'actual_change','corrected_relation':'unknown' if seq==1 else 'prior_changed'}
+   v.update(state='review',reason='prior_case_missing',answer=fixed)
+   if isinstance(v.get('review_retry'),dict):v['review_retry']['policy_revision']=policy_revision
+   stats['classification_rows']+=1
+ seq=21;eid='0038e5a0-c822-5ede-bbb4-417600b78d87';key='1979b411b8319319d62e1ca13e724e3bf52fbe276bc0827058064752d142a857'
+ audit=_exact_audit(state,seq,'classification',run=run);q=body(state,key)
+ if audit and q:
+  req,answers=audit;raw=answers.get(req.get('id'));group=[v for v in db.values() if v.get('body_key')==key]
+  if (raw and (raw.get('fact_basis'),raw.get('category'),raw.get('relation'),raw.get('case_id'))==('material_decision','企業・組織','first_report','') and payload_id(req)==key and all(q.get(k)==req.get(k) for k in ('source_url','date','rss_title','body','feed')) and _routine_existing_software_update(q) and group and all(v.get('raw_answer')==raw and v.get('state')=='accepted' and v.get('event_id')==eid for v in group)):
+   e=next((v for v in events if v.get('event_id')==eid),None);pub=next((v for v in public if v.get('event_id')==eid),None);private=load(state/'tracking'/(eid+'.json'),None);o=outbox.get(eid)
+   if private and e and o and o.get('status')!='conflict' and all([a.get('verified_body_key') for a in item.get('articles',[])]==[key] and not item.get('merged_into') for item in (private,e,pub,o.get('event')) if item is not None):
+    note='既存のATgo比較機能の名称変更・機能拡張。既存料金プランで提供される製品更新であり、重要な新事業・組織変更の根拠なし。'
+    for v in group:
+     v['dec28_fourth_audit']={'run':run,'sequence':seq,'previous_answer':copy.deepcopy(v.get('answer')),'original_ai_answer':copy.deepcopy(raw),'corrected_fact_basis':'existing_service'}
+     v['previous_event_id']=v.pop('event_id');v.update(state='excluded',reason='operator_verified_existing_service',answer=dict(v.get('answer') or {},category='対象外',route='out_of_scope',case_id='',peer_id='',link='none',source='not_needed',progress='not_applicable',reason=note));v.pop('peer_decision',None);stats['product_rows']+=1
+    e.update(publication_status='held',publication_reason=note);public[:]=[v for v in public if v.get('event_id')!=eid];o['status']='withdrawn_editorial';stats['product_withdrawals']=1
+ marker=state/'pair_audit_repairs'/(run+'-1.json')
+ if not marker.exists():
+  pairs=[]
+  for seq in (10,19):
+   a=_exact_audit(state,seq,'comparison',run=run)
+   if not a:continue
+   inputs,raw=a
+   if len(inputs)!=2 or any(not x.get('id','').startswith('peer_') for x in inputs):continue
+   stored=[body(state,x['id'][5:]) for x in inputs]
+   if any(not q or any(q.get(k)!=x.get(k) for k in ('source_url','date','rss_title','body','feed')) for q,x in zip(stored,inputs)):continue
+   if not _docomo_distinct_incidents(*inputs):continue
+   proof={x['id']:c.proof_candidates(x) for x in inputs};fixed=normalize_docomo_pair(raw,*inputs,proof)
+   if fixed is not None and fixed!=raw:pairs.append({'sequence':seq,'original_response':raw,'corrected_verdict':fixed,'input_body_ids':[x['id'] for x in inputs]})
+  if len(pairs)==2:
+   marker.parent.mkdir(parents=True,exist_ok=True);atomic_save(marker,{'run':run,'pairs':pairs});stats['pair_answers']=2
+ return stats
+
 def fourth_audit_corrections(state,db,events,public,outbox,now):
  count=sum(correct_verified_tracking_event(state,db,events,public,outbox,spec,now) for spec in _FOURTH_TRACKING_AUDIT)
  key='ea04b6c9c357cf38838e575324a6eeb73186fe87bce6b81e2464f05443805c91'
@@ -3793,6 +3860,9 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  stats['sixth_tracking_audit_repaired']=correct_verified_tracking_event(state,db,events,public,outbox,_COPROS_TRACKING_SPEC,now,run=_SIXTH_INITIAL_RUN,exact_feed='prtimes')
  stats['seventh_initial_route_audit_repaired']=repair_seventh_initial_route_audit(state,db,now,policy_revision)
  stats['seventh_tracking_audit_repaired']=sum(correct_verified_tracking_event(state,db,events,public,outbox,spec,now,run=_SEVENTH_INITIAL_RUN,exact_feed=feed) for feed,spec in _SEVENTH_TRACKING_SPECS)
+ stats['dec28_fourth_audit_repaired']=repair_dec28_fourth_audit(state,db,events,public,outbox,now,policy_revision)
+ if any(stats['dec28_fourth_audit_repaired'].values()):
+  persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['dec28_fourth_audit_repaired']['product_withdrawals'])
  stats['dec28_third_audit_repaired']=repair_dec28_third_audit(state,db,now,policy_revision)
  if any(stats['dec28_third_audit_repaired'].values()):persist()
  stats['dec28_second_audit_repaired']=repair_dec28_second_audit(state,db,events,public,outbox,now,policy_revision)
