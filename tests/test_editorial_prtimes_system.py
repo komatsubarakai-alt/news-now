@@ -225,3 +225,63 @@ class PRTimesSystem(unittest.TestCase):
   self.assertEqual(stats['waiting_ai_unique'],0)
   self.assertEqual(s.triage(db,lambda _:food,'later')['machine_excluded_this_run'],0)
   self.assertEqual(s.triage(db,lambda _:food,'later')['machine_requeued_this_run'],0)
+
+class PRTimesTitleOnly(unittest.TestCase):
+ def test_title_proof_four_categories(self):
+  for title,expected in (
+   ('年末年始セール開催','title_promotion'),
+   ('アニメ作品全話見放題配信開始','title_entertainment'),
+   ('無料ウェビナー開催のお知らせ','title_routine_event'),
+   ('人気商品ランキングを発表','title_routine_ranking')):
+   a=q(title,'本文は未取得')
+   row=item(a)['row']
+   self.assertEqual(s.title_proof(row)['reason'],expected)
+   self.assertIsNone(s.title_proof(row|{'feed':'stv'}))
+   self.assertIsNone(s.title_proof(row|{'url':'https://other.test/'}))
+ def test_important_and_ambiguous_titles_preserved(self):
+  for title in (
+   '新店舗オープン記念 半額キャンペーン',
+   '新規サービス開始と無料ウェビナー開催',
+   '企業買収を発表、人気商品ランキングを公開',
+   '自治体主催の無料セミナー開催',
+   '群馬県主催「空モビリティセミナー」に登壇',
+   '系統用蓄電所のプロジェクトを読み解くウェビナーを開催',
+   '医師アンケート調査の提供を開始',
+   '新型端末の自主回収とタイムセール',
+   '鉄道運休のお知らせと特別キャンペーン',
+   '新しい製品を発売',
+   'ウェビナー開催予定と事業参入',
+   '商品ランキングに掲載された会社が破産'):
+   self.assertIsNone(s.title_proof(item(q(title,'本文'))['row']),title)
+ def test_preserve_preexisting_archive_and_recheck(self):
+  a=q('年末年始セール開催','本文保全')
+  one=item(a);two=copy.deepcopy(one);two.pop('body_key');two['state']='waiting_body'
+  db={'one':one,'two':two}
+  before=one['body_key']
+  result=s.title_triage(db,'now')
+  self.assertEqual((result['title_ai_wait_removed'],result['title_body_wait_removed'],result['title_ai_unique_removed']),(1,1,1))
+  self.assertEqual(one['body_key'],before);self.assertEqual(two['row']['title'],a['rss_title'])
+  self.assertEqual(s.title_triage(db,'later')['title_excluded_this_run'],0)
+  two['prtimes_title_machine']['anchor']='bad'
+  self.assertEqual(s.title_triage(db,'later')['title_requeued_this_run'],1)
+  self.assertEqual(two['state'],'waiting_body')
+  self.assertEqual(s.title_triage(db,'next')['title_excluded_this_run'],0)
+ def test_protect_ambiguous_revision_and_prior_answer(self):
+  a=q('年末年始セール開催','本文')
+  one=item(a);two=copy.deepcopy(one);two['row']['title']='新店舗開業'
+  for protected in (two,copy.deepcopy(one)|{'state':'classified'},copy.deepcopy(one)|{'raw_answer':{'keep':True}}):
+   db={'one':copy.deepcopy(one),'other':protected}
+   self.assertEqual(s.title_triage(db,'now')['title_excluded_this_run'],0)
+ def test_production_title_exclusion_no_paid_call(self):
+  a=q('年末年始セール開催','本文未取得')
+  with tempfile.TemporaryDirectory() as d:
+   cwd=os.getcwd()
+   try:
+    os.chdir(d);state=Path('state');key=p.archive(state,a)
+    p.atomic_save(state/'queue.json',{'one':item(a)})
+    r=p.run(state,collect=False,allow_ai=False,ask_fn=lambda _:self.fail('unexpected AI call'))
+    saved=json.loads((state/'queue.json').read_text())['one']
+    self.assertEqual(saved['state'],'excluded');self.assertEqual(p.body(state,key),a)
+    self.assertEqual(r['prtimes_system']['title_ai_wait_removed'],1)
+    self.assertEqual(r['prtimes_ai_calls'],0)
+   finally:os.chdir(cwd)

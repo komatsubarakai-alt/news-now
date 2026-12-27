@@ -1,8 +1,8 @@
-"""Conservative PR TIMES full-body intake lane.
+"""Conservative PR TIMES intake lane with explicit headline exception.
 
 Only explicit routine promotions/announcements may be excluded without AI.
 The source's release category is corroborating metadata, never enough alone.
-Preserve the complete verified body and decision evidence; all ambiguous or
+Preserve received RSS and all verified bodies and decision evidence; all ambiguous or
 material news remains in the existing paid classification and tracking route.
 """
 import hashlib,re,unicodedata
@@ -232,13 +232,93 @@ def explain(q):
         return {'reason':'routine_educational_activity','type':kind,'anchors':['授業科目','の一環として','当日の授業']}
     return merchandise_proof(t,b,kind) or extra_proof(t,b,kind) or v6_proof(t,b,kind,q)
 
+# Explicit owner-approved exception: narrowly recognizable non-news in an
+# official PR TIMES headline. This never publishes or infers a news category.
+# Unknown or potentially material titles stay on the existing full-body route.
+TITLE_VERSION=1
+TITLE_VETO=re.compile(
+    r'展開開始|提供開始|提供を開始|提供終了|運用開始|開始予定|創業|創立|新ブランド|新レーベル|新プラットフォーム|'
+    r'設立|開設|開業|オープン|開店|閉店|拠点|移転|閉鎖|進出|参入|販路|事業|新規|契約|提携|協定|連携|共同研究|共同開発|共同実証|'
+    r'実証|研究成果|発明|特許|認証|規制|法令|法改正|政策|制度|行政|官公庁|自治体|公共|'
+    r'医療|医師|医薬|患者|治療|感染|健康被害|安全性|防災|災害|地震|水害|事故|被害|回収|リコール|'
+    r'交通|鉄道|航空|道路|インフラ|停電|障害|復旧|運休|不正|漏えい|流出|訴訟|判決|'
+    r'資本|株式|上場|決算|業績|人事|役員|合併|買収|倒産|破産|破綻|撤退|寄付|寄贈|支援|'
+    r'値上げ|値下げ|料金改定|価格改定|初参|初進|初上陸|初出店|独占契約|権利取得|募集開始|採用|'
+    r'終了|中止|延期|休止|公表|統計|調査結果.*(?:経済|雇用|住宅|被害|市場|物価|賃金|労働)|'
+    r'市場規模|売上|流通額|経済動向|社会課題|実態調査|蓄電|発電|送電|電力|エネルギー|水道|ガス供給|港湾|空港|モビリティ|拡充|新設|初実施|新技術|\S{1,8}(?:都|道|府|県|市|町|村)(?:主催|共催|後援)|地政学|安全保障',re.I)
+TITLE_PATTERNS=(
+    ('title_promotion',r'タイムセール|(?:年末年始|年末|新春|初売り|クリスマス|ブラックフライデー)\s*(?:限定)?セール|'
+     r'(?:半額|\d{1,3}\s*%\s*(?:OFF|オフ)|割引|クーポン|プレゼント|ギフトカード|購入者限定|抽選で.{0,30}当たる).{0,60}キャンペーン|'
+     r'キャンペーン.{0,60}(?:半額|\d{1,3}\s*%\s*(?:OFF|オフ)|割引|クーポン|プレゼント|ギフトカード|抽選)|'
+     r'福袋.{0,30}(?:発売|販売|予約|登場)|限定(?:グッズ|カラー|コスメ).{0,40}(?:発売|販売|登場)|'
+     r'(?:新色|新カラー|色違い).{0,30}(?:発売|販売|登場)|'
+     r'(?:ぬいぐるみ|アクリルスタンド|キーホルダー|キャラクターグッズ|オリジナルグッズ|コラボグッズ).{0,60}(?:発売|販売|登場)|'
+     r'(?:香水|フレグランス|イヤーパッド|アロマディフューザー|焼肉グリルプレート|家電|化粧品|リップ|スキンケア|ハンドクリーム|チョコレート|クッキー|アイスクリーム|定食|イヤホン|ヘッドホン|パジャマ|バッグ|アクセサリー).{0,45}(?:新発売|発売決定|を発売|販売開始|新登場)'),
+    ('title_entertainment',r'(?:単行本|コミックス|文庫|書籍|小説|写真集|漫画|マンガ|雑誌|アルバム|シングルCD|ライブDVD|イメージDVD).{0,65}(?:発売|刊行|重版|配信)|'
+     r'重版(?:決定|出来)|(?:第\d+話|全話|全エピソード|見放題|ドラマ|TVアニメ|アニメ作品|サウンドトラック|オリジナル曲|楽曲).{0,60}(?:配信|放送|公開)|'
+     r'(?:ミュージックビデオ|リリックビデオ|MV).{0,30}(?:公開|解禁)|LINEスタンプ.{0,30}(?:配信|発売|販売)|'
+     r'(?:アニメ|ドラマ|映画).{0,30}(?:配信ラインナップ|放送ラインナップ)|'
+     r'(?:ジャケット写真|アーティスト写真|収録曲|収録詳細).{0,40}(?:公開|解禁|発表)'),
+    ('title_routine_event',r'(?:無料ウェビナー|無料セミナー|ウェビナー|セミナー|講座|講演会).{0,60}(?:開催|開講|参加受付|申込|申し込|登壇|再放送)|'
+     r'(?:開催|開講|参加受付|申込|申し込|登壇|再放送).{0,60}(?:ウェビナー|セミナー|講座|講演会)|'
+     r'(?:サイン会|ファンミーティング|発売記念イベント|ライブ公演|チケット先行).{0,40}(?:開催|受付|販売|決定)'),
+    ('title_routine_ranking',r'(?:人気|おすすめ|満足度|口コミ|好感度|売れ筋|商品|作品|サイト|サービス).{0,45}ランキング.{0,40}(?:発表|公開|選定|受賞|獲得|選出)|'
+     r'ランキング.{0,40}(?:最優秀サイト|最高評価|第1位|1位を獲得|部門で1位|トップ10)|'
+     r'(?:趣味|好み|推し|プレゼント|ギフト|年末年始|クリスマス|お正月|掃除|食べ物|ファッション).{0,45}(?:アンケート|意識調査|調査結果)'),
+)
+def title_proof(row):
+    if row.get('feed')!=FEED or not date_time(row.get('date')) or not isinstance(row.get('title'),str):return None
+    u=urlsplit(row.get('url',''))
+    if u.scheme!='https' or u.netloc not in ('prtimes.com','prtimes.jp') or not re.fullmatch(r'/main/html/rd/p/\d+\.\d+\.html',u.path):return None
+    t=normalize(row['title'])
+    if not t or MATERIAL.search(t) or TITLE_PROTECT.search(t) or EXTRA_PROTECT.search(t) or TITLE_VETO.search(t):return None
+    for reason,pattern in TITLE_PATTERNS:
+        m=re.search(pattern,t,re.I)
+        if m:return {'reason':reason,'anchor':m.group(),'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
+    return None
+
+def title_triage(db,now):
+    """Preserve RSS rows, existing body archives and adjudication; no paid call."""
+    counts=Counter();origins=defaultdict(set);groups=defaultdict(list);blocked=set();body_groups=defaultdict(list)
+    for v in db.values():
+        if v.get('body_key'):body_groups[v['body_key']].append(v)
+    for v in db.values():
+        row=v.get('row',{})
+        if row.get('feed')!=FEED:continue
+        identity=row.get('url')
+        groups[identity].append(v)
+        if v.get('state') in ('classified','review','accepted') or any(v.get(x) for x in PROTECTED) or v.get('reason') in ('prtimes_machine_requeued_for_review','prtimes_title_requeued_for_review'):blocked.add(identity)
+    for identity,group in groups.items():
+        for v in group:
+            prior=v.get('prtimes_title_machine')
+            if v.get('state')!='excluded' or not isinstance(prior,dict) or not str(v.get('reason','')).startswith('prtimes_title_') or any(v.get(x) for x in PROTECTED):continue
+            proof=title_proof(v['row'])
+            if proof and all(prior.get(k)==value for k,value in proof.items()) and identity not in blocked:continue
+            v.setdefault('prtimes_title_machine_history',[]).append(prior)
+            v.pop('prtimes_title_machine',None);v.update(state='ready' if v.get('body_key') else 'waiting_body',reason='prtimes_title_requeued_for_review')
+            blocked.add(identity);counts['requeued']+=1
+        if identity in blocked:continue
+        if any(any(peer.get('row',{}).get('feed')!=FEED or peer.get('row',{}).get('url')!=identity or any(peer.get(x) for x in PROTECTED) for peer in body_groups[v.get('body_key')]) for v in group if v.get('body_key')):continue
+        # Every waiting edition for a URL must support the same routine reason.
+        waiting=[v for v in group if v.get('state') in ('waiting_body','ready')]
+        if not waiting:continue
+        proofs=[title_proof(v['row']) for v in waiting]
+        if not all(proofs) or len({p['reason'] for p in proofs})!=1:continue
+        for v,proof in zip(waiting,proofs):
+            prev=v['state']
+            v.update(state='excluded',reason='prtimes_'+proof['reason'],prtimes_title_machine=proof|{'checked_at':now})
+            counts[prev]+=1;counts[proof['reason']]+=1
+            origins[prev].add(v.get('body_key') or identity)
+    return {'title_excluded_this_run':counts['waiting_body']+counts['ready'],'title_body_wait_removed':counts['waiting_body'],'title_ai_wait_removed':counts['ready'],'title_ai_unique_removed':len(origins['ready']),'title_body_urls_removed':len(origins['waiting_body']),'title_requeued_this_run':counts['requeued'],'title_reasons_this_run':{k:v for k,v in counts.items() if k.startswith('title_')}}
+
 def totals(db):
     rows=[v for v in db.values() if v.get('row',{}).get('feed')==FEED]
     counts=Counter(v.get('state') for v in rows)
+    title_machine=Counter(v['prtimes_title_machine']['reason'] for v in rows if v.get('state')=='excluded' and isinstance(v.get('prtimes_title_machine'),dict) and v['prtimes_title_machine'].get('reason'))
     machine=Counter(v['prtimes_machine']['reason'] for v in rows if v.get('state')=='excluded' and isinstance(v.get('prtimes_machine'),dict) and v['prtimes_machine'].get('reason'))
     ready=[v for v in rows if v.get('state')=='ready']
     unique=len({v['body_key'] for v in ready if v.get('body_key')})+sum(not v.get('body_key') for v in ready)
-    return {'waiting_ai_unique':unique,'waiting_ai_duplicate_rows':len(ready)-unique,'total':len(rows),'waiting_body':counts['waiting_body'],'waiting_ai':counts['ready'],'waiting_followup':counts['classified'],'review':counts['review'],'published':counts['accepted'],'machine_excluded_total':sum(machine.values()),'machine_reasons_total':dict(machine),'other_excluded':counts['excluded']-sum(machine.values())}
+    return {'waiting_ai_unique':unique,'waiting_ai_duplicate_rows':len(ready)-unique,'total':len(rows),'waiting_body':counts['waiting_body'],'waiting_ai':counts['ready'],'waiting_followup':counts['classified'],'review':counts['review'],'published':counts['accepted'],'machine_excluded_total':sum(machine.values()),'machine_reasons_total':dict(machine),'title_excluded_total':sum(title_machine.values()),'title_reasons_total':dict(title_machine),'other_excluded':counts['excluded']-sum(machine.values())-sum(title_machine.values())}
 
 def group_rows_match(group,q):
     if not q or q.get('feed')!=FEED or not date_time(q.get('date')):return False
