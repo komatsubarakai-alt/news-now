@@ -201,6 +201,14 @@ def normalize_docomo_pair(v,a,b,pr):
     out=dict(v,earlier_id=earlier['id'],later_id=later['id'])
     clue='不正アクセスの形跡やサイバー攻撃を示す事象は確認されておりません'
     if out['relation']=='unchanged' and clue not in earlier.get('body','') and clue in later.get('body',''):out['relation']='changed'
+    partial='一部のお客さまを除きサービス'
+    if partial not in earlier.get('body','') and partial in later.get('body','') and '復旧しております' in later.get('body',''):out['relation']='changed'
+    # Same independently identified official occurrence and exact ordering.
+    # De-duplicate repeated valid references without accepting unknown IDs.
+    for field in ('evidence_a','evidence_b'):
+        ids=out.get(field)
+        if not isinstance(ids,list) or not all(isinstance(i,str) for i in ids):return None
+        out[field]=list(dict.fromkeys(ids))
     # The same explicit occurrence, same report service and identical
     # complete substantive sections establish an unchanged report, even
     # if nonadjacent report numbers have changed.
