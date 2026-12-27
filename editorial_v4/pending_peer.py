@@ -155,7 +155,14 @@ def _docomo_incident_start(q):
 
 def _docomo_distinct_incidents(a,b):
     x,y=_docomo_incident_start(a),_docomo_incident_start(b)
-    return bool(x and y and ((x[1] and x[1]<y[0]) or (y[1] and y[1]<x[0])))
+    if x and y and ((x[1] and x[1]<y[0]) or (y[1] and y[1]<x[0])):return True
+    # Two official numbered same-service report chains with different
+    # explicit occurrence dates and each report issued on its own incident
+    # day are not a single continuing outage. Never infer from RSS dates.
+    p,r=_docomo_report_key(a),_docomo_report_key(b)
+    if not p or not r or p[2]!=r[2] or p[0]==r[0]:return False
+    if not all('から継続中' in q.get('body','') and not re.search(r'訂正|発生日時を修正|発生日時の誤り',q.get('body','')) for q in (a,b)):return False
+    return all(re.sub(r'^\d{4}年','',z[0])==z[3] for z in (p,r))
 
 def _docomo_report_key(q):
     if not _docomo_incident_start(q):return None
@@ -169,7 +176,11 @@ def _docomo_report_key(q):
     return (start[1],mins(*start.groups()[1:]),stamp[1],stamp[2],mins(stamp[3],stamp[4],stamp[5]))
 
 def normalize_docomo_pair(v,a,b,pr):
-    if not isinstance(v,dict) or v.get('same_event')!='yes' or v.get('relation') not in ('changed','unchanged','context'):return None
+    if not isinstance(v,dict):return None
+    if _docomo_distinct_incidents(a,b):
+        out=dict(v,same_event='no',relation='different',earlier_id='',later_id='')
+        return out if c.accept_pair(out,a,b,pr) else None
+    if v.get('same_event')!='yes' or v.get('relation') not in ('changed','unchanged','context'):return None
     x,y=_docomo_report_key(a),_docomo_report_key(b)
     if not x or not y or x[:4]!=y[:4] or x[4]==y[4]:return None
     earlier,later=(a,b) if x[4]<y[4] else (b,a)
@@ -178,6 +189,17 @@ def normalize_docomo_pair(v,a,b,pr):
     out=dict(v,earlier_id=earlier['id'],later_id=later['id'])
     clue='不正アクセスの形跡やサイバー攻撃を示す事象は確認されておりません'
     if out['relation']=='unchanged' and clue not in earlier.get('body','') and clue in later.get('body',''):out['relation']='changed'
+    # The same explicit occurrence, same report service and identical
+    # complete substantive sections establish an unchanged report, even
+    # if nonadjacent report numbers have changed.
+    def facts(q):
+        t=unicodedata.normalize('NFKC',q.get('body',''))
+        m=re.search(r'1\.\s*発生日時',t)
+        if not m or not all(k in t[m.start():] for k in ('影響エリア','対象サービスと影響','原因','お客さまへのご案内','お問い合わせ')):return None
+        return re.sub(r'\s+','',t[m.start():])
+    ef,lf=facts(earlier),facts(later)
+    if ef and ef==lf and re.search(r'第[一二三四五六七八九十]+報からの更新情報はありません',later.get('body','')):
+        out['relation']='unchanged'
     return out if c.accept_pair(out,a,b,pr) else None
 
 def _candidate(a,b):
