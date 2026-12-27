@@ -23,6 +23,13 @@ class ThirdAuditTest(unittest.TestCase):
    out=pp.normalize_docomo_pair(raw,a,b,self.pr(a,b));self.assertEqual((out['same_event'],out['relation'],out['earlier_id'],out['later_id']),('no','different','',''))
   self.assertFalse(pp._docomo_distinct_incidents(a,dict(b,body=b['body']+' 発生日時を修正')))
   self.assertFalse(pp._docomo_distinct_incidents(a,dict(b,body=b['body'].replace('2026年11月16日（水曜）','2026年11月11日（水曜）'))))
+ def test_distinct_verified_dates_deduplicate_evidence_not_unknown_ids(self):
+  a=self.report('a',11,'六',3,30);b=self.report('b',16,'三',11,30)
+  for same in ('yes','no'):
+   v=self.verdict(a,b,same=same)|{'evidence_a':['e001','e001'],'evidence_b':['e001','e001']}
+   fixed=pp.normalize_docomo_pair(v,a,b,self.pr(a,b));self.assertEqual((fixed['same_event'],fixed['relation'],fixed['evidence_a'],fixed['evidence_b']),('no','different',['e001'],['e001']))
+   self.assertEqual(v['evidence_a'],['e001','e001'])
+   self.assertIsNone(pp.normalize_docomo_pair(v|{'evidence_b':['e999','e999']},a,b,self.pr(a,b)))
  def test_no_new_update_in_classification(self):
   q=self.report('b',11,'十',7,15,'第九報からの更新情報はありません。')
   ans={'route':'unresolved','category':'インフラ・地域'}
