@@ -180,8 +180,53 @@ def _docomo_report_key(q):
     # and report date must all match before correcting ordering.
     return (start[1],mins(*start.groups()[1:]),stamp[1],stamp[2],mins(stamp[3],stamp[4],stamp[5]))
 
+def _docomo_initial_chain(a,b):
+    # The first official outage notice may explicitly leave its start time
+    # and affected services unconfirmed; a numbered report narrows those facts.
+    # Same date alone is insufficient: require the issuer's exact chain URL,
+    # incident field, first-notice marker, service and area in both bodies.
+    for start,later in ((a,b),(b,a)):
+        x,y=_docomo_incident_start(start),_docomo_incident_start(later)
+        if not x or not y or x[0]!=y[0] or x[1] or not _docomo_report_key(later):continue
+        su,lu=urlsplit(start['source_url']),urlsplit(later['source_url'])
+        day=x[0].strftime('%y%m%d');prefix=su.path.rsplit('/',1)[0]+'/'
+        if su.path!=prefix+day+'_00_m.html' or not re.fullmatch(re.escape(prefix+day)+r'_0[1-9]_m\.html',lu.path):continue
+        st,lt=start['body'],later['body']
+        if not all(t in st for t in ('【障害発生】','※発生時刻は確認中','影響の詳細につきましては、確認がとれ次第','影響エリア 全国','携帯電話サービス','音声通話','データ通信','SMS')):continue
+        if not all(t in lt for t in ('影響エリア 全国','携帯電話サービス','音声通話','データ通信','SMS','5G SA','ドコモ回線利用MVNOには影響ございません')):continue
+        if re.search(r'別の障害|新たな障害|再発|発生日時の誤り|発生日時を修正|訂正',st+lt):continue
+        return start,later
+    return None
+
+
+def docomo_verified_pair(a,b,pr):
+    # Only independently proved, substantive transitions. Evidence numbers
+    # follow input order A/B, not report chronology. Don't invent references.
+    initial=_docomo_initial_chain(a,b)
+    if initial:
+        earlier,later=initial
+        hints={earlier['id']:('発生日時','発生時刻は確認中'),later['id']:('発生日時','5G SA')}
+        if '完全復旧' in later['body'] and '正常にご利用いただけることを確認' in later['body']:
+            hints[later['id']]=('完全復旧','正常にご利用いただけることを確認')
+    else:
+        x,y=_docomo_report_key(a),_docomo_report_key(b)
+        if not x or not y or x[:4]!=y[:4] or x[4]==y[4]:return None
+        earlier,later=(a,b) if x[4]<y[4] else (b,a)
+        # Changed customer guidance matters even if last report repeated it.
+        def guidance(q):
+            m=re.search(r'５[.．]お客さまへのご案内(.*?)６[.．]お問い合わせ',q['body'])
+            return m[1] if m else ''
+        eg,lg=guidance(earlier),guidance(later)
+        if not (eg and lg and '4G' in eg and '4G' not in lg and all(t in lg for t in ('再起動','機内モード'))):return None
+        hints={earlier['id']:('お客さまへのご案内','4G'),later['id']:('お客さまへのご案内','再起動')}
+    def ids(q):
+        return [i for i,t in pr[q['id']].items() if all(k in t for k in hints[q['id']])][:1]
+    v={'same_event':'yes','relation':'changed','earlier_id':earlier['id'],'later_id':later['id'],'evidence_a':ids(a),'evidence_b':ids(b)}
+    return v if c.accept_pair(v,a,b,pr) else None
+
 def normalize_docomo_pair(v,a,b,pr):
     if not isinstance(v,dict):return None
+    if (verified:=docomo_verified_pair(a,b,pr)) and (v.get("same_event")!="yes" or v.get("relation")!="changed" or _docomo_initial_chain(a,b)):return verified
     if _docomo_distinct_incidents(a,b):
         out=dict(v,same_event='no',relation='different',earlier_id='',later_id='')
         # The independently verified official incident dates settle identity.
@@ -278,6 +323,7 @@ class PendingPeers:
         identity=_digest([_POLICY,left,right,a,b])
         path=self.cache_dir/(identity+".json")
         pr={q["id"]:c.proof_candidates(q) for q in (a,b)}
+        if verified:=docomo_verified_pair(a,b,pr):return verified
         if path.exists():
             record=json.loads(path.read_text())
             v=record.get("verdict")
