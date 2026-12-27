@@ -217,8 +217,19 @@ def docomo_verified_pair(a,b,pr):
             m=re.search(r'５[.．]お客さまへのご案内(.*?)６[.．]お問い合わせ',q['body'])
             return m[1] if m else ''
         eg,lg=guidance(earlier),guidance(later)
-        if not (eg and lg and '4G' in eg and '4G' not in lg and all(t in lg for t in ('再起動','機内モード'))):return None
-        hints={earlier['id']:('お客さまへのご案内','4G'),later['id']:('お客さまへのご案内','再起動')}
+        # Same verified occurrence date/time, official service and report day.
+        # A full restoration or newly reported investigation finding is a
+        # substantive transition even if a nonadjacent report says no update.
+        restoration=('完全復旧','正常にご利用いただけることを確認')
+        finding='不正アクセスの形跡やサイバー攻撃を示す事象は確認されておりません'
+        if ('から継続中' in earlier['body'] and all(t in later['body'] for t in restoration)
+                and _docomo_incident_start(later)[1]):
+            hints={earlier['id']:('発生日時','から継続中'),later['id']:restoration}
+        elif ('原因 調査中' in earlier['body'] and finding not in earlier['body'] and finding in later['body']):
+            hints={earlier['id']:('原因','調査中'),later['id']:('原因',finding)}
+        elif eg and lg and '4G' in eg and '4G' not in lg and all(t in lg for t in ('再起動','機内モード')):
+            hints={earlier['id']:('お客さまへのご案内','4G'),later['id']:('お客さまへのご案内','再起動')}
+        else:return None
     def ids(q):
         return [i for i,t in pr[q['id']].items() if all(k in t for k in hints[q['id']])][:1]
     v={'same_event':'yes','relation':'changed','earlier_id':earlier['id'],'later_id':later['id'],'evidence_a':ids(a),'evidence_b':ids(b)}
@@ -226,7 +237,7 @@ def docomo_verified_pair(a,b,pr):
 
 def normalize_docomo_pair(v,a,b,pr):
     if not isinstance(v,dict):return None
-    if (verified:=docomo_verified_pair(a,b,pr)) and (v.get("same_event")!="yes" or v.get("relation")!="changed" or _docomo_initial_chain(a,b)):return verified
+    if verified:=docomo_verified_pair(a,b,pr):return verified
     if _docomo_distinct_incidents(a,b):
         out=dict(v,same_event='no',relation='different',earlier_id='',later_id='')
         # The independently verified official incident dates settle identity.
