@@ -3515,6 +3515,24 @@ def repair_dec28_sixth_audit(state,db,events,public,outbox,now):
  stats['tracking_answers']=1
  return stats
 
+def repair_dec29_first_audit(state,db,now):
+ # The raw answer stays immutable. This exact partial warning uplift was
+ # incorrectly described as also including the prefecture-level warning.
+ run='52403429735';key='919716773b2fddc85a6bb8a4efc206e445d78a061faa44f5450a8b010b868c85'
+ audit=_exact_audit(state,1,'classification',run=run);q=body(state,key)
+ if not audit or not q:return 0
+ req,answers=audit;raw=answers.get(req.get('id'))
+ if not(raw and payload_id(req)==key and all(q.get(k)==req.get(k) for k in ('source_url','date','rss_title','body','feed')) and raw.get('category')=='災害' and raw.get('fact_basis')=='actual_change' and raw.get('relation')=='prior_changed' and raw.get('reason')=='新潟県の波浪警報について、府県・一次細分・市町村の一部で注意報から警報への引上げがあり、他は継続または変化なし。本文でも「新潟県では、高波に警戒してください」とあり、警戒状態の実際の変化が示されている。'):return 0
+ facts=warning_facts(q)
+ if not facts or not any(x['kind']=='波浪警報' and x['area']=='新潟県' and x['status']=='継続' for x in facts[0]) or not any(x['kind']=='波浪警報' and x['area']=='中越' and x['status']=='発表' for x in facts[0]) or not any(x['kind']=='波浪警報' and x['area']=='上越' and x['status']=='発表' for x in facts[0]) or not _r06_explicit_uplift(q):return 0
+ group=[v for v in db.values() if v.get('body_key')==key]
+ if not group or any(v.get('state')!='review' or v.get('reason')!='jma_known_later_transition' or v.get('raw_answer')!=raw or v.get('answer',{}).get('reason')!=raw['reason'] or v.get('event_id') or v.get('previous_event_id') or v.get('editorial_correction') or v.get('dec29_first_audit') for v in group):return 0
+ fixed='新潟県の波浪警報は府県予報区単位では継続。中越・上越等の一部下位地域で注意報から警報への引上げを確認した。県全体の引上げではない。'
+ for v in group:
+  v['dec29_first_audit']={'run':run,'sequence':1,'original_response':copy.deepcopy(raw),'previous_answer':copy.deepcopy(v['answer']),'corrected_response':dict(raw,reason=fixed),'checked_at':now.isoformat()}
+  v['answer']=dict(v['answer'],reason=fixed)
+ return len(group)
+
 def repair_dec28_seventh_audit(state,db,events,public,outbox,now,policy_revision):
  # The original raw responses are immutable. Repair only exact previously
  # adjudicated bodies, and do not overwrite newer decisions or other events.
@@ -4118,6 +4136,9 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  stats['sixth_tracking_audit_repaired']=correct_verified_tracking_event(state,db,events,public,outbox,_COPROS_TRACKING_SPEC,now,run=_SIXTH_INITIAL_RUN,exact_feed='prtimes')
  stats['seventh_initial_route_audit_repaired']=repair_seventh_initial_route_audit(state,db,now,policy_revision)
  stats['seventh_tracking_audit_repaired']=sum(correct_verified_tracking_event(state,db,events,public,outbox,spec,now,run=_SEVENTH_INITIAL_RUN,exact_feed=feed) for feed,spec in _SEVENTH_TRACKING_SPECS)
+ stats['dec29_first_audit_repaired']=repair_dec29_first_audit(state,db,now)
+ if stats['dec29_first_audit_repaired']:
+  atomic_save(state/'queue.json',db);persist()
  stats['dec28_seventh_audit_repaired']=repair_dec28_seventh_audit(state,db,events,public,outbox,now,policy_revision)
  if any(stats['dec28_seventh_audit_repaired'].values()):
   persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['dec28_seventh_audit_repaired']['withdrawals'])
