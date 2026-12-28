@@ -11,6 +11,21 @@ def item(a):
  return {'row':{'feed':a['feed'],'title':a['rss_title'],'url':a['source_url'],'date':a['date']},'body_key':p.payload_id(a),'state':'ready','first_seen_at':'2026-12-26T03:00:00+00:00','attempts':1}
 
 class PRTimesSystem(unittest.TestCase):
+ def test_v7_specific_promotion_and_material_veto(self):
+  examples=[
+   ('広告 Amazon スマイルセール 対象製品発表','title_seasonal_discount_v7'),
+   ('コラボパーカー限定予約開始','title_catalogue_v7'),
+   ('バレンタインシーズンのアフタヌーンティーセットを発売','title_seasonal_food_v7'),
+   ('500人調査 婚約指輪に関する意識調査','title_hobby_poll_v7'),
+   ('ラジオ番組の放送300回','title_show_v7'),
+   ('社内クリスマスパーティー開催','title_routine_gathering_v7')]
+  for title,expected in examples:
+   self.assertEqual(s.routine_v7_proof(title)[0],expected,title)
+   for fact in (' 新会社を設立',' 自主回収を発表',' 道路通行止め',' 政策制度改正',' 株式取得',' 新規事業開始',' 警察の防犯情報',' 初出店',' 新サービス提供開始'):
+    self.assertIsNone(s.routine_v7_proof(title+fact),(title,fact))
+  for title in ('半額の新サービス提供開始','無料公開','国の制度変更について','新店舗をオープン','ウェビナーを開催','公式YouTubeで重要な事業提携を発表'):
+   self.assertIsNone(s.routine_v7_proof(title),title)
+
  def test_routine_full_body_evidence_only(self):
   campaign=q('年末限定 半額キャンペーン','キャンペーン実施期間:12月末まで 通常価格から50%OFFで対象商品を購入いただけます。','キャンペーン')
   webinar=q('再放送 ウェビナーを開催します','こちらのウェビナーを再放送します。詳細・参加申込はこちら。')
