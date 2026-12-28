@@ -392,3 +392,35 @@ class PRTimesTitleOnly(unittest.TestCase):
  def test_v5_ambiguous_or_material_feature_and_news_kept(self):
   for title in ('読書会の開催予定で新会社設立','政策を検討する公開読書会','新規サービスのコメント機能を追加','医療データカタログにレビュー機能を提供開始','利用者の安全性改善のためにコメント機能を追加','国産統合型ERPの事業統合決定','企業の正式な人事異動とガイドを公開','資金調達発表と経営者交流会を開催','交通インフラの操作説明会を開催','自治体主催の経営者交流会を開催','個人情報漏洩を受けレビュー機能を提供開始'):
    self.assertIsNone(s.title_proof(item(q(title,'本文'))['row']),title)
+
+ def test_v6_narrow_routine_titles_preserve_material_and_prior_decisions(self):
+  cases=(
+   ('新卒採用イベント、追加日程が決定','title_routine_event_v6'),
+   ('編集部が選ぶ10大建築人2027に選出','title_routine_award_v6'),
+   ('新番組「サンプルラジオ」来月スタート','title_routine_program_v6'),
+   ('【想定利回り12%】「美容関連商品販売ファンド」を公開','title_fund_promotion_v6'),
+   ('既存製品のLINEから声で質問できる新機能を提供開始','title_minor_feature_v6'),
+   ('アンブレラチャームが新登場','title_consumer_goods_v6'),
+  )
+  facts=('資金調達','新会社設立','新規事業','新規契約','業務提携','新サービス提供開始','新工場','行政処分','制度改正','医療','災害','自主回収','通信障害','警察','消防','鉄道運休','価格改定','人員削減','雇用','労働','株式取得','金融庁','投資被害','個人情報流出','新たな販路','研究成果')
+  for title,reason in cases:
+   row=item(q(title,'保存原文'))['row']
+   self.assertEqual(s.title_proof(row)['reason'],reason,title)
+   for fact in facts:
+    for combined in (fact+'／'+title,title+'／'+fact):
+     self.assertIsNone(s.title_proof(row|{'title':combined}),(title,fact,combined))
+   self.assertIsNone(s.title_proof(row|{'feed':'stv'}))
+   self.assertIsNone(s.title_proof(row|{'url':'https://example.org/'}))
+   a=item(q(title,'保存原文'));b=copy.deepcopy(a);b['state']='waiting_body';b.pop('body_key')
+   db={'a':a,'b':b};before=copy.deepcopy(db);r=s.title_triage(db,'now')
+   self.assertEqual((r['title_ai_wait_removed'],r['title_body_wait_removed']),(1,1))
+   for k in db:
+    self.assertEqual(db[k]['row'],before[k]['row'])
+    self.assertEqual(db[k].get('body_key'),before[k].get('body_key'))
+   self.assertEqual(s.title_triage(db,'again')['title_excluded_this_run'],0)
+   self.assertEqual(s.title_triage(db,'later')['title_requeued_this_run'],0)
+   for peer in (copy.deepcopy(before['a'])|{'raw_answer':{'keep':True}},copy.deepcopy(before['a'])|{'state':'accepted','event_id':'prior'},copy.deepcopy(before['a'])|{'row':row|{'title':'新会社設立と'+title}}):
+    self.assertEqual(s.title_triage({'a':copy.deepcopy(before['a']),'b':peer},'now')['title_excluded_this_run'],0)
+ def test_v6_material_context_or_ambiguous_launch_kept(self):
+  for title in ('暗号資産レンディングの取引履歴のCSVダウンロード機能を提供開始','マッチングサービスを公開 オープニングキャンペーンで男性も永久無料','価格改定に伴い国内倉庫の出荷体制を強化','画像診断医療の公式ホームページを全面リニューアル','政府の人材開発支援助成金説明会のお知らせ','洋上風力・海底ケーブルについて無料セミナー再配信','新作スイーツの関東初出店','自治体主催の番組イベント開催決定','投資ファンドの金融庁による行政処分を公表'):
+   self.assertIsNone(s.title_proof(item(q(title,'本文'))['row']),title)
