@@ -349,3 +349,46 @@ class PRTimesTitleOnly(unittest.TestCase):
    a=copy.deepcopy(orig['a']);b=copy.deepcopy(a);b['row']['title']='新会社設立と'+title;self.assertEqual(s.title_triage({'a':a,'b':b},'now')['title_excluded_this_run'],0)
   for title in ('新製品発売のお知らせ','決算のコメントを公開','新サービス提供開始','警察の防犯レポート無料公開','洋上風力の蓄電池に関する無料セミナー開催','ファンクラブ限定の個人情報流出','開運占いを提供開始し医療事業参入','自治体連携の新商品ばらジャムを限定販売','新しい企業内AIの導入'):
    self.assertIsNone(s.title_proof(item(q(title,'本文'))['row']),title)
+
+ def test_v5_routine_pr_types_protect_material_and_archive(self):
+  cases=(
+   ('創業者・佐藤 読書会「企業買収と防衛策を読む」を1月12日に開催','title_routine_meetup_v5'),
+   ('会社を売った人が語る経営者限定の交流会「第八回 M&A本音ナイト」を2月18日に開催','title_routine_meetup_v5'),
+   ('1/19(火) 人柄でつながる経営者交流会','title_routine_meetup_v5'),
+   ('消費者向け製品 操作説明会 1月20日開催','title_routine_meetup_v5'),
+   ('【新規カット2点公開】最新写真集の発売記念イベントが開催決定！','title_routine_arts_v5'),
+   ('会場のツアーファイナルにサプライズ出演','title_routine_arts_v5'),
+   ('株式会社 サンプルの光るキャンディ発売！','title_routine_arts_v5'),
+   ('国産統合型ERP「サンプル」が年間ランキング2026で第1位を獲得','title_routine_poll_v5'),
+   ('別居婚って知ってる？男女300人調査','title_routine_poll_v5'),
+   ('グローバル人事へ 約100のコンテンツを整理したガイドを無料公開','title_routine_guide_v5'),
+   ('営業の外注は月いくら？時給・月額固定・成果報酬を比べる無料シミュレーターを公開','title_routine_guide_v5'),
+   ('恋愛マッチングサービス WEB版のコミュニティにコメント機能を追加','title_minor_feature_v5'),
+   ('ブランディング支援サービスの構築ツールに新たなロゴ規定ツールが登場','title_minor_feature_v5'),
+   ('データカタログ「サンプル」にレビュー機能を提供開始','title_minor_feature_v5'),
+  )
+  material=('資金調達','新会社設立','新規事業','事業参入','業務提携','新規契約','自治体主催','制度改正','医療','災害','自主回収','通信障害','価格改定','労働','株式取得','新サービス提供開始','選挙','警察','寄付','法人化','商業施設の開業','新たな販路','研究成果','鉄道運休')
+  for title,reason in cases:
+   row=item(q(title,'本文'))['row']
+   proof=s.title_proof(row)
+   self.assertIsNotNone(proof,title)
+   self.assertEqual(proof['reason'],reason,title)
+   for fact in material:
+    self.assertIsNone(s.title_proof(row|{'title':title+'／'+fact}),(title,fact))
+   self.assertIsNone(s.title_proof(row|{'feed':'stv'}))
+   self.assertIsNone(s.title_proof(row|{'url':'https://example.org/'}))
+   a=item(q(title,'保存原文'));b=copy.deepcopy(a);b['state']='waiting_body';b.pop('body_key')
+   db={'a':a,'b':b};original=copy.deepcopy(db)
+   result=s.title_triage(db,'now')
+   self.assertEqual((result['title_ai_wait_removed'],result['title_body_wait_removed']),(1,1))
+   for k in db:
+    self.assertEqual(db[k]['row'],original[k]['row'])
+    self.assertEqual(db[k].get('body_key'),original[k].get('body_key'))
+   self.assertEqual(s.title_triage(db,'again')['title_excluded_this_run'],0)
+   self.assertEqual(s.title_triage(db,'later')['title_requeued_this_run'],0)
+   for peer in (copy.deepcopy(original['a'])|{'raw_answer':{'keep':True}},copy.deepcopy(original['a'])|{'state':'accepted','event_id':'prior'},copy.deepcopy(original['a'])|{'row':row|{'title':'新会社設立と'+title}}):
+    self.assertEqual(s.title_triage({'a':copy.deepcopy(original['a']),'b':peer},'now')['title_excluded_this_run'],0)
+
+ def test_v5_ambiguous_or_material_feature_and_news_kept(self):
+  for title in ('読書会の開催予定で新会社設立','政策を検討する公開読書会','新規サービスのコメント機能を追加','医療データカタログにレビュー機能を提供開始','利用者の安全性改善のためにコメント機能を追加','国産統合型ERPの事業統合決定','企業の正式な人事異動とガイドを公開','資金調達発表と経営者交流会を開催','交通インフラの操作説明会を開催','自治体主催の経営者交流会を開催','個人情報漏洩を受けレビュー機能を提供開始'):
+   self.assertIsNone(s.title_proof(item(q(title,'本文'))['row']),title)
