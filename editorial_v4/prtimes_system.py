@@ -352,6 +352,43 @@ def routine_store_proof(t):
     # promotion by masking multiple actions; only a single marker is removed.
     return kind.group()+' / '+marker.group()
 
+# Owner-approved additional advertising, consumer goods, entertainment and
+# sales-education routes. These recognize the advertised content itself,
+# never merely an industry or an isolated word such as "campaign".
+ADDITIONAL_TITLE_PATTERNS=(
+    ('title_advertising_v4',r'(?:ホワイトペーパー|実践事例レポート|研修設計.{0,24}資料|ガイド|レポート).{0,25}(?:無料|無償)公開|(?:資料|レポート|ガイド)(?:を)?(?:無料|無償)公開|(?:初期費用0円|無料|早割|半額|特価|期間限定の低価格).{0,45}(?:キャンペーン|購入)|(?:新春|年末年始|年末|お正月|ホリデー).{0,35}(?:キャンペーン|初売りフェア)|(?:キャンペーン|セール).{0,50}(?:%OFF|割引|優待)|(?:%OFF|%割引|仲介手数料.{0,15}割引|ポイント\d+倍).{0,40}(?:実施|セール|キャンペーン|優待)|(?:ギフトくじ|福引).{0,30}(?:公開|開始)|(?:開運占い|運勢幸運のキーワード|占い師|生年月日でわかる占い)'),
+    ('title_entertainment_v4',r'(?:FANMEETING|Meet\s*&\s*Greet|ファンミーティング|ファンクラブ限定|チケット一般発売|チケット販売開始|ライブレポート|プレビュー公演|新衣装お披露目ライブ|特別番組|コンサート・フィルム|絵本展|えほん展|クイズ王決定戦|アニメトレンド大賞|封入特典|オリジナルTシャツ|抱き枕カバー|ブロマイド|ホロモデル|アニメ無料一挙放送|電子書籍の予約|アニメ.{0,35}スペシャルコレクション)|(?:全国ツアー|ファイナル公演|ミュージカル|ドラマ|映画|アニメ|マンガ).{0,55}(?:独占生配信|独占放送|2週連続放送|前夜祭イベント|上映開催決定|Blu-ray.{0,35}発売|第\d+期制作決定|配信開始|コラボが決定|デザインを初公開|発売)|(?:ゲーム|ガチャ).{0,50}(?:お正月|限定衣装|イベント・キャンペーン情報)|(?:撮り下ろし).{0,40}(?:特別番組|公開)|(?:日本公演|ライブ).{0,40}コメントを公開|(?:新作|限定|コラボ).{0,30}(?:キャラクターグッズ|コレクション|アイテム).{0,30}(?:発売|販売|登場)'),
+    ('title_sales_training_v4',r'(?:集客|受注率|単価アップ|ブランド体験|マーケ担当|SNSコンセプト|営業資料|不動産投資|翻訳力).{0,55}(?:ウェビナー|セミナー|勉強会|講座)|(?:無料ウェビナー|無料セミナー|SNS勉強会|ブランド体験セミナー|営業資料の勉強会|不動産投資の無料オンデマンドセミナー).{0,65}(?:集客|営業|マーケ|AI活用|視聴数|SNS|開催|配信|公開開始)|(?:導入事例).{0,75}(?:アポ数|AIの回答に社名が出る割合)'),
+    ('title_consumer_goods_v4',r'(?:新作フォーマルコレクション|新作メンズウォレット|レザーグッズ|限定コラボアイテム|ばらジャム|フィナンシェ\s*ラスク|スペシャルコレクション|限定アイテム|コレクションに新作).{0,75}(?:発売|販売|登場)|(?:プルオーバー|トートバッグ|マルチクリップ|クッキー缶|キャラクターコレクション).{0,60}(?:発売|販売|開催|登場)'),
+)
+ADDITIONAL_VETO=re.compile(r'初(?:出店|進出|上陸|開業)|初の(?:事業|技術|施設|サービス)|'
+    r'国営|市営|県営|町営|県主催|市主催|公的|国立|公立|学校|保育|福祉|介護|教育施設|'
+    r'医薬|医師|薬剤|臨床|鉄道|空港|港湾|脱炭素|海底ケーブル|蓄電|電力|防災|'
+    r'義援|募金|チャリティー|人道|地政学|ふるさと納税|暗号資産|金融|保険|銀行|警察|消防|緊急|'
+    r'投資(?:を実施|決定|契約)|新工場|新拠点|雇用|人員削減|特許|新技術|'
+    r'調査結果|市場規模|取引停止|情報流出|安全保障|法改正|株主|事業再編|新製造|国際協定|独占権',re.I)
+
+def additional_title_proof(t):
+    if ADDITIONAL_VETO.search(t):return None
+    for reason,pattern in ADDITIONAL_TITLE_PATTERNS:
+        m=re.search(pattern,t,re.I)
+        if not m:continue
+        check=t
+        # Only mask the advertised sales metric/discount or explicit public
+        # promotional phrase; independent business events remain protected.
+        if reason=='title_advertising_v4':
+            check=re.sub(r'先着\d+社|初期費用0円|最初の\d+ヶ月無料|全国\d+拠点(?=で.{0,20}初売りフェア)', ' ', check)
+            if re.search(r'開運占い|運命鑑定所',t):
+                check=re.sub(r'(?<=[」』])で提供開始',' ',check,count=1)
+        elif reason=='title_sales_training_v4':
+            check=re.sub(r'受注率|受注に変える|SNSで売上・集客|集客|アポ数|導入事例|AIの回答に社名が出る割合', ' ', check)
+        elif reason=='title_entertainment_v4':
+            check=re.sub(r'ファン(?:クラブ|ミーティング)限定|プレイガイド先行|ゲーム内|新規描き下ろし|限定衣装', ' ', check)
+            check=re.sub(r'(?<=抱き枕カバーが)受注生産',' ',check,count=1)
+        if any(rx.search(check) for rx in (MATERIAL,TITLE_PROTECT,EXTRA_PROTECT,TITLE_VETO)):continue
+        return reason,m.group()
+    return None
+
 def title_proof(row):
     if row.get('feed')!=FEED or not date_time(row.get('date')) or not isinstance(row.get('title'),str):return None
     u=urlsplit(row.get('url',''))
@@ -362,11 +399,14 @@ def title_proof(row):
     if opening:return {'reason':'title_opening_campaign_v3','anchor':opening,'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
     store_opening=routine_store_proof(t)
     if store_opening:return {'reason':'title_routine_store_v3','anchor':store_opening,'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
-    if MATERIAL.search(t) or TITLE_PROTECT.search(t) or EXTRA_PROTECT.search(t) or TITLE_VETO.search(t):return None
-    for reason,pattern in TITLE_PATTERNS:
-        m=re.search(pattern,t,re.I)
-        if m:return {'reason':reason,'anchor':m.group(),'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
+    if not (MATERIAL.search(t) or TITLE_PROTECT.search(t) or EXTRA_PROTECT.search(t) or TITLE_VETO.search(t)):
+        for reason,pattern in TITLE_PATTERNS:
+            m=re.search(pattern,t,re.I)
+            if m:return {'reason':reason,'anchor':m.group(),'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
+    extra=additional_title_proof(t)
+    if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
     return None
+
 
 def title_triage(db,now):
     """Preserve RSS rows, existing body archives and adjudication; no paid call."""

@@ -337,3 +337,15 @@ class PRTimesTitleOnly(unittest.TestCase):
     self.assertEqual(r['prtimes_system']['title_ai_wait_removed'],1)
     self.assertEqual(r['prtimes_ai_calls'],0)
    finally:os.chdir(cwd)
+
+ def test_additional_ordinary_advertisement_titles(self):
+  cases=(('【レポート無料公開】AI検索対策の疑問を解説','title_advertising_v4'),('新春 美姿勢スタートキャンペーンを開催','title_advertising_v4'),('【ライブレポート】アニバーサリーツアー公演を放送・配信','title_entertainment_v4'),('TVアニメ キャラクター抱き枕カバーが受注生産で登場','title_entertainment_v4'),('不動産投資の無料オンデマンドセミナー4本を年末年始配信','title_sales_training_v4'),('【無料ウェビナー】集客を増やす会社、受注に変える会社｜セミナーを開催','title_sales_training_v4'),('ばらジャムを初回生産400個限定販売','title_consumer_goods_v4'))
+  for title,reason in cases:
+   row=item(q(title,'本文'))['row'];self.assertEqual(s.title_proof(row)['reason'],reason,title)
+   for material in ('資金調達','新会社設立','事業参入','新規サービス開始','自治体主催','重要な制度改正','医療','災害','通信障害','自主回収','価格改定','新規契約','地政学','警察','消防','鉄道','金融','株主','新技術','海底ケーブル','保育','安全保障','募金','ふるさと納税'):
+    self.assertIsNone(s.title_proof(row|{'title':title+'／'+material}),(title,material))
+   a=item(q(title,'保存原文'));b=copy.deepcopy(a);b['state']='waiting_body';b.pop('body_key');db={'a':a,'b':b};orig=copy.deepcopy(db)
+   r=s.title_triage(db,'now');self.assertEqual((r['title_ai_wait_removed'],r['title_body_wait_removed']),(1,1));self.assertEqual(a['body_key'],orig['a']['body_key']);self.assertEqual(s.title_triage(db,'again')['title_excluded_this_run'],0)
+   a=copy.deepcopy(orig['a']);b=copy.deepcopy(a);b['row']['title']='新会社設立と'+title;self.assertEqual(s.title_triage({'a':a,'b':b},'now')['title_excluded_this_run'],0)
+  for title in ('新製品発売のお知らせ','決算のコメントを公開','新サービス提供開始','警察の防犯レポート無料公開','洋上風力の蓄電池に関する無料セミナー開催','ファンクラブ限定の個人情報流出','開運占いを提供開始し医療事業参入','自治体連携の新商品ばらジャムを限定販売','新しい企業内AIの導入'):
+   self.assertIsNone(s.title_proof(item(q(title,'本文'))['row']),title)
