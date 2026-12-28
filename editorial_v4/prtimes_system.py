@@ -459,6 +459,49 @@ def routine_v5_proof(t):
         return reason,m.group()
     return None
 
+# Candidate v6: narrow explicit routine content. Keep material announcements
+# even when the same headline also mentions a promotion. No URL/version
+# changes, so previously issued proofs remain stable.
+ROUTINE_V6_PATTERNS=(
+    ('title_routine_event_v6',r'(?:新卒採用イベント|企業IR[＆&]個人投資家応援イベント).{0,90}(?:追加日程|開催|参加)|(?:ウェビナー|セミナー).{0,100}(?:実践アプローチ|再配信)|(?:テクノロジー展示会|CES\s*\d{4}|AI・人工知能EXPO|AI博覧会|イプロスAI|東京オートサロン).{0,65}出展|相続マスター講座.{0,30}修了|翻訳力講座.{0,24}開講|(?:マーケティングトレンド予測|研修内容が現場で|見えない自分資産|ホワイトペーパー).{0,100}(?:無料公開|無償公開)'),
+    ('title_routine_award_v6',r'国家資格キャリアコンサルタント試験に合格|編集部が選ぶ10大建築人.{0,20}選出|Network Recruiting AWARD.{0,75}受賞|ホワイト企業認定.{0,30}(?:取得|GOLD)|Next CIO.{0,40}受賞|日経サステナブル総合調査.{0,55}獲得|Billboard JAPAN.{0,65}三冠獲得|ベストコスメ選出|Yahoo!ショッピング月間ベストストア.{0,90}受賞|(?:拠点別年間集客大賞|SUPER DELIVERY年間大賞).{0,70}(?:受賞|発表)|(?:見込み顧客情報\d+件から\d+社のアポイントを獲得)|(?:賃貸管理戸数増加率.{0,100}MVP企業に選出)|(?:WAF運用監視サービス市場.{0,50}シェアNo\.?1を獲得)'),
+    ('title_routine_program_v6',r'(?:コラムサイト.{0,65}Podcast.{0,65}配信を開始|コラボ壁紙プレゼント|(?:新番組|公式ラジオ番組|年末音楽番組|バラエティ番組).{0,65}(?:スタート|決定|放送|開催|配信|出演)|番組イベント.{0,100}開催決定|(?:YouTube番組|YouTubeチャンネル).{0,85}(?:公開|配信スタート|累計再生回数\d+|新企画)|公式YouTube新企画|開運ラジオ|ラジオ.{0,65}公開収録開催決定|ラジオ.{0,25}周年特別企画.{0,80}対談|YouTubeプレミア公開|年末生放送.{0,100}YouTube.{0,12}配信|スペシャル対談.{0,35}(?:松本人志|芸能人|アーティスト)|音声教養メディア.{0,40}配信開始)'),
+    ('title_fund_promotion_v6',r'想定利回り.{0,100}ファンド.{0,25}公開|「オルタナバンク」.{0,100}ファンド.{0,30}公開|スワップポイント最大\d+[%％]増額キャンペーン'),
+    ('title_minor_feature_v6',r'LINEから声で質問できる新機能|AIサムネイル生成機能.{0,15}提供開始|取引履歴のCSVダウンロード機能|採用サイトを刷新|公式ホームページを全面リニューアル|(?:Instagram運用|Instagramのストーリーズ).{0,75}(?:DM自動化機能|再リリース)'),
+    ('title_consumer_goods_v6',r'(?:スマホケース|アンブレラチャーム|フールセック缶|パンダシュークリーム|ジュエリー).{0,50}新登場|ゲームアプリ.{0,65}コラボ開催決定|期間限定イベント.{0,80}お正月限定衣装|家族会議シート.{0,70}新年の抱負づくり'),
+)
+ROUTINE_V6_VETO=re.compile(r'新会場を(?:新設|開設)|(?:初出店|初上陸|初進出)|正式(?:発表|決定)|大規模|新たな(?:サービス|施設|事業|販路|市場)|変更された制度|'
+    r'救援|緊急|公的|自治体|政治|党首|会見|国会|議員|選挙|官公庁|公立|国立|学校|保育|介護|福祉|医療|治療|医師|患者|'
+    r'支援金|助成金|補助金|雇用|労働|賃金|人手不足|人員削減|公安|警察|消防|犯罪|差別|人権|'
+    r'安全性|不具合|事故|災害|停電|テロ|サイバー攻撃|不正|訴訟|防災|交通|空港|港湾|鉄道|インフラ|海底ケーブル|電力|'
+    r'研究成果|技術開発|特許|権利取得|規制|法改正|制度|利用規約|料金|価格改定|値上げ|値下げ|月額\d+円.{0,10}改定|'
+    r'金融庁|銀行|保険|暗号資産|投資(?:を実施|決定|契約|勧誘)|投資被害|配当|決算|業績|上場|資本|株式|株主|資金調達|'
+    r'新規(?:サービス|事業|契約)|提供終了|サービス終了|事業譲渡|事業再編|倒産|撤退|契約締結|新規参入|業務提携|共同開発',re.I)
+
+def routine_v6_proof(t):
+    for reason,pattern in ROUTINE_V6_PATTERNS:
+        m=re.search(pattern,t,re.I)
+        if not m:continue
+        check=re.sub(r'株式会社|合同会社','法人',t)
+        # Remove only an unmistakable generic context label. Do not remove an
+        # actual actor, policy, financial disclosure, price or contractual term.
+        if reason=='title_routine_event_v6':
+            check=re.sub(r'新卒採用イベント','採用説明会',check,count=1)
+            check=re.sub(r'採用説明会','説明会',check,count=1)
+            check=re.sub(r'マーケティングトレンド予測','マーケティング資料',check,count=1)
+        elif reason=='title_routine_program_v6':
+            check=re.sub(r'Podcast「[^」]{1,50}」の配信を開始','Podcastの配信',check,count=1)
+        elif reason=='title_minor_feature_v6':
+            check=re.sub(r'(?:新機能|AIサムネイル生成機能|取引履歴のCSVダウンロード機能)を提供開始', '既存機能を追加',check,count=1)
+            check=re.sub(r'採用サイトを刷新','ウェブサイトを刷新',check,count=1)
+        elif reason=='title_routine_award_v6':
+            check=re.sub(r'ホワイト企業認定','民間賞',check,count=1)
+            check=re.sub(r'国家資格キャリアコンサルタント試験に合格','資格試験合格',check,count=1)
+        if any(rx.search(check) for rx in (MATERIAL,TITLE_PROTECT,EXTRA_PROTECT,TITLE_VETO,ADDITIONAL_VETO,ROUTINE_V5_VETO,ROUTINE_V6_VETO)):continue
+        return reason,m.group()
+    return None
+
+
 def title_proof(row):
     if row.get('feed')!=FEED or not date_time(row.get('date')) or not isinstance(row.get('title'),str):return None
     u=urlsplit(row.get('url',''))
@@ -476,6 +519,8 @@ def title_proof(row):
     extra=additional_title_proof(t)
     if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
     extra=routine_v5_proof(t)
+    if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
+    extra=routine_v6_proof(t)
     if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
     return None
 
