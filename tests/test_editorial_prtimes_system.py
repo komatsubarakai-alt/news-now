@@ -11,6 +11,37 @@ def item(a):
  return {'row':{'feed':a['feed'],'title':a['rss_title'],'url':a['source_url'],'date':a['date']},'body_key':p.payload_id(a),'state':'ready','first_seen_at':'2026-12-26T03:00:00+00:00','attempts':1}
 
 class PRTimesSystem(unittest.TestCase):
+ def test_v9_routine_whole_title_preserves_material_and_source(self):
+  cases=(
+   ('魔法のパスタ伊集院店、年末年始の7日間は11時から22時まで通し営業','title_seasonal_food_v9'),
+   ('大阪・蛍池から石橋、豊中へ！市をまたいだ阪急沿線3駅で、70店舗がつながる79日間の飲み歩きイベント「飲みにいきたい！2027」が１月12日に開幕','title_leisure_event_v9'),
+   ('谷口悟朗監督プロデュース『パリに咲くエトワール』美術展 開催決定！','title_fan_content_v9'),
+   ('【ANNA SUI】2027 NEW YEAR COLLECTION','title_consumer_catalogue_v9'),
+   ('【おうちにプロ】カーペット・ラグの汚れと清掃実態に関するアンケート調査','title_consumer_poll_v9'),
+   ('写真教室「EOS学園」でオンデマンド配信講座を開始　プロ写真家の撮影テクニックを自分のペースで繰り返し学べる機会を提供','title_routine_promotion_v9'),
+  )
+  facts=('新会社設立','資金調達','業務提携','事故が発生','自治体と連携','政策制度改正','自主回収','災害支援','鉄道運休','通信障害','新サービス提供開始','価格改定','医療','研究成果','新工場','株式取得','行政処分','警察','新たな販路')
+  for title,reason in cases:
+   row=item(q(title,'保存原文'))['row']
+   self.assertEqual(s.title_proof(row)['reason'],reason,title)
+   for fact in facts:
+    for combined in (fact+'／'+title,title+'／'+fact):
+     self.assertIsNone(s.routine_v9_proof(s.normalize(combined)),combined)
+     self.assertIsNone(s.title_proof(row|{'title':combined}),combined)
+   self.assertIsNone(s.title_proof(row|{'feed':'stv'}))
+   self.assertIsNone(s.title_proof(row|{'url':'https://example.org/'}))
+   a=item(q(title,'保存原文'));b=copy.deepcopy(a);b['state']='waiting_body';b.pop('body_key')
+   db={'a':a,'b':b};old=copy.deepcopy(db);r=s.title_triage(db,'now')
+   self.assertEqual((r['title_ai_wait_removed'],r['title_body_wait_removed']),(1,1))
+   for k in db:
+    self.assertEqual(db[k]['row'],old[k]['row']);self.assertEqual(db[k].get('body_key'),old[k].get('body_key'))
+   self.assertEqual(s.title_triage(db,'again')['title_excluded_this_run'],0)
+   self.assertEqual(s.title_triage(db,'again')['title_requeued_this_run'],0)
+   for peer in (copy.deepcopy(old['a'])|{'raw_answer':{'keep':True}},copy.deepcopy(old['a'])|{'state':'accepted','event_id':'prior'},copy.deepcopy(old['a'])|{'row':row|{'title':'新会社設立と'+title}}):
+    self.assertEqual(s.title_triage({'a':copy.deepcopy(old['a']),'b':peer},'now')['title_excluded_this_run'],0)
+  for title in ('飲み歩きイベント中に事故が発生','医療機器の自主回収','災害時の臨時営業のお知らせ','上場企業の新規事業開始','市の政策制度についてアンケート調査','鉄道運行再開','新サービスを公開 オープニングキャンペーンで永久無料','新工場竣工の映像公開'):
+   self.assertIsNone(s.routine_v9_proof(s.normalize(title)),title)
+
  def test_v8_exact_routine_context_never_masks_real_announcement(self):
   examples=(
    ('洋上風力・海底ケーブルの地質・地盤リスクを産総研の海底地質図で把握【1月19日、21日/無料セミナー再配信】','title_existing_course_v8'),
