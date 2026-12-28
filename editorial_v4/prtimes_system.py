@@ -521,6 +521,43 @@ def routine_v7_proof(t):
     return None
 
 
+# Narrow routine announcements. Topics of explicitly identified pre-existing
+# courses are not reports of the described hazard or regulation itself.
+ROUTINE_V8_TOPIC_EVENTS=(
+    r'洋上風力・海底ケーブルの地質・地盤リスクを産総研の海底地質図で把握【\d{1,2}月\d{1,2}日、\d{1,2}日/無料セミナー再配信】',
+    r'【Sharely登壇】ARX法律事務所主催セミナー「再検討:バーチャルオンリー株主総会―会社法改正の議論と実務の蓄積から考える、導入の是非と運営のあり方―」に登壇',
+    r'「弁護士が解説!AI時代の情報漏洩対策の基本―会社の情報を守り抜くために、今すぐ知っておきたいこと―」を無料・オンラインにて開催',
+    r'『(?:【調達・購買向け】取引先の値上げや供給途絶にどう備える\?|【ユーザー企業向け】高まる事業停止リスク、セキュリティ投資は次に何を優先すべきか\?|SCS評価制度×ひとり情シス、EDR導入・運用の壁をどう乗り越える\?|【再放送】そのフォントの使い方、ライセンス違反かも\?意図せず訴訟へ繋がる前に|【再放送】フロー分析だけではWAN障害の“原因特定”が進まない、そのネックとは\?|バックアップがあっても、ランサムウェア感染時に本当に業務を復旧できますか\?|【情シス・インフラ担当向け】ランサムウェアにバックアップまで狙われたら、データを戻せますか\?|SCS評価制度の★3・★4、取引先から求められる対策水準を満たせるか\?)』というテーマのウェビナーを開催',
+)
+ROUTINE_V8_PATTERNS=(
+    ('title_existing_course_v8',r'(?:ITエンジニア向けカンファレンス「Developers Summit|Master of Wine.{0,35}マスタークラス).{0,100}開催'),
+    ('title_cultural_award_v8',r'大佛次郎賞に.{0,100}大佛次郎論壇賞に|日興アイ・アール.{0,65}ホームページ充実度ランキング.{0,100}最優秀サイト|見込み顧客情報\d+件から\d+社のアポイントを獲得.{0,60}商談創出の成果|(?:デザイン賞|International Design Awards).{0,65}作品.{0,30}受賞|サウナ業界の総合アワード.{0,80}受賞施設|(?:Makuakeランキング1位獲得|応援購入総額\d+万円突破).{0,100}(?:登場|販売|発売)'),
+    ('title_routine_show_v8',r'地上波タブーのニューメディア.{0,50}最新回公開|TOKYO FM 新番組.{0,55}新番組|「絶景の旅先×ピアノ」で旅の喜びが増幅する体験.{0,100}コラボレーション企画.{0,100}開催'),
+    ('title_temporary_retail_v8',r'所属ライバー向けに撮影の優待を開始|あんこ博覧会.{0,50}期間限定出店'),
+    ('title_routine_article_poll_v8',r'【\d{1,2}月号】AI Search Magazine.{0,15}公開|(?:のど飴|ミントタブレット).{0,100}(?:購入の山|出現率)|仕事の日のコーヒー.{0,60}よく買う場所'),
+)
+ROUTINE_V8_VETO=re.compile(r'選挙ドットコム|B型肝炎給付金|人手不足と採用課題|新体制で活動再開|年内発送可能の返礼品|架空ECで検証|製造業での実践で|年間流通額ランキング|プロジェクト始動期|アーユスNGO大賞|AI関連講座を拡充|Forbes JAPAN|人材開発支援助成金|公式グローバルファンコミュニティ|出資|買収|取引停止|恒久店舗|常設店|新たな販路|新しい販路',re.I)
+def routine_v8_proof(t):
+    # These are whole headline templates; no extra announcement is ignored.
+    for pattern in ROUTINE_V8_TOPIC_EVENTS:
+        m=re.fullmatch(pattern,t,re.I)
+        if m:return 'title_existing_course_v8',m.group()
+    for reason,pattern in ROUTINE_V8_PATTERNS:
+        m=re.search(pattern,t,re.I)
+        if not m:continue
+        check=t
+        if reason=='title_cultural_award_v8':
+            if re.search(r'ホームページ充実度ランキング.{0,100}最優秀サイト',t):
+                check=re.sub(r'全上場企業ホームページ充実度ランキング','ホームページ充実度ランキング',check,count=1)
+            if re.search(r'「展示会DX」の自社実証で商談創出の成果を確認!$',t):
+                check=re.sub(r'「展示会DX」の自社実証で商談創出の成果を確認!$', '「展示会DX」の自社販促結果',check)
+        if reason=='title_temporary_retail_v8' and re.search(r'^【関東初(?:出店|上陸)】.{0,100}スイーツブランド.{0,80}あんこ博覧会.{0,50}期間限定出店!?$',t):
+            check=re.sub(r'^【関東初(?:出店|上陸)】','【期間限定催事】',check,count=1)
+        if any(rx.search(check) for rx in (MATERIAL,TITLE_PROTECT,EXTRA_PROTECT,TITLE_VETO,ADDITIONAL_VETO,ROUTINE_V5_VETO,ROUTINE_V6_VETO,ROUTINE_V7_VETO,ROUTINE_V8_VETO)):continue
+        return reason,m.group()
+    return None
+
+
 def title_proof(row):
     if row.get('feed')!=FEED or not date_time(row.get('date')) or not isinstance(row.get('title'),str):return None
     u=urlsplit(row.get('url',''))
@@ -542,6 +579,8 @@ def title_proof(row):
     extra=routine_v6_proof(t)
     if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
     extra=routine_v7_proof(t)
+    if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
+    extra=routine_v8_proof(t)
     if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
     return None
 

@@ -11,6 +11,22 @@ def item(a):
  return {'row':{'feed':a['feed'],'title':a['rss_title'],'url':a['source_url'],'date':a['date']},'body_key':p.payload_id(a),'state':'ready','first_seen_at':'2026-12-26T03:00:00+00:00','attempts':1}
 
 class PRTimesSystem(unittest.TestCase):
+ def test_v8_exact_routine_context_never_masks_real_announcement(self):
+  examples=(
+   ('洋上風力・海底ケーブルの地質・地盤リスクを産総研の海底地質図で把握【1月19日、21日/無料セミナー再配信】','title_existing_course_v8'),
+   ('『SCS評価制度×ひとり情シス、EDR導入・運用の壁をどう乗り越える？』というテーマのウェビナーを開催','title_existing_course_v8'),
+   ('見込み顧客情報308件から30社のアポイントを獲得！「展示会DX」の自社実証で商談創出の成果を確認！','title_cultural_award_v8'),
+   ('日興アイ・アール「2026年度全上場企業ホームページ充実度ランキング」にて最優秀サイトに選出','title_cultural_award_v8'),
+   ('【関東初出店】濃厚抹茶スイーツブランド「MAMIDORI」が日本橋三越本店の「あんこ博覧会(R)」に2027年1月27日から期間限定出店！','title_temporary_retail_v8'),
+   ('地上波タブーのニューメディア『NoBorder』最新回公開 #78','title_routine_show_v8'),
+   ('Webサイト運営担当者必見！「【12月号】AI Search Magazine」を公開','title_routine_article_poll_v8'))
+  for title,reason in examples:
+   self.assertEqual(s.routine_v8_proof(s.normalize(title))[0],reason,title)
+   for fact in (' 新工場を設立',' 自主回収を発表',' 政策制度改正',' 株式取得',' 新規事業開始',' 新店舗オープン',' 常設店を開業',' 通信障害が発生',' 業務提携'):
+    self.assertIsNone(s.routine_v8_proof(s.normalize(title+fact)),(title,fact))
+  for title in ('『法改正が決定しました』というテーマのウェビナーを開催','【関東初出店】スイーツブランドが常設店をオープン','社名が新規上場しホームページを公開','新技術の実証実験'):
+   self.assertIsNone(s.routine_v8_proof(s.normalize(title)),title)
+
  def test_v7_specific_promotion_and_material_veto(self):
   examples=[
    ('広告 Amazon スマイルセール 対象製品発表','title_seasonal_discount_v7'),
