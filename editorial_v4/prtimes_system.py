@@ -278,12 +278,91 @@ TITLE_PATTERNS += (
     ('title_more_content_v2', '(?:新連載|連載スタート|試し読み|新曲|新作オリジナル舞台|新作ホラーゲーム|ゲーム内|ガチャ|ステッカー|特典デザイン|特別号|表紙・巻頭|撮り下ろしボイス).{0,55}(?:開始|登場|追加|決定|発売|公開|配信|開催|実装|発行|発表|解禁|リリース)|(?:新年|新春|年末年始|クリスマス).{0,55}(?:福袋|福箱|福引|初売り|特別メニュー|限定メニュー|食べ放題|ご褒美)|(?:福袋|福箱|福引|初売り).{0,45}(?:販売|発売|開催|予約|クーポン|フェア)'),
 )
 
+
+# Owner-approved narrow exception for ordinary opening promotions. The older
+# material veto intentionally protected every opening; remove only the exact
+# opening-promotion marker, not any independent fact in the headline.
+OPENING_PROMOTION_MARKER=re.compile(
+    r'(?:新(?:規)?店(?:舗)?(?:の)?(?:グランド)?オープン(?:記念)?|'
+    r'(?:グランド|リニューアル|プレ)?オープン記念|(?:新店の)?開店記念)')
+OPENING_PROMOTION_CAMPAIGN=re.compile(r'キャンペーン')
+OPENING_PROMOTION_EXTRA_VETO=re.compile(
+    r'初(?:の|めて|出店|上陸|進出|開業)|最大(?:級|規模)|大型|旗艦|全店|複数店舗|'
+    r'商業施設|公共施設|病院|診療所|クリニック|薬局|介護|福祉|保育|学校|教育施設|'
+    r'駅舎|空港|物流|工場|発電|充電|上下水道|通信|防犯|防災|'
+    r'EC(?:サイト|事業|ショップ|ストア|オープン)|オンライン(?:ショップ|ストア|モール)|'
+    r'通販サイト|販売サイト|販売チャネル|新しいEC|新たなEC|'
+    r'雇用|求人|採用|投資|地域初|国内初|世界初|日本初|全国初|北海道初|'
+    r'\d+号店|\d+店舗|再開発|事業拡大|店舗網',re.I)
+
+def opening_campaign_proof(t):
+    marker=OPENING_PROMOTION_MARKER.search(t)
+    if not marker:return None
+    campaign=OPENING_PROMOTION_CAMPAIGN.search(t,marker.end(),min(len(t),marker.end()+60))
+    if not campaign:return None
+    # Mere proximity cannot override material news. Recheck everything but
+    # the one expressly permitted marker, including the text between it and
+    # "campaign". Online channel launches and public infrastructure stay.
+    remainder=t[:marker.start()]+' '+t[marker.end():]
+    if (MATERIAL.search(remainder) or TITLE_PROTECT.search(remainder) or
+        EXTRA_PROTECT.search(remainder) or TITLE_VETO.search(remainder) or
+        OPENING_PROMOTION_EXTRA_VETO.search(t)):return None
+    # "オープン記念" alone can refer to an opening of an unknown facility.
+    # Require an explicit new store/opening phrase or an actual benefit.
+    if not re.search(r'新(?:規)?店|開店',marker.group()) and not re.search(
+        r'半額|割引|クーポン|プレゼント|特典|抽選|無料|\d{1,3}\s*%\s*(?:OFF|オフ)',t,re.I):
+        return None
+    return t[marker.start():campaign.end()]
+
+
+# A headline can also be a shop advertisement without literally saying
+# "campaign". Only clear consumer venue categories or temporary retail popups
+# qualify; first/large-scale expansion, services, mixed facts and unknown
+# openings still use the full-body route.
+ROUTINE_STORE_KIND=re.compile(
+    r'ラーメン|中華そば|寿司|焼肉|居酒屋|飲食店|カフェ|CAFE|スイーツ|菓子|'
+    r'ベーカリー|コスメ|化粧品|アパレル|呉服|自転車専門店|'
+    r'フィットネスジム|トランクルーム|コインランドリー|ポップアップ(?:ストア|ショップ)',re.I)
+ROUTINE_STORE_MARKER=re.compile(
+    r'(?:期間限定|\d+日間限定)(?:の)?(?:出店|オープン)|'
+    r'(?:新(?:規)?店(?:舗)?(?:の)?|新規|リニューアル)?(?:オープン|開店)|'
+    r'出店')
+ROUTINE_STORE_EXTRA_VETO=re.compile(
+    r'新技術|初(?:の|めて|出店|上陸|進出|開業)|再出発|再生|無人|自動決済|AI|'
+    r'再開|地域活性|地域振興|地域課題|観光拠点|国営|市営|県営|町営|'
+    r'公園|図書館|教育|福祉|ホテル|リゾート|駅前再開発|'
+    r'商店街|テナント仲介|動向調査|統計|開業支援|加盟|'
+    r'複合|同時オープン|記録|前年比|過去最大|復活|新体制|\d+号店',re.I)
+
+def routine_store_proof(t):
+    kind=ROUTINE_STORE_KIND.search(t)
+    marker=ROUTINE_STORE_MARKER.search(t)
+    if not kind or not marker:return None
+    # Permanent locations need an explicit shop announcement (not an open
+    # contest, open-source service, or event in a shop); temporary retail
+    # must explicitly be limited.
+    if not re.search(r'限定',marker.group()) and not re.search(
+        r'新店|新規オープン|リニューアルオープン|(?:専門店|店)(?:[」』】]|を|が|に|の|\s)|新たな店舗',t):
+        return None
+    remainder=t[:marker.start()]+' '+t[marker.end():]
+    if (MATERIAL.search(remainder) or TITLE_PROTECT.search(remainder) or
+        EXTRA_PROTECT.search(remainder) or TITLE_VETO.search(remainder) or
+        OPENING_PROMOTION_EXTRA_VETO.search(t) or ROUTINE_STORE_EXTRA_VETO.search(t)):return None
+    # Don't turn a store closing, new business, or mixed title into a
+    # promotion by masking multiple actions; only a single marker is removed.
+    return kind.group()+' / '+marker.group()
+
 def title_proof(row):
     if row.get('feed')!=FEED or not date_time(row.get('date')) or not isinstance(row.get('title'),str):return None
     u=urlsplit(row.get('url',''))
     if u.scheme!='https' or u.netloc not in ('prtimes.com','prtimes.jp') or not re.fullmatch(r'/main/html/rd/p/\d+\.\d+\.html',u.path):return None
     t=normalize(row['title'])
-    if not t or MATERIAL.search(t) or TITLE_PROTECT.search(t) or EXTRA_PROTECT.search(t) or TITLE_VETO.search(t):return None
+    if not t:return None
+    opening=opening_campaign_proof(t)
+    if opening:return {'reason':'title_opening_campaign_v3','anchor':opening,'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
+    store_opening=routine_store_proof(t)
+    if store_opening:return {'reason':'title_routine_store_v3','anchor':store_opening,'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
+    if MATERIAL.search(t) or TITLE_PROTECT.search(t) or EXTRA_PROTECT.search(t) or TITLE_VETO.search(t):return None
     for reason,pattern in TITLE_PATTERNS:
         m=re.search(pattern,t,re.I)
         if m:return {'reason':reason,'anchor':m.group(),'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}

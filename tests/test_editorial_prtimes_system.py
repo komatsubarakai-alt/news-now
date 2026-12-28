@@ -240,7 +240,8 @@ class PRTimesTitleOnly(unittest.TestCase):
    self.assertIsNone(s.title_proof(row|{'url':'https://other.test/'}))
  def test_important_and_ambiguous_titles_preserved(self):
   for title in (
-   '新店舗オープン記念 半額キャンペーン',
+   '新店舗オープンのお知らせ',
+   '新しいECオープン記念10%OFFキャンペーン',
    '新規サービス開始と無料ウェビナー開催',
    '企業買収を発表、人気商品ランキングを公開',
    '自治体主催の無料セミナー開催',
@@ -269,6 +270,36 @@ class PRTimesTitleOnly(unittest.TestCase):
     self.assertEqual(s.title_triage(db,'again')['title_requeued_this_run'],0)
   # Generic advertisements and new business functionality do not pass alone.
   self.assertIsNone(s.title_proof(item(q('新しいMCPサーバーも提供 ― 業界誌に広告掲載','本文'))['row']))
+ def test_opening_campaign_only_and_material_protection(self):
+  examples=('新店舗オープン記念 半額キャンペーン','新店オープンキャンペーン開催','開店記念キャンペーン実施','冬のごちそうは、やっぱり蟹！北海道市場の33品が楽天市場に登場。オープン記念10％OFFキャンペーン開催！')
+  for title in examples:
+   row=item(q(title,'保存原文'))['row']
+   self.assertEqual(s.title_proof(row)['reason'],'title_opening_campaign_v3',title)
+   for fact in ('地域初','新工場','新会社設立','新規事業','海外進出','事業拡大','大型商業施設','医療','クリニック','公共施設','鉄道','通信障害','自治体','開発提携','雇用','新しいEC','店舗網','全国初','第2号店'):
+    self.assertIsNone(s.title_proof(row|{'title':fact+'／'+title}),(title,fact))
+   self.assertIsNone(s.title_proof(row|{'feed':'stv'}))
+   self.assertIsNone(s.title_proof(row|{'url':'https://other.test/'}))
+   a=item(q(title,'保存原文')); b=copy.deepcopy(a); b['state']='waiting_body';b.pop('body_key')
+   db={'one':a,'two':b};before=copy.deepcopy(db)
+   stats=s.title_triage(db,'now')
+   self.assertEqual((stats['title_ai_wait_removed'],stats['title_body_wait_removed']),(1,1))
+   self.assertEqual(a['row'],before['one']['row']);self.assertEqual(a['body_key'],before['one']['body_key'])
+   self.assertEqual(s.title_triage(db,'later')['title_excluded_this_run'],0)
+  for title in ('オープン記念キャンペーン','新店オープン予定','開業記念のお知らせ','新しいECオープン記念10%OFFキャンペーン','公共施設オープン記念10%OFFキャンペーン','新店オープン記念・資金調達・キャンペーン'):
+   self.assertIsNone(s.title_proof(item(q(title,'本文'))['row']),title)
+  a=item(q('新店舗オープンキャンペーン開催','保存原文'))
+  other=copy.deepcopy(a);other['row']['title']='新店舗オープン 事業拡大'
+  db={'one':a,'other':other}
+  self.assertEqual(s.title_triage(db,'now')['title_excluded_this_run'],0)
+ def test_routine_consumer_store_advertisements(self):
+  samples=('トランクルーム「スペラボ南福岡店」が1月1日にオープン！','アパレルブランドのポップアップストアが期間限定オープン！','ラーメン専門店「○○店」が新規オープン！','フィットネスジム「○○店」がリニューアルオープン')
+  for title in samples:
+   row=item(q(title,'保存原文'))['row']
+   self.assertEqual(s.title_proof(row)['reason'],'title_routine_store_v3',title)
+   for fact in ('地域初','事業参入','新会社設立','大型商業施設','自治体連携','新技術','事故発生','公共施設','医療','開業支援','新拠点','新規事業','雇用','AI','無人決済','初出店','複数店舗'):
+    self.assertIsNone(s.title_proof(row|{'title':fact+'／'+title}),(title,fact))
+  for title in ('新しい店舗オープン予定','カフェでゴルフオープン選手権開催','ラーメン専門店の新会社設立','ラーメン専門店の新事業で初出店'):
+   self.assertIsNone(s.title_proof(item(q(title,'本文'))['row']),title)
  def test_new_rules_preserve_prior_adjudication_and_ambiguous_revision(self):
   a=item(q('新しい保護フィルムが新登場','本文'))
   for peer in (copy.deepcopy(a)|{'raw_answer':{'keep':True}},copy.deepcopy(a)|{'state':'accepted','event_id':'prior'},copy.deepcopy(a)|{'row':a['row']|{'title':'新工場を建設する'}}):
