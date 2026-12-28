@@ -558,6 +558,26 @@ def routine_v8_proof(t):
     return None
 
 
+# v9: explicit, whole-headline routine leisure, goods and consumer content.
+# Keep every established material-news veto; no category-only exclusion.
+ROUTINE_V9_PATTERNS = (
+    ('title_seasonal_food_v9', '(?:\\d{4}-\\d{2}のレモンが販売中長雨が実りを呼んだ「松戸のレモン」~収穫開始から\\d+年、鵜殿シトラスファームの挑戦~|【[^】]+】『中国料理 桃花林 オーダーブッフェ』を\\d{4}年\\d+月\\d+日より開催|【ゆず庵】成人の日は「お祝いコース」で乾杯!\\d+日間限定でアプリ来店スタンプ\\d+個プレゼント|魔法のパスタ伊集院店、年末年始の\\d+日間は\\d+時から\\d+時まで通し営業)'),
+    ('title_leisure_event_v9', '(?:大阪・蛍池から石橋、豊中へ!市をまたいだ阪急沿線\\d+駅で、\\d+店舗がつながる\\d+日間の飲み歩きイベント「飲みにいきたい!\\d{4}」が\\d+月\\d+日に開幕|新年に、熱さを頑張らず楽しむサウナを。千葉・香取「おふろcafe かりんの湯」で\\d+月\\d+日・\\d+日に「Mellow Sauna Day」開催|[”"「]?新春蔵出し販売[”"」]?を実施!|歳末大売出し のお知らせ|.*「イルミネーションアワードで1位を獲得した連続年数の長さ日本一」に登録)'),
+    ('title_fan_content_v9', '(?:.*一夜限りのライブインスタレーション「[^」]+」のアーカイブ映像を公開|『Mr\\.都市伝説 関暁夫の裏都市伝説』、新作「[^」]+」全\\d+話を\\d+月\\d+日\\([^)]*\\)より「タテドラ」で配信開始|谷口悟朗監督プロデュース『[^』]+』美術展 開催決定!|ショートフィルムファンが選んだブリリアショートショートシアターオンライン\\(BSSTO\\)年末年始アンコール配信が本日スタート! 年明けは「[^」]+」|.*ツアーファイナル公演を.*にて開催!全\\d+都市\\d+公演、自身最大規模となる合計約[\\d.]+万人を動員!|fav me、\\d+都市を巡った全国ツアーを笑顔と涙で完遂 .*での\\d+周年記念公演を発表|STU48「[^」]+」で.*全国ツアー「[^」]+」.*ツアーに幕!結成\\d+周年記念リバイバル公演内容も発表|\\d+月\\d+日\\([^)]*\\) スターズ神戸戦 試合結果 +勢いとまらず\\d+連勝、\\d+-\\d+で勝利!|.*ハイパーゲーム大会 FINAL』が東京ドームで閉幕!.*王座を掴んだのは『[^』]+』!|競泳・[^選]+選手が「ジャパンオープン\\d{4}\\(50m\\)」で自由形\\d+冠!\\d+m・\\d+mで優勝)'),
+    ('title_consumer_catalogue_v9', '(?:『[^』]+』より、[^!]+制服がリニューアル!サンプル展示も決定!【株式会社コスパ】|『[^』]+』[^!]+制服がリニューアルして登場!サンプル展示も決定!【株式会社コスパ】|.*チタンフライパン「[^」]+」がMakuakeに再登場|電子タバコ「[^」]+」、先着\\d+セットの先行販売が\\d+時間\\d+分で完売|【ANNA SUI】\\d{4} NEW YEAR COLLECTION|AZUL BY MOUSSY\\([^)]*\\)がsantafe\\([^)]*\\)とのコラボレーションを\\d+月\\d+日\\([^)]*\\)より発売|ヒュンメルがガンバ大阪の限定ユニフォームを発表!|カワサキから「[^」]+」の\\d{4}年モデルが登場│\\d{4}年\\d+月\\d+日\\([^)]*\\)に発売)'),
+    ('title_consumer_poll_v9', '(?:【おうちにプロ】(?:カーペット・ラグの汚れと|数日自宅を空けた後の)清掃実態に関するアンケート調査|【親子映画鑑賞実態調査】子供の映画館デビューは「\\d+歳」が最多 子育て世代を中心に外部サービスのクーポン利用が進む|【ライブ配信視聴者\\d+人調査】投げ銭の呼びかけに\\d+%が抵抗感、\\d+%が視聴をやめた・減らした経験|寝具のダニ対策、十分にできていないと感じる人は[\\d.]+% \\d+名に実施状況と日々の負担を調査\\(さよならダニー調べ\\)|\\d+人に聞いた!不要な家具・家電の買取査定、まずはメール査定を利用したい人が[\\d.]+%で最多\\(Reバイヤーズ調べ\\))'),
+    ('title_routine_promotion_v9', '(?:写真教室「EOS学園」でオンデマンド配信講座を開始 プロ写真家の撮影テクニックを自分のペースで繰り返し学べる機会を提供|(?:株式会社[^、]+|[^、]+株式会社)、(?:採用サイト|コーポレートサイト)を全面リニューアル|Copia、公式サイトをリニューアル。和紙と筆のデザインに込めた「Empower Japan」|\\d{4}年\\(令和\\d+年\\) 株式会社[^、]+ 年頭ご挨拶|.*ダイエットサポートアプリ「遺伝子博士ダイエット」を大幅リニューアル|.*「年末年始おみくじクーポン」を\\d+月\\d+日より実施!|【YouTubeチャンネル開設】AIに関心はあるが業務で使えていない経営者・ビジネスパーソン向け「AI、これで大丈夫」を本格始動|冬コミで「読む側」から、来年は「つくる側」へ。漫画制作サービス「GreenHorn」の新機能を紹介)'),
+)
+def routine_v9_proof(t):
+    if any(rx.search(t) for rx in (MATERIAL,TITLE_PROTECT,EXTRA_PROTECT,TITLE_VETO,ADDITIONAL_VETO,ROUTINE_V5_VETO,ROUTINE_V6_VETO,ROUTINE_V7_VETO,ROUTINE_V8_VETO)):
+        return None
+    for reason,pattern in ROUTINE_V9_PATTERNS:
+        m=re.fullmatch(pattern,t,re.I)
+        if m:
+            return reason,m.group()
+    return None
+
+
 def title_proof(row):
     if row.get('feed')!=FEED or not date_time(row.get('date')) or not isinstance(row.get('title'),str):return None
     u=urlsplit(row.get('url',''))
@@ -581,6 +601,8 @@ def title_proof(row):
     extra=routine_v7_proof(t)
     if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
     extra=routine_v8_proof(t)
+    if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
+    extra=routine_v9_proof(t)
     if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
     return None
 
