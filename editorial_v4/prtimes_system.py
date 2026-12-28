@@ -390,6 +390,75 @@ def additional_title_proof(t):
         return reason,m.group()
     return None
 
+# Additional owner-approved routine-event, individual content, promotional
+# surveys/material, and minor existing-product feature announcements. Only
+# mask context that names the routine item itself, never a separate action.
+ROUTINE_V5_PATTERNS=(
+    ('title_routine_meetup_v5',r'読書会「[^」]{1,150}を読む」|(?:著|編)\s*読書会開催のお知らせ|(?:経営者|成長企業|ライバー)交流会.{0,65}(?:開催|参加費)|\d{1,2}/\d{1,2}\([^)]{1,4}\).{0,20}経営者交流会|(?:経営者|成長企業)マッチングフェス.{0,65}(?:開催|月\d+日)|(?:操作説明会|家主様会).{0,65}(?:開催|月\d+日)|(?:第[一二三四五六七八九十\d]+回\s*)?M&A本音ナイト.{0,65}開催|(?:オンライン.{0,15})?大家祭り.{0,35}申込\d+名突破|ブランド体験セミナーを開催'),
+    ('title_routine_arts_v5',r'(?:写真集|愛蔵版|児童文庫シリーズ|専門誌|対策本|単行本|2nd\s+Single|雑誌|Vol\.\d+).{0,85}(?:発売|重版|人気急上昇)|(?:大重版|全巻重版)|(?:直筆サイン入りシール|封入特典).{0,70}(?:フェア|発売)|(?:ツアーファイナル|ライブ).{0,35}サプライズ出演|(?:来場およびミニライブ実施|ミニライブ開催)|(?:アイドル|ボーイズグループ|アーティスト).{0,80}(?:レギュラー出演決定|出演決定)|(?:光るキャンディ|ゲーム.{0,40}限定衣装|カードRPG.{0,60}限定衣装).{0,35}(?:発売|販売|登場)|(?:芸能人|アーティスト|チャーリー・XCX).{0,55}(?:ブランド|メステール).{0,10}を着用'),
+    ('title_routine_poll_v5',r'(?:別居婚|初詣デート).{0,85}(?:調査|約束|回答)|(?:恋愛|婚活|マッチングアプリ).{0,55}(?:カオスマップ|人気ランキング|満足度調査)|運気ランキング.{0,40}相性ランキング|(?:年間ランキング|ベストコスメ).{0,65}(?:第1位|1位を獲得|累計\d+賞|受賞)|(?:商品|サービス|プラットフォーム).{0,45}(?:連続シェアNo\.?1|顧客満足度100%)|(?:プレミアムサポート導入支援).{0,25}顧客満足度100%'),
+    ('title_routine_guide_v5',r'(?:コンテンツ|活用例|営業|マーケティング|人事|業務委託|無料資料).{0,100}(?:ガイドを無料公開|ガイドを公開|参画ガイドを.{0,15}公開|無料シミュレーターを公開)|(?:時給・月額固定・成果報酬).{0,35}無料シミュレーターを公開'),
+    ('title_minor_feature_v5',r'(?:WEB版|アプリ|コミュニティ).{0,45}(?:コメント機能を追加)|(?:接客ツール|チャット).{0,65}キーワード回答.{0,15}機能を追加|(?:構築ツール|デザインツール).{0,45}ロゴ規定ツール.{0,10}登場|(?:マッチング|naco-do ONE).{0,50}生活スタイル診断.{0,12}公開|データカタログ.{0,75}レビュー機能を提供開始'),
+)
+
+# These additional critical concepts are vetoes even when other aspects of a
+# headline look promotional. Keep new channels and actual public impacts.
+ROUTINE_V5_VETO=re.compile(r'初(?:出店|進出|上陸|開業)|新(?:事業|サービス|施設|プラットフォーム|ブランド|販路)|新たな(?:事業|販路|サービス|市場|施設)|'
+    r'新規契約|販売権|配信権|同時発売.*新規|料金|値上げ|値下げ|価格改定|利用規約|公的|学校|保育|福祉|介護|'
+    r'研究成果|技術開発|共同開発|行政|自治体|官公庁|国会|選挙|政党|首長|知事|市長|町長|'
+    r'医薬|医療|病院|臨床|治療|患者|鉄道|空港|港湾|インフラ|電力|災害|事故|消防|警察|犯罪|'
+    r'寄付|寄贈|募金|支援事業|人道|人権|雇用|労働|賃金|人員削減|不正|訴訟|判決|'
+    r'暗号資産|投資(?:を実施|決定|契約)|上場廃止|業績|決算|株式取得|経営統合|法人化|組織変更|\d+号店',re.I)
+
+def routine_v5_proof(t):
+    for reason,pattern in ROUTINE_V5_PATTERNS:
+        m=re.search(pattern,t,re.I)
+        if not m:continue
+        check=re.sub(r'株式会社|合同会社','法人',t)
+        if reason=='title_routine_meetup_v5':
+            # A quoted book topic is not a new corporate or government action.
+            # Require the exact reading-event wording and date, no arbitrary
+            # stripping of quoted text or adjacent factual announcements.
+            if re.search(r'読書会「[^」]{1,150}を読む」を\d+月\d+日に開催',t):
+                check=re.sub(r'読書会「[^」]{1,150}を読む」','読書会',check,count=1)
+                check=re.sub(r'創業者(?=・)','',check,count=1)
+            if re.search(r'著\s*読書会開催のお知らせ',t):
+                check=re.sub(r'『[^』]{1,100}』(?=[^『』]{1,35}著\s*読書会開催のお知らせ)','書籍',check,count=1)
+            check=re.sub(r'「第[一二三四五六七八九十\d]+回\s*M&A本音ナイト」','交流会',check,count=1)
+            if 'ブランド体験セミナーを開催' in t:
+                check=re.sub(r'ワークショップを初実施','ワークショップ',check,count=1)
+            check=re.sub(r'操作説明会|成長企業交流会|経営者交流会|ライバー交流会','交流会',check)
+        elif reason=='title_routine_arts_v5':
+            check=re.sub(r'新規描き下ろし|新規カット\d+点|限定衣装',' ',check)
+            # A single ordinary book's sales count is not a corporate result.
+            if re.search(r'重版|愛蔵版|児童文庫',t):
+                check=re.sub(r'累計\d+(?:万)?部突破',' ',check,count=1)
+        elif reason=='title_routine_poll_v5':
+            check=re.sub(r'顧客満足度100%|プレミアムサポート導入支援|国産統合型ERP',' ',check)
+            if re.search(r'別居婚|初詣デート|運気ランキング',t):
+                check=re.sub(r'\d+人調査|\d+名調査',' ',check)
+        elif reason=='title_routine_guide_v5':
+            # Advertising a free how-to guide, not launching a financial
+            # product; mask only the enumerated subject and cost comparison.
+            if re.search(r'無料資料.*活用例.*リスク対策.*ガイドを公開',t):
+                check=re.sub(r'金融機関向け無料資料|銀行・保険・証券など\d+業態の活用例','無料資料',check)
+            if re.search(r'グローバル人事へ.{0,85}ガイドを無料公開',t):
+                check=re.sub(r'グローバル人事へ','担当者向け',check,count=1)
+            if '無料シミュレーターを公開' in t:
+                check=re.sub(r'時給・月額固定・成果報酬','報酬比較',check,count=1)
+        elif reason=='title_minor_feature_v5':
+            # Only a review-function addition on an existing data catalogue.
+            # Preserve any additional opening, offering, agreement etc.
+            if re.search(r'ブランディング支援サービス.{0,65}構築ツール.{0,45}ロゴ規定ツール',t):
+                check=re.sub(r'ブランディング支援サービス','ブランディングツール',check,count=1)
+            if re.search(r'データカタログ.{0,75}レビュー機能を提供開始',t):
+                check=re.sub(r'レビュー機能を提供開始','レビュー機能を追加',check,count=1)
+        if any(rx.search(check) for rx in (MATERIAL,TITLE_PROTECT,EXTRA_PROTECT,TITLE_VETO,ADDITIONAL_VETO,ROUTINE_V5_VETO)):continue
+        # No unanchored function or new product claim; the proof is the actual
+        # specific headline phrase matched above.
+        return reason,m.group()
+    return None
+
 def title_proof(row):
     if row.get('feed')!=FEED or not date_time(row.get('date')) or not isinstance(row.get('title'),str):return None
     u=urlsplit(row.get('url',''))
@@ -405,6 +474,8 @@ def title_proof(row):
             m=re.search(pattern,t,re.I)
             if m:return {'reason':reason,'anchor':m.group(),'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
     extra=additional_title_proof(t)
+    if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
+    extra=routine_v5_proof(t)
     if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
     return None
 
