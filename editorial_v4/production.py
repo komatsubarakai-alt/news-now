@@ -21,6 +21,7 @@ from pending_peer import PendingPeers, _egov_pair_hint, _docomo_distinct_inciden
 from legacy_migration import migrate_legacy,bridge_legacy,legacy_stats
 import operator_legacy as legacy_operator
 import prtimes_system
+import title_screen_pilot
 from jma_pairs import pair_ready as jma_pair_ready
 from review_retry import prepare_review_retries,mark_review,retry_payload
 from ai_cost_control import BudgetExceeded
@@ -4101,7 +4102,7 @@ def persist_verified_tracking_audit(state,db,outbox,events,public,persist,visibl
  if visible:
   atomic_save('events.json',events);atomic_save('public_events.json',public)
 
-def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lambda:None,now=None,manual_legacy=False,operator_fetch=False):
+def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lambda:None,now=None,manual_legacy=False,operator_fetch=False,title_screen=False):
  if collect and allow_ai and ask_fn is None:raise ValueError('paid_AI_requires_independent_worker')
  if operator_fetch and (collect or allow_ai or not manual_legacy or reader is None):raise ValueError('operator_fetch_must_be_finite_unpaid')
  state=Path(state);state.mkdir(parents=True,exist_ok=True);now=now or datetime.now(timezone.utc);stamp=now.isoformat()
@@ -4252,6 +4253,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  policy_revision=hashlib.sha256((c.SINGLE_PROMPT+c.PAIR_PROMPT+IDENTITY_RULES+'peer-review-v3-exact-title-and-warning-change').encode()).hexdigest()
  body_loader=lambda key:body(state,key)
  stats['review_retries']={'scheduled':0}
+ stats['title_screen_pilot']={'status':'not_run','candidate_articles':0,'candidate_rows':0,'reviewed_titles':0,'api_attempted':0,'deferred_body_characters':0}
  peers=PendingPeers(state,db,body,compare_full,ask_fn,persist=persist)
  stats['pair_audit_repair']=peers.repair_audited_negatives()
  stats['dec28_pair_audit_repaired']=peers.audit_docomo_distinct_pairs()
@@ -4300,9 +4302,13 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
   atomic_save(state/'queue.json',db);persist()
   def hold(group,q,reason):
    mark_review(group,q,db,events,outbox,body_loader=body_loader,now=now,policy_revision=policy_revision,reason=reason)
+  ordered=prtimes_system.ai_order(db,peers.order_key)
+  deferred=set()
+  if title_screen and not collect:
+   deferred,stats['title_screen_pilot']=title_screen_pilot.run(state,db,ordered,ask=ask_fn,persist=persist,body_loader=body_loader,stamp=stamp)
   processed=set()
-  for key,item in prtimes_system.ai_order(db,peers.order_key):
-   if item['state'] not in ('ready','classified') or not item.get('body_key') or item['body_key'] in processed:continue
+  for key,item in ordered:
+   if item['state'] not in ('ready','classified') or not item.get('body_key') or item['body_key'] in processed or item['body_key'] in deferred:continue
    keybody=item['body_key'];processed.add(keybody);q=body(state,keybody)
    if q is None:raise ValueError('private_body_missing')
    group=[v for v in db.values() if v.get('body_key')==keybody]
@@ -4416,7 +4422,7 @@ if __name__=='__main__':
   result=run(state,reader=PersonalReader(live=True,max_requests=20),collect=False,allow_ai=False,persist=save,manual_legacy=True,operator_fetch=True)
  else:
   # No RSS read, HTTP body fetch or e-Gov import is performed here.
-  result=run(state,collect=False,allow_ai=os.environ.get('NEWSNOW_AI_ENABLED')=='true',persist=save,manual_legacy=True)
+  result=run(state,collect=False,allow_ai=os.environ.get('NEWSNOW_AI_ENABLED')=='true',persist=save,manual_legacy=True,title_screen=os.environ.get('GITHUB_EVENT_NAME')=='schedule')
  result['egov_ingress']=incoming
  result['jma_backfill']=backfill
  result['jma_original_cohort']=cohort_status(state,load(state/'queue.json',{}))
