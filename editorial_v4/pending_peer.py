@@ -300,6 +300,21 @@ def _candidate(a,b):
 def _keytime(date):
     return time_of(date) or datetime.max.replace(tzinfo=timezone.utc)
 
+def _scs_distinct_designations(a,b):
+    # Narrow official-issuer proof. Both announcements concern their own
+    # separate IPA designation, not the implementation of the entire scheme.
+    def own(q):
+        if q.get("feed")!="prtimes" or q.get("body_kind")!="publisher_article_body":return None
+        issuer=q.get("issuer",""); text=q.get("body",""); title=q.get("rss_title","")
+        if issuer not in ("株式会社GRCS","INTLOOP株式会社"):return None
+        if not all(x in text for x in (issuer,"情報処理推進機構","SCS評価制度","指定を受け","評価機関")):return None
+        if "評価機関" not in title or "指定" not in title:return None
+        other="INTLOOP" if issuer=="株式会社GRCS" else "GRCS"
+        if other in text or "共同指定" in text or not q.get("source_url"):return None
+        return issuer
+    x,y=own(a),own(b)
+    return bool(x and y and x!=y and a["source_url"]!=b["source_url"] and not set(a.get("source_refs",[]))&set(b.get("source_refs",[])))
+
 class PendingPeers:
     def __init__(self,state,db,body,compare_fn,ask_fn,*,persist=lambda:None):
         self.state=Path(state);self.db=db;self.body=body;self.compare_fn=compare_fn
@@ -329,7 +344,7 @@ class PendingPeers:
     def _compare(self,k,l):
         left,right=sorted((k,l))
         a,b=self._q(left),self._q(right)
-        if _docomo_distinct_incidents(a,b):return {"same_event":"no","earlier_id":"","later_id":"","relation":"different","evidence_a":[],"evidence_b":[]}
+        if _docomo_distinct_incidents(a,b) or _scs_distinct_designations(a,b):return {"same_event":"no","earlier_id":"","later_id":"","relation":"different","evidence_a":[],"evidence_b":[]}
         # Both complete inputs and exact proof contract are part of the identity.
         identity=_digest([_POLICY,left,right,a,b])
         path=self.cache_dir/(identity+".json")
