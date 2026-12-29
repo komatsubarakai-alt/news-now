@@ -24,7 +24,8 @@ class ResponseJournal:
         sequence = self.sequence + 1
         schema = request.get("text", {}).get("format", {}).get("name", "")
         stage = {"rss_trial_v4":"classification",
-                 "rss_pair_comparison":"comparison"}.get(schema, "tracking")
+                 "rss_pair_comparison":"comparison",
+                 "rss_title_screen_pilot_v1":"title_screen"}.get(schema, "tracking")
         path = self.directory / ("%04d-%s.json" % (sequence, uuid.uuid4().hex))
         record = {"version":1, "run_id":self.run_id, "attempt":self.attempt,
                   "sequence":sequence, "stage":stage,
