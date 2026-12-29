@@ -674,6 +674,20 @@ def routine_dec29_2325_proof(t):
     if t in ROUTINE_DEC29_2325_TITLES:return 'title_routine_dec29_2325',t
     return None
 
+ROUTINE_DEC29_2333_CONTEXT = {'AIコンテキストプラットフォーム「Jitera」、エンタープライズ連携を強化。「SharePoint・Box一括インポート」と「GitHub Enterprise対応」を開始': ('連携',), '公式YouTubeチャンネル「選挙ドットコムちゃんねる」の2026年のゲスト出演回数と考え方に関するお知らせ(2026年11月末時点)': ('公式YouTubeチャンネル「選挙ドットコム', '選挙ドットコム', '選挙'), 'ラジオ「MEGA FRIDAY DELUXE」内10分コーナー「ベリーベスト法律事務所 Legal Cafe」1月のテーマは『B型肝炎給付金に関する基礎知識』': ('B型肝炎給付金',), 'アスエネ、「ASUENE LCA」に米国の包装材規制「拡大生産者責任(EPR)」への対応機能を追加': ('規制',), '翻訳学校フェロー・アカデミーがAI関連講座を拡充。「AI時代の翻訳力講座」を開講――現役翻訳者のChatGPT活用の実例から学ぶ': ('AI関連講座を拡充', '翻訳学校', '学校', '拡充'), 'サンスター株式会社、「先輩次第」の営業育成から脱却へ。自社独自の「営業の型」を構築し、組織全体の営業力強化を推進': ('株式',), '助成金を活用し人材育成を考えてみませんか?「人材開発支援助成金」説明会のお知らせ': ('人材開発支援助成金', '助成金', '支援'), 'グローバルサイト・Cookie同意バナー設置サイト向け、Cookieレスアクセス解析「QA ZERO」のGA4並行検証・導入支援プランを提供開始': ('提供開始', '支援'), '高度外国人材の採用を目指す企業約80社が参加 1月25日から「ジェトロ オンライン合同企業説明会 2027冬」開催': ('採用',), '滋賀大学と横浜国立大学が統計的因果推論研究集会を共同開催': ('国立', '統計'), '年内発送可能の返礼品も多数掲載中! ふるさと納税サイト「ふるコミ」': ('年内発送可能の返礼品', 'ふるさと納税'), '「AIエージェント専用ページ」は効くのか 架空ECで検証、正答率は42%から98%へ。ただし案内がないとAIは見つけられなかった': ('架空ECで検証',), '【AIが答えられなかった質問、そのままにしていませんか】製造業での実践で、27件の回答を1人・5.5時間の整備で改善': ('製造業での実践で',), 'スマートエイト、建設業向けAI研修を拡充し、業種別の研修を22業種に。加藤金物株式会社では、年間1,500分かかる図面作成を約50分まで短縮': ('拡充', '株式'), '年末年始は、“まず、寝てみよう。”睡眠を味方にする「SLEEP ACTION LAB」プロジェクト始動期の平均睡眠時間を発表、6時間31分!': ('プロジェクト始動期',), '現場帳票システム「i-Reporter」、生成AIが現場の記録を分析し、改善を提案する「現場分析スキル」の提供を開始': ('提供を開始',), '「営業向けアシスタントAI」事業を立ち上げた日立システムズ 笹原聡氏が、自社の営業部門へのAI展開の進め方を公開<イプロスAI 2027 冬・1/29・聴講無料>': ('事業',), 'ノートン VPN、新機能「Content Anywhere」を提供開始': ('提供開始',), '半導体Jobエージェントが2026年総括と2027年半導体転職トレンド予測を公開 ― 採用再加熱に伴い、高精度マッチングと短期選考が本格化': ('採用',), '斎久工業、「Monoxer(モノグサ)」を活用した資格取得支援で、新入社員の合格率が全国合格率を大きく上回る': ('支援',), '赤鹿地所、人材育成の取り組みを題材とした教育ケースを作成・提供 全国100名超の経営者が参加するセミナーで活用': ('人材育成の取り組みを題材', '教育ケース'), '売れなかった石鹸から、累計40,000件以上の薬事支援へ。元創薬研究者が生み出した「薬機法ライティング」の誕生秘話を公開': ('支援',), '株式会社オーリーズ、才流が運営する「BtoB Forum」の共創会員として参画': ('株式',), '「Remote TestKit」とテスト自動化ツール「Autify」が連携を開始': ('連携',), 'ホリエモンこと堀江貴文氏とグルスタ代表・山元舞人がYouTubeで対談|飲食業界の人手不足と採用課題、そして“年商100億”への道筋を語る前後編を公開': ('人手不足と採用課題', '飲食業界の人手不足', '人手不足', '採用'), '暗号資産レンディング「PBR LENDING」、取引履歴のCSVダウンロード機能を提供開始': ('提供開始', '暗号資産'), 'シーラベル、「HubSpot導入・運用支援」のプランを拡充し、2026年11月24日にサービスページを公開。要件定義から社内定着、AI活用まで支援': ('拡充', '支援'), '地方36県で50%が生成AIを週1回以上利用。勤務先が推奨している人では82%、推奨なしは48%【ノウンズ株式会社調べ】': ('株式',), 'アビタス、30年のUSCPA教育ノウハウを結集した「AI解説チューター」を提供開始': ('提供開始',), '国内864店舗を展開するレディースアパレル企業「株式会社ハニーズ」、AIマーケティングプラットフォーム「b→dash」の導入を決定': ('株式',)}
+ROUTINE_DEC29_2333_TITLES = frozenset(ROUTINE_DEC29_2333_CONTEXT)
+
+def routine_dec29_2333_proof(t):
+    # Exact reviewed publicity titles only. Never override material facts.
+    context=ROUTINE_DEC29_2333_CONTEXT.get(t)
+    if context is None or MATERIAL.search(t):return None
+    check=t
+    for word in context:
+        check=check.replace(word,' ')
+    if any(rx.search(check) for rx in (MATERIAL,TITLE_PROTECT,EXTRA_PROTECT,TITLE_VETO,ADDITIONAL_VETO,ROUTINE_V5_VETO,ROUTINE_V6_VETO,ROUTINE_V7_VETO,ROUTINE_V8_VETO)):
+        return None
+    return 'title_routine_dec29_2333',t
+
 def title_proof(row):
     if row.get('feed')!=FEED or not date_time(row.get('date')) or not isinstance(row.get('title'),str):return None
     u=urlsplit(row.get('url',''))
@@ -723,6 +737,8 @@ def title_proof(row):
     extra=routine_dec29_2145_proof(t)
     if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
     extra=routine_dec29_2325_proof(t)
+    if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
+    extra=routine_dec29_2333_proof(t)
     if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
     return None
 
