@@ -42,7 +42,7 @@ class TitlePilot(unittest.TestCase):
         for feed in ('prtimes','jma_extra','egov_list','sapporo_city','docomo_press'):
             db,_=fixture(['開催キャンペーン'],feed)
             self.assertFalse(s.eligible(list(db.values())))
-        for title in ('災害支援キャンペーン','会社合併記念イベント開催','交通事故から復旧したイベント告知','新制度のセミナー開催','物流契約締結を発表','発売商品の自主回収','地域医療セミナー'):
+        for title in ('災害支援キャンペーン','会社合併記念イベント開催','交通事故から復旧したイベント告知','新制度のセミナー開催','物流契約締結を発表','発売商品の自主回収','地域医療セミナー','娯楽施設3店舗の営業終了に伴うキャンペーン開催','球団誘致内定と地域イベント開催','新規オープン記念キャンペーン','閉店記念セール'):
             db,_=fixture([title])
             self.assertFalse(s.eligible(list(db.values())),title)
         db,_=fixture(['通常の限定商品キャンペーン'])
