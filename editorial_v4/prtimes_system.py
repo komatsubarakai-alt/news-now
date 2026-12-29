@@ -744,6 +744,20 @@ def routine_dec29_0145_proof(t):
         return None
     return 'title_routine_dec29_0145',t
 
+ROUTINE_DEC29_0245_CONTEXT = {'米軍が選んだ次期主力ライフルの原型が電動ガンに!M4カービンの後継「M7」の系譜となる『SIG AIR PROFORCE MCX SPEAR 13IN AEG TAN』2027年1月発売!': (), 'ブランド品専門の買取販売店『ギャラリーレア』九州エリアの拠点となる『福岡天神店』が2027年1月3日にオープン': ('オープン', '拠点')}
+ROUTINE_DEC29_0245_TITLES = frozenset(ROUTINE_DEC29_0245_CONTEXT)
+
+def routine_dec29_0245_proof(t):
+    # Exact reviewed publicity titles only. Never override material facts.
+    context=ROUTINE_DEC29_0245_CONTEXT.get(t)
+    if context is None or MATERIAL.search(t):return None
+    check=t
+    for word in context:
+        check=check.replace(word,' ')
+    if any(rx.search(check) for rx in (MATERIAL,TITLE_PROTECT,EXTRA_PROTECT,TITLE_VETO,ADDITIONAL_VETO,ROUTINE_V5_VETO,ROUTINE_V6_VETO,ROUTINE_V7_VETO,ROUTINE_V8_VETO)):
+        return None
+    return 'title_routine_dec29_0245',t
+
 def title_proof(row):
     if row.get('feed')!=FEED or not date_time(row.get('date')) or not isinstance(row.get('title'),str):return None
     u=urlsplit(row.get('url',''))
@@ -803,6 +817,8 @@ def title_proof(row):
     extra=routine_dec29_0045_proof(t)
     if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
     extra=routine_dec29_0145_proof(t)
+    if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
+    extra=routine_dec29_0245_proof(t)
     if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
     return None
 
