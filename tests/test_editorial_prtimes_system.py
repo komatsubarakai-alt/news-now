@@ -486,3 +486,38 @@ class PRTimesTitleOnly(unittest.TestCase):
  def test_v6_material_context_or_ambiguous_launch_kept(self):
   for title in ('暗号資産レンディングの取引履歴のCSVダウンロード機能を提供開始','マッチングサービスを公開 オープニングキャンペーンで男性も永久無料','価格改定に伴い国内倉庫の出荷体制を強化','画像診断医療の公式ホームページを全面リニューアル','政府の人材開発支援助成金説明会のお知らせ','洋上風力・海底ケーブルについて無料セミナー再配信','新作スイーツの関東初出店','自治体主催の番組イベント開催決定','投資ファンドの金融庁による行政処分を公表'):
    self.assertIsNone(s.title_proof(item(q(title,'本文'))['row']),title)
+
+ def test_dec29_1125_exact_titles_and_protection(self):
+  for title in s.ROUTINE_DEC29_1125_TITLES:
+   row=item(q(title,'保存原文'))['row']
+   self.assertEqual(s.title_proof(row)['reason'],'title_routine_dec29_1125')
+   for material in ('資金調達','新会社設立','業務提携','株式取得','自主回収','価格改定','災害','医療','政府の政策決定','重大発表'):
+    self.assertNotEqual((s.title_proof(row|{'title':title+'／'+material}) or {}).get('reason'),'title_routine_dec29_1125')
+   self.assertIsNone(s.title_proof(row|{'feed':'stv'}))
+   self.assertIsNone(s.title_proof(row|{'url':'https://example.org/'}))
+   a=item(q(title,'保存原文'));b=copy.deepcopy(a);b['state']='waiting_body';b.pop('body_key');db={'a':a,'b':b};orig=copy.deepcopy(db)
+   result=s.title_triage(db,'now')
+   self.assertEqual((result['title_ai_wait_removed'],result['title_body_wait_removed']),(1,1))
+   for k in db:
+    self.assertEqual(db[k]['row'],orig[k]['row'])
+    self.assertEqual(db[k].get('body_key'),orig[k].get('body_key'))
+   self.assertEqual(s.title_triage(db,'again')['title_excluded_this_run'],0)
+   self.assertEqual(s.title_triage(db,'again')['title_requeued_this_run'],0)
+   self.assertEqual(s.title_triage({'a':copy.deepcopy(orig['a']),'b':copy.deepcopy(orig['a'])|{'raw_answer':{'keep':True}}},'now')['title_excluded_this_run'],0)
+
+ def test_dec29_reviewed_routine_exact_titles_and_material_guards(self):
+  for title in s.ROUTINE_DEC29_REVIEWED_TITLES:
+   row=item(q(title,'保存原文'))['row']
+   self.assertEqual(s.title_proof(row)['reason'],'title_routine_dec29_reviewed',title)
+   for material in ('資金調達','新会社設立','業務提携','株式取得','自主回収','価格改定','災害','医療','政府の政策決定','重大発表','通信障害','警察発表'):
+    self.assertNotEqual((s.title_proof(row|{'title':title+'／'+material}) or {}).get('reason'),'title_routine_dec29_reviewed')
+   self.assertIsNone(s.title_proof(row|{'feed':'stv'}))
+   self.assertIsNone(s.title_proof(row|{'url':'https://example.org/'}))
+   a=item(q(title,'保存原文'));b=copy.deepcopy(a);b['state']='waiting_body';b.pop('body_key');db={'a':a,'b':b};orig=copy.deepcopy(db)
+   result=s.title_triage(db,'now')
+   self.assertEqual((result['title_ai_wait_removed'],result['title_body_wait_removed']),(1,1))
+   for k in db:
+    self.assertEqual(db[k]['row'],orig[k]['row'])
+    self.assertEqual(db[k].get('body_key'),orig[k].get('body_key'))
+   self.assertEqual(s.title_triage(db,'again')['title_excluded_this_run'],0)
+   self.assertEqual(s.title_triage({'a':copy.deepcopy(orig['a']),'b':copy.deepcopy(orig['a'])|{'raw_answer':{'keep':True}}},'now')['title_excluded_this_run'],0)
