@@ -255,12 +255,23 @@ def classify(q,ask_fn):
   # the identity of a prior public case. Never consume contradictory raw routes.
   normalized=dict(normalized,category='災害',route='unresolved',source='missing_fact',case_id='',link='none',progress='unknown',reason='公式警報変更を確認。単一先行案件は未確定。')
  return raw,_audit_route_guard(q,raw,normalized)
+def _audited_distinct_market_metrics(a,b):
+ # Identity only, not a new PR TIMES machine exclusion rule. Proven distinct
+ # reports from this audit. Never infer identity from common issuer/topic.
+ def kind(q):
+  if q.get('feed')!='prtimes':return ''
+  t=q.get('rss_title','');b=q.get('body','')
+  if '2MW・1基の2026年11月の売上' in t and all(x in b for x in ('当社の計算','複合商品の待機を二重に数えていた','料金を引く前')):return 'revenue_estimate'
+  if '電気の値段が0.01円の時間' in t and all(x in b for x in ('0.01円だった回数を数え','調査の期間を改めました')):return 'price_duration'
+  return ''
+ return {kind(a),kind(b)}=={'revenue_estimate','price_duration'}
+
 def compare_full(q,old,ask_fn):
  # Different authoritative JMA EventIDs are decisive, never ask AI to merge them.
  # The same exact official consultation-body test is valid for an
  # already-published candidate. Previously only pending-peer retrieval used
  # it, so the same unrelated ministry boilerplate was sent to AI twice.
- if _jma_disjoint_pair(q,old) or _egov_pair_hint(q,old) is False or _docomo_distinct_incidents(q,old) or _scs_distinct_designations(q,old):return {'same_event':'no','earlier_id':'','later_id':'','relation':'different','evidence_a':[],'evidence_b':[]}
+ if _jma_disjoint_pair(q,old) or _egov_pair_hint(q,old) is False or _docomo_distinct_incidents(q,old) or _scs_distinct_designations(q,old) or _audited_distinct_market_metrics(q,old):return {'same_event':'no','earlier_id':'','later_id':'','relation':'different','evidence_a':[],'evidence_b':[]}
  qid,oid=earthquake_identity(q),earthquake_identity(old)
  if qid and oid and qid!=oid:return {'same_event':'no','earlier_id':'','later_id':'','relation':'different','evidence_a':[],'evidence_b':[]}
  pr={a['id']:c.proof_candidates(a) for a in (old,q)}
@@ -3671,6 +3682,50 @@ def repair_dec29_third_audit(state,db,events,public,outbox,now,policy_revision):
   e.update(publication_status='held',publication_reason=note);public[:]=[v for v in public if v.get('event_id')!=eid];o['status']='withdrawn_editorial';stats['withdrawals']+=1
  return stats
 
+def repair_dec30_second_audit(state,db,now):
+ # Immutable audit #95; do not replace a newer decision or change raw evidence.
+ run='52660471325';stats={'classification_rows':0,'normalized_rows':0,'pair_answers':0}
+ fields=('source_url','date','rss_title','body','feed')
+ for seq,key in ((10,'57327ccb8698996aa537678765cff8314e1cbfa44d2d069ab0e9acafc64c2d11'),(19,'e34d3e62454f3168748a5ac0083686e0ec85292603036b7f14d1b5b3b55f00b4')):
+  a=_exact_audit(state,seq,'classification',run=run);q=body(state,key)
+  if not a or not q:continue
+  req,answers=a;raw=answers.get(req.get('id'));group=[v for v in db.values() if v.get('body_key')==key]
+  if not(raw and payload_id(req)==key and all(q.get(k)==req.get(k) for k in fields) and group and all(v.get('raw_answer')==raw and v.get('state')=='review' and not(v.get('event_id') or v.get('previous_event_id') or v.get('editorial_correction') or v.get('dec30_second_audit')) for v in group)):continue
+  if seq==10:
+   # Existing hierarchy guard already corrected the canonical answer.
+   if not(raw.get('category')=='災害' and '府県単位でも波浪警報は発表' in raw.get('reason','') and all('波浪警報は府県単位で継続' in v.get('answer',{}).get('reason','') and '暴風警報を解除' in v.get('answer',{}).get('reason','') for v in group)):continue
+   for v in group:
+    v['dec30_second_audit']={'run':run,'sequence':seq,'original_response':copy.deepcopy(raw),'corrected_answer':copy.deepcopy(v['answer']),'at':now.isoformat()};stats['normalized_rows']+=1
+  else:
+   if not(raw.get('category')=='企業・組織' and raw.get('fact_basis')=='actual_change' and all(x in q['body'] for x in ('複合商品の待機を二重に数えていた','当社の計算','この先の売上を示すものではありません')) and all(v.get('reason')=='prior_case_missing' for v in group)):continue
+   fixed=dict(raw,category='対象外',fact_basis='other_non_event',relation='not_applicable',case_id='',reason='民間企業が過去の公表データを用いた仮定上の売上試算を訂正した報告。実際の蓄電所の売上変化、新設・運用の変更、事業上の新決定は確認できない。')
+   answer=c.editorial_answer(fixed,req,c.proof_candidates(req))
+   if not answer:continue
+   for v in group:
+    v['dec30_second_audit']={'run':run,'sequence':seq,'original_response':copy.deepcopy(raw),'previous_answer':copy.deepcopy(v.get('answer')),'corrected_response':fixed,'at':now.isoformat()};v.update(answer=answer,state='excluded',reason='operator_verified_research_correction');v.pop('peer_decision',None);stats['classification_rows']+=1
+ marker=state/'pair_audit_repairs'/(run+'-1.json');existing=load(marker,{'run':run,'pairs':[]});pairs=existing['pairs'];done={v['sequence'] for v in pairs}
+ for seq in (16,21):
+  if seq in done:continue
+  a=_exact_audit(state,seq,'comparison',run=run)
+  if not a:continue
+  inp,raw=a
+  if not isinstance(inp,list) or len(inp)!=2:continue
+  saved=[body(state,payload_id(x)) for x in inp]
+  if any(not q or any(q.get(k)!=x.get(k) for k in fields) for q,x in zip(saved,inp)):continue
+  proof={x['id']:c.proof_candidates(x) for x in inp}
+  if seq==16:
+   if raw.get('same_event')!='yes' or raw.get('relation')!='unchanged' or len(raw.get('evidence_b',[]))==len(set(raw.get('evidence_b',[]))):continue
+   fixed=normalize_docomo_pair(raw,*inp,proof)
+   if not fixed or fixed.get('relation')!='unchanged':continue
+  else:
+   if not(raw.get('same_event')=='yes' and raw.get('relation')=='changed' and _audited_distinct_market_metrics(*inp)):continue
+   fixed=dict(raw,same_event='no',relation='different',earlier_id='',later_id='')
+  if not c.accept_pair(fixed,*inp,proof):continue
+  pairs.append({'sequence':seq,'original_response':raw,'corrected_verdict':fixed,'input_body_ids':[x['id'] for x in inp]});stats['pair_answers']+=1
+ if stats['pair_answers']:
+  marker.parent.mkdir(parents=True,exist_ok=True);atomic_save(marker,existing)
+ return stats
+
 def repair_dec30_first_audit(state,db,events,public,outbox,now,policy_revision):
  # Exact immutable audit replay. Preserve raw answers, body keys and source history.
  run='52617786340';stats={'classification_rows':0,'pair_answers':0,'requeued_rows':0,'tracking_answers':0,'withdrawals':0,'public_repairs':0}
@@ -4364,6 +4419,9 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  stats['dec29_third_audit_repaired']=repair_dec29_third_audit(state,db,events,public,outbox,now,policy_revision)
  if any(stats['dec29_third_audit_repaired'].values()):
   persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['dec29_third_audit_repaired']['withdrawals'])
+ stats['dec30_second_audit_repaired']=repair_dec30_second_audit(state,db,now)
+ if any(stats['dec30_second_audit_repaired'].values()):
+  atomic_save(state/'queue.json',db);persist()
  stats['dec30_first_audit_repaired']=repair_dec30_first_audit(state,db,events,public,outbox,now,policy_revision)
  if any(stats['dec30_first_audit_repaired'].values()):
   persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['dec30_first_audit_repaired']['withdrawals'] or stats['dec30_first_audit_repaired']['public_repairs'])
