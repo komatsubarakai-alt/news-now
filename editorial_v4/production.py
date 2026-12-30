@@ -17,7 +17,7 @@ from ai_audit import ResponseJournal
 from jma_warning_guard import guard_new_candidate
 from jma_system import triage as jma_triage, prefilter_routines, separate_body_order, separate_ai_order, earthquake_fact, earthquake_bulletin_fact, earthquake_variant_fact, earthquake_revision_fact, earthquake_identity, warning_facts, parallel_warning_signature, specific_warning_identity, rain_specific_warning_signature, warning_downward_transition, explicit_prior_wind_warning_keys, historical_threshold_notice, roots as jma_roots, local as jma_local, child as jma_child, val as jma_val, warning_secondary_expansion, track_key as jma_track_key, product as jma_product, FEEDS as JMA_FEEDS
 from jma_backfill import reserved as reserved_jma_backfill
-from pending_peer import PendingPeers, _egov_pair_hint, _docomo_distinct_incidents, normalize_docomo_pair, _docomo_report_key, docomo_verified_pair, _docomo_initial_chain, _scs_distinct_designations
+from pending_peer import PendingPeers, _digest as peer_digest, _POLICY as peer_policy, _egov_pair_hint, _docomo_distinct_incidents, normalize_docomo_pair, _docomo_report_key, docomo_verified_pair, _docomo_initial_chain, _scs_distinct_designations
 from legacy_migration import migrate_legacy,bridge_legacy,legacy_stats
 import operator_legacy as legacy_operator
 import prtimes_system
@@ -190,7 +190,8 @@ def _audit_route_guard(q,raw,normalized):
   for f in rows:
    if '府県予報区' not in f.get('area_type','') or f.get('status')!='継続' or not f.get('kind','').endswith('警報'):continue
    area,kind=f['area'],f['kind']
-   if not re.search(re.escape(area+'で'+kind+'が')+r'(?:新たに)?発表',raw.get('reason','')):continue
+   reason=raw.get('reason','')
+   if not (re.search(re.escape(area+'で'+kind+'が')+r'(?:新たに)?発表',reason) or (area in reason and re.search(re.escape(kind)+r'(?:は|が)発表(?:または|又は|・)継続',reason))):continue
    local_names=sorted({r['area'] for r in rows if r['kind']==kind and r['status']=='発表' and '府県予報区' not in r.get('area_type','') and r['area']!=area})
    if not local_names:continue
    release=sorted({r['kind'] for r in rows if '府県予報区' in r.get('area_type','') and r['area']==area and r['status']=='解除' and r['kind'].endswith('警報')})
@@ -232,7 +233,9 @@ def classify(q,ask_fn):
   fields['relation']['enum']=['prior_changed','unknown'];fields['category']['enum']=['企業・組織'];fields['fact_basis']['enum']=['material_decision','actual_change','uncertain']
  if (routine:=_routine_feature_or_entertainment(q)):
   fields['fact_basis']['enum']=[routine];fields['category']['enum']=['対象外'];fields['relation']['enum']=['not_applicable'];fields['case_id']['enum']=['']
- if _docomo_report_key(q) and re.search(r'第[一二三四五六七八九十]+報からの更新情報はありません',q.get('body','')):
+ if _docomo_report_key(q) and '【お詫び/復旧】' in q.get('rss_title','') and all(t in q.get('body','') for t in ('完全復旧','正常にご利用いただけることを確認')):
+  fields['fact_basis']['enum']=['actual_change'];fields['relation']['enum']=['prior_changed'];fields['category']['enum']=['インフラ・地域']
+ elif _docomo_report_key(q) and re.search(r'第[一二三四五六七八九十]+報からの更新情報はありません',q.get('body','')):
   fields['fact_basis']['enum']=['prior_report'];fields['relation']['enum']=['prior_unchanged'];fields['category']['enum']=['インフラ・地域']
  if q.get('feed')=='jma_extra' and '大しけとなっている所があります' in q.get('body',''):
   fields['fact_basis']['enum']=['observed_event','actual_change','prior_report','uncertain'];fields['category']['enum']=['災害'];fields['relation']['enum']=['prior_changed','prior_context','prior_unchanged','unknown']
@@ -276,7 +279,7 @@ def compare_full(q,old,ask_fn):
  if qid and oid and qid!=oid:return {'same_event':'no','earlier_id':'','later_id':'','relation':'different','evidence_a':[],'evidence_b':[]}
  pr={a['id']:c.proof_candidates(a) for a in (old,q)}
  if verified:=docomo_verified_pair(old,q,pr):return verified
- res=ask_fn({'model':c.entry.MODEL,'instructions':c.PAIR_PROMPT+(' 同じ制度から別法人がそれぞれ評価機関・認定・指定を受けた報道は、各法人の指定を主題とする限り別事案。共同の単一決定を示す根拠がなければno,different、順序IDは空。' if any('SCS評価制度' in v.get('rss_title','') for v in (q,old)) else '')+(' 通信障害では発生日時欄の発生日・復旧日時を必ず比較する。同じ通信会社・サービス・症状でも、復旧済みの別の日の障害と新たな障害発生は別事案。報告日時と発生日時を混同しない。各報が異なる発生日の独立した継続報なら同じサービスでも別件（no,different,順序ID空）。発生日時以降の全実質項目が同一なら非連続報でもunchanged。同一障害の明示報数・時刻から earlier_id/later_id を両方入力。離れた報数比較でその間に調査結果・復旧進展・利用者への案内変更が加わっていれば、後報が直前報から更新なしでも unchanged にしない。初報が発生時刻・対象を確認中とし後報で確定・絞込みをした場合は同一の番号付き公式報の系列ならchanged。根拠a/bは入力順であり新旧順ではない。' if all(v.get('feed')=='docomo_network' for v in (q,old)) else '')+' same_event=no または unknown の場合、earlier_id と later_id は必ず両方空文字。別案件には順序を付けない。各入力の根拠番号を重複して列挙しない。'+(' 同じ災害に対する公式注意喚起の開始と、後日の終了決定・終了予定発表は新しい事実なのでchanged。実際の終了と終了予定の発表は区別する。同一と判定してchanged/unchanged/contextを選ぶ場合、先行と後続IDを必ず両方入力する。' if any('注意情報' in v.get('rss_title','') or '呼びかけ' in v.get('rss_title','') for v in (q,old)) else ''),'input':dump([a|{'evidence_candidates':pr[a['id']]}|({'official_quake_event_id':i} if (i:=earthquake_identity(a)) else {}) for a in (old,q)]),'text':{'format':c.pair_schema(old,q,pr)}})
+ res=ask_fn({'model':c.entry.MODEL,'instructions':c.PAIR_PROMPT+c.PAIR_AUDIT_SUFFIX+(' 同じ制度から別法人がそれぞれ評価機関・認定・指定を受けた報道は、各法人の指定を主題とする限り別事案。共同の単一決定を示す根拠がなければno,different、順序IDは空。' if any('SCS評価制度' in v.get('rss_title','') for v in (q,old)) else '')+(' 通信障害では発生日時欄の発生日・復旧日時を必ず比較する。同じ通信会社・サービス・症状でも、復旧済みの別の日の障害と新たな障害発生は別事案。報告日時と発生日時を混同しない。各報が異なる発生日の独立した継続報なら同じサービスでも別件（no,different,順序ID空）。発生日時以降の全実質項目が同一なら非連続報でもunchanged。同一障害の明示報数・時刻から earlier_id/later_id を両方入力。離れた報数比較でその間に調査結果・復旧進展・利用者への案内変更が加わっていれば、後報が直前報から更新なしでも unchanged にしない。初報が発生時刻・対象を確認中とし後報で確定・絞込みをした場合は同一の番号付き公式報の系列ならchanged。根拠a/bは入力順であり新旧順ではない。' if all(v.get('feed')=='docomo_network' for v in (q,old)) else '')+' same_event=no または unknown の場合、earlier_id と later_id は必ず両方空文字。別案件には順序を付けない。各入力の根拠番号を重複して列挙しない。'+(' 同じ災害に対する公式注意喚起の開始と、後日の終了決定・終了予定発表は新しい事実なのでchanged。実際の終了と終了予定の発表は区別する。同一と判定してchanged/unchanged/contextを選ぶ場合、先行と後続IDを必ず両方入力する。' if any('注意情報' in v.get('rss_title','') or '呼びかけ' in v.get('rss_title','') for v in (q,old)) else ''),'input':dump([a|{'evidence_candidates':pr[a['id']]}|({'official_quake_event_id':i} if (i:=earthquake_identity(a)) else {}) for a in (old,q)]),'text':{'format':c.pair_schema(old,q,pr)}})
  fixed=normalize_docomo_pair(res,old,q,pr) or c.normalize_negative_pair(res,old,q,pr)
  if fixed is None:raise ValueError('pair_format_or_evidence_invalid')
  return fixed
@@ -3726,6 +3729,77 @@ def repair_dec30_second_audit(state,db,now):
   marker.parent.mkdir(parents=True,exist_ok=True);atomic_save(marker,existing)
  return stats
 
+def repair_dec30_third_audit(state,db,now):
+ # Only the six verified answers from immutable #96. Preserve original evidence and any newer/public decision.
+ run='52724653689';stats={'classification_rows':0,'normalized_rows':0,'pair_answers':0,'requeued_rows':0}
+ fields=('source_url','date','rss_title','body','feed')
+ for seq,tail in ((2,'261111_13_m.html'),(10,'20261225195815_0_VPWW53_150000.xml'),(19,'000000145.000051938.html')):
+  entry=_exact_audit(state,seq,'classification',run=run)
+  if not entry:continue
+  req,answers=entry;key=payload_id(req);q=body(state,key);raw=answers.get(req.get('id'))
+  group=[v for v in db.values() if v.get('body_key')==key]
+  if not(q and raw and req['source_url'].endswith(tail) and all(q.get(k)==req.get(k) for k in fields) and group and all(v.get('raw_answer')==raw and not(v.get('event_id') or v.get('previous_event_id') or v.get('editorial_correction') or v.get('dec30_third_audit')) for v in group)):continue
+  proof=c.proof_candidates(req)
+  if seq==2:
+   if not(_docomo_report_key(req) and all(x in req['body'] for x in ('午後7時17分に完全復旧','正常にご利用いただけることを確認')) and raw.get('relation')=='unknown' and raw.get('fact_basis')=='actual_change' and all(v.get('state') in ('review','classified') for v in group)):continue
+   fixed=dict(raw,relation='prior_changed')
+   # A known restoration is a continuation, not proof of the identity of a public case.
+   answer=c.editorial_answer(fixed,req,proof)
+   if not answer:continue
+   for v in group:
+    prev=v.get('answer',{});corrected=dict(prev,progress='changed',link='prior_missing',reason='公式本文で11月11日19時17分に完全復旧、正常利用を確認。既存障害の進展であり先行案件との対応確認が必要。')
+    v['dec30_third_audit']={'run':run,'sequence':seq,'original_response':copy.deepcopy(raw),'previous_answer':copy.deepcopy(prev),'corrected_response':fixed,'at':now.isoformat()}
+    v['answer']=corrected;stats['normalized_rows']+=1
+  elif seq==10:
+   if not(raw.get('relation')=='unknown' and '波浪警報は発表または継続' in raw.get('reason','') and all(v.get('state')=='review' for v in group)):continue
+   a=_audit_route_guard(req,raw,c.editorial_answer(raw,req,proof) or {})
+   if not('新潟県の波浪警報は府県単位で継続' in a.get('reason','') and '暴風警報を解除' in a['reason']):continue
+   for v in group:
+    prev=copy.deepcopy(v.get('answer'));v['answer']=dict(v['answer'],reason=a['reason']);v['dec30_third_audit']={'run':run,'sequence':seq,'original_response':copy.deepcopy(raw),'previous_answer':prev,'corrected_answer':copy.deepcopy(v['answer']),'at':now.isoformat()};stats['classification_rows']+=1
+  else:
+   if not(raw.get('fact_basis')=='existing_service' and raw.get('category')=='対象外' and all(x in req['body'] for x in ('映画村 冬まつり','協賛','開催期間にあわせ','DiDiタクシー乗り場')) and all(v.get('state')=='excluded' and v.get('answer',{}).get('route')=='out_of_scope' for v in group)):continue
+   fixed=dict(raw,fact_basis='ordinary_promotion',reason='映画村冬まつり開催期間に合わせた協賛・臨時乗車場所の設置と配車案内。恒常的なインフラ新設や重要な事業変更ではなく通常販促。')
+   answer=c.editorial_answer(fixed,req,proof)
+   if not answer:continue
+   for v in group:
+    prev=copy.deepcopy(v['answer']);v['answer']=answer;v['dec30_third_audit']={'run':run,'sequence':seq,'original_response':copy.deepcopy(raw),'previous_answer':prev,'corrected_response':fixed,'at':now.isoformat()};stats['classification_rows']+=1
+ marker=state/'pair_audit_repairs'/(run+'-1.json');existing=load(marker,{'run':run,'pairs':[]});pairs=existing['pairs'];done={v['sequence'] for v in pairs}
+ for seq in (16,22,24):
+  if seq in done:continue
+  entry=_exact_audit(state,seq,'comparison',run=run)
+  if not entry:continue
+  inp,raw=entry
+  if not isinstance(inp,list) or len(inp)!=2:continue
+  saved=[body(state,payload_id(x)) for x in inp]
+  if any(not q or any(q.get(k)!=x.get(k) for k in fields) for q,x in zip(saved,inp)):continue
+  proof={x['id']:c.proof_candidates(x) for x in inp}
+  fixed=normalize_docomo_pair(raw,*inp,proof)
+  wanted=('no','different') if seq==24 else ('yes','unchanged')
+  if not fixed or (fixed.get('same_event'),fixed.get('relation'))!=wanted or fixed==raw or not c.accept_pair(fixed,*inp,proof):continue
+  # Restore the validated comparison cache by its exact stored-body identity.
+  keys=[payload_id(x) for x in inp]
+  if keys!=sorted(keys) or any(x['id']!='peer_'+k for x,k in zip(inp,keys)):continue
+  a,b=[dict(q,id=x['id']) for q,x in zip(saved,inp)]
+  if any(c.proof_candidates(q)!=x.get('evidence_candidates') for q,x in zip((a,b),inp)):continue
+  ident=peer_digest([peer_policy,*keys,a,b]);cache=state/'peer_comparisons'/(ident+'.json')
+  if cache.exists():
+   old=load(cache,{})
+   if old.get('pair')!=keys or old.get('input_digest')!=ident or not c.accept_pair(old.get('verdict'),a,b,proof):continue
+   canonical=normalize_docomo_pair(old['verdict'],a,b,proof) or old['verdict']
+   if any(canonical.get(k)!=fixed.get(k) for k in ('same_event','relation','earlier_id','later_id')):continue
+  else:
+   cache.parent.mkdir(parents=True,exist_ok=True);atomic_save(cache,{'pair':keys,'input_digest':ident,'verdict':fixed,'audit_repair':{'run':run,'sequence':seq}})
+  pairs.append({'sequence':seq,'original_response':raw,'corrected_verdict':fixed,'input_body_ids':[x['id'] for x in inp]});stats['pair_answers']+=1
+  if seq==24:
+   # This exact invalid pair caused the pending eighth report's downstream retry.
+   group=[v for v in db.values() if v.get('body_key')=='a5bf1af6040b81f9c5bf39ff58bdf35b0ef74b6292fdc2b22a3d61f95b95d961']
+   if group and all(v.get('state')=='review' and v.get('reason')=='retry_format' and v.get('format_error')=='pair_format_or_evidence_invalid' and v.get('raw_answer') and v.get('answer',{}).get('route')=='continuation_candidate' and not(v.get('event_id') or v.get('previous_event_id') or v.get('editorial_correction')) for v in group):
+    for v in group:
+     v.setdefault('pair_audit_repair_history',[]).append({'run':run,'sequence':seq,'reason':v['reason'],'format_error':v['format_error']});v['state']='classified';v.pop('reason',None);v.pop('format_error',None);stats['requeued_rows']+=1
+ if stats['pair_answers']:
+  marker.parent.mkdir(parents=True,exist_ok=True);atomic_save(marker,existing)
+ return stats
+
 def repair_dec30_first_audit(state,db,events,public,outbox,now,policy_revision):
  # Exact immutable audit replay. Preserve raw answers, body keys and source history.
  run='52617786340';stats={'classification_rows':0,'pair_answers':0,'requeued_rows':0,'tracking_answers':0,'withdrawals':0,'public_repairs':0}
@@ -4421,6 +4495,9 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
   persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['dec29_third_audit_repaired']['withdrawals'])
  stats['dec30_second_audit_repaired']=repair_dec30_second_audit(state,db,now)
  if any(stats['dec30_second_audit_repaired'].values()):
+  atomic_save(state/'queue.json',db);persist()
+ stats['dec30_third_audit_repaired']=repair_dec30_third_audit(state,db,now)
+ if any(stats['dec30_third_audit_repaired'].values()):
   atomic_save(state/'queue.json',db);persist()
  stats['dec30_first_audit_repaired']=repair_dec30_first_audit(state,db,events,public,outbox,now,policy_revision)
  if any(stats['dec30_first_audit_repaired'].values()):
