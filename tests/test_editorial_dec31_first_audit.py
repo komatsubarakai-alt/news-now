@@ -26,3 +26,13 @@ class Audit97(unittest.TestCase):
  def test_absent_audit_never_updates(self):
   with tempfile.TemporaryDirectory() as d:
    self.assertEqual(p.repair_dec31_first_audit(Path(d),{},[],[],{},datetime.now(timezone.utc)),dict(classification_rows=0,tracking_answers=0,public_repairs=0))
+
+class Title97(unittest.TestCase):
+ def test_anchor_is_exact_and_guard_stays_strict(self):
+  import title_screen_pilot as s
+  x=dict(id='1',title='ご当地特集の商品を発売',feed='atpress')
+  req=s.request([x]);anchor=req['text']['format']['schema']['properties']['1']['properties']['anchor']
+  self.assertEqual(anchor['enum'],['','発売'])
+  self.assertFalse(s.candidate(x,dict(decision='candidate',reason='promotion',anchor='ご当地特集')))
+  self.assertTrue(s.candidate(x,dict(decision='candidate',reason='promotion',anchor='発売')))
+  self.assertFalse(s.candidate(x|{'title':'自主回収のお知らせ 商品発売'},dict(decision='candidate',reason='promotion',anchor='発売')))
