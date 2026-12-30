@@ -793,3 +793,34 @@ class PRTimesTitleOnly(unittest.TestCase):
     self.assertEqual(db[k].get('body_key'),orig[k].get('body_key'))
    self.assertEqual(s.title_triage(db,'again')['title_excluded_this_run'],0)
    self.assertEqual(s.title_triage({'a':copy.deepcopy(orig['a']),'b':copy.deepcopy(orig['a'])|{'raw_answer':{'keep':True}}},'now')['title_excluded_this_run'],0)
+
+ def test_dec31_0350_exact_url_and_title_guard(self):
+  self.assertEqual(len(s.ROUTINE_DEC31_0350),79)
+  for title,url in s.ROUTINE_DEC31_0350.items():
+   a=q(title,'保存原文')|{'source_url':url}
+   row=item(a)['row'];p1=s.title_proof(row)
+   self.assertEqual(p1['reason'],'title_routine_dec31_0350',title)
+   self.assertNotEqual((s.title_proof(row|{'url':'https://prtimes.com/main/html/rd/p/000000001.000000999.html'}) or {}).get('reason'),'title_routine_dec31_0350')
+   for material in ('資金調達','自主回収','業務提携','災害支援'):
+    self.assertNotEqual((s.title_proof(row|{'title':title+'／'+material}) or {}).get('reason'),'title_routine_dec31_0350')
+   self.assertIsNone(s.title_proof(row|{'feed':'stv'}))
+   db={'a':item(a),'b':copy.deepcopy(item(a))|{'body_key':'alias-key'}}
+   before=copy.deepcopy(db)
+   self.assertEqual(s.title_triage(db,'now')['title_ai_wait_removed'],2)
+   self.assertEqual(s.title_triage(db,'again')['title_excluded_this_run'],0)
+   for k in db:
+    self.assertEqual(db[k]['row'],before[k]['row']);self.assertEqual(db[k]['body_key'],before[k]['body_key'])
+   self.assertEqual(s.title_triage({'a':item(a),'b':item(a)|{'raw_answer':{'keep':True}}},'now')['title_excluded_this_run'],0)
+
+ def test_official_osaka_certification_reopens_old_title_receipt(self):
+  title='Animo株式会社、「大阪市女性活躍リーディングカンパニー」にて最上位の「三つ星認証」を取得'
+  a=q(title,'認証制度において二つ星認証から三つ星認証を取得しました。','商品サービス')
+  row=item(a)['row'];self.assertIsNone(s.title_proof(row));self.assertIsNone(s.explain(a))
+  prior={'reason':'title_routine_dec29_0145','anchor':s.normalize(title),'title_digest':s.hashlib.sha256(title.encode()).hexdigest(),'version':s.TITLE_VERSION,'checked_at':'before'}
+  v=item(a)|{'state':'excluded','reason':'prtimes_title_routine_dec29_0145','prtimes_title_machine':prior}
+  db={'a':copy.deepcopy(v),'b':copy.deepcopy(v)|{'body_key':None}}
+  self.assertEqual(s.title_triage(db,'now')['title_requeued_this_run'],2)
+  self.assertEqual((db['a']['state'],db['b']['state']),('ready','waiting_body'))
+  self.assertEqual(db['a']['prtimes_title_machine_history'],[prior])
+  self.assertEqual(s.title_triage(db,'again')['title_requeued_this_run'],0)
+  self.assertEqual(s.title_triage({'a':v|{'raw_answer':{'keep':True}}},'now')['title_requeued_this_run'],0)
