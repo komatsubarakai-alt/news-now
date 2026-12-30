@@ -79,3 +79,46 @@ class Live(unittest.TestCase):
                 self.assertEqual(m['published_updates'],0)
                 self.assertFalse(Path('public_events.json').exists())
             finally:os.chdir(old)
+
+
+    def test_later_alias_actual_entrypoint_reopens_title_result(self):
+        for headline in ('商品キャンペーン告知 0','事故被害のキャンペーン情報'):
+            with self.subTest(headline=headline), tempfile.TemporaryDirectory() as d:
+                db,q=setup(8);old=os.getcwd()
+                try:
+                    os.chdir(d);state=Path('state')
+                    for b in q.values():p.archive(state,b)
+                    s.run_live(state,db,list(db.items()),ask=answer,persist=lambda:None,body_loader=q.get,stamp='2026-12-30T11:41:00+00:00')
+                    v=db['0'];key=v['body_key'];proof=copy.deepcopy(v[s.LIVE_QUEUE_FIELD])
+                    db['alias']={'row':dict(v['row'],title=headline,url='https://example.org/alias'),'state':'ready','body_key':key,'attempts':1,'first_seen_at':v['first_seen_at']}
+                    # Explicit auditor rollback tolerates a later ready alias.
+                    direct=copy.deepcopy(db)
+                    self.assertEqual(s.restore_live_exclusion(direct,key,proof['receipt'],reason='audited fact'),1)
+                    self.assertEqual(direct['alias']['state'],'ready')
+                    p.atomic_save(state/'queue.json',db)
+                    with patch.object(p,'classify',side_effect=AssertionError('unexpected paid classification')):
+                        m=p.run(state,collect=False,allow_ai=False,now=datetime(2026,12,30,12,41,tzinfo=timezone.utc))
+                    out=json.loads((state/'queue.json').read_text())
+                    self.assertEqual(m['title_screen_alias_reopened_rows'],1)
+                    self.assertEqual(out['0']['state'],'ready')
+                    self.assertEqual(out['alias']['state'],'ready')
+                    self.assertEqual(out['0'][s.LIVE_QUEUE_FIELD]['receipt'],proof['receipt'])
+                    self.assertEqual(out['0'][s.LIVE_QUEUE_FIELD]['decision'],proof['decision'])
+                    self.assertEqual(out['0'][s.LIVE_QUEUE_FIELD]['outcome'],'restored')
+                    self.assertFalse(s._live_eligible([out['0'],out['alias']]))
+                    self.assertEqual(s.reopen_later_aliases(out),0)
+                    self.assertEqual(m['published_updates'],0)
+                finally:os.chdir(old)
+
+    def test_old_inherited_exclusion_without_receipt_reopens(self):
+        db,q=setup(8)
+        with tempfile.TemporaryDirectory() as d:
+            s.run_live(d,db,list(db.items()),ask=answer,persist=lambda:None,body_loader=q.get,stamp='2026-12-30T11:41:00+00:00')
+            v=db['0'];proof=copy.deepcopy(v[s.LIVE_QUEUE_FIELD])
+            db['alias']={'row':dict(v['row'],title='事故被害のキャンペーン情報'),'state':'excluded','reason':s.LIVE_REASON,'body_key':v['body_key']}
+            self.assertEqual(s.reopen_later_aliases(db),2)
+            self.assertEqual([db[k]['state'] for k in ('0','alias')],['ready','ready'])
+            self.assertEqual(db['0'][s.LIVE_QUEUE_FIELD]['receipt'],proof['receipt'])
+            self.assertEqual(db['alias'][s.LIVE_QUEUE_FIELD]['outcome'],'restored_missing_receipt')
+            self.assertNotIn('receipt',db['alias'][s.LIVE_QUEUE_FIELD])
+            self.assertEqual(s.reopen_later_aliases(db),0)
