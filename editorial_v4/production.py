@@ -175,6 +175,8 @@ def _jma_prior_explicit_transition(q):
 
 def _audit_route_guard(q,raw,normalized):
  txt=q.get('body','');route=normalized.get('route')
+ if q.get('feed')=='prtimes' and raw.get('fact_basis')=='ordinary_recruitment' and route=='out_of_scope' and '事務局を分野別の担当体制へ' in q.get('rss_title','') and all(x in txt for x in ('事務局を分野別の担当体制に整えます','4つの分野に担当を置き','この体制づくりにあわせて')):
+  return dict(normalized,category='企業・組織',route='unresolved',source='missing_fact',case_id='',link='none',progress='unknown',reason='分野別の担当体制への再編を公表。採用は付随するため、実施と重要性を別途確認する。')
  if _merger_final_after_basic(q) and raw.get('relation')=='first_report' and normalized.get('category')=='企業・組織':
   return dict(normalized,route='continuation_candidate',case_id='',link='prior_missing',progress='changed',reason='先行の基本合意を経た最終合意。今回の具体的進展であり、初回の経営統合発表ではない。')
  if _routine_feature_or_entertainment(q) and route!='out_of_scope':
@@ -191,7 +193,7 @@ def _audit_route_guard(q,raw,normalized):
    if '府県予報区' not in f.get('area_type','') or f.get('status')!='継続' or not f.get('kind','').endswith('警報'):continue
    area,kind=f['area'],f['kind']
    reason=raw.get('reason','')
-   if not (re.search(re.escape(area+'で'+kind+'が')+r'(?:新たに)?発表',reason) or (area in reason and re.search(re.escape(kind)+r'(?:は|が)発表(?:または|又は|・)継続',reason))):continue
+   if not (re.search(re.escape(area+'で'+kind+'が')+r'(?:新たに)?発表',reason) or (area in reason and re.search(re.escape(kind)+r'(?:(?:は|が)発表(?:または|又は|・)継続|(?:は|が)新たに発表)',reason))):continue
    local_names=sorted({r['area'] for r in rows if r['kind']==kind and r['status']=='発表' and '府県予報区' not in r.get('area_type','') and r['area']!=area})
    if not local_names:continue
    release=sorted({r['kind'] for r in rows if '府県予報区' in r.get('area_type','') and r['area']==area and r['status']=='解除' and r['kind'].endswith('警報')})
@@ -243,7 +245,7 @@ def classify(q,ask_fn):
   fields['category']['enum']=['事件・事故'];fields['fact_basis']['enum']=['observed_event','actual_change','uncertain'];fields['relation']['enum']=['first_report','prior_changed','unknown']
  if _mixed_snow_end(q):
   fields['fact_basis']['enum']=['observed_event','actual_change','prior_report','uncertain'];fields['category']['enum']=['災害'];fields['relation']['enum']=['prior_changed','prior_context','prior_unchanged','unknown']
- ans=ask_fn({'model':c.entry.MODEL,'instructions':c.SINGLE_PROMPT+'\n【回答前の短い再確認】通常の物品・車種専用部品・用品の発売告知は重要な組織変更ではない。製品の価格・品番・発売日だけならordinary_promotion＋対象外。前報から更新なしはprior_report＋prior_unchanged。完全復旧はactual_change＋prior_changed（案件ID不明でも）。実況の大しけや降雪実況を見込みだけとしない。警報級の危険度低下と解説終了を含む実測報は前事案の関係を確認し、予報のみと誤除外しない。通信障害の後報に「前報から更新なし」とあれば、同じ部分復旧を再掲していてもprior_report＋prior_unchangedとする。R06のLastKindが注意報でKindが警報の発表ならprior_changed。既存ソフトウェアの機能拡張・名称変更・既存料金プラン内のアップデートは新たな事業や独立サービス開始と区別し、重要な組織・事業の変更がなければexisting_service又はordinary_promotion、対象外。期間限定のアニメ体験・映像制作担当の告知は、重要な新事業・協定がなければ通常イベント告知。地域や警報種別が異なる候補に無理に紐付けない。警報から注意報への明示的な引下げもprior_changed。警報の発表と継続が地域で混在する場合、地域ごとのStatusを照合し、共通の全域継続・全域発表とは断定しない。【必須】府県単位の継続と下位地域の発表を同じ文で区別する。verified_warning_changeだけから府県単位の新規発表とは言わない。気象解説に大しけの実況があるならuncertain＋災害＋unknownを選び、単なる予報として除外しない。通信障害で更新欄が原因の更新を示すならreasonに追加された調査所見を明記し、継続中というだけの説明にしない。催事本文の新組織設置など重要情報は時点と実施事実を別途確認し、不明ならuncertain。単一店舗の通常改装と来場促進・記念イベントは、実際に改装済みでも重大な事業変更がなければ通常販促。既存イベント公式アプリの問い合わせ機能追加も通常機能更新であり、独立事業新設や重要な公共運用変更と区別する。実測降雪・警報級の可能性低下・解説終了が同時にある報は災害＋uncertain＋unknown（警報発令自体の解除断定は不可）。同一経営統合の基本合意後の最終合意は既知事案の新進展prior_changed。具体的ななりすまし電話の住民報告は被害確定なしでも事件・事故候補、日付不明ならuncertain。新規契約・MNPのコード付き加入特典、ポイント還元、抽選、寄付付きキャッシュバックは通常販促であり、企業間タイアップや開始日だけでは重要な独立事業としない。雪道の転倒搬送実績は災害ではなく事件・事故。','input':dump(q|{'evidence_candidates':proof}|({'official_quake_event_id':i} if (i:=earthquake_identity(q)) else {})|({'verified_warning_change':hint} if hint else {})),'text':{'format':fmt}})
+ ans=ask_fn({'model':c.entry.MODEL,'instructions':c.SINGLE_PROMPT+'\n【回答前の短い再確認】通常の物品・車種専用部品・用品の発売告知は重要な組織変更ではない。製品の価格・品番・発売日だけならordinary_promotion＋対象外。前報から更新なしはprior_report＋prior_unchanged。完全復旧はactual_change＋prior_changed（案件ID不明でも）。実況の大しけや降雪実況を見込みだけとしない。警報級の危険度低下と解説終了を含む実測報は前事案の関係を確認し、予報のみと誤除外しない。通信障害の後報に「前報から更新なし」とあれば、同じ部分復旧を再掲していてもprior_report＋prior_unchangedとする。R06のLastKindが注意報でKindが警報の発表ならprior_changed。既存ソフトウェアの機能拡張・名称変更・既存料金プラン内のアップデートは新たな事業や独立サービス開始と区別し、重要な組織・事業の変更がなければexisting_service又はordinary_promotion、対象外。期間限定のアニメ体験・映像制作担当の告知は、重要な新事業・協定がなければ通常イベント告知。地域や警報種別が異なる候補に無理に紐付けない。警報から注意報への明示的な引下げもprior_changed。警報の発表と継続が地域で混在する場合、地域ごとのStatusを照合し、共通の全域継続・全域発表とは断定しない。【必須】府県単位の継続と下位地域の発表を同じ文で区別する。verified_warning_changeだけから府県単位の新規発表とは言わない。気象解説に大しけの実況があるならuncertain＋災害＋unknownを選び、単なる予報として除外しない。通信障害で更新欄が原因の更新を示すならreasonに追加された調査所見を明記し、継続中というだけの説明にしない。催事本文の新組織設置など重要情報は時点と実施事実を別途確認し、不明ならuncertain。単一店舗の通常改装と来場促進・記念イベントは、実際に改装済みでも重大な事業変更がなければ通常販促。既存イベント公式アプリの問い合わせ機能追加も通常機能更新であり、独立事業新設や重要な公共運用変更と区別する。実測降雪・警報級の可能性低下・解説終了が同時にある報は災害＋uncertain＋unknown（警報発令自体の解除断定は不可）。同一経営統合の基本合意後の最終合意は既知事案の新進展prior_changed。具体的ななりすまし電話の住民報告は被害確定なしでも事件・事故候補、日付不明ならuncertain。新規契約・MNPのコード付き加入特典、ポイント還元、抽選、寄付付きキャッシュバックは通常販促であり、企業間タイアップや開始日だけでは重要な独立事業としない。雪道の転倒搬送実績は災害ではなく事件・事故。新たな組織体制・担当分野の再編が主題で採用が付随する場合、通常求人だけと扱わない。重要性や実施が不明ならuncertain。','input':dump(q|{'evidence_candidates':proof}|({'official_quake_event_id':i} if (i:=earthquake_identity(q)) else {})|({'verified_warning_change':hint} if hint else {})),'text':{'format':fmt}})
  raw=ans.get(q['id']);normalized=c.editorial_answer(raw,q,proof)
  if normalized is None:raise ValueError('format_or_evidence_invalid')
  normalized,_=guard_new_candidate(q,normalized)
@@ -361,7 +363,7 @@ def edit_report(q,answer,full_events,ask_fn,now=None):
   # available and enforce the existing title-only schedule / completion proof.
   instructions+='\n今回のroute=new_candidateかつexisting_events=[]の場合、同一の既存案件が無いことだけを保留理由にしない。本文で単一の追跡対象となる事実と名称が確認できればrelation=new_event、event_id=""、identity_matches=[]。根拠に矛盾・不足がある場合はuncertain。confidenceは根拠の強さで判断し、推測で上げない。単一の公式決定に複数施設が列挙されているだけでは必ずしも独立した複数案件ではない。複数の独立した決定か一つの全体決定かを本文で区別する。意味のある変化は実際の事実と完全一致根拠を示す。event_identity.valueは記事タイトルと引用の両方にある固有案件名。完結のcompletion_quoteとschedulesのquoteはタイトル内の完全一致引用だけ。タイトルに明示された日付と予定がなければschedules=[]とし、本文の日時は要約や確認事項に記載する。予定はlabel、quote、source_url、status（scheduled/completed/cancelled）の4キーのみ。タイトルに完結根拠が無い場合はcompleted=false、completion_quote=""。形式例のuncertain/lowや空の値をそのまま写さない。'
   instructions+='\n新規案件のevent_identity.quoteは入力current_article.titleをそのまま完全一致で返し、valueはそのタイトルに実際にある固有名または名称つきの達成・決定を選ぶ。同じ制度で別法人が個別指定された場合、制度名だけをvalueにせず必ず指定を受けた法人名も含む実在タイトルの連続部分を選ぶ。タイトル全体が適切ならそのままvalueにしてよい。括弧・かぎ括弧・語順を変えない。候補にない価値や名称を作らない。タイトル末尾括弧の日付は発表日であり得るため、本文にある別日をタイトル引用としてschedulesに入れない。発表日と予定日を区別して要約・next_watchへ明示する。'
-  instructions+='\n複数の無関係な決定・過去のお知らせの索引でmulti_event=trueならrelation=uncertain、単一案件として新規登録しない。current_stageとnext_watchは入力as_of_jst時点。過去の受付締切が本文から明示される場合、締切日を過ぎていれば「意見募集期間終了・結果公表待ち」等とし、実施中や終了待ちとしない。結果未確認なら結果が出たとは書かない。新規案件でmeaningful_change=falseの時はprogress_evidence=[]、本文の引用が必要なら文字・句読点・省略なしで完全一致の実在部分のみ。'
+  instructions+='\n複数の無関係な決定・過去のお知らせの索引でmulti_event=trueならrelation=uncertain、単一案件として新規登録しない。current_stageとnext_watchは入力as_of_jst時点。過去の受付締切が本文から明示される場合、締切日を過ぎていれば「意見募集期間終了・結果公表待ち」等とし、実施中や終了待ちとしない。結果未確認なら結果が出たとは書かない。本文で提供開始・展開開始が既に実施済みと明記されるならcurrent_stageは開始済み、タイトルに根拠がある同じ開始予定のstatusはcompleted。単に日付が過去であるだけではcompletedにしない。新規案件でmeaningful_change=falseの時はprogress_evidence=[]、本文の引用が必要なら文字・句読点・省略なしで完全一致の実在部分のみ。'
   return ask_fn({'model':c.entry.MODEL,'instructions':instructions,'input':dump(context),'text':{'format':initial_title_tracking_schema(article['url'],article['title'])}})
  return ask_fn({'model':c.entry.MODEL,'instructions':instructions,'input':dump(context)})
 def egov_promulgation_guard(q,reply,now):
@@ -3800,6 +3802,66 @@ def repair_dec30_third_audit(state,db,now):
   marker.parent.mkdir(parents=True,exist_ok=True);atomic_save(marker,existing)
  return stats
 
+def repair_dec31_first_audit(state,db,events,public,outbox,now):
+ # Finite review of run #97. Verify immutable input and raw response, and never
+ # overwrite later source, event history, or a conflicting publication.
+ run='52807703656';stats={'classification_rows':0,'tracking_answers':0,'public_repairs':0}
+ fields=('source_url','date','rss_title','body','feed')
+ def exact(seq):
+  a=_exact_audit(state,seq,'classification',run=run)
+  if not a:return None
+  req,answers=a;key=payload_id(req);q=body(state,key);raw=answers.get(req.get('id'))
+  group=[v for v in db.values() if v.get('body_key')==key]
+  if not(q and raw and all(q.get(k)==req.get(k) for k in fields) and group and all(v.get('raw_answer')==raw and not(v.get('previous_event_id') or v.get('editorial_correction') or v.get('dec31_first_audit')) for v in group)):return None
+  return req,raw,q,group,key
+ for seq in (7,8):
+  a=exact(seq)
+  if not a:continue
+  req,raw,q,group,key=a
+  if any(v.get('event_id') for v in group):continue
+  if seq==7:
+   if not(raw.get('fact_basis')=='ordinary_recruitment' and all(v.get('state')=='excluded' and v.get('answer',{}).get('route')=='out_of_scope' for v in group) and all(x in q['body'] for x in ('事務局を分野別の担当体制に整えます','4つの分野に担当を置き','この体制づくりにあわせて'))):continue
+   fixed=dict(raw,category='企業・組織',fact_basis='uncertain',relation='unknown',reason='2027年度に向け4分野と事務局運営の担当体制へ再編する方針を公表。募集は付随。実施・重要性は要確認。',evidence_ids=['e004','e005','e012','e021'])
+   answer=c.editorial_answer(fixed,req,c.proof_candidates(req))
+   if not answer:continue
+  else:
+   if not(raw.get('relation')=='unknown' and all(v.get('state')=='review' for v in group)):continue
+   answer=_audit_route_guard(q,raw,c.editorial_answer(raw,req,c.proof_candidates(req)) or {})
+   if not('新潟県の波浪警報は府県単位で継続' in answer.get('reason','') and '暴風警報を解除' in answer['reason']):continue
+   fixed=dict(raw,reason=answer['reason'])
+  for v in group:
+   v['dec31_first_audit']={'run':run,'sequence':seq,'original_response':copy.deepcopy(raw),'previous_answer':copy.deepcopy(v.get('answer')),'corrected_response':fixed,'at':now.isoformat()}
+   v['answer']=answer
+   if seq==7:v.update(state='review',reason='unresolved')
+   stats['classification_rows']+=1
+ for seq,track,eid in ((10,11,'f566dbaf-644c-5e42-95bd-cb1b9a31f9c5'),(16,17,'74c9e74d-ebc4-5da4-b325-3554908867b2')):
+  a=exact(seq);t=_exact_audit(state,track,'tracking',run=run)
+  if not a or not t:continue
+  req,raw,q,group,key=a;ti,tr=t
+  if not(ti.get('current_article')==source_full(event_article(q)) and tr.get('relation')=='new_event' and all(v.get('state')=='accepted' and v.get('event_id')==eid for v in group)):continue
+  e=next((v for v in events if v.get('event_id')==eid),None);pub=next((v for v in public if v.get('event_id')==eid),None);path=state/'tracking'/(eid+'.json');priv=load(path,None);o=outbox.get(eid)
+  if not(e and pub==e and priv and o and o.get('status') not in ('conflict','withdrawn_editorial') and o.get('event') and all([x.get('verified_body_key') for x in v.get('articles',[])]==[key] and not v.get('merged_into') and v.get('publication_status')!='held' and v.get('latest')==tr.get('latest') and v.get('current_stage')==tr.get('current_stage') for v in (e,pub,priv,o['event']))):continue
+  if seq==10:
+   if '共同ソリューションを、2026年11月より開始いたしました' not in q['body'] or len(tr.get('schedules',[]))!=1 or tr['schedules'][0].get('status')!='scheduled':continue
+   if any(len(v.get('schedules',[]))!=1 or v['schedules'][0].get('status')!='scheduled' or v['schedules'][0].get('date_text')!='2026年11月より提供開始' for v in (e,pub,priv,o['event'])):continue
+   changed={'schedules':[dict(pub['schedules'][0],status='completed')]}
+  else:
+   if '売場展開を拡大 しました' not in q['body'] or '開始前後' not in tr.get('current_stage',''):continue
+   changed={'current_stage':'台湾の7-ELEVEN10店舗への売場拡大を12月14日から順次開始済み','summary':'ロフトは台湾の7-ELEVEN10店舗への売場拡大を2026年12月14日から順次開始した。高雄店での実証を踏まえた拡大である。','next_watch':'10店舗の展開状況と事業拡大後の新たな進展を確認する。'}
+  projection=copy.deepcopy(pub);projection.update(changed,updated_at=now.isoformat())
+  corrected=copy.deepcopy(priv);corrected.update(changed,updated_at=now.isoformat())
+  try:validate_saved_update(e,projection)
+  except UpdateHeld:continue
+  if publication_issues(projection):continue
+  corrected.setdefault('editorial_audit_history',[]).append({'run':run,'sequence':track,'before':{k:copy.deepcopy(e.get(k)) for k in changed},'original_response':tr,'at':now.isoformat()})
+  baseline=o.get('base_digest') if o.get('status')=='prepared' else _hash(e)
+  outbox[eid]={'base_digest':baseline,'event':projection,'status':'prepared'}
+  atomic_save(path,corrected);events[events.index(e)]=projection;public[public.index(pub)]=projection
+  for v in group:
+   v['dec31_first_audit']={'run':run,'sequence':seq,'tracking_sequence':track,'original_tracking_response':copy.deepcopy(tr),'corrected_fields':changed,'at':now.isoformat()}
+  stats['tracking_answers']+=1;stats['public_repairs']+=1
+ return stats
+
 def repair_dec30_first_audit(state,db,events,public,outbox,now,policy_revision):
  # Exact immutable audit replay. Preserve raw answers, body keys and source history.
  run='52617786340';stats={'classification_rows':0,'pair_answers':0,'requeued_rows':0,'tracking_answers':0,'withdrawals':0,'public_repairs':0}
@@ -4504,6 +4566,9 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  stats['dec30_third_audit_repaired']=repair_dec30_third_audit(state,db,now)
  if any(stats['dec30_third_audit_repaired'].values()):
   atomic_save(state/'queue.json',db);persist()
+ stats['dec31_first_audit_repaired']=repair_dec31_first_audit(state,db,events,public,outbox,now)
+ if any(stats['dec31_first_audit_repaired'].values()):
+  persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['dec31_first_audit_repaired']['public_repairs'])
  stats['dec30_first_audit_repaired']=repair_dec30_first_audit(state,db,events,public,outbox,now,policy_revision)
  if any(stats['dec30_first_audit_repaired'].values()):
   persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['dec30_first_audit_repaired']['withdrawals'] or stats['dec30_first_audit_repaired']['public_repairs'])
