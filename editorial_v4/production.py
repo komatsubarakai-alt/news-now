@@ -4472,6 +4472,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  body_loader=lambda key:body(state,key)
  stats['review_retries']={'scheduled':0}
  stats['title_screen_pilot']={'status':'not_run','candidate_articles':0,'candidate_rows':0,'reviewed_titles':0,'api_attempted':0,'deferred_body_characters':0}
+ stats['title_screen_live']=title_screen_pilot.live_metrics()
  peers=PendingPeers(state,db,body,compare_full,ask_fn,persist=persist)
  stats['pair_audit_repair']=peers.repair_audited_negatives()
  stats['dec28_pair_audit_repaired']=peers.audit_docomo_distinct_pairs()
@@ -4531,7 +4532,9 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
    mark_review(group,q,db,events,outbox,body_loader=body_loader,now=now,policy_revision=policy_revision,reason=reason)
   ordered=prtimes_system.ai_order(db,peers.order_key)
   deferred=set()
-  if title_screen and not collect:
+  if title_screen=='production' and not collect:
+   stats['title_screen_live']=title_screen_pilot.run_live(state,db,ordered,ask=ask_fn,persist=persist,body_loader=body_loader,stamp=stamp)
+  elif title_screen and not collect:
    deferred,stats['title_screen_pilot']=title_screen_pilot.run(state,db,ordered,ask=ask_fn,persist=persist,body_loader=body_loader,stamp=stamp)
   processed=set()
   for key,item in ordered:
@@ -4610,6 +4613,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  legacy.update(legacy_stats(db))
  stats['ai_responses_archived']=journal.sequence
  stats['prtimes_system'].update(prtimes_system.totals(db))
+ stats['title_screen_live']['cumulative_excluded_rows']=sum(v.get('state')=='excluded' and v.get('reason')==title_screen_pilot.LIVE_REASON for v in db.values())
  stats['queue']=dict(__import__('collections').Counter(x['state'] for x in db.values()))
  stats['event_count']=len(events);stats['public_count']=len(public);stats['last_run_at']=stamp
  atomic_save('editorial_health.json',stats);return stats
@@ -4649,7 +4653,7 @@ if __name__=='__main__':
   result=run(state,reader=PersonalReader(live=True,max_requests=20),collect=False,allow_ai=False,persist=save,manual_legacy=True,operator_fetch=True)
  else:
   # No RSS read, HTTP body fetch or e-Gov import is performed here.
-  result=run(state,collect=False,allow_ai=os.environ.get('NEWSNOW_AI_ENABLED')=='true',persist=save,manual_legacy=True,title_screen=os.environ.get('GITHUB_EVENT_NAME')=='schedule')
+  result=run(state,collect=False,allow_ai=os.environ.get('NEWSNOW_AI_ENABLED')=='true',persist=save,manual_legacy=True,title_screen='production' if os.environ.get('GITHUB_EVENT_NAME')=='schedule' else False)
  result['egov_ingress']=incoming
  result['jma_backfill']=backfill
  result['jma_original_cohort']=cohort_status(state,load(state/'queue.json',{}))
