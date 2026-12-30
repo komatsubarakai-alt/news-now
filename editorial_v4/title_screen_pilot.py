@@ -139,3 +139,146 @@ def run(state,db,ordered,*,ask,persist,body_loader,stamp):
     # skips the candidates, and the next invocation resumes automatically.
     atomic_save(path,receipt|{'status':'pilot_complete','candidate_decisions':decisions,'metrics':metrics});persist()
     return deferred,metrics
+
+# Production: existing title-only request, exactly one bounded batch per
+# scheduled worker hour, sharing its API and cost ceiling. Keep the original
+# pilot and all full bodies immutable. Never use a title alone to publish.
+LIVE_RECEIPTS = 'title_screen_live_v2'
+LIVE_QUEUE_FIELD = 'title_ai_screen'
+LIVE_REASON = 'title_ai_excluded'
+
+def live_metrics():
+    return {'status':'not_run','reviewed_titles':0,'api_attempted':0,
+            'excluded_articles':0,'excluded_rows':0,'pilot_reused_articles':0,
+            'pilot_reused_rows':0,'body_characters_avoided':0,'body_required':0,
+            'cumulative_excluded_rows':0}
+
+def _read(path):
+    import json
+    return json.loads(path.read_text()) if path.exists() else None
+
+def _groups(db):
+    groups={}
+    for row in db.values():
+        if row.get('body_key'):groups.setdefault(row['body_key'],[]).append(row)
+    return groups
+
+def _live_eligible(g):
+    return eligible(g) and not any(v.get(LIVE_QUEUE_FIELD) or v.get('editorial_correction') or v.get('previous_event_id') for v in g)
+
+def _apply_live(state,db,record,receipt_name,*,body_loader,persist):
+    """Commit exact body-key outcomes once; malformed/changed inputs go to body."""
+    groups=_groups(db)
+    result=record.get('result') if isinstance(record.get('result'),dict) else {}
+    out={'excluded_articles':0,'excluded_rows':0,'body_characters_avoided':0,'body_required':0}
+    batch=record['batch'];valid=set(result)=={x['id'] for x in batch}
+    for x in batch:
+        key=x['body_key'];g=groups.get(key,[])
+        if not _live_eligible(g) or len(g)!=x['rows']:continue
+        if any(v['row']['title']!=x['title'] or v['row']['feed']!=x['feed'] for v in g):continue
+        q=body_loader(key)
+        if not q or q.get('rss_title')!=x['title'] or q.get('feed')!=x['feed'] or not isinstance(q.get('body'),str):continue
+        reply=result.get(x['id']) if valid else None
+        exclude=bool(valid and candidate(x,reply))
+        proof={'version':2,'receipt':receipt_name,'body_key':key,'batch_id':x['id'],
+               'title_sha256':hashlib.sha256(x['title'].encode()).hexdigest(),
+               'decision':reply,'outcome':'excluded' if exclude else 'body',
+               'body_characters':len(q['body']),'checked_at':record['started_at']}
+        for v in g:
+            v[LIVE_QUEUE_FIELD]=proof.copy()
+            if exclude:
+                v['state']='excluded';v['reason']=LIVE_REASON
+        if exclude:
+            out['excluded_articles']+=1;out['excluded_rows']+=len(g)
+            out['body_characters_avoided']+=len(q['body'])
+        else:out['body_required']+=1
+    return out
+
+def restore_live_exclusion(db,body_key,receipt_name,*,reason):
+    """Auditor-confirmed false exclusion: restore to full-body path, never erase proof."""
+    g=_groups(db).get(body_key,[])
+    if not g or any(v.get('state')!='excluded' or v.get('reason')!=LIVE_REASON or
+              v.get(LIVE_QUEUE_FIELD,{}).get('receipt')!=receipt_name or
+              v.get(LIVE_QUEUE_FIELD,{}).get('body_key')!=body_key or
+              v.get('editorial_correction') or v.get('previous_event_id') or
+              any(v.get(k) for k in PROTECTED_FIELDS) for v in g):return 0
+    for v in g:
+        v[LIVE_QUEUE_FIELD]=dict(v[LIVE_QUEUE_FIELD],outcome='restored',auditor_reason=reason)
+        v['state']='ready';v.pop('reason',None)
+    return len(g)
+
+def run_live(state,db,ordered,*,ask,persist,body_loader,stamp):
+    from datetime import datetime,timezone
+    import os
+    state=Path(state);folder=state/LIVE_RECEIPTS;folder.mkdir(parents=True,exist_ok=True)
+    metrics=live_metrics()
+    def add(out,pilot=False):
+        for f,n in out.items():metrics[f]+=n
+        if pilot:
+            metrics['pilot_reused_articles']+=out['excluded_articles']
+            metrics['pilot_reused_rows']+=out['excluded_rows']
+    def apply(record,path,pilot=False):
+        if record.get('applied'):return
+        out=_apply_live(state,db,record,path.name,body_loader=body_loader,persist=persist)
+        atomic_save(state/'queue.json',db)
+        atomic_save(path,record|{'applied':True,'application':out});persist()
+        add(out,pilot)
+    # The operator independently checked all 13 candidates from the one
+    # successful December 30 pilot in their private full original texts.
+    # Reuse that exact, immutable successful batch rather than paying twice.
+    pilotpath=folder/'pilot_promoted.json'
+    if not pilotpath.exists():
+        old=_read(state/RECEIPT)
+        if (isinstance(old,dict) and old.get('status')=='pilot_complete' and
+            old.get('version')==1 and old.get('started_at')=='2026-12-29T21:31:21.282592+00:00' and
+            isinstance(old.get('batch'),list) and len(old['batch'])==16 and
+            isinstance(old.get('candidate_decisions'),list) and len(old['candidate_decisions'])==13 and
+            old.get('metrics',{}).get('candidate_articles')==13):
+            dec={x['id']:x for x in old['candidate_decisions']}
+            if len(dec)==13 and set(dec)<={x['id'] for x in old['batch']} and len({x['id'] for x in old['batch']})==16 and all(x.get('body_key')==dec[x['id']].get('body_key') and
+                    hashlib.sha256(x['title'].encode()).hexdigest()==dec[x['id']].get('title_sha256') and
+                    candidate(x,dec[x['id']]['decision']) for x in old['batch'] if x['id'] in dec):
+                result={x['id']:dec[x['id']]['decision'] if x['id'] in dec else {'decision':'body','reason':'none','anchor':''} for x in old['batch']}
+                record={'version':2,'started_at':old['started_at'],'batch':old['batch'],'status':'pilot_reused','result':result}
+                atomic_save(pilotpath,record);persist();apply(record,pilotpath,True)
+    elif (record:=_read(pilotpath)) and not record.get('applied'):
+        apply(record,pilotpath,True)
+    # Failed/unfinished attempts never suppress a body or make a repeated paid
+    # request for the same set. Completed receipts survive interruptions.
+    checked=set()
+    for path in sorted(folder.glob('hour-*.json')):
+        record=_read(path)
+        if not record or not isinstance(record.get('batch'),list):continue
+        if record.get('status')=='complete' and not record.get('applied'):apply(record,path)
+        if record.get('status')!='budget_deferred':
+            checked.update(x['body_key'] for x in record['batch'])
+    hour=datetime.fromisoformat(stamp).astimezone(timezone.utc).strftime('%Y%m%dT%H')
+    path=folder/('hour-'+hour+'.json')
+    if path.exists():
+        metrics['status']='already_attempted'
+    else:
+        groups=_groups(db);batch=[];seen=set()
+        for _,item in ordered:
+            key=item.get('body_key')
+            if not key or key in seen or key in checked:continue
+            seen.add(key);g=groups[key]
+            if not _live_eligible(g):continue
+            row=item['row']
+            batch.append({'id':str(len(batch)+1),'body_key':key,'title':row['title'],'feed':row['feed'],'rows':len(g)})
+            if len(batch)>=LIMIT:break
+        if len(batch)<MINIMUM:
+            metrics['status']='insufficient_candidates'
+        else:
+            record={'version':2,'started_at':stamp,'batch':batch,'status':'started','run_id':os.environ.get('GITHUB_RUN_ID',''),'attempt':os.environ.get('GITHUB_RUN_ATTEMPT','1')}
+            atomic_save(path,record);persist()
+            metrics.update(api_attempted=1,reviewed_titles=len(batch))
+            try:result=ask(request(batch))
+            except BudgetExceeded:record['status']='budget_deferred'
+            except Exception as exc:record.update(status='provider_or_audit_error',error_type=type(exc).__name__)
+            else:
+                record.update(status='complete',result=result)
+            atomic_save(path,record);persist()
+            metrics['status']=record['status']
+            if record['status']=='complete':apply(record,path)
+    metrics['cumulative_excluded_rows']=sum(v.get('state')=='excluded' and v.get('reason')==LIVE_REASON for v in db.values())
+    return metrics
