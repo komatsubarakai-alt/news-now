@@ -235,10 +235,26 @@ def docomo_verified_pair(a,b,pr):
     v={'same_event':'yes','relation':'changed','earlier_id':earlier['id'],'later_id':later['id'],'evidence_a':ids(a),'evidence_b':ids(b)}
     return v if c.accept_pair(v,a,b,pr) else None
 
+def _docomo_verified_initial_negative(a,b):
+    # Only for an AI negative verdict: independent official initial report,
+    # dated occurrence field and a numbered earlier chain of a different day.
+    # Do not infer from RSS dates, and do not overturn a positive verdict.
+    for initial,prior in ((a,b),(b,a)):
+        x,y=_docomo_incident_start(initial),_docomo_incident_start(prior)
+        k=_docomo_report_key(prior)
+        if not x or not y or not k or x[0]<=y[0] or x[1]:continue
+        t=initial.get('body','');u=urlsplit(initial['source_url']);v=urlsplit(prior['source_url'])
+        if u.path.rsplit('/',1)[0]!=v.path.rsplit('/',1)[0] or not u.path.endswith('/'+x[0].strftime('%y%m%d')+'_00_m.html'):continue
+        if not all(z in t for z in ('【障害発生】','※発生時刻は確認中','影響の詳細につきましては、確認がとれ次第','影響エリア 全国','携帯電話サービス')):continue
+        if not all(z in prior.get('body','') for z in ('から継続中','5G SA')):continue
+        if re.search(r'訂正|発生日時を修正|発生日時の誤り|再発',t+prior.get('body','')):continue
+        return True
+    return False
+
 def normalize_docomo_pair(v,a,b,pr):
     if not isinstance(v,dict):return None
     if verified:=docomo_verified_pair(a,b,pr):return verified
-    if _docomo_distinct_incidents(a,b):
+    if _docomo_distinct_incidents(a,b) or (v.get('same_event')=='no' and _docomo_verified_initial_negative(a,b)):
         out=dict(v,same_event='no',relation='different',earlier_id='',later_id='')
         # The independently verified official incident dates settle identity.
         # Preserve the raw journal, but remove repeated identical references
