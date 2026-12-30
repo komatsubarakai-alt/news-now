@@ -194,18 +194,57 @@ def _apply_live(state,db,record,receipt_name,*,body_loader,persist):
         else:out['body_required']+=1
     return out
 
+def is_live_excluded(v):
+    return v.get('state')=='excluded' and v.get('reason')==LIVE_REASON
+
+def _protected(v):
+    return v.get('editorial_correction') or v.get('previous_event_id') or any(v.get(k) for k in PROTECTED_FIELDS)
+
+def _valid_exclusion_receipt(v,key):
+    proof=v.get(LIVE_QUEUE_FIELD)
+    title=v.get('row',{}).get('title')
+    return (isinstance(proof,dict) and bool(proof.get('receipt')) and
+            proof.get('body_key')==key and proof.get('outcome')=='excluded' and
+            isinstance(title,str) and proof.get('title_sha256')==hashlib.sha256(title.encode()).hexdigest())
+
+def _reopen(v,reason):
+    proof=v.get(LIVE_QUEUE_FIELD)
+    if isinstance(proof,dict):
+        v[LIVE_QUEUE_FIELD]=dict(proof,outcome='restored',auditor_reason=reason)
+    else:
+        # Old carry-forward can leave an excluded alias without a receipt.
+        # Do not invent an AI judgment or erase the recovery provenance.
+        v[LIVE_QUEUE_FIELD]={'outcome':'restored_missing_receipt','auditor_reason':reason}
+    v['state']='ready';v.pop('reason',None)
+
+def reopen_later_aliases(db):
+    """Fail open if a later exact-body alias lacked the title decision.
+    
+    Body identity does not prove title identity. Reopen title-only results
+    before generic body carry-forward; later full-body decisions can supersede
+    them, but don't change protected editorial or publication records.
+    """
+    count=0
+    for key,g in _groups(db).items():
+        excluded=[v for v in g if is_live_excluded(v)]
+        if not excluded:continue
+        if not (any(v.get('state')=='ready' for v in g) or
+                any(not _valid_exclusion_receipt(v,key) for v in excluded)):continue
+        for v in excluded:
+            if not _protected(v):
+                _reopen(v,'later_body_alias_requires_full_body');count+=1
+    return count
+
 def restore_live_exclusion(db,body_key,receipt_name,*,reason):
-    """Auditor-confirmed false exclusion: restore to full-body path, never erase proof."""
+    """Auditor-confirmed false exclusion: restore exact receipt, keep ready aliases."""
     g=_groups(db).get(body_key,[])
-    if not g or any(v.get('state')!='excluded' or v.get('reason')!=LIVE_REASON or
-              v.get(LIVE_QUEUE_FIELD,{}).get('receipt')!=receipt_name or
-              v.get(LIVE_QUEUE_FIELD,{}).get('body_key')!=body_key or
-              v.get('editorial_correction') or v.get('previous_event_id') or
-              any(v.get(k) for k in PROTECTED_FIELDS) for v in g):return 0
-    for v in g:
-        v[LIVE_QUEUE_FIELD]=dict(v[LIVE_QUEUE_FIELD],outcome='restored',auditor_reason=reason)
-        v['state']='ready';v.pop('reason',None)
-    return len(g)
+    excluded=[v for v in g if is_live_excluded(v)]
+    if not excluded or any(_protected(v) for v in g):return 0
+    if any(not _valid_exclusion_receipt(v,body_key) or
+           v[LIVE_QUEUE_FIELD]['receipt']!=receipt_name for v in excluded):return 0
+    if any(not is_live_excluded(v) and v.get('state')!='ready' for v in g):return 0
+    for v in excluded:_reopen(v,reason)
+    return len(excluded)
 
 def run_live(state,db,ordered,*,ask,persist,body_loader,stamp):
     from datetime import datetime,timezone

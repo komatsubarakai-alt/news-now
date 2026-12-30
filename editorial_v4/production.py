@@ -4421,10 +4421,13 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
   recovered_updates+=operator_legacy_published
  legacy['linked_this_run']=bridge_legacy(state,db)
  legacy.update(legacy_stats(db))
+ # A title-only exclusion is not a full-body decision. Later aliases fail
+ # open before exact-body carry-forward, preserving the original receipt.
+ title_alias_reopened=title_screen_pilot.reopen_later_aliases(db)
  # An exact body already processed in a previous cycle needs no new AI.
  by_body={}
  for v in db.values():
-  if v.get('body_key') and v['state'] not in ('waiting_body','ready') and not v.get('prtimes_title_machine'):by_body[v['body_key']]=v
+  if v.get('body_key') and v['state'] not in ('waiting_body','ready') and not v.get('prtimes_title_machine') and not title_screen_pilot.is_live_excluded(v):by_body[v['body_key']]=v
  for v in db.values():
   prior=by_body.get(v.get('body_key'))
   if v['state']=='ready' and prior:
@@ -4473,6 +4476,7 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  stats['review_retries']={'scheduled':0}
  stats['title_screen_pilot']={'status':'not_run','candidate_articles':0,'candidate_rows':0,'reviewed_titles':0,'api_attempted':0,'deferred_body_characters':0}
  stats['title_screen_live']=title_screen_pilot.live_metrics()
+ stats['title_screen_alias_reopened_rows']=title_alias_reopened
  peers=PendingPeers(state,db,body,compare_full,ask_fn,persist=persist)
  stats['pair_audit_repair']=peers.repair_audited_negatives()
  stats['dec28_pair_audit_repaired']=peers.audit_docomo_distinct_pairs()
