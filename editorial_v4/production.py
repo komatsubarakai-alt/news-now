@@ -174,7 +174,11 @@ def _jma_disjoint_pair(a,b):
   txt=q.get('body','');url=q.get('source_url','')
   region={'471000':'沖縄本島地方','473000':'宮古島地方','474000':'八重山地方'}
   return q.get('feed')=='jma_extra' and q.get('body_kind')=='official_xml' and '高波に警戒' in txt and ('大しけ' in txt or '波浪警報' in txt) and any(url.endswith('_'+product+'_'+code+'.xml') and name in txt for code,name in region.items() for product in ('VPFJ50','VPFJ51','VPCJ50','VPCJ51','VPWW59'))
- return (_is_tokachi_snow_release(a) and (miyako_wave(b) or yaeyama_wave(b))) or (_is_tokachi_snow_release(b) and (miyako_wave(a) or yaeyama_wave(a))) or (iburi_snow(a) and okinawa_wave(b)) or (iburi_snow(b) and okinawa_wave(a))
+ def tokachi_snow(q):
+  # The verified 26 Dec Tokachi release has an explicit regional code and
+  # snowfall/release evidence; do not infer locality from a generic heading.
+  return _is_tokachi_snow_release(q) and q.get('source_url','').endswith(('_VPFJ50_014030.xml','_VPFJ51_014030.xml'))
+ return (_is_tokachi_snow_release(a) and (miyako_wave(b) or yaeyama_wave(b))) or (_is_tokachi_snow_release(b) and (miyako_wave(a) or yaeyama_wave(a))) or ((iburi_snow(a) or tokachi_snow(a)) and okinawa_wave(b)) or ((iburi_snow(b) or tokachi_snow(b)) and okinawa_wave(a))
 
 def _jma_prior_explicit_transition(q):
  return _r06_explicit_uplift(q) or bool(any(f['status']=='警報から注意報' for f in (warning_change_hint(q) or [])))
