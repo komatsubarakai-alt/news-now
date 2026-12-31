@@ -197,7 +197,7 @@ def _audit_route_guard(q,raw,normalized):
   return dict(normalized,category='災害',route='unresolved',source='missing_fact',case_id='',link='none',progress='unknown',reason='公式本文に大しけの実況あり。予報のみではない。先行警報との対応は未確定。')
  # Only correct explicit false prefecture-level release/issue wording,
  # when the same official bulletin proves the precise area scope.
- if q.get('feed')=='jma_extra' and normalized.get('category')=='災害' and route=='unresolved':
+ if q.get('feed')=='jma_extra' and normalized.get('category')=='災害' and route in ('unresolved','continuation_candidate'):
   facts=warning_facts(q);rows=facts[0] if facts else []
   for f in rows:
    if '府県予報区' not in f.get('area_type','') or f.get('status')!='継続' or not f.get('kind','').endswith('警報'):continue
@@ -210,6 +210,8 @@ def _audit_route_guard(q,raw,normalized):
    note=area+'の'+kind+'は府県単位で継続。一部下位地域（'+'、'.join(local_names[:4])+'等）で発表。'
    if release:note+='府県単位で'+'、'.join(release)+'を解除。'
    return dict(normalized,reason=note+'単一先行案件は未確定。')
+ if route=='out_of_scope' and q.get('feed')=='sapporo_city' and all(x in txt for x in ('医療法改正に伴い','届出が義務付けられました','令和9年4月1日以降に開始')):
+  return dict(normalized,category='政策・制度',route='unresolved',source='missing_fact',case_id='',link='none',progress='unknown',reason='複数の通知の中に届出義務化と開始時期が明記されている。個別制度と改正時点の照合が必要。')
  if normalized.get('category') in ('対象外','未確定') and _observed_numbered_weather(q):
   return dict(normalized,category='災害',route='unresolved',source='missing_fact',case_id='',link='none',progress='unknown',reason='気象解説に実測の風雪実況あり。先行報を引き継ぐだけでは同内容と断定できず、地域と現象の差分確認が必要。')
  if normalized.get('category') in ('対象外','未確定') and _mixed_snow_end(q):
@@ -3896,6 +3898,78 @@ def repair_dec31_second_audit(state,db,now):
  marker.parent.mkdir(parents=True,exist_ok=True);atomic_save(marker,{'run':run,'pairs':[{'sequence':19,'original_response':raw,'corrected_verdict':fixed,'input_body_ids':[x['id'] for x in inp]}]});stats['pair_answers']=1
  return stats
 
+def repair_jan1_first_audit(state,db,events,public,outbox,now):
+ # Finite, immutable evidence review of natural run #100. No broad PR TIMES filter.
+ from tracking_v1 import merge_schedules
+ run='52992563015';stats={'classification_rows':0,'tracking_answers':0,'public_repairs':0,'withdrawals':0}
+ fields=('source_url','date','rss_title','body','feed')
+ def exact(seq,key):
+  a=_exact_audit(state,seq,'classification',run=run);q=body(state,key)
+  if not a or not q:return None
+  req,answers=a;raw=answers.get(req.get('id'));group=[v for v in db.values() if v.get('body_key')==key]
+  if not(raw and payload_id(req)==key and all(q.get(k)==req.get(k) for k in fields) and group and all(v.get('raw_answer')==raw and not(v.get('previous_event_id') or v.get('editorial_correction') or v.get('jan1_first_audit')) for v in group)):return None
+  return req,raw,q,group
+ def record(v,seq,raw,**extra):
+  v['jan1_first_audit']={'run':run,'sequence':seq,'original_response':copy.deepcopy(raw),'previous_answer':copy.deepcopy(v.get('answer')),'at':now.isoformat(),**extra}
+ for seq,key in ((7,'d74d83ca647144be16997f4d154b6dbd6205b3611474e16945302deee8d0884c'),(11,'e599ad4387521c7da3445cf0f4f42ecc6210de88da9b954239b4d76954c3b9b6'),(16,'f64b240dbee75bce224598477d08e4468183c91474f80486ef968db5a45872b6'),(21,'a340934f50a844240e23ac180410020edb6db4ad6c4d36e57ebd80ee27fa55c5')):
+  a=exact(seq,key)
+  if not a:continue
+  req,raw,q,group=a
+  if any(v.get('event_id') for v in group):continue
+  extra={}
+  if seq==7:
+   if not(_reported_impersonation(q) and raw.get('category')=='対象外' and all(v.get('state')=='review' and v.get('reason')=='unresolved' for v in group)):continue
+   fixed=dict(raw,category='事件・事故',fact_basis='uncertain',relation='unknown',reason='消防職員等を装う不審電話の具体的報告がある。被害確定・発生日時・個別案件は未確認。')
+  elif seq==11:
+   t=_exact_audit(state,12,'tracking',run=run)
+   if not(t and t[0].get('current_article')==source_full(event_article(q)) and t[1].get('multi_event') is True and all(v.get('state')=='review' and v.get('reason')=='multiple_independent_events' for v in group) and all(x in q['body'] for x in ('令和8年5月29日','令和9年3月31日'))):continue
+   fixed=dict(raw,relation='unknown',reason='令和8年度の加算枠新設等は確認できるが、募集・審査・開始予定日は経過済み。複数制度の採択・実施結果と今回更新の新規性は未確認。')
+   extra={'tracking_sequence':12,'original_tracking_response':t[1],'corrected_tracking_relation':'uncertain','corrected_current_stage':'複数制度の募集・審査・開始予定日経過済み。採択・実施未確認。','corrected_next_watch':'各制度の採択・実施結果と令和9年3月末までの実績報告を個別確認。'}
+   stats['tracking_answers']+=1
+  elif seq==16:
+   fs=warning_facts(q);rows=fs[0] if fs else []
+   if not(all(v.get('state')=='review' for v in group) and any(f['area']=='網走・北見・紋別地方' and f['kind']=='暴風雪警報' and f['status']=='継続' and '府県予報区' in f['area_type'] for f in rows) and any(f['area']=='紋別地方' and f['kind']=='暴風雪警報' and f['status']=='発表' for f in rows)):continue
+   fixed=dict(raw,reason='府県単位の網走・北見・紋別地方の暴風雪警報は継続。下位の紋別地方で警報発表。先行案件の対応は未確定。')
+  else:
+   if not(all(v.get('state')=='excluded' for v in group) and raw.get('category')=='対象外' and all(x in q['body'] for x in ('医療法改正に伴い','届出が義務付けられました','令和9年4月1日以降に開始'))):continue
+   fixed=dict(raw,category='政策・制度',fact_basis='uncertain',relation='unknown',evidence_ids=['e099','e100'],reason='複数通知を列挙するが本文に一般社団法人開設の医療機関の届出義務化と令和9年4月以降の開始を明記。個別制度・公示の照合が必要。')
+  answer=c.editorial_answer(fixed,req,c.proof_candidates(req))
+  if not answer:continue
+  for v in group:
+   record(v,seq,raw,corrected_response=fixed,**extra);v['answer']=answer
+   if seq==21:v.update(state='review',reason='multiple_independent_events')
+   stats['classification_rows']+=1
+ for seq,track,key,eid in ((18,19,'9c4ada49a3317e0b97cfa889e75bc1837aa11b8f8c9f09d4e6e197908bc214b5','aff7f57b-1e37-5a2c-b9ff-1382ed7fcc11'),(22,24,'359e3f669e3f0e03506bd4e124aa0c997a3027d2f79f5154a3a1ac145452144f','28856885-d5fa-5c4b-a91c-5afc0f274bde')):
+  a=exact(seq,key);t=_exact_audit(state,track,'tracking',run=run)
+  if not a or not t:continue
+  req,raw,q,group=a;ti,tr=t
+  if not(ti.get('current_article')==source_full(event_article(q)) and tr.get('relation')=='new_event' and all(v.get('state')=='accepted' and v.get('event_id')==eid for v in group)):continue
+  e=next((v for v in events if v.get('event_id')==eid),None);pub=next((v for v in public if v.get('event_id')==eid),None);path=state/'tracking'/(eid+'.json');priv=load(path,None);o=outbox.get(eid)
+  if not(e and pub==e and priv and o and o.get('status') not in ('conflict','withdrawn_editorial') and o.get('event') and all([x.get('verified_body_key') for x in v.get('articles',[])]==[key] and not v.get('merged_into') and v.get('publication_status')!='held' and v.get('latest')==tr.get('latest') for v in (e,pub,priv,o['event']))):continue
+  if seq==22:
+   if not(raw.get('fact_basis')=='material_decision' and all(x in q['body'] for x in ('スポット型のスポンサー制度','渡航費の一部を支援','年間を通じた契約ではなく'))):continue
+   note='既存のスポット型スポンサー制度による個人の遠征費の一部支援。重要な企業・組織の変化か未確定のため掲載を保留。'
+   fixed=dict(raw,category='企業・組織',fact_basis='uncertain',relation='unknown',reason=note)
+   answer=c.editorial_answer(fixed,req,c.proof_candidates(req))
+   if not answer:continue
+   for v in group:
+    record(v,seq,raw,tracking_sequence=track,original_tracking_response=tr,corrected_response=fixed);v['previous_event_id']=v.pop('event_id');v.update(answer=answer,state='review',reason='unresolved');v.pop('peer_decision',None);stats['classification_rows']+=1
+   e.update(publication_status='held',publication_reason=note);public[:]=[v for v in public if v.get('event_id')!=eid];o['status']='withdrawn_editorial';stats['withdrawals']+=1;stats['tracking_answers']+=1
+  else:
+   if not('2027年7月開業へ' in q['rss_title'] and '7月の開業を予定しています' in q['body'] and all(not v.get('schedules') for v in (e,pub,priv,o['event']))):continue
+   item={'label':'開業','quote':'2027年7月開業へ','source_url':q['source_url'],'status':'scheduled'}
+   projection=copy.deepcopy(pub);corrected=copy.deepcopy(priv)
+   for v in (projection,corrected):merge_schedules(v,[item],v['articles']);v['updated_at']=now.isoformat()
+   if len(projection['schedules'])!=1 or projection['schedules'][0].get('due_end')!='2027-07-31':continue
+   try:validate_saved_update(e,projection)
+   except UpdateHeld:continue
+   if publication_issues(projection):continue
+   corrected.setdefault('editorial_audit_history',[]).append({'run':run,'sequence':track,'original_response':tr,'corrected_schedule':item,'at':now.isoformat()})
+   baseline=o.get('base_digest') if o.get('status')=='prepared' else _hash(e);outbox[eid]={'base_digest':baseline,'event':projection,'status':'prepared'};atomic_save(path,corrected);events[events.index(e)]=projection;public[public.index(pub)]=projection
+   for v in group:record(v,seq,raw,tracking_sequence=track,original_tracking_response=tr,corrected_schedule=item)
+   stats['public_repairs']+=1;stats['tracking_answers']+=1
+ return stats
+
 def repair_dec30_first_audit(state,db,events,public,outbox,now,policy_revision):
  # Exact immutable audit replay. Preserve raw answers, body keys and source history.
  run='52617786340';stats={'classification_rows':0,'pair_answers':0,'requeued_rows':0,'tracking_answers':0,'withdrawals':0,'public_repairs':0}
@@ -4606,6 +4680,9 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  stats['dec31_second_audit_repaired']=repair_dec31_second_audit(state,db,now)
  if any(stats['dec31_second_audit_repaired'].values()):
   atomic_save(state/'queue.json',db);persist()
+ stats['jan1_first_audit_repaired']=repair_jan1_first_audit(state,db,events,public,outbox,now)
+ if any(stats['jan1_first_audit_repaired'].values()):
+  persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['jan1_first_audit_repaired']['withdrawals'] or stats['jan1_first_audit_repaired']['public_repairs'])
  stats['dec30_first_audit_repaired']=repair_dec30_first_audit(state,db,events,public,outbox,now,policy_revision)
  if any(stats['dec30_first_audit_repaired'].values()):
   persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['dec30_first_audit_repaired']['withdrawals'] or stats['dec30_first_audit_repaired']['public_repairs'])
