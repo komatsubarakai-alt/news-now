@@ -168,7 +168,13 @@ def _jma_disjoint_pair(a,b):
   return q.get('feed')=='jma_extra' and q.get('body_kind')=='official_xml' and all(x in q.get('body','') for x in ('宮古島地方気象台','宮古島地方波浪警報・注意報','波浪警報'))
  def yaeyama_wave(q):
   return q.get('feed')=='jma_extra' and q.get('body_kind')=='official_xml' and (all(x in q.get('body','') for x in ('八重山地方','波浪警報')) or all(x in q.get('body','') for x in ('石垣島地方気象台','八重山地方気象解説情報（高波・強風）','うねりを伴う高波に警戒'))) and '474000.xml' in q.get('source_url','')
- return (_is_tokachi_snow_release(a) and (miyako_wave(b) or yaeyama_wave(b))) or (_is_tokachi_snow_release(b) and (miyako_wave(a) or yaeyama_wave(a)))
+ def iburi_snow(q):
+  return _mixed_snow_end(q) and q.get('source_url','').endswith(('_VPFJ50_015000.xml','_VPFJ51_015000.xml')) and '胆振・日高地方' in q['body'] and '胆振・日高地方気象解説情報' in q['body']
+ def okinawa_wave(q):
+  txt=q.get('body','');url=q.get('source_url','')
+  region={'471000':'沖縄本島地方','473000':'宮古島地方','474000':'八重山地方'}
+  return q.get('feed')=='jma_extra' and q.get('body_kind')=='official_xml' and '高波に警戒' in txt and ('大しけ' in txt or '波浪警報' in txt) and any(url.endswith('_'+product+'_'+code+'.xml') and name in txt for code,name in region.items() for product in ('VPFJ50','VPFJ51','VPCJ50','VPCJ51','VPWW59'))
+ return (_is_tokachi_snow_release(a) and (miyako_wave(b) or yaeyama_wave(b))) or (_is_tokachi_snow_release(b) and (miyako_wave(a) or yaeyama_wave(a))) or (iburi_snow(a) and okinawa_wave(b)) or (iburi_snow(b) and okinawa_wave(a))
 
 def _jma_prior_explicit_transition(q):
  return _r06_explicit_uplift(q) or bool(any(f['status']=='警報から注意報' for f in (warning_change_hint(q) or [])))
@@ -3862,6 +3868,30 @@ def repair_dec31_first_audit(state,db,events,public,outbox,now):
   stats['tracking_answers']+=1;stats['public_repairs']+=1
  return stats
 
+def repair_dec31_second_audit(state,db,now):
+ # Run #98 raw comparison 19 falsely linked a Hokkaido snow bulletin to a
+ # Yaeyama wave bulletin. Preserve both originals and the raw answer, and
+ # release only the two paired rows blocked by that invalid comparison.
+ run='52866305447';stats={'pair_answers':0,'requeued_rows':0}
+ marker=state/'pair_audit_repairs'/(run+'-1.json')
+ if marker.exists():return stats
+ entry=_exact_audit(state,19,'comparison',run=run)
+ if not entry:return stats
+ inp,raw=entry
+ if not(isinstance(inp,list) and len(inp)==2 and raw.get('same_event')=='yes' and raw.get('relation')=='unchanged' and _jma_disjoint_pair(*inp)):return stats
+ keys=[payload_id(x) for x in inp];stored=[body(state,k) for k in keys]
+ if keys!=['41b3137a758eb54491aa72bd26e0909c92bdd9661bb4cccbacfd3a60bcad32f1','d1bd204680f16d34f5a7996fdaf9ae24d592465b07b6ed08f8a40ec942ae3c80']:return stats
+ if not all(q and all(q.get(k)==x.get(k) for k in ('body','source_url','date','rss_title','feed')) for q,x in zip(stored,inp)):return stats
+ fixed=dict(raw,same_event='no',relation='different',earlier_id='',later_id='')
+ if not c.accept_pair(fixed,*inp,{x['id']:c.proof_candidates(x) for x in inp}):return stats
+ group=[v for v in db.values() if v.get('body_key')==keys[1]]
+ if len(group)==2 and all(v.get('state')=='review' and v.get('reason')=='retry_format' and v.get('format_error')=='pair_format_or_evidence_invalid' and v.get('raw_answer',{}).get('relation')=='prior_changed' and v.get('answer',{}).get('route')=='continuation_candidate' and not(v.get('event_id') or v.get('previous_event_id') or v.get('editorial_correction')) for v in group):
+  for v in group:
+   v.setdefault('pair_audit_repair_history',[]).append({'run':run,'sequence':19,'reason':v['reason'],'format_error':v['format_error'],'checked_at':now.isoformat()})
+   v['state']='classified';v.pop('reason',None);v.pop('format_error',None);stats['requeued_rows']+=1
+ marker.parent.mkdir(parents=True,exist_ok=True);atomic_save(marker,{'run':run,'pairs':[{'sequence':19,'original_response':raw,'corrected_verdict':fixed,'input_body_ids':[x['id'] for x in inp]}]});stats['pair_answers']=1
+ return stats
+
 def repair_dec30_first_audit(state,db,events,public,outbox,now,policy_revision):
  # Exact immutable audit replay. Preserve raw answers, body keys and source history.
  run='52617786340';stats={'classification_rows':0,'pair_answers':0,'requeued_rows':0,'tracking_answers':0,'withdrawals':0,'public_repairs':0}
@@ -4569,6 +4599,9 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  stats['dec31_first_audit_repaired']=repair_dec31_first_audit(state,db,events,public,outbox,now)
  if any(stats['dec31_first_audit_repaired'].values()):
   persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['dec31_first_audit_repaired']['public_repairs'])
+ stats['dec31_second_audit_repaired']=repair_dec31_second_audit(state,db,now)
+ if any(stats['dec31_second_audit_repaired'].values()):
+  atomic_save(state/'queue.json',db);persist()
  stats['dec30_first_audit_repaired']=repair_dec30_first_audit(state,db,events,public,outbox,now,policy_revision)
  if any(stats['dec30_first_audit_repaired'].values()):
   persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['dec30_first_audit_repaired']['withdrawals'] or stats['dec30_first_audit_repaired']['public_repairs'])
