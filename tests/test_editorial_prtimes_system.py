@@ -812,6 +812,24 @@ class PRTimesTitleOnly(unittest.TestCase):
     self.assertEqual(db[k]['row'],before[k]['row']);self.assertEqual(db[k]['body_key'],before[k]['body_key'])
    self.assertEqual(s.title_triage({'a':item(a),'b':item(a)|{'raw_answer':{'keep':True}}},'now')['title_excluded_this_run'],0)
 
+ def test_jan1_0450_exact_url_and_title_guard(self):
+  self.assertEqual(len(s.ROUTINE_JAN1_0450),48)
+  for title,url in s.ROUTINE_JAN1_0450.items():
+   a=q(title,'保存原文')|{'source_url':url}
+   row=item(a)['row'];p1=s.title_proof(row)
+   self.assertEqual(p1['reason'],'title_routine_jan1_0450',title)
+   self.assertNotEqual((s.title_proof(row|{'url':'https://prtimes.com/main/html/rd/p/000000001.000000999.html'}) or {}).get('reason'),'title_routine_jan1_0450')
+   for material in ('資金調達','自主回収','業務提携','災害支援'):
+    self.assertNotEqual((s.title_proof(row|{'title':title+'／'+material}) or {}).get('reason'),'title_routine_jan1_0450')
+   self.assertIsNone(s.title_proof(row|{'feed':'stv'}))
+   db={'a':item(a),'b':copy.deepcopy(item(a))|{'body_key':'alias-key'}}
+   before=copy.deepcopy(db)
+   self.assertEqual(s.title_triage(db,'now')['title_ai_wait_removed'],2)
+   self.assertEqual(s.title_triage(db,'again')['title_excluded_this_run'],0)
+   for k in db:
+    self.assertEqual(db[k]['row'],before[k]['row']);self.assertEqual(db[k]['body_key'],before[k]['body_key'])
+   self.assertEqual(s.title_triage({'a':item(a),'b':item(a)|{'raw_answer':{'keep':True}}},'now')['title_excluded_this_run'],0)
+
  def test_official_osaka_certification_reopens_old_title_receipt(self):
   title='Animo株式会社、「大阪市女性活躍リーディングカンパニー」にて最上位の「三つ星認証」を取得'
   a=q(title,'認証制度において二つ星認証から三つ星認証を取得しました。','商品サービス')

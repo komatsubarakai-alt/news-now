@@ -774,6 +774,65 @@ def routine_dec31_0350_proof(t,url):
         return None
     return 'title_routine_dec31_0350',t
 
+# January 1 review: individually checked routine promotions/entertainment.
+# Exact normalized title plus URL only; keep all material and policy vetoes.
+ROUTINE_JAN1_0450 = {
+    '2026年下半期、本当に売れた服は?約17.8万枚の販売実績から紐解く、antiquaの人気商品ランキングTOP10': 'https://prtimes.com/main/html/rd/p/000000985.000096544.html',
+    '2027年の恵方は「北北西」。日本料理 有栖川の恵方巻3種、予約受付中': 'https://prtimes.com/main/html/rd/p/000000400.000165726.html',
+    '2027年最初の新作はステーキ!人気の「作って!」シリーズ最新作『作って!ステーキ』がNintendo Switch/Steamで予約受付中!': 'https://prtimes.com/main/html/rd/p/000000173.000009163.html',
+    'Mellow、楽曲の二次創作を歓迎する「黒猫ファミリー大賞」第1回を開催。賞金10万円': 'https://prtimes.com/main/html/rd/p/000000093.000161935.html',
+    'UQIYO、英語ライフスタイルメディア「The Raven Reports」の表紙特集に登場': 'https://prtimes.com/main/html/rd/p/000000031.000069490.html',
+    'italki、一年の語学学習を振り返る「New Year Refresh 2027」を開催': 'https://prtimes.com/main/html/rd/p/000000016.000156716.html',
+    'k4senプロデュースのVTuberブランド「UltraLMTM」、1月1日よりPatch1.2始動。2月には初のオフラインイベントを開催': 'https://prtimes.com/main/html/rd/p/000000256.000041650.html',
+    '◢◤働きがいを高める対話を、36枚のカードで。『エンゲージメントスキルカード』が完成 1on1・チームミーティング・研修で使える質問例シートつき': 'https://prtimes.com/main/html/rd/p/000000092.000116406.html',
+    '「D.baguette by parigot & DIA」看板商品“天白食パン”生地に大山ハムのベーコン×パルメザンチーズを合わせた1月新商品「ベーコンチーズ」を2027年1月3日より発売': 'https://prtimes.com/main/html/rd/p/000000231.000063870.html',
+    '「LOVEBOAT」から、ストリートスタイルを彩る新作ボディバッグが登場!アイコニックなブランドロゴとメッシュデザインがアクセント。毎日のファッションを自分らしく楽しめる全4カラーを展開。': 'https://prtimes.com/main/html/rd/p/000000444.000085881.html',
+    '『PSO2 ニュージェネシス ver.2』『PICO PARK』とのコラボ開催決定!': 'https://prtimes.com/main/html/rd/p/000007955.000005397.html',
+    "『PSO2 ニュージェネシス ver.2』期間限定クエスト「ハッピーサンライズ!'27」追加!": 'https://prtimes.com/main/html/rd/p/000007958.000005397.html',
+    '『ありふれた職業で世界最強 リベリオンソウル』×アニメ『この素晴らしい世界に祝福を!』コラボ開催決定!': 'https://prtimes.com/main/html/rd/p/000001679.000036635.html',
+    '『ゼンレスゾーンゼロ』Ver.3.5「われらの時代に」が1月13日(水)にリリース!ロスカリファの記念日と黄金の日の二つの祭典を祝して': 'https://prtimes.com/main/html/rd/p/000000486.000096124.html',
+    '『プロサッカークラブをつくろう! ロード・トゥ・ワールド』イタリアリーグのスーパースターが登場する “SUPER STAR FES LEGEND” 開催!': 'https://prtimes.com/main/html/rd/p/000007959.000005397.html',
+    '【2027年1月21日・25日】ウィーン・フィルの俊英ソフィー・デルヴォー、東京フィルハーモニー交響楽団の1月定期演奏会に指揮者として初登場!': 'https://prtimes.com/main/html/rd/p/000000143.000053202.html',
+    '【CELORABY】新年を記念した「LUCKY BOX」の販売開始!人気商品が最大43%OFF': 'https://prtimes.com/main/html/rd/p/000000024.000158976.html',
+    '【DRIMAGE プレスリリース】『パズルSEVENTEEN』WONWOOの復帰記念イベントを開催': 'https://prtimes.com/main/html/rd/p/000000101.000162216.html',
+    '【QUONチョコレート 2027バレンタイン】コラボピレーネ第3弾が登場!一口サイズが嬉しい「プティテリーヌ」など新作がラインナップ': 'https://prtimes.com/main/html/rd/p/000000009.000156684.html',
+    '【えびそば一幻】監修!濃厚えびつけめん、14日間の期間限定販売!': 'https://prtimes.com/main/html/rd/p/000000207.000177867.html',
+    '【ワカモノリサーチ調査】令和の若者!お年玉をもらっていい年齢は18歳まで!約半数が回答!': 'https://prtimes.com/main/html/rd/p/000000288.000162122.html',
+    '【先着10社】月5万円で営業相談し放題「カチトル顧問」モニター募集': 'https://prtimes.com/main/html/rd/p/000000008.000193390.html',
+    '【兵庫・加古川】新年会は牡蠣小屋で。アリオ加古川「カキダオレ」、38日間限定の海鮮BBQがWEB予約受付開始': 'https://prtimes.com/main/html/rd/p/000001272.000045400.html',
+    'お宮参りの産着、購入とレンタルが同率32.5%。初めてのお宮参りでも準備しやすい、オンライン産着レンタルという選択肢': 'https://prtimes.com/main/html/rd/p/000000142.000163515.html',
+    'オンラインから店頭へ。女性に寄り添う充電ブランド「RORRY(ロリー)」、ヨドバシカメラ6店舗で店頭販売を開始': 'https://prtimes.com/main/html/rd/p/000000200.000159488.html',
+    'カフェインの量で選べる3種のコーヒー「SUIGYOKU(翠玉)」、公式サイトで一般販売を開始': 'https://prtimes.com/main/html/rd/p/000000002.000197523.html',
+    'パワーハウスジム札幌ジャパン、筋トレ初心者に向けた男性限定グループセッションを1月9日から定期開催': 'https://prtimes.com/main/html/rd/p/000000010.000183999.html',
+    'リナシェンテ、CareTEX広島’27に出展 夢歩・ルネチェアなど5製品を体験': 'https://prtimes.com/main/html/rd/p/000000010.000188494.html',
+    '冬休み、クレーンゲームで本物の宝石との出会いを! クレーンゲーム専門店「エブリデイ」に新景品「ひみつの宝石箱」が12月31日(木)より登場!': 'https://prtimes.com/main/html/rd/p/000000442.000024989.html',
+    '加賀美ハヤト(VTuberグループ「にじさんじ」所属)、YouTubeチャンネル登録者数100万人突破!': 'https://prtimes.com/main/html/rd/p/000001715.000030865.html',
+    '和装専門スタジオの東京装苑、日本の装いをめぐるウェブマガジン「和装文化」を創刊': 'https://prtimes.com/main/html/rd/p/000000002.000197525.html',
+    '幅広・太めの結婚指輪にも「快適な着け心地」を。機能性ジュエリー「serensway」が美しさと実用性を両立': 'https://prtimes.com/main/html/rd/p/000000004.000189414.html',
+    '年越しそばは「ずずず」と啜って、踊る。蕎麦をすする音から生まれた「ずずずダンス」公開、「年越しずずず」の参加者を1月1日まで募集': 'https://prtimes.com/main/html/rd/p/000000008.000190398.html',
+    '新年のスイーツ初めは、和の味わいを楽しむチーズタルトで。PABLO mini「いちご大福」「とろける紅芋」が期間限定で登場!': 'https://prtimes.com/main/html/rd/p/000000115.000012783.html',
+    '日本エクスレディア、E17 LED電球「S100N」のAmazon.co.jpでの一般販売を決定': 'https://prtimes.com/main/html/rd/p/000000042.000173067.html',
+    '日本エクスレディア、E26 LED電球「D180D」のAmazon.co.jpでの一般販売を決定': 'https://prtimes.com/main/html/rd/p/000000041.000173067.html',
+    '日本エクスレディア、E26 LED電球「D180N」のAmazon.co.jpでの一般販売を決定': 'https://prtimes.com/main/html/rd/p/000000040.000173067.html',
+    '早稲田佐賀中「新思考入試」に5名合格!1月・2月入試にも1対1で伴走するオンライン完全個別指導塾Soleado、新年度生を募集中': 'https://prtimes.com/main/html/rd/p/000000013.000166070.html',
+    '暮らしのなかに、自分の神社。参拝と祈りで育てる「デジタルの神社」アプリ『8000000(やおよろず)』、公式サイトを公開': 'https://prtimes.com/main/html/rd/p/000000002.000164366.html',
+    '炊きたての釜飯が、早くも500杯。― 別府・ひょうたん温泉の新作「釜飯」3種が500杯を突破': 'https://prtimes.com/main/html/rd/p/000000110.000172433.html',
+    '爽快パズルゲーム『刀剣乱舞ぱずぎり』「レア 山姥切国広(新年を寿ぐ丁未)」「山伏国広(迎春の未)」「堀川国広(迎春の未)」が1月1日より期間限定ピックアップ召喚に登場!': 'https://prtimes.com/main/html/rd/p/000006703.000032953.html',
+    '算数・数学の「分からない」を図と動きで理解へ。横浜の学習塾BREST、塾生向けAI学習アプリに「図解モード」': 'https://prtimes.com/main/html/rd/p/000000003.000197405.html',
+    '経営者コミュニティ「AKEY会」、日本KFC元CMO・サンマルクカフェ元代表取締役社長の小山典孝氏を迎え、1月18日に東京で15名限定の経営者会食を開催': 'https://prtimes.com/main/html/rd/p/000000052.000069673.html',
+    '経営者コミュニティ『AKEY会』、2026年12月イベントレポートを公開。全開催回に年商10億円以上の企業の社長が参加': 'https://prtimes.com/main/html/rd/p/000000056.000069673.html',
+    '謎のお面ダンスアーティスト「O-MENZ」の自己紹介ソングがREBOOT!13th Single「We are (Additional ver.)」を2026年の締めくくりとなる大晦日に配信開始!': 'https://prtimes.com/main/html/rd/p/000001090.000060459.html',
+    '赤江珠緒が約1年ぶりにゲスト出演!小3になった娘とのハワイ珍道中!?を語る。『大吉ポッドキャスト いったん、ここにいます!』': 'https://prtimes.com/main/html/rd/p/000002394.000003392.html',
+    '赤西仁&ダイアン・津田、出会いのきっかけはオリエンタルラジオ・藤森慎吾!?三浦翔平&赤西仁、ベストスコア158の西澤アナの一打にその場で倒れ込む!鈴木愛理も驚き「私よりうまい」': 'https://prtimes.com/main/html/rd/p/000004590.000064643.html',
+    '通常販売価格165万円のコルムが107万8千円から。コルム、カルティエ、ロレックスなどヴィンテージウォッチ20本が揃う新春特別オークションを1月1日(金)9時より開催。': 'https://prtimes.com/main/html/rd/p/000000949.000016079.html',
+}
+
+def routine_jan1_0450_proof(t,url):
+    if ROUTINE_JAN1_0450.get(t)!=url:return None
+    if any(rx.search(t) for rx in (MATERIAL,TITLE_PROTECT,EXTRA_PROTECT,TITLE_VETO,ADDITIONAL_VETO,ROUTINE_V5_VETO,ROUTINE_V6_VETO,ROUTINE_V7_VETO,ROUTINE_V8_VETO)):
+        return None
+    return 'title_routine_jan1_0450',t
+
 def title_proof(row):
     if row.get('feed')!=FEED or not date_time(row.get('date')) or not isinstance(row.get('title'),str):return None
     u=urlsplit(row.get('url',''))
@@ -837,6 +896,8 @@ def title_proof(row):
     extra=routine_dec29_0245_proof(t)
     if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
     extra=routine_dec31_0350_proof(t,row.get('url'))
+    if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
+    extra=routine_jan1_0450_proof(t,row.get('url'))
     if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
     return None
 
