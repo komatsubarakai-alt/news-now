@@ -214,6 +214,8 @@ def _audit_route_guard(q,raw,normalized):
   return dict(normalized,category='政策・制度',route='unresolved',source='missing_fact',case_id='',link='none',progress='unknown',reason='複数の通知の中に届出義務化と開始時期が明記されている。個別制度と改正時点の照合が必要。')
  if normalized.get('category') in ('対象外','未確定') and _observed_numbered_weather(q):
   return dict(normalized,category='災害',route='unresolved',source='missing_fact',case_id='',link='none',progress='unknown',reason='気象解説に実測の風雪実況あり。先行報を引き継ぐだけでは同内容と断定できず、地域と現象の差分確認が必要。')
+ if q.get('feed')=='jma_extra' and q.get('body_kind')=='official_xml' and route=='out_of_scope' and (all(x in txt for x in ('降雪の範囲が広がり','雪の実況','積雪や路面の凍結による交通障害に警戒')) or all(x in txt for x in ('風や雪のピークは過ぎました','２４時間降雪量','気象解説情報を終了します'))):
+  return dict(normalized,category='災害',route='unresolved',source='missing_fact',case_id='',link='none',progress='unknown',reason='公式本文で降雪範囲の広がり又は風雪ピーク経過と実測・解説終了を確認。予報だけではない。警報や災害発生、既存案件との対応は未確定。')
  if normalized.get('category') in ('対象外','未確定') and _mixed_snow_end(q):
   return dict(normalized,category='災害',route='unresolved',source='missing_fact',case_id='',link='none',progress='unknown',reason='公式発表に降雪実況と警報級の危険度低下、解説の終了を明記。単なる予報ではない。具体的な被害・既存案件対応は未確定。')
  if _jma_prior_explicit_transition(q) and raw.get('relation')=='unknown':
@@ -373,6 +375,7 @@ def edit_report(q,answer,full_events,ask_fn,now=None):
   # The initial, single-source route must not use a follow-up-only example.
   # Same-event is impossible without an existing candidate; keep uncertainty
   # available and enforce the existing title-only schedule / completion proof.
+  instructions+='\n本文が試験提供・β版・実証と明記する場合は、実際に提供開始済みでも通常の本格提供と混同せず、current_stage・summary・latestに試験段階を明記する。本文だけの予定はnext_watchへ、タイトルにない予定をschedulesに入れない。'
   instructions+='\n今回のroute=new_candidateかつexisting_events=[]の場合、同一の既存案件が無いことだけを保留理由にしない。本文で単一の追跡対象となる事実と名称が確認できればrelation=new_event、event_id=""、identity_matches=[]。根拠に矛盾・不足がある場合はuncertain。confidenceは根拠の強さで判断し、推測で上げない。単一の公式決定に複数施設が列挙されているだけでは必ずしも独立した複数案件ではない。複数の独立した決定か一つの全体決定かを本文で区別する。意味のある変化は実際の事実と完全一致根拠を示す。event_identity.valueは記事タイトルと引用の両方にある固有案件名。完結のcompletion_quoteとschedulesのquoteはタイトル内の完全一致引用だけ。タイトルに明示された日付と予定がなければschedules=[]とし、本文の日時は要約や確認事項に記載する。予定はlabel、quote、source_url、status（scheduled/completed/cancelled）の4キーのみ。タイトルに完結根拠が無い場合はcompleted=false、completion_quote=""。形式例のuncertain/lowや空の値をそのまま写さない。'
   instructions+='\n新規案件のevent_identity.quoteは入力current_article.titleをそのまま完全一致で返し、valueはそのタイトルに実際にある固有名または名称つきの達成・決定を選ぶ。同じ制度で別法人が個別指定された場合、制度名だけをvalueにせず必ず指定を受けた法人名も含む実在タイトルの連続部分を選ぶ。タイトル全体が適切ならそのままvalueにしてよい。括弧・かぎ括弧・語順を変えない。候補にない価値や名称を作らない。タイトル末尾括弧の日付は発表日であり得るため、本文にある別日をタイトル引用としてschedulesに入れない。発表日と予定日を区別して要約・next_watchへ明示する。'
   instructions+='\n複数の無関係な決定・過去のお知らせの索引でmulti_event=trueならrelation=uncertain、単一案件として新規登録しない。current_stageとnext_watchは入力as_of_jst時点。過去の受付締切が本文から明示される場合、締切日を過ぎていれば「意見募集期間終了・結果公表待ち」等とし、実施中や終了待ちとしない。結果未確認なら結果が出たとは書かない。本文で提供開始・展開開始が既に実施済みと明記されるならcurrent_stageは開始済み、タイトルに根拠がある同じ開始予定のstatusはcompleted。単に日付が過去であるだけではcompletedにしない。新規案件でmeaningful_change=falseの時はprogress_evidence=[]、本文の引用が必要なら文字・句読点・省略なしで完全一致の実在部分のみ。'
@@ -4148,6 +4151,115 @@ def repair_jan1_third_audit(state,db,events,public,outbox,now):
     atomic_save(marker,{'run':run,'sequence':1,'original_response':raw,'corrected_response':corrected,'body_anchor_errors':issues,'at':now.isoformat()});stats['title_answers']=1
  return stats
 
+def repair_jan1_fourth_audit(state,db,events,public,outbox,now):
+ # Finite corrections for natural run #103. Preserve every raw response and source.
+ run='53123629463';stats={'classification_rows':0,'tracking_answers':0,'public_repairs':0,'withdrawals':0,'title_answers':0,'pair_answers':0,'related_rows':0,'new_public':0}
+ tag='jan1_fourth_audit';fields=('source_url','date','rss_title','body','feed')
+ keys={9:'07cb12b72c48a50aa2249de1f182ab399f775decbcb4ea412ebe4ab84dc7c332',11:'58f25dfa6103b45b3066164717e61397de8df687cf239fce23b2a95c837cd61d',16:'2d63ccf9c667cf1ec6a2be817d7ab77a0800e68b974b02d03d521c41ac4d8da7',18:'dbdafeac242b79c57f7f6aa86c380f2507ffa56604cdef21f959e1872bfcf236',19:'1bfb327b202ebe43d92d8f4c9bab96077018abd24dc83928e284d12fff11d90f',21:'8918115b6a3159cf9092854cd68731e96448af9e82f078b72b3d40ba0464395d',24:'8cc613a19061e003ef4dadb56f1d0f1b4a41ce15708568fbbf1e33d9e3077a10'}
+ def exact(seq):
+  key=keys[seq];a=_exact_audit(state,seq,'classification',run=run);q=body(state,key)
+  if not a or not q:return None
+  req,answers=a;raw=answers.get(req.get('id'));group=[v for v in db.values() if v.get('body_key')==key]
+  if not(raw and payload_id(req)==key and all(q.get(k)==req.get(k) for k in fields) and group and all(v.get('raw_answer')==raw and not(v.get('previous_event_id') or v.get('editorial_correction') or v.get(tag)) for v in group)):return None
+  return req,raw,q,group,key
+ def record(v,seq,raw,**extra):
+  v[tag]={'run':run,'sequence':seq,'original_response':copy.deepcopy(raw),'previous_answer':copy.deepcopy(v.get('answer')),'at':now.isoformat(),**extra}
+ def event_context(eid,key,tr):
+  e=next((v for v in events if v.get('event_id')==eid),None);pub=next((v for v in public if v.get('event_id')==eid),None);path=state/'tracking'/(eid+'.json');priv=load(path,None);o=outbox.get(eid)
+  if not(e and pub==e and priv and o and o.get('status') not in ('conflict','withdrawn_editorial') and o.get('event') and all([x.get('verified_body_key') for x in v.get('articles',[])]==[key] and not v.get('merged_into') and v.get('publication_status')!='held' and all((v.get(f) or '')==(tr.get(f) or '') for f in ('latest','current_stage','next_watch')) for v in (e,pub,priv,o['event']))):return None
+  return e,pub,priv,path,o
+ def publish_edit(e,pub,priv,path,o,projection):
+  validate_saved_update(e,projection)
+  if publication_issues(projection):raise UpdateHeld('audit_projection_guard')
+  baseline=o.get('base_digest') if o.get('status')=='prepared' else _hash(e)
+  outbox[e['event_id']]={'base_digest':baseline,'event':projection,'status':'prepared'};atomic_save(path,priv);events[events.index(e)]=projection;public[public.index(pub)]=projection
+ for seq,required,reason in ((9,('降雪の範囲が広がり','積雪や路面の凍結による交通障害に警戒'),'広島県の降雪範囲拡大と実測積雪、交通障害への警戒を公式本文で確認。先行実況との差分・警報発令自体は未確定のため災害候補として保留。'),(18,('２４時間降雪量','風や雪のピークは過ぎました','渡島・檜山地方気象解説情報を終了します'),'渡島・檜山で実測24時間降雪量40cm・37cm、最大瞬間風速28m/s。風雪のピーク経過と気象解説終了を明示。警報そのものの解除や先行案件の同一性は未確定。')):
+  a=exact(seq)
+  if not a:continue
+  req,raw,q,group,key=a
+  if not(raw.get('fact_basis')=='routine_forecast' and all(x in q['body'] for x in required) and len(group)==2 and all(v.get('state')=='excluded' and not v.get('event_id') for v in group)):continue
+  fixed=dict(raw,category='災害',fact_basis='uncertain',relation='unknown',reason=reason)
+  answer=c.editorial_answer(fixed,req,c.proof_candidates(req))
+  if not answer:continue
+  for v in group:
+   record(v,seq,raw,corrected_response=fixed);v.update(answer=answer,state='review',reason='unresolved',editorial_correction='2027-01-01-fourth-audit');stats['classification_rows']+=1
+ # New add-on service is real; importance as an independent business is not established.
+ a=exact(11);t=_exact_audit(state,12,'tracking',run=run)
+ if a and t:
+  req,raw,q,group,key=a;ti,tr=t;eid='ecf8eac5-c6ba-54c4-b041-9c452c708e4e';ctx=event_context(eid,key,tr)
+  if ctx and ti.get('current_article')==source_full(event_article(q)) and tr.get('relation')=='new_event' and raw.get('fact_basis')=='material_decision' and all(x in q['body'] for x in ('4Login開発サポーター向けの付帯サービス','追加料金なし','2026年12月25日')) and all(v.get('state')=='accepted' and v.get('event_id')==eid for v in group):
+   reason='4Login開発サポーター向けの追加料金なしの付帯DDNSを提供開始。独立した重要な事業変更の根拠は未確定、掲載保留。';fixed=dict(raw,category='企業・組織',fact_basis='uncertain',relation='unknown',reason=reason);answer=c.editorial_answer(fixed,req,c.proof_candidates(req))
+   if answer:
+    e,pub,priv,path,o=ctx
+    for v in group:
+     record(v,11,raw,tracking_sequence=12,original_tracking_response=tr,corrected_response=fixed);v['previous_event_id']=v.pop('event_id');v.update(answer=answer,state='review',reason='unresolved',editorial_correction='2027-01-01-fourth-audit');v.pop('peer_decision',None);stats['classification_rows']+=1
+    e.update(publication_status='held',publication_reason=reason);public.remove(pub);o['status']='withdrawn_editorial';priv=copy.deepcopy(priv);priv.update(publication_status='held',publication_reason=reason);priv.setdefault('editorial_audit_history',[]).append({'run':run,'sequence':12,'original_response':tr,'at':now.isoformat(),'decision':'importance_unconfirmed'});atomic_save(path,priv);stats['withdrawals']+=1;stats['tracking_answers']+=1
+ # RemitAid has a future plan only in the body. Existing publication guard
+ # already declined a title-unquoted schedule. Keep the plan in next_watch.
+ a=exact(16);t=_exact_audit(state,17,'tracking',run=run)
+ if a and t:
+  req,raw,q,group,key=a;ti,tr=t;eid='4bb059a9-46b4-543e-8e83-5c3eccbb6eeb';ctx=event_context(eid,key,tr)
+  if ctx and ti.get('current_article')==source_full(event_article(q)) and all(v.get('state')=='accepted' and v.get('event_id')==eid for v in group) and len(tr.get('schedules',[]))==1:
+   schedule=tr['schedules'][0]
+   if schedule.get('quote') in q['body'] and schedule.get('quote') not in q['rss_title'] and all(not v.get('schedules') for v in ctx[:3]):
+    for v in group:record(v,16,raw,tracking_sequence=17,original_tracking_response=tr,corrected_tracking_response=dict(tr,schedules=[]))
+    stats['tracking_answers']+=1
+ # Separate policy subject: the named plan is distinct from the traffic safety plan.
+ a=exact(19);t=_exact_audit(state,20,'comparison',run=run)
+ if a and t:
+  req,raw,q,group,key=a;inp,verdict=t;otherkey='b25dafc2b949584b64ae1d170b3612d7a4e00e4285bbca03d7ea2c4c72429b47';other=body(state,otherkey)
+  oldid='17cd181d-8908-5c53-b903-f0da40d0a834';old=next((e for e in events if e.get('event_id')==oldid),None)
+  if (other and old and any(v.get('verified_body_key')==otherkey and v.get('url')==other['source_url'] for v in old.get('articles',[])) and isinstance(inp,list) and len(inp)==2 and [payload_id(x) for x in inp]==[key,otherkey] and all(all(z.get(k)==i.get(k) for k in fields) for z,i in zip((q,other),inp)) and verdict.get('same_event')=='no' and verdict.get('relation')=='different' and all(x in q['body'] for x in ('障がい者支援・えべつ21プラン','令和8年11月26日','令和8年12月25日','令和9年2月公表予定')) and all(v.get('state')=='review' and v.get('reason')=='unresolved' and not v.get('event_id') for v in group) and raw.get('relation')=='unknown'):
+   fixed=dict(raw,relation='first_report',reason='江別市の障がい者支援・えべつ21プラン案の正式な意見募集。交通安全計画とは別制度。募集期間2026年11月26日〜12月25日、結果公表は2027年2月予定。');answer=c.editorial_answer(fixed,req,c.proof_candidates(req));article=event_article(q)
+   eid=str(uuid.uuid5(uuid.NAMESPACE_URL,'news-now:'+key));e={'event_id':eid,'event_name':q['rss_title'],'category':'政策・制度','tracking_value':'medium','created_at':now.isoformat(),'articles':[]}
+   report={'relation':'new_event','event_id':'','confidence':'high','multi_event':False,'meaningful_change':False,'current_stage':'意見募集期間終了・結果公表待ち','summary':'江別市が2027年度開始の3つの障がい福祉計画を一体化する「障がい者支援・えべつ21プラン」案について意見を募集した。','latest':'意見募集期間は2026年11月26日から12月25日17時15分まで。期間は終了し、結果は2027年2月公表予定。','next_watch':'2027年2月予定の意見募集結果と計画の正式決定を確認する。','completed':False,'completion_quote':'','evidence_urls':[article['url']],'identity_matches':[],'event_identity':{'value':'障がい者支援・えべつ２１プラン','quote':article['title'],'url':article['url']},'progress_evidence':[],'schedules':[]}
+   if answer and not any(eid==x.get('event_id') or any(z.get('url')==article['url'] for z in x.get('articles',[])) for x in events) and eid not in outbox and not excluded(article,load_corrections()):
+    try:
+     apply_report(e,[article],report,now,initial=True);e['v1_enriched']=True;validate_saved_update(None,e);projection=public_event(e)
+     if publication_issues(projection):raise UpdateHeld('audit_projection_guard')
+    except UpdateHeld:pass
+    else:
+     path=state/'tracking'/(eid+'.json');path.parent.mkdir(parents=True,exist_ok=True);atomic_save(path,e);outbox[eid]={'base_digest':_hash(None),'event':projection,'status':'prepared'};events.append(projection);public.append(projection)
+     for v in group:
+      record(v,19,raw,corrected_response=fixed,comparison_sequence=20,corrected_tracking_report=report);v.update(state='accepted',event_id=eid,answer=answer,reason='operator_verified_distinct_policy');v.pop('peer_decision',None);stats['classification_rows']+=1
+     stats['new_public']+=1
+ # Identical named mobile service/adoption, same trial-start date, separate publishers.
+ a=exact(21);b=exact(24);t=_exact_audit(state,23,'tracking',run=run);pair=_exact_audit(state,22,'comparison',run=run)
+ if a and b and t and pair:
+  req,raw,q,group,key=a;req2,raw2,q2,group2,key2=b;ti,tr=t;inp,pairraw=pair;eid='4c1d44c6-5970-5c70-9b35-385fa9ed43c1';ctx=event_context(eid,key,tr)
+  ident=('フリューモバイル powered by MEEQ','MVNO as a Service','2026年12月25日','試験的に提供し、本格展開を目指します');proof={x['id']:c.proof_candidates(x) for x in inp} if isinstance(inp,list) else {}
+  if ctx and ti.get('current_article')==source_full(event_article(q)) and isinstance(inp,list) and len(inp)==2 and [payload_id(x) for x in inp]==[key,key2] and all(all(z.get(k)==i.get(k) for k in fields) for z,i in zip((q,q2),inp)) and pairraw.get('same_event')=='no' and pairraw.get('relation')=='different' and all(x in p['body'] for p in (q,q2) for x in ident) and all(v.get('state')=='accepted' and v.get('event_id')==eid for v in group) and all(v.get('state')=='classified' and not v.get('event_id') for v in group2):
+   fixed=dict(pairraw,same_event='yes',relation='unknown',earlier_id='',later_id='') # Same reported facts; equal publication times do not establish order.
+   cache=state/'peer_comparisons'/(peer_digest([peer_policy,key,key2,dict(q,id=inp[0]['id']),dict(q2,id=inp[1]['id'])])+'.json');cached=load(cache,None)
+   if c.accept_pair(fixed,*inp,proof) and cached and cached.get('pair')==[key,key2] and cached.get('input_digest')==cache.stem and cached.get('verdict')==pairraw:
+    e,pub,priv,path,o=ctx;article=event_article(q2);prev=event_article(q)
+    if not any(z.get('url')==article['url'] for x in events for z in x.get('articles',[])) and not excluded(article,load_corrections()):
+     report={'relation':'same_event','event_id':eid,'confidence':'high','multi_event':False,'meaningful_change':False,'completed':False,'completion_quote':'','evidence_urls':[article['url'],prev['url']],'identity_matches':[{'incoming_url':article['url'],'existing_url':prev['url'],'anchors':[{'kind':'case' if i==0 else 'detail','value':x,'incoming_quote':x,'existing_quote':x} for i,x in enumerate(ident[:3])]}],'schedules':[],'progress_evidence':[]}
+     updated=copy.deepcopy(priv);updated['articles']=[prev];before=updated.get('progress_count',0);changed={'current_stage':'試験提供開始済み・本格展開を目指す','summary':'ミークモバイルのMVNO支援サービスがフリューのモバイルサービスに採用された。フリューモバイルは2026年12月25日に試験的な提供を開始し、本格展開を目指す。','latest':'2026年12月25日からフリューモバイルの試験提供を開始。正式な本格展開は今後の方針。','next_watch':'本格展開の決定・実施と利用状況を確認する。'}
+     try:
+      apply_report(updated,[article],report,now);assert len(updated['articles'])==2 and updated['progress_count']==before
+      updated.update(changed,updated_at=now.isoformat());projection=public_event(updated);projection.pop('editorial_audit_history',None)
+      updated.setdefault('editorial_audit_history',[]).append({'run':run,'sequence':23,'original_response':tr,'comparison_sequence':22,'original_comparison':pairraw,'corrected_comparison':fixed,'at':now.isoformat(),'changed':changed})
+      publish_edit(e,pub,updated,path,o,projection)
+     except (UpdateHeld,AssertionError):pass
+     else:
+      marker=state/'pair_audit_repairs'/(run+'-1.json');marker.parent.mkdir(parents=True,exist_ok=True);atomic_save(marker,{'run':run,'pairs':[{'sequence':22,'original_response':pairraw,'corrected_verdict':fixed,'input_body_ids':[x['id'] for x in inp]}]})
+      atomic_save(cache,dict(cached,verdict=fixed,audit_repair={'run':run,'sequence':22,'original_verdict':pairraw}));
+      for v in group:record(v,21,raw,tracking_sequence=23,original_tracking_response=tr,corrected_fields=changed)
+      for v in group2:
+       record(v,24,raw2,comparison_sequence=22,original_comparison=pairraw,corrected_comparison=fixed);v.update(state='accepted',event_id=eid,reason='operator_verified_same_event_source');stats['related_rows']+=1
+      stats['tracking_answers']+=1;stats['pair_answers']+=1;stats['public_repairs']+=1
+ marker=state/'title_screen_live_v2'/('audit-'+run+'.json');t=_exact_audit(state,1,'title_screen',run=run);receipt=load(state/'title_screen_live_v2'/'hour-20270101T10.json',None)
+ if t and receipt and not marker.exists():
+  inp,raw=t
+  if receipt.get('run_id')==run and receipt.get('attempt')=='1' and receipt.get('result')==raw and receipt.get('applied') is True and len(inp)==13 and all({'id':x['id'],'feed':x['feed'],'title':x['title']}==y for x,y in zip(receipt['batch'],inp)):
+   corrected=copy.deepcopy(raw);issues=[k for k,v in raw.items() if v.get('decision')=='body' and v.get('anchor')];candidate_errors=[k for k in ('9','10') if raw.get(k,{}).get('anchor')=='開催' and raw[k].get('reason')=='promotion']
+   for k in issues:corrected[k]['anchor']=''
+   for k in candidate_errors:corrected[k]={'decision':'body','reason':'none','anchor':''}
+   if issues or candidate_errors:
+    atomic_save(marker,{'run':run,'sequence':1,'original_response':raw,'corrected_response':corrected,'body_anchor_errors':issues,'candidate_anchor_errors':candidate_errors,'at':now.isoformat()});stats['title_answers']=1
+ return stats
+
 def repair_dec30_first_audit(state,db,events,public,outbox,now,policy_revision):
  # Exact immutable audit replay. Preserve raw answers, body keys and source history.
  run='52617786340';stats={'classification_rows':0,'pair_answers':0,'requeued_rows':0,'tracking_answers':0,'withdrawals':0,'public_repairs':0}
@@ -4867,6 +4979,9 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  stats['jan1_third_audit_repaired']=repair_jan1_third_audit(state,db,events,public,outbox,now)
  if any(stats['jan1_third_audit_repaired'].values()):
   persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['jan1_third_audit_repaired']['withdrawals'] or stats['jan1_third_audit_repaired']['public_repairs'])
+ stats['jan1_fourth_audit_repaired']=repair_jan1_fourth_audit(state,db,events,public,outbox,now)
+ if any(stats['jan1_fourth_audit_repaired'].values()):
+  persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['jan1_fourth_audit_repaired']['withdrawals'] or stats['jan1_fourth_audit_repaired']['public_repairs'] or stats['jan1_fourth_audit_repaired']['new_public'])
  stats['dec30_first_audit_repaired']=repair_dec30_first_audit(state,db,events,public,outbox,now,policy_revision)
  if any(stats['dec30_first_audit_repaired'].values()):
   persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['dec30_first_audit_repaired']['withdrawals'] or stats['dec30_first_audit_repaired']['public_repairs'])
