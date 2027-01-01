@@ -4056,6 +4056,98 @@ def repair_jan1_second_audit(state,db,events,public,outbox,now):
   stats['tracking_answers']+=1;stats['public_repairs']+=1
  return stats
 
+def repair_jan1_third_audit(state,db,events,public,outbox,now):
+ # Natural #102: exact immutable inputs/responses only; preserve prior reviews.
+ run='53073326001';stats={'classification_rows':0,'tracking_answers':0,'public_repairs':0,'withdrawals':0,'title_answers':0}
+ keys={3:'ffc33366163cd7b15a8ce227da0e243625a398b8715d8b488a13fc499dd6bc60',6:'03bccaddb71f55845d404e00bf0fb330fead137650cb8200dcf1ad8183e510c5',8:'511ae91559e005bbb9eb25681e7512a8f5f86cce04df1286dbd546e14f31f41f',11:'d5911821c97fcf998ae4558c1dbfd4a2c2af198ab085cc942f2da68fdcc4b62d',16:'67c7da96e514fa9346642aac59bc364e1d64947e5846214a992066edc787a58d',19:'ccced1a2e267c1c2b021a1b5c67eea0abdc48752dee806e831fa4a869b467b8a',20:'b7f3b8611b36a08d78672b45ecca5fede76720de17869d58fc0e3befe3f3da27',22:'53a38562abbe93d9a88cff53e2efca17faf8714e19aa7f244d06aa9e350eaa7b'}
+ def exact(seq):
+  key=keys[seq];a=_exact_audit(state,seq,'classification',run=run);q=body(state,key)
+  if not a or not q:return None
+  req,answers=a;raw=answers.get(req.get('id'));group=[v for v in db.values() if v.get('body_key')==key]
+  if not(raw and payload_id(req)==key and all(q.get(k)==req.get(k) for k in ('source_url','date','rss_title','body','feed')) and group and all(v.get('raw_answer')==raw and not(v.get('previous_event_id') or v.get('editorial_correction') or v.get('jan1_third_audit')) for v in group)):return None
+  return req,raw,q,group,key
+ def record(v,seq,raw,**extra):
+  v['jan1_third_audit']={'run':run,'sequence':seq,'original_response':copy.deepcopy(raw),'previous_answer':copy.deepcopy(v.get('answer')),'at':now.isoformat(),**extra}
+ for seq in (3,16,19):
+  a=exact(seq)
+  if not a:continue
+  req,raw,q,group,key=a
+  if not all(v.get('state')=='excluded' and not v.get('event_id') for v in group):continue
+  if seq==3:
+   if not(raw.get('fact_basis')=='other_non_event' and all(v.get('jan1_second_audit',{}).get('corrected_response',{}).get('fact_basis')=='uncertain' for v in group) and all(x in q['body'] for x in ('ウイルス濃度は前週から増加','インフルエンザウイルスA型のウイルス濃度は前週から大幅に増加','暫定値'))):continue
+   fixed=dict(raw,category='未確定',fact_basis='uncertain',relation='unknown',evidence_ids=['e004','e007','e014','e039','e040'],reason='公的実測でウイルスRNA濃度の増加と注意・警戒が示される。感染者数増加は断定せず、重要性・分類を保留。前回の監査保留は同一原本の再判定だけでは解除しない。')
+  elif seq==16:
+   if not(raw.get('fact_basis')=='existing_service' and all(x in q['body'] for x in ('石狩川雪堆積場の開放時間','誤)9時~18時','正)6時~18時'))):continue
+   fixed=dict(raw,fact_basis='other_non_event',evidence_ids=['e004','e040'],reason='広報誌の雪堆積場利用時間の誤記訂正。実際の開放時間が変更されたとは確認できず、閲覧サービスは8月号からの既存試行。新規事案とはしない。')
+  else:
+   if not(raw.get('fact_basis')=='routine_notice' and '一部事前予約制を導入して実施します' in q['body']):continue
+   fixed=dict(raw,category='政策・制度',fact_basis='uncertain',relation='unknown',evidence_ids=['e003'],reason='市民会館での申告受付に一部事前予約制を導入して実施すると明記。予約導入が今回新規の制度変更か、従来の運用かは本文だけでは確定できず保留。')
+  answer=c.editorial_answer(fixed,req,c.proof_candidates(req))
+  if not answer:continue
+  for v in group:
+   record(v,seq,raw,corrected_response=fixed);v['answer']=answer
+   if seq!=16:v.update(state='review',reason='unresolved',editorial_correction='2027-01-01-third-audit')
+   stats['classification_rows']+=1
+ for seq,track,eid in ((6,7,'76d92f1b-1574-519e-be7d-9b63fc0e039d'),(8,9,'59785eb8-6ea0-5f39-b740-00c2db6f04b2'),(11,13,'8f35c39c-a787-5bb4-b34d-58af80d605a3'),(20,21,'b8ed712c-1df4-581a-8ed7-ae9e1211520f'),(22,23,'1a0103d8-c512-5804-9b05-3d8dfa059c1b')):
+  a=exact(seq);t=_exact_audit(state,track,'tracking',run=run)
+  if not a or not t:continue
+  req,raw,q,group,key=a;ti,tr=t
+  if not(ti.get('current_article')==source_full(event_article(q)) and tr.get('relation')=='new_event' and all(v.get('state')=='accepted' and v.get('event_id')==eid for v in group)):continue
+  e=next((v for v in events if v.get('event_id')==eid),None);pub=next((v for v in public if v.get('event_id')==eid),None);path=state/'tracking'/(eid+'.json');priv=load(path,None);o=outbox.get(eid)
+  if not(e and pub==e and priv and o and o.get('status') not in ('conflict','withdrawn_editorial') and o.get('event') and all([x.get('verified_body_key') for x in v.get('articles',[])]==[key] and not v.get('merged_into') and v.get('publication_status')!='held' and all(v.get(f)==tr.get(f) for f in ('latest','current_stage','next_watch')) for v in (e,pub,priv,o['event']))):continue
+  fixed=None
+  if seq==6:
+   if not(raw.get('fact_basis')=='material_decision' and '仕上げの段階に入り' in q['body'] and '12月23日時点' in q['body']):continue
+   fixed=dict(raw,fact_basis='actual_change',evidence_ids=['e003','e004','e005'],reason='建設は仕上げ段階となり進捗写真の更新が12月23日で終了。2月末移転は今後の予定で、移転計画の新しい決定ではない。')
+   changed={'latest':'2026年12月23日時点で新庁舎は仕上げ段階に入り、工事状況の写真更新は終了。2027年2月末の移転に向け準備を進めている。'}
+  elif seq==8:
+   if not('大学との共同研究を予定' in q['body'] and '決まり次第' in q['body']):continue
+   changed={'current_stage':'協会設立、4事業の方針公表、選手へのケア提供開始','latest':'2026年12月2日に協会が設立された。選手へのケアを開始し、共同研究や認定制度の詳細は今後の予定。','next_watch':'予定される大学との共同研究の実施、講習・認定制度の詳細公表を確認する。'}
+  elif seq==11:
+   if not('支援措置を実施します' in q['body'] and '通信料金等' in tr.get('current_stage','') and '通信料金' not in q['body']):continue
+   changed={'current_stage':'災害救助法適用地域の利用者向け支援措置を案内中。具体的な支援内容は本文未記載'}
+  elif seq==20:
+   if not(raw.get('fact_basis')=='material_decision' and '一次商談サービス「EnBrief（エンブリーフ）」 を発表しました' in q['body']):continue
+   note='営業用AIサービスの発表。新製品の紹介にとどまり、具体的導入契約・重要な独立事業の変化や公共性の根拠は本文だけでは確定できないため掲載を保留。'
+   fixed=dict(raw,category='企業・組織',fact_basis='uncertain',relation='unknown',reason=note)
+   answer=c.editorial_answer(fixed,req,c.proof_candidates(req))
+   if not answer:continue
+   for v in group:
+    record(v,seq,raw,tracking_sequence=track,original_tracking_response=tr,corrected_response=fixed);v['previous_event_id']=v.pop('event_id');v.update(answer=answer,state='review',reason='unresolved');v.pop('peer_decision',None);stats['classification_rows']+=1
+   e.update(publication_status='held',publication_reason=note);public[:]=[v for v in public if v.get('event_id')!=eid];o['status']='withdrawn_editorial';stats['withdrawals']+=1;stats['tracking_answers']+=1
+   continue
+  else:
+   if not all(x in q['body'] for x in ('令和8年1月1日','令和8年10月26日','直近の開催予定はありません','令和9年9月下旬')):continue
+   fixed=dict(raw,reason='委員会は2026年1月1日設置済み、第1〜3回の開催記録が存在する。既存の継続中の政策検討として初回収録し、今回新設とは扱わない。')
+   changed={'current_stage':'2026年1月設置済み、第3回まで開催記録公表。提言書提出待ち','latest':'2026年1月1日設置。4月28日、7月9日、10月26日の開催記録が公表されている。直近の開催予定はない。','next_watch':'第4回以降の開催案内・提言書提出、2027年9月下旬予定の任期終了を確認する。'}
+  if fixed:
+   answer=c.editorial_answer(fixed,req,c.proof_candidates(req))
+   if not answer:continue
+  projection=copy.deepcopy(pub);projection.update(changed,updated_at=now.isoformat());corrected=copy.deepcopy(priv);corrected.update(changed,updated_at=now.isoformat())
+  try:validate_saved_update(e,projection)
+  except UpdateHeld:continue
+  if publication_issues(projection):continue
+  corrected.setdefault('editorial_audit_history',[]).append({'run':run,'sequence':track,'before':{k:copy.deepcopy(e.get(k)) for k in changed},'original_response':tr,'at':now.isoformat()})
+  baseline=o.get('base_digest') if o.get('status')=='prepared' else _hash(e);outbox[eid]={'base_digest':baseline,'event':projection,'status':'prepared'};atomic_save(path,corrected);events[events.index(e)]=projection;public[public.index(pub)]=projection
+  for v in group:
+   record(v,seq,raw,tracking_sequence=track,original_tracking_response=tr,corrected_fields=changed,**({'corrected_response':fixed} if fixed else {}))
+   if fixed:v['answer']=answer;stats['classification_rows']+=1
+  stats['tracking_answers']+=1;stats['public_repairs']+=1
+ # Incorrect anchors on body decisions do not change the safe decision; preserve
+ # original reply and a corrected semantic representation in a separate receipt.
+ marker=state/'title_screen_live_v2'/('audit-'+run+'.json')
+ t=_exact_audit(state,1,'title_screen',run=run)
+ receipt=load(state/'title_screen_live_v2'/'hour-20270101T02.json',None)
+ if t and receipt and not marker.exists():
+  inp,raw=t
+  if receipt.get('run_id')==run and receipt.get('attempt')=='1' and receipt.get('result')==raw and receipt.get('applied') is True and len(inp)==16 and all({'id':x['id'],'feed':x['feed'],'title':x['title']}==y for x,y in zip(receipt['batch'],inp)):
+   issues=[k for k,v in raw.items() if v.get('decision')=='body' and v.get('anchor')]
+   if issues:
+    corrected=copy.deepcopy(raw)
+    for k in issues:corrected[k]['anchor']=''
+    atomic_save(marker,{'run':run,'sequence':1,'original_response':raw,'corrected_response':corrected,'body_anchor_errors':issues,'at':now.isoformat()});stats['title_answers']=1
+ return stats
+
 def repair_dec30_first_audit(state,db,events,public,outbox,now,policy_revision):
  # Exact immutable audit replay. Preserve raw answers, body keys and source history.
  run='52617786340';stats={'classification_rows':0,'pair_answers':0,'requeued_rows':0,'tracking_answers':0,'withdrawals':0,'public_repairs':0}
@@ -4772,6 +4864,9 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  stats['jan1_second_audit_repaired']=repair_jan1_second_audit(state,db,events,public,outbox,now)
  if any(stats['jan1_second_audit_repaired'].values()):
   persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['jan1_second_audit_repaired']['withdrawals'] or stats['jan1_second_audit_repaired']['public_repairs'])
+ stats['jan1_third_audit_repaired']=repair_jan1_third_audit(state,db,events,public,outbox,now)
+ if any(stats['jan1_third_audit_repaired'].values()):
+  persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['jan1_third_audit_repaired']['withdrawals'] or stats['jan1_third_audit_repaired']['public_repairs'])
  stats['dec30_first_audit_repaired']=repair_dec30_first_audit(state,db,events,public,outbox,now,policy_revision)
  if any(stats['dec30_first_audit_repaired'].values()):
   persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['dec30_first_audit_repaired']['withdrawals'] or stats['dec30_first_audit_repaired']['public_repairs'])
