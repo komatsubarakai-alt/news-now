@@ -379,6 +379,7 @@ def edit_report(q,answer,full_events,ask_fn,now=None):
   instructions+='\n今回のroute=new_candidateかつexisting_events=[]の場合、同一の既存案件が無いことだけを保留理由にしない。本文で単一の追跡対象となる事実と名称が確認できればrelation=new_event、event_id=""、identity_matches=[]。根拠に矛盾・不足がある場合はuncertain。confidenceは根拠の強さで判断し、推測で上げない。単一の公式決定に複数施設が列挙されているだけでは必ずしも独立した複数案件ではない。複数の独立した決定か一つの全体決定かを本文で区別する。意味のある変化は実際の事実と完全一致根拠を示す。event_identity.valueは記事タイトルと引用の両方にある固有案件名。完結のcompletion_quoteとschedulesのquoteはタイトル内の完全一致引用だけ。タイトルに明示された日付と予定がなければschedules=[]とし、本文の日時は要約や確認事項に記載する。予定はlabel、quote、source_url、status（scheduled/completed/cancelled）の4キーのみ。タイトルに完結根拠が無い場合はcompleted=false、completion_quote=""。形式例のuncertain/lowや空の値をそのまま写さない。'
   instructions+='\n新規案件のevent_identity.quoteは入力current_article.titleをそのまま完全一致で返し、valueはそのタイトルに実際にある固有名または名称つきの達成・決定を選ぶ。同じ制度で別法人が個別指定された場合、制度名だけをvalueにせず必ず指定を受けた法人名も含む実在タイトルの連続部分を選ぶ。タイトル全体が適切ならそのままvalueにしてよい。括弧・かぎ括弧・語順を変えない。候補にない価値や名称を作らない。タイトル末尾括弧の日付は発表日であり得るため、本文にある別日をタイトル引用としてschedulesに入れない。発表日と予定日を区別して要約・next_watchへ明示する。'
   instructions+='\n複数の無関係な決定・過去のお知らせの索引でmulti_event=trueならrelation=uncertain、単一案件として新規登録しない。current_stageとnext_watchは入力as_of_jst時点。過去の受付締切が本文から明示される場合、締切日を過ぎていれば「意見募集期間終了・結果公表待ち」等とし、実施中や終了待ちとしない。結果未確認なら結果が出たとは書かない。本文で提供開始・展開開始が既に実施済みと明記されるならcurrent_stageは開始済み、タイトルに根拠がある同じ開始予定のstatusはcompleted。単に日付が過去であるだけではcompletedにしない。新規案件でmeaningful_change=falseの時はprogress_evidence=[]、本文の引用が必要なら文字・句読点・省略なしで完全一致の実在部分のみ。'
+  instructions+='\n自治体の会見で除排雪、外国人住民支援、サイト刷新、予算など独立した施策が並ぶ場合は会見を単一事案とせずmulti_event=true・uncertain。schedulesの全要素のquoteをタイトルと照合し、第2回など本文にしかない日程はnext_watchへ。日程が過去なら実施未確認と明記する。'
   return ask_fn({'model':c.entry.MODEL,'instructions':instructions,'input':dump(context),'text':{'format':initial_title_tracking_schema(article['url'],article['title'])}})
  return ask_fn({'model':c.entry.MODEL,'instructions':instructions,'input':dump(context)})
 def egov_promulgation_guard(q,reply,now):
@@ -4260,6 +4261,86 @@ def repair_jan1_fourth_audit(state,db,events,public,outbox,now):
     atomic_save(marker,{'run':run,'sequence':1,'original_response':raw,'corrected_response':corrected,'body_anchor_errors':issues,'candidate_anchor_errors':candidate_errors,'at':now.isoformat()});stats['title_answers']=1
  return stats
 
+def repair_jan2_first_audit(state,db,events,public,outbox,now):
+ # Verified corrections for the immutable natural run #104. Preserve raw inputs,
+ # responses, body keys, independent events and all publication history.
+ run='53180614467';tag='jan2_first_audit';fields=('source_url','date','rss_title','body','feed')
+ stats={'classification_rows':0,'tracking_answers':0,'pair_answers':0,'public_repairs':0}
+ keys={1:'063d07513bb3c3bd307f6586493584f5d0dbfb8790f283ccbaeb342ff59356c0',3:'29dc4c83b89e67273c4f1449a242f0801645b9e9798547ee1eb044c5a529b846',7:'ba23c88cad213a247ee6a6c99fb677179d82b7f275b527bd5703b7aaaaf9d1b1',24:'88035d49d365f23ddcb48e67278ad39290109df770c4bafc8b278bd1641c606a'}
+ def exact(seq):
+  key=keys[seq];entry=_exact_audit(state,seq,'classification',run=run);q=body(state,key)
+  if not entry or not q:return None
+  req,answers=entry;raw=answers.get(req.get('id'));group=[v for v in db.values() if v.get('body_key')==key]
+  if not(raw and payload_id(req)==key and all(q.get(k)==req.get(k) for k in fields) and group and all(v.get('raw_answer')==raw and not(v.get(tag) or v.get('previous_event_id') or v.get('editorial_correction')) for v in group)):return None
+  return req,raw,q,group,key
+ def record(v,seq,raw,**extra):
+  v[tag]={'run':run,'sequence':seq,'original_response':copy.deepcopy(raw),'previous_answer':copy.deepcopy(v.get('answer')),'at':now.isoformat(),**extra}
+ for seq in (1,7,24):
+  a=exact(seq)
+  if not a:continue
+  req,raw,q,group,key=a
+  if not all(v.get('state')=='review' and not v.get('event_id') for v in group):continue
+  extra={}
+  if seq==1:
+   f=warning_facts(q);facts={(v.get('area'),v.get('kind'),v.get('status')) for v in (f[0] if f else []) if '市町村等）' in v.get('area_type','')}
+   expected={('吉賀町','大雪注意報','継続'),('海士町','大雪警報','発表'),('西ノ島町','大雪警報','発表'),('知夫村','大雪警報','発表'),('松江市','大雪警報','継続'),('安来市','大雪警報','継続')}
+   if not(expected<=facts and '吉賀町・海士町・西ノ島町・知夫村' in raw.get('reason','') and all(v.get('reason')=='prior_case_missing' for v in group)):continue
+   fixed=dict(raw,reason='島根県の大雪警報は海士町・西ノ島町・知夫村で発表、松江市・安来市で継続。吉賀町は大雪注意報の継続であり、警報発表ではない。先行案件は未確定。')
+  elif seq==24:
+   if not('前年の基本合意' in raw.get('reason','') and '2026年12月9日、GPUサーバーの拡販に向けた業務提携について基本合意を公表' in q['body'] and q['date'].startswith('2026-12-25') and all(v.get('reason')=='prior_case_missing' for v in group)):continue
+   fixed=dict(raw,reason='2026年12月9日のGPUサーバー拡販の基本合意を具体化し、同年12月25日付の発表で業務委託契約・データセンター事業統括コンサルティング契約の締結を確認。続報候補、先行案件未特定。')
+  else:
+   t=_exact_audit(state,17,'tracking',run=run)
+   if not(t and t[0].get('current_article')==source_full(event_article(q)) and t[1].get('multi_event') is False and t[1].get('relation')=='new_event' and all(x in q['body'] for x in ('除排雪管理システムを本格導入','外国人コミュニティコネクター','市公式ホームページのデザインを一新','補正予算案の規模')) and all(v.get('reason')=='tracking_uncertain' for v in group)):continue
+   fixed=dict(raw,category='政策・制度',fact_basis='uncertain',relation='unknown',reason='市長会見は除排雪管理、外国人住民支援、公式サイト刷新、補正予算案など別々の施策を説明。単一の新規案件ではないため個別の案件単位の確認を要する。')
+   extra={'tracking_sequence':17,'original_tracking_response':t[1],'corrected_tracking_response':dict(t[1],relation='uncertain',confidence='medium',multi_event=True,event_identity={},current_stage='複数の独立した施策を公表・個別確認待ち',next_watch='個別施策の公式資料・実施状況を別々に確認する。',schedules=[])}
+  answer=c.editorial_answer(fixed,req,c.proof_candidates(req))
+  if not answer:continue
+  for v in group:
+   record(v,seq,raw,corrected_response=fixed,**extra);v['answer']=answer
+   if seq==7:v.update(reason='multiple_independent_events',editorial_correction='2027-01-02-first-audit');v.pop('peer_decision',None)
+   elif isinstance(v.get('peer_decision'),dict) and v['peer_decision'].get('answer')==v[tag]['previous_answer']:v['peer_decision']['answer']=copy.deepcopy(answer)
+   stats['classification_rows']+=1
+  if seq==7:stats['tracking_answers']+=1
+ # The program's second broadcast is body-only, not a title-anchored schedule.
+ a=exact(3);t=_exact_audit(state,5,'tracking',run=run)
+ if a and t:
+  req,raw,q,group,key=a;ti,tr=t;eid='1b199b0f-f972-5253-b7e7-f41c1bd34576'
+  e=next((v for v in events if v.get('event_id')==eid),None);pub=next((v for v in public if v.get('event_id')==eid),None);path=state/'tracking'/(eid+'.json');priv=load(path,None);o=outbox.get(eid)
+  if e and pub==e and priv and o and o.get('status') not in ('conflict','withdrawn_editorial') and o.get('event') and ti.get('current_article')==source_full(event_article(q)) and all([x.get('verified_body_key') for x in v.get('articles',[])]==[key] and not v.get('merged_into') and v.get('publication_status')!='held' and v.get('current_stage')==tr.get('current_stage') and len(v.get('schedules',[]))==1 and v['schedules'][0].get('label')=='初回配信' for v in (e,pub,priv,o['event'])) and all(v.get('state')=='accepted' and v.get('event_id')==eid for v in group) and len(tr.get('schedules',[]))==2:
+   invalid=tr['schedules'][1];quote=invalid.get('quote','')
+   if quote and quote in q['body'] and quote not in q['rss_title'] and '第2回' in quote and '2026年12月30日' in q['body']:
+    changed={'current_stage':'初回配信予定日経過・実施未確認','next_watch':'2026年12月30日19時の初回配信の実施結果、2027年1月7日予定の第2回配信の実施を確認する。'}
+    projection=copy.deepcopy(pub);projection.update(changed,updated_at=now.isoformat());corrected=copy.deepcopy(priv);corrected.update(changed,updated_at=now.isoformat())
+    try:validate_saved_update(e,projection)
+    except UpdateHeld:pass
+    else:
+     if not publication_issues(projection):
+      corrected.setdefault('editorial_audit_history',[]).append({'run':run,'sequence':5,'original_response':tr,'corrected_response':dict(tr,schedules=tr['schedules'][:1],**changed),'at':now.isoformat()})
+      baseline=o.get('base_digest') if o.get('status')=='prepared' else _hash(e);outbox[eid]={'base_digest':baseline,'event':projection,'status':'prepared'};atomic_save(path,corrected);events[events.index(e)]=projection;public[public.index(pub)]=projection
+      for v in group:record(v,3,raw,tracking_sequence=5,original_tracking_response=tr,corrected_tracking_response=dict(tr,schedules=tr['schedules'][:1],**changed))
+      stats['tracking_answers']+=1;stats['public_repairs']+=1
+ # The four comparisons are semantically distinct, but lack the required
+ # bilateral evidence. Existing event comparisons have no peer cache to edit.
+ marker=state/'pair_audit_repairs'/(run+'-1.json');saved=load(marker,{'run':run,'pairs':[]});done={v['sequence'] for v in saved['pairs']}
+ pairs={9:('77c44cecdf9a979bf4284d644509f26851248ca03735ea97572b9741201b061a',['e001','e008'],['e001','e004'],'さっぽろ子育てアプリ'),11:('82871f7257b190d55b9c719510d7f6664e738719faff262dde0b0fdcb14e4645',['e001','e003','e004'],None,'豊平川バイパス水力発電所'),12:('f04832688f3c4191361e603ad83bc5279342eeadad4abb6c719ed52d30b58640',['e001','e003','e004'],None,'札幌国際芸術祭'),16:('d5911821c97fcf998ae4558c1dbfd4a2c2af198ab085cc942f2da68fdcc4b62d',['e002'],None,'災害救助法が適用された地域のお客さま')}
+ for seq,(other,ea,eb,anchor) in pairs.items():
+  if seq in done:continue
+  t=_exact_audit(state,seq,'comparison',run=run)
+  if not t:continue
+  inp,raw=t
+  if not(isinstance(inp,list) and len(inp)==2 and [payload_id(x) for x in inp]==[other,keys[7]] and raw.get('same_event')=='no' and raw.get('relation')=='different' and not raw.get('evidence_a') and anchor in inp[0]['body'] and '外国人コミュニティコネクター' in inp[1]['body']):continue
+  # Both verified archived counterparts must agree exactly with the raw input.
+  bodies=[body(state,payload_id(x)) for x in inp]
+  if any(not q or any(q.get(k)!=x.get(k) for k in fields) for q,x in zip(bodies,inp)):continue
+  proof={x['id']:c.proof_candidates(x) for x in inp}
+  if any(proof[x['id']]!=x.get('evidence_candidates') for x in inp):continue
+  fixed=dict(raw,evidence_a=ea,evidence_b=eb if eb is not None else raw['evidence_b'])
+  if not(fixed['evidence_a'] and fixed['evidence_b'] and c.accept_pair(fixed,*inp,proof)):continue
+  saved['pairs'].append({'sequence':seq,'original_response':raw,'corrected_verdict':fixed,'input_body_ids':[x['id'] for x in inp],'body_keys':[other,keys[7]]});stats['pair_answers']+=1
+ if stats['pair_answers']:marker.parent.mkdir(parents=True,exist_ok=True);atomic_save(marker,saved)
+ return stats
+
 def repair_dec30_first_audit(state,db,events,public,outbox,now,policy_revision):
  # Exact immutable audit replay. Preserve raw answers, body keys and source history.
  run='52617786340';stats={'classification_rows':0,'pair_answers':0,'requeued_rows':0,'tracking_answers':0,'withdrawals':0,'public_repairs':0}
@@ -4982,6 +5063,9 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  stats['jan1_fourth_audit_repaired']=repair_jan1_fourth_audit(state,db,events,public,outbox,now)
  if any(stats['jan1_fourth_audit_repaired'].values()):
   persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['jan1_fourth_audit_repaired']['withdrawals'] or stats['jan1_fourth_audit_repaired']['public_repairs'] or stats['jan1_fourth_audit_repaired']['new_public'])
+ stats['jan2_first_audit_repaired']=repair_jan2_first_audit(state,db,events,public,outbox,now)
+ if any(stats['jan2_first_audit_repaired'].values()):
+  persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['jan2_first_audit_repaired']['public_repairs'])
  stats['dec30_first_audit_repaired']=repair_dec30_first_audit(state,db,events,public,outbox,now,policy_revision)
  if any(stats['dec30_first_audit_repaired'].values()):
   persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['dec30_first_audit_repaired']['withdrawals'] or stats['dec30_first_audit_repaired']['public_repairs'])
