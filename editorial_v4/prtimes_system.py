@@ -833,6 +833,110 @@ def routine_jan1_0450_proof(t,url):
         return None
     return 'title_routine_jan1_0450',t
 
+# January 2: finite exact titles reviewed after the 24-hour pause.
+# The URL and normalized title must match, and all existing safeguards apply.
+ROUTINE_JAN2_0503 = {
+    'AI不動産投資のRENOSY、江口洋介さん・池田エライザさん出演の新CMを含む計3篇を公開': 'https://prtimes.com/main/html/rd/p/000000445.000021066.html',
+    'App Store/Google Play向けアプリゲーム「キングダム 覇道」に新武将「昌平君」登場!合計2,027名様に豪華賞品がもらえるSNSキャンペーンも開催!': 'https://prtimes.com/main/html/rd/p/000002452.000051316.html',
+    'Apple Watchバンド専門店「BELTIES」、東急プラザ原宿「ハラカド」で期間限定POPUPを1月7日~13日に開催!限定50個の福袋も展開!': 'https://prtimes.com/main/html/rd/p/000000060.000046265.html',
+    'Awichとオーケストラの共演豪華客演を迎えた「Red Bull Symphonic」横浜公演のライブ映像を無料公開!': 'https://prtimes.com/main/html/rd/p/000000319.000049143.html',
+    'SAKE Bar Hotel ASAKUSAが「浅草 木馬館」とコラボ 日本文化を体験できる大衆演劇×宿泊プランを販売': 'https://prtimes.com/main/html/rd/p/000000446.000046799.html',
+    'STU48、結成10周年イヤーが開幕!「紅白出場」を目標に掲げ、3年連続のカウントダウンライブで新年の幕開!!': 'https://prtimes.com/main/html/rd/p/000000154.000136906.html',
+    'VAPによるラジオ番組「DENGEKI VAP★ON」、第三弾パーソナリティはトップシークレットマンが担当!毎週月曜日24:00からOA。': 'https://prtimes.com/main/html/rd/p/000000229.000034440.html',
+    'enish、『五等分の花嫁』 の完全新作ゲーム「五等分の花嫁 クインテットメモリアル」 制作決定!': 'https://prtimes.com/main/html/rd/p/000001127.000012086.html',
+    '◢◤「折れない心」より、しなやかに立ち直る力を。『図解 科学でわかった レジリエンス大全』1月15日発売決定、予約受付を開始。電子ブックKindle版先行販売!': 'https://prtimes.com/main/html/rd/p/000000093.000116406.html',
+    '★【大丸梅田店7階】「おさるのジョージ展~きみがいるから毎日楽しい~」2027年1月6日(水)から開催!': 'https://prtimes.com/main/html/rd/p/000004117.000025003.html',
+    '★新春ルーレット★最大1,000ポイント!ハズレ無し!電子書籍の購入でポイントやクーポンが当たる!【漫画全巻ドットコム】': 'https://prtimes.com/main/html/rd/p/000001298.000005279.html',
+    '☆2027年の節分は2月3日!!☆  でん六新TVCM「メリー鬼と一緒にフォークダンス」篇 1月4日(月)より放送開始': 'https://prtimes.com/main/html/rd/p/000000015.000087248.html',
+    '「ぶいすぽっ!」初となる全国キャラバンを通じて、過去最大のステージとなる「GMOアリーナさいたま」へ!『ぶいすぽっ!フェス 2027』開催決定': 'https://prtimes.com/main/html/rd/p/000000729.000044525.html',
+    '「わたしの朝は二回、目覚める。」トクホでおなかの調子を整える「坂元のりんご黒酢」新TVCM、2027年1月1日より放映開始!': 'https://prtimes.com/main/html/rd/p/000000015.000138862.html',
+    '「高校三年生」第68回日本レコード大賞・日本作曲家協会名曲顕彰受賞、9年ぶりテレビ生放送歌唱': 'https://prtimes.com/main/html/rd/p/000005280.000019470.html',
+    '『AIを育てる仕事術』を出版|生成AIとともに170ページの実用書を制作': 'https://prtimes.com/main/html/rd/p/000000009.000176066.html',
+    '『アリス・ギア・アイギス』アクトレス6人の振袖が新登場!さらに最大55回分の無料スカウトも実施中!': 'https://prtimes.com/main/html/rd/p/000002132.000004473.html',
+    '『オーバーロード』原作のスマホゲーム「MASS FOR THE DEAD」でイベント『失くした記憶のその先へ』を開催!【過去を纏う者】番外席次が新登場!': 'https://prtimes.com/main/html/rd/p/000000056.000121834.html',
+    '『キングダム 乱 -天下統一への道-』新武将『UR/LG藺相如』が登場!『新春大戦-乱- 2027』第1弾が開催中!': 'https://prtimes.com/main/html/rd/p/000000198.000040522.html',
+    '『勝利の女神:NIKKE』コミックマーケット109出展レポート!新SSRニケ「ドロシー:ゴッデス」の特殊募集が本日スタート!': 'https://prtimes.com/main/html/rd/p/000000154.000145037.html',
+    '『東方幻想エクリプス』正月衣装の霧雨魔理沙が登場!育成イベント「一筆入魂!魔理沙の迎春ドリームアート」開催!': 'https://prtimes.com/main/html/rd/p/000001211.000001290.html',
+    '『異世界のんびりライフ』×『狼と香辛料 MERCHANT MEETS THE WISE WOLF』コラボ開催!SSR「ホロ」が無料で仲間に!合計60回分の無料抽選券やお正月限定着物スキンも登場!': 'https://prtimes.com/main/html/rd/p/000000106.000073033.html',
+    "『白猫プロジェクト NEW WORLD'S』2027年お正月イベント開催!「BRAND NEW YEAR:CHRONICLE 2027!! ~キャッチ・メェ~・イフ・ユー・金~」": 'https://prtimes.com/main/html/rd/p/000002131.000004473.html',
+    '『魔界戦記ディスガイアRPG ~最凶魔王決定戦!~』MAPイベント「午年の逆襲」開催決定!': 'https://prtimes.com/main/html/rd/p/000000671.000080650.html',
+    '『黒子のバスケ Street Rivals』新年イベント開催!「LAST GAME 紫原」の期間限定スキン登場!さらに、クーポン消費で超お得なクーポン還元も!': 'https://prtimes.com/main/html/rd/p/000000213.000068357.html',
+    '【2027年1月スタート】P・SPOリラクゼーションで毎月お得な2つの新企画がスタート!': 'https://prtimes.com/main/html/rd/p/000000733.000004256.html',
+    '【2027年1月号】俳優として活躍する伊原六花さんが『PLACOLE&DRESSY』のカバーモデルとして登場!': 'https://prtimes.com/main/html/rd/p/000001213.000021126.html',
+    '【2027年最新版】新年度の生徒募集に間に合う!最新の指導法と生徒募集法を4日間で学ぶ無料イベント『オンライン教室サミット2027|春募集編』開催': 'https://prtimes.com/main/html/rd/p/000000015.000118361.html',
+    '【HAPPY NEW YEAR CAMPAIGN】3か月100円で聴き放題!!': 'https://prtimes.com/main/html/rd/p/000003813.000022425.html',
+    '【ももいろ歌合戦レポート】ももクロ含む109名の『Yes! 東京』でアイドルメドレー開幕!百田夏菜子による『ももたわんだーらんど』が話題に!五木ひろしが4年ぶりに会場にサプライズ生登場': 'https://prtimes.com/main/html/rd/p/000004592.000064643.html',
+    '【アニメ化してほしいマンガランキング2027】ノミネート!!気になるあの娘は元アイドル......で幽霊!?『見えてますよ! 愛沢さん』が今ならなんと3巻分完全無料で読める!': 'https://prtimes.com/main/html/rd/p/000001087.000049835.html',
+    '【グランプラス】ショコラで笑顔に! ショコラティエ渾身の2027バレンタインコレクション': 'https://prtimes.com/main/html/rd/p/000000015.000070458.html',
+    '【メルキュール沖縄那覇】15周年記念★第一弾!冬から春へ、季節を味わう創作ビストロランチ': 'https://prtimes.com/main/html/rd/p/000001230.000052177.html',
+    '【ランコム】2027年の幕開けを祝う「ニューイヤー ビューティー フォーチューン」を全国百貨店カウンターにて開催。期間限定:2027年1月1日(金)~1月24日(日)': 'https://prtimes.com/main/html/rd/p/000000352.000012459.html',
+    '【一級建築士 学科対策】新年一発目!オンラインイベントのご案内': 'https://prtimes.com/main/html/rd/p/000003450.000021078.html',
+    '【中学受験】過去問で見つかった課題を、プロ講師と個別に解決。「過去問特訓」受講者向けフォローアップキャンペーンを1月より開始': 'https://prtimes.com/main/html/rd/p/000000003.000194729.html',
+    '【先着500名にドリンク無料券をプレゼント】完全審査制マッチングアプリ「Hills high」とEspresso D Works 虎ノ門ヒルズ店が新春コラボ!1月4日よりスタート': 'https://prtimes.com/main/html/rd/p/000000028.000179658.html',
+    '【北湯沢 ホロホロ山荘】1月1日(金・祝)~5日(火)の5日間限定♪お正月はワンちゃんも華やかに晴れ着姿で記念撮影!': 'https://prtimes.com/main/html/rd/p/000002245.000019483.html',
+    '【十四代6種・新政3種・而今2種】「龍泉」「双虹」「龍月」「万虹」が一堂に。希少酒11種を味わう『超希少酒の会』を1/31に新宿で開催|日本酒原価酒蔵 新宿総本店': 'https://prtimes.com/main/html/rd/p/000000617.000055180.html',
+    '【失われた青春を取り戻せ!】男子校出身エンジニアが生成AIで妄想を現実に!? 全ヒロインフルボイス・無料ブラウザ恋愛ゲーム『今年は、きみと、石神井日和』を公開': 'https://prtimes.com/main/html/rd/p/000000220.000004876.html',
+    '【宮城県限定】今すぐ使える眼鏡市場の『2割増商品券』を2027年1月11日(月・祝)まで販売中!': 'https://prtimes.com/main/html/rd/p/000000343.000096543.html',
+    '【抽選で3,000名様に現金10,000円が当たる】眼鏡市場「初売2027」を2027年1月1日(金・祝)より開催!': 'https://prtimes.com/main/html/rd/p/000000344.000096543.html',
+    '【本日12/31放送】NHK紅白歌合戦、新浜レオン「紅白ファイヤーチャレンジ」の炎の演出を『雷光炎舞かぐづち』が担当': 'https://prtimes.com/main/html/rd/p/000000059.000161977.html',
+    '【東京オートサロン2027】Honda公認「シビック タイプR」サッカーボールが会場で販売スタート。CAMSHOP.JPブースNo.602で取り扱い決定': 'https://prtimes.com/main/html/rd/p/000001627.000040971.html',
+    '【東急Sレイエス フットボールスクール】無料体験受付中!': 'https://prtimes.com/main/html/rd/p/000000538.000059271.html',
+    '【沖縄・古宇利島】沖縄・古宇利島「One Suite Hotel & Resort」2027年新春限定の特別宿泊プランを1月1日より販売開始': 'https://prtimes.com/main/html/rd/p/000000043.000050235.html',
+    '【登別 石水亭】北海道の旅をちょっと贅沢に。料理長おすすめの一品料理を販売中': 'https://prtimes.com/main/html/rd/p/000002243.000019483.html',
+    '【秋田・道の駅かづの】冬の祭典「焚き火&キャンドルナイト」を2月6日(土)に開催!': 'https://prtimes.com/main/html/rd/p/000000004.000174535.html',
+    '【緑の風リゾート/森のソラニワ】北湯沢の冬を遊び尽くす3つの体験アクティビティ付き宿泊プランが登場!': 'https://prtimes.com/main/html/rd/p/000002244.000019483.html',
+    '【近江ちゃんぽん亭】お正月限定「年明けちゃんぽん」2027年1月1日(金)より販売開始!': 'https://prtimes.com/main/html/rd/p/000000229.000019783.html',
+    '【電子版で更にお求めやすく!】”最強の応援本”「大開運BOOK2027」が電子化! 松岡修造の【日本一熱い応援】や開運のためのたくさんのヒントを、いつでもスマホで、PCでチェック!': 'https://prtimes.com/main/html/rd/p/000001424.000072639.html',
+    '【BS日テレ】最新作公開記念!『グリーンランド―地球最後の2日間―』『ビーキーパー』大ヒットアクション2作品を無料放送!': 'https://prtimes.com/main/html/rd/p/000001164.000125910.html',
+    'とどめない欲望で満たして。ひと塗りの快感を味わって。アフターグローコレクションより贅沢なうるおいと高いケア効果を兼ね備えたリップグロス・唇用美容液「アフターグロー リップジュレ」が登場<本日予約開始>': 'https://prtimes.com/main/html/rd/p/000000517.000022808.html',
+    'わらび座、故・栗城宏の『セロ弾きのゴーシュ』を横内謙介の新演出で上演 1月16日から秋田・あきた芸術村で': 'https://prtimes.com/main/html/rd/p/000000015.000097097.html',
+    'アイマスクが、あなた専属のAI睡眠コーチに!遮光も、音楽も、睡眠記録もこれひとつ。1つで3役の「Xone」が登場!': 'https://prtimes.com/main/html/rd/p/000000114.000184990.html',
+    'オトクがメェーいっぱい!ノジマ初売2027開催!': 'https://prtimes.com/main/html/rd/p/000000142.000163436.html',
+    'ゲームアプリ『ヒプノシスマイク -Alternative Rap Battle-』『オトメイト』とのコラボイベント「出張!オトメイト宣伝部 Part1~終遠のヴィルシュ & 薄桜鬼 真改~」': 'https://prtimes.com/main/html/rd/p/000000371.000053906.html',
+    'ゲームフリークの洗濯ゲーム『雨のちハレ女』×「おもちゃのハローマック」コラボを本日より開催!': 'https://prtimes.com/main/html/rd/p/000000010.000046977.html',
+    'コトダマン年末年始イベント「コトダマンの冬2026-2027“初春の光、天つ空から”」12月31日(木)より開催!': 'https://prtimes.com/main/html/rd/p/000000910.000025121.html',
+    'コレクションも推し活も、飾り方で価値が変わる。日本製ディスプレイシリーズ「ピタミセ」始動': 'https://prtimes.com/main/html/rd/p/000000028.000178570.html',
+    'セブン‐イレブンの人気商品がスクイーズに!セブン‐イレブンアプリ限定「買うほどランクアップチャレンジ」開催': 'https://prtimes.com/main/html/rd/p/000001449.000155396.html',
+    'ダウンタウン 浜田雅功をビジュアルモデルに起用したビームスのクラシックロゴアイテムを1月9日(土)から発売': 'https://prtimes.com/main/html/rd/p/000001058.000012471.html',
+    'プーマ、SEVENTEENのJEONGHANをアジア太平洋地域のブランドアンバサダーに起用 ソウルで撮影したJEONGHANとの初の「SUEDE」キャンペーンを公開': 'https://prtimes.com/main/html/rd/p/000000399.000010697.html',
+    'マッチング率No.1の価値観マッチングアプリ「with」新年の良縁を後押し!「良縁祈願キャンペーン」を開催2027年1月1日(金)~1月31日(日)': 'https://prtimes.com/main/html/rd/p/000000209.000089025.html',
+    'マブラヴ最新作『マブラヴ ガールズガーデン』新イベント【募る想いに酔いしれて】前半開始!新SSR「ドロテア・カークランド」登場!': 'https://prtimes.com/main/html/rd/p/000006698.000032953.html',
+    'メロンブックスは「メロブ冬の大感謝祭2027」を開催いたします': 'https://prtimes.com/main/html/rd/p/000000018.000173240.html',
+    'リップメイクに、妥協なき新基準を。緻密なラインからドラマチックな立体感まで、すべてを1本で叶えるマルチユースなリップライナーに、NARSならではのモダンな新4色が追加登場<本日予約開始>': 'https://prtimes.com/main/html/rd/p/000000518.000022808.html',
+    'ロフテー、今年の漢字「祥」を早くも発表 ~書道家・武田双雲氏による書で、新年の幕開け~': 'https://prtimes.com/main/html/rd/p/000000057.000021054.html',
+    'ロンシャン、“ロンシャン・ホース”を描いたトゥレンヌ・シュヴァレローとの絆を懐古し、ペーパークラフト絵本に着想を得たグリーティングカードを公開': 'https://prtimes.com/main/html/rd/p/000000149.000017782.html',
+    'ヴァイオリニスト、石田泰尚率いる「石田組」2027年全国ツアーのスケジュールを発表': 'https://prtimes.com/main/html/rd/p/000003648.000012949.html',
+    '中古車情報メディア『カーセンサー』新CM GLAYの名曲『誘惑』MVをオマージュ 菜々緒さん&ロバート秋山さんが本家さながらのロックパフォーマンスHISASHIさん愛用のギターもCMに登場!': 'https://prtimes.com/main/html/rd/p/000003295.000011414.html',
+    '元日付スポーツ報知に松井新監督新春インタビュー&織田翔希投手独占インタビュー': 'https://prtimes.com/main/html/rd/p/000001074.000071317.html',
+    '冬のひと息を、たんぱく習慣に。美容プロテイン「タンパクオトメ カカオミルクティー」2027年1月1日より発売開始': 'https://prtimes.com/main/html/rd/p/000000047.000096373.html',
+    '冬の石垣島を食べ歩こう!石垣牛・島魚・八重山そばがお得に。てっぺんグループ5店舗合同「冬の感謝祭」を開催': 'https://prtimes.com/main/html/rd/p/000000012.000173749.html',
+    '安全地帯 45周年ツアー開催決定!!~「玉置浩二が安全地帯になる最後の日。」': 'https://prtimes.com/main/html/rd/p/000003647.000012949.html',
+    '戸田恵梨香×加瀬亮『SPEC』&鈴蘭高校の頂点を懸けた『クローズ』「ABEMA」にて両シリーズの劇場版6作品を3週連続無料配信!2027年1月4日(月)から毎週2作品ずつ登場': 'https://prtimes.com/main/html/rd/p/000004563.000064643.html',
+    '投資デビューで現金3,000円プレゼント!【オルタナバンク】「初回投資応援プログラム」開催中!': 'https://prtimes.com/main/html/rd/p/000000997.000013809.html',
+    '探索ホラーが、ボス戦で2ボタンの音ゲーに変わる。『Aiya Desire』をSteamで発売': 'https://prtimes.com/main/html/rd/p/000000003.000176394.html',
+    '新年は暮らしも備えも見直そう。KEYUCA「2027年NEW YEAR フェア」1月1日(金)から開催!': 'https://prtimes.com/main/html/rd/p/000000710.000042258.html',
+    '明けましておめでとうございます【一年の計は元旦にあり!今年は広報を究めよう!】広報実務スキル約50項目を最短7.5時間でお得に一気に学ぶ人気講座「広報PRスペシャリスト養成速習コース」新年キャンペーン': 'https://prtimes.com/main/html/rd/p/000000852.000033279.html',
+    '星ひとみの天星術で読み解く2027年の開運特集を公開!12の天星タイプ別に三が日のおすすめの過ごし方やパワースポットを紹介': 'https://prtimes.com/main/html/rd/p/000000346.000021008.html',
+    '本日開催!KOBEカウントダウンフェス2026‐2027  日本最大級のイルミネーション×ドローン×DANCE PARTY×MUSIC×エンターテインメントで新年を迎えよう': 'https://prtimes.com/main/html/rd/p/000000049.000111600.html',
+    '本格モバイルレーシングゲーム『レーシングマスター』に、フェラーリが誇る伝説のスーパーカー「Ferrari Enzo」が登場!': 'https://prtimes.com/main/html/rd/p/000000712.000071247.html',
+    '桃屋の企業メッセージ「FOOD IS LOVE」新CMが完成!': 'https://prtimes.com/main/html/rd/p/000000006.000100941.html',
+    "櫻坂46・日向坂46 応援【公式】音楽アプリ『UNI'S ON AIR』で「UNI’S ON AIR 26⊿27」が開催中!": 'https://prtimes.com/main/html/rd/p/000000031.000170187.html',
+    '母80代 VS.娘50代! 実録コミック『毒々ばあちゃん 本日も爆走中!』2027年1月1日より配信スタート': 'https://prtimes.com/main/html/rd/p/000002563.000021468.html',
+    '水晶玉子が占う「2027年の運勢ランキング」を発表!12星座×干支の全144タイプであなたは何位?': 'https://prtimes.com/main/html/rd/p/000000347.000021008.html',
+    '直売所発見フリーマガジン『フレマルシェ』65号発行': 'https://prtimes.com/main/html/rd/p/000000227.000089547.html',
+    '糸を一本引くと「今年の一字」が出てくる、新年の特設サイト「撚る」を公開 二本の毛糸がひつじを描きます': 'https://prtimes.com/main/html/rd/p/000000013.000193729.html',
+    '老舗・船橋屋で好評の「オリーブ抹茶(※)」メニュー、2027年1月も販売継続': 'https://prtimes.com/main/html/rd/p/000000017.000163878.html',
+    '至福のスキンケア体験を。新発想のプレメーキャップ「ライトリフレクティング クレンジングオイル」日本限定のエクスクルーシブなデュオが登場<本日予約開始>': 'https://prtimes.com/main/html/rd/p/000000519.000022808.html',
+    '鍵盤奏者・シンガーソングライター「MITSUTAKA」、初のベストアルバム『1st Best Selection』を2027年1月1日(金)にデジタルリリース': 'https://prtimes.com/main/html/rd/p/000000001.000197251.html',
+    '<新連載>『用済み聖女の最後の仕事 王命なので蛮族伯と結婚します』12月31日(木)18時よりスタート!': 'https://prtimes.com/main/html/rd/p/000000763.000101562.html',
+ }
+
+def routine_jan2_0503_proof(t,url):
+    if ROUTINE_JAN2_0503.get(t)!=url:return None
+    if any(rx.search(t) for rx in (MATERIAL,TITLE_PROTECT,EXTRA_PROTECT,TITLE_VETO,ADDITIONAL_VETO,ROUTINE_V5_VETO,ROUTINE_V6_VETO,ROUTINE_V7_VETO,ROUTINE_V8_VETO)):
+        return None
+    return 'title_routine_jan2_0503',t
+
 def title_proof(row):
     if row.get('feed')!=FEED or not date_time(row.get('date')) or not isinstance(row.get('title'),str):return None
     u=urlsplit(row.get('url',''))
@@ -898,6 +1002,8 @@ def title_proof(row):
     extra=routine_dec31_0350_proof(t,row.get('url'))
     if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
     extra=routine_jan1_0450_proof(t,row.get('url'))
+    if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
+    extra=routine_jan2_0503_proof(t,row.get('url'))
     if extra:return {'reason':extra[0],'anchor':extra[1],'title_digest':hashlib.sha256(row['title'].encode()).hexdigest(),'version':TITLE_VERSION}
     return None
 
