@@ -1,8 +1,8 @@
 {
   "mode": "collect",
   "feed_counts": {
-    "jma_extra": 7570,
-    "jma_eqvol": 364,
+    "jma_extra": 7542,
+    "jma_eqvol": 365,
     "fdma_disaster": 15,
     "fdma_press": 15,
     "kaiho": 15,
@@ -22,8 +22,8 @@
   },
   "failed_feeds": {},
   "parse_failed": [],
-  "verified_this_run": 12,
-  "structured_jma_retained_this_run": 4,
+  "verified_this_run": 4,
+  "structured_jma_retained_this_run": 1,
   "jma_body_failures_this_run": {},
   "ai_classified": 0,
   "published_updates": 0,
@@ -80,23 +80,22 @@
     "linked_this_run": 0
   },
   "jma_system": {
-    "waiting_before": 4225,
-    "jma_waiting_before": 868,
-    "routine_feed_only": 0,
-    "ai_candidates": 804,
+    "waiting_before": 4224,
+    "jma_waiting_before": 867,
+    "routine_feed_only": 6,
+    "ai_candidates": 808,
     "earthquake_machine_candidates": 1,
-    "new_verified_bodies": 11,
-    "warning_system": 11,
-    "jma_waiting_after": 857,
-    "waiting_after": 4214,
-    "reduced": 11,
-    "tracked_case_keys": 13070,
-    "cumulative_routine": 1447,
-    "cumulative_system_tracked": 11065,
+    "new_verified_bodies": 4,
+    "jma_waiting_after": 860,
+    "waiting_after": 4217,
+    "reduced": 7,
+    "tracked_case_keys": 13071,
+    "cumulative_routine": 1453,
+    "cumulative_system_tracked": 11066,
     "warning_transition_private": 0,
     "warning_expansion_private": 0,
     "warning_transition_public_case_held": 52,
-    "parallel_warning_detail": 0,
+    "parallel_warning_detail": 1,
     "resolved_historical_warning": 0,
     "ninth_warning_audited": 0,
     "reviewed_warning_explanations": 0,
@@ -119,7 +118,7 @@
   "jma_pairing": {
     "pairs": 0,
     "member_rows": 0,
-    "over_full_body_limit": 3
+    "over_full_body_limit": 1
   },
   "jma_machine_publication": {
     "published_updates": 0,
@@ -142,23 +141,23 @@
     "aftershock_audit_rows_resolved": 0,
     "aftershock_actual_end_attached": 0
   },
-  "jma_collection_requests": 14,
-  "general_collection_requests": 117,
+  "jma_collection_requests": 7,
+  "general_collection_requests": 108,
   "jma_ai_classified": 0,
   "jma_ai_attempted": 0,
   "jma_ai_calls": 0,
   "prtimes_system": {
     "waiting_before": 2004,
-    "waiting_unique_before": 1015,
-    "exact_body_alias_rows_this_run": 1,
-    "exact_body_keys_coalesced_this_run": 1,
+    "waiting_unique_before": 1014,
+    "exact_body_alias_rows_this_run": 0,
+    "exact_body_keys_coalesced_this_run": 0,
     "machine_excluded_this_run": 0,
     "machine_reasons_this_run": {},
     "machine_proofs_rechecked": 292,
     "machine_requeued_this_run": 0,
     "waiting_ai_unique": 1014,
     "waiting_ai_duplicate_rows": 990,
-    "total": 7988,
+    "total": 7991,
     "waiting_body": 83,
     "waiting_ai": 2004,
     "waiting_followup": 1,
@@ -180,7 +179,7 @@
       "routine_colour_variant_v6": 1,
       "routine_packaged_food_v6": 1
     },
-    "title_excluded_total": 5475,
+    "title_excluded_total": 5478,
     "title_reasons_total": {
       "title_promotion": 121,
       "title_consumer_goods_v2": 38,
@@ -188,7 +187,7 @@
       "title_routine_event": 110,
       "title_routine_dec29_0004": 313,
       "title_routine_dec29_2325": 278,
-      "title_routine_event_v2": 486,
+      "title_routine_event_v2": 487,
       "title_routine_promotion_v9": 6,
       "title_routine_dec29_1345": 71,
       "title_routine_dec29_1445": 164,
@@ -224,7 +223,7 @@
       "title_routine_dec29_2333": 241,
       "title_fund_promotion_v6": 46,
       "title_routine_program_v6": 43,
-      "title_routine_meetup_v5": 462,
+      "title_routine_meetup_v5": 464,
       "title_consumer_goods_v6": 19,
       "title_temporary_retail_v8": 27,
       "title_routine_guide_v5": 46,
@@ -247,15 +246,15 @@
       "title_opening_campaign_v3": 1
     },
     "other_excluded": 70,
-    "title_excluded_this_run": 5,
-    "title_body_wait_removed": 5,
+    "title_excluded_this_run": 3,
+    "title_body_wait_removed": 3,
     "title_ai_wait_removed": 0,
     "title_ai_unique_removed": 0,
-    "title_body_urls_removed": 5,
+    "title_body_urls_removed": 3,
     "title_requeued_this_run": 0,
     "title_reasons_this_run": {
-      "title_routine_event_v2": 2,
-      "title_routine_meetup_v5": 3
+      "title_routine_event_v2": 1,
+      "title_routine_meetup_v5": 2
     }
   },
   "prtimes_ai_classified": 0,
@@ -413,12 +412,12 @@
   "dormancy_updates": 0,
   "ai_responses_archived": 0,
   "queue": {
-    "jma_system_tracked": 11065,
+    "jma_system_tracked": 11066,
     "accepted": 233,
-    "excluded": 5990,
-    "jma_routine": 1447,
+    "excluded": 5993,
+    "jma_routine": 1453,
     "waiting_body": 218,
-    "ready": 3911,
+    "ready": 3914,
     "classified": 7,
     "review": 78,
     "legacy_held": 6353,
@@ -426,7 +425,7 @@
   },
   "event_count": 259,
   "public_count": 231,
-  "last_run_at": "2027-01-01T16:24:24.822730+00:00",
+  "last_run_at": "2027-01-01T17:29:18.301629+00:00",
   "egov_ingress": {
     "status": "ok",
     "imported": 0
@@ -467,9 +466,9 @@
     "ai_entered_cumulative": 1027,
     "source_failed_by_reason": {},
     "review_by_reason": {},
-    "new_intake": 7776,
-    "new_waiting": 857
+    "new_intake": 7786,
+    "new_waiting": 860
   },
-  "run_id": "53165196310",
+  "run_id": "53173137914",
   "ai_enabled": false
 }
