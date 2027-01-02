@@ -376,6 +376,7 @@ def edit_report(q,answer,full_events,ask_fn,now=None):
   # Same-event is impossible without an existing candidate; keep uncertainty
   # available and enforce the existing title-only schedule / completion proof.
   instructions+='\n本文が試験提供・β版・実証と明記する場合は、実際に提供開始済みでも通常の本格提供と混同せず、current_stage・summary・latestに試験段階を明記する。本文だけの予定はnext_watchへ、タイトルにない予定をschedulesに入れない。'
+  instructions+='\n本文に明示された将来の予定を要約に記載した場合、next_watchで「本文に予定の記載なし」と矛盾させない。販促期限は本件への関係を区別する。展示会での初公開日と登壇者の説明日時・取材日時は別情報であり、説明日を初公開日と決めつけない。'
   instructions+='\n今回のroute=new_candidateかつexisting_events=[]の場合、同一の既存案件が無いことだけを保留理由にしない。本文で単一の追跡対象となる事実と名称が確認できればrelation=new_event、event_id=""、identity_matches=[]。根拠に矛盾・不足がある場合はuncertain。confidenceは根拠の強さで判断し、推測で上げない。単一の公式決定に複数施設が列挙されているだけでは必ずしも独立した複数案件ではない。複数の独立した決定か一つの全体決定かを本文で区別する。意味のある変化は実際の事実と完全一致根拠を示す。event_identity.valueは記事タイトルと引用の両方にある固有案件名。完結のcompletion_quoteとschedulesのquoteはタイトル内の完全一致引用だけ。タイトルに明示された日付と予定がなければschedules=[]とし、本文の日時は要約や確認事項に記載する。予定はlabel、quote、source_url、status（scheduled/completed/cancelled）の4キーのみ。タイトルに完結根拠が無い場合はcompleted=false、completion_quote=""。形式例のuncertain/lowや空の値をそのまま写さない。'
   instructions+='\n新規案件のevent_identity.quoteは入力current_article.titleをそのまま完全一致で返し、valueはそのタイトルに実際にある固有名または名称つきの達成・決定を選ぶ。同じ制度で別法人が個別指定された場合、制度名だけをvalueにせず必ず指定を受けた法人名も含む実在タイトルの連続部分を選ぶ。タイトル全体が適切ならそのままvalueにしてよい。括弧・かぎ括弧・語順を変えない。候補にない価値や名称を作らない。タイトル末尾括弧の日付は発表日であり得るため、本文にある別日をタイトル引用としてschedulesに入れない。発表日と予定日を区別して要約・next_watchへ明示する。'
   instructions+='\n複数の無関係な決定・過去のお知らせの索引でmulti_event=trueならrelation=uncertain、単一案件として新規登録しない。current_stageとnext_watchは入力as_of_jst時点。過去の受付締切が本文から明示される場合、締切日を過ぎていれば「意見募集期間終了・結果公表待ち」等とし、実施中や終了待ちとしない。結果未確認なら結果が出たとは書かない。本文で提供開始・展開開始が既に実施済みと明記されるならcurrent_stageは開始済み、タイトルに根拠がある同じ開始予定のstatusはcompleted。単に日付が過去であるだけではcompletedにしない。新規案件でmeaningful_change=falseの時はprogress_evidence=[]、本文の引用が必要なら文字・句読点・省略なしで完全一致の実在部分のみ。'
@@ -4341,6 +4342,75 @@ def repair_jan2_first_audit(state,db,events,public,outbox,now):
  if stats['pair_answers']:marker.parent.mkdir(parents=True,exist_ok=True);atomic_save(marker,saved)
  return stats
 
+def repair_jan2_second_audit(state,db,events,public,outbox,now):
+ # Finite, hash-bound corrections to natural run #105. No raw record is overwritten.
+ run='53220262184';tag='jan2_second_audit';fields=('source_url','date','rss_title','body','feed')
+ stats={'classification_rows':0,'tracking_answers':0,'public_repairs':0,'withdrawals':0}
+ keys={3:'88035d49d365f23ddcb48e67278ad39290109df770c4bafc8b278bd1641c606a',9:'57327ccb8698996aa537678765cff8314e1cbfa44d2d069ab0e9acafc64c2d11',11:'9174724c048754ec71b08830dca12eae9b5dc287c0d6cc82a04f3f5e51625c8a',15:'0233a014e47bb02624dbcb57bdf1290c1d2011fba59335500c2d9d13a802dc88',17:'ae432ca4c2c81bcec5be1b62d819bc27d456887979f824e73276918696d21bae',19:'75fa2b3e23606f20ff16fcb6825f58c1317b0b45c56903eafb4f7152fc6c6a4e'}
+ def exact(seq):
+  key=keys[seq];a=_exact_audit(state,seq,'classification',run=run);q=body(state,key)
+  if not a or not q:return None
+  req,answers=a;raw=answers.get(req.get('id'));group=[v for v in db.values() if v.get('body_key')==key]
+  if not(raw and payload_id(req)==key and all(q.get(k)==req.get(k) for k in fields) and group and all(v.get('raw_answer')==raw and not(v.get(tag) or v.get('previous_event_id') or v.get('editorial_correction')) for v in group)):return None
+  return req,raw,q,group,key
+ def record(v,seq,raw,**extra):
+  v[tag]={'run':run,'sequence':seq,'original_response':copy.deepcopy(raw),'previous_answer':copy.deepcopy(v.get('answer')),'at':now.isoformat(),**extra}
+ for seq in (3,9,17):
+  a=exact(seq)
+  if not a:continue
+  req,raw,q,group,key=a
+  if not all(v.get('state')=='review' and not v.get('event_id') for v in group):continue
+  if seq==3:
+   if not(raw.get('relation')=='first_report' and '2026年12月9日、GPUサーバーの拡販に向けた業務提携について基本合意を公表' in q['body'] and all(v.get('reason')=='tracking_uncertain' for v in group)):continue
+   fixed=dict(raw,relation='prior_changed',reason='2026年12月9日の基本合意を受けた同年12月25日付の契約締結発表。GPUサーバー拡販の同一連携の進展であり、先行案件の特定待ち。')
+  else:
+   facts=warning_facts(q);f={(v.get('area'),v.get('kind'),v.get('status')) for v in (facts[0] if facts else [])}
+   p={(v.get('area'),v.get('kind'),v.get('status')) for v in (facts[0] if facts else []) if '府県予報区等' in v.get('area_type','')}
+   if not(raw.get('relation')=='unknown' and all(v.get('reason')=='unresolved' for v in group)):continue
+   if seq==9:
+    if not {('新潟県','暴風警報','解除'),('新潟県','波浪警報','継続')}<=p or not {('中越','波浪警報','発表'),('上越','波浪警報','発表')}<=f:continue
+    fixed=dict(raw,reason='新潟県の府県予報区では暴風警報解除、波浪警報継続。中越・上越で波浪警報発表。複数警報の変化を含むため先行案件は未確定。')
+   else:
+    if not {('奄美地方','波浪警報','発表'),('奄美地方','強風注意報','継続')}<=p or not {('北部','波浪警報','発表'),('南部','波浪警報','発表'),('十島村','波浪注意報','継続')}<=f:continue
+    fixed=dict(raw,relation='prior_changed',reason='奄美地方で波浪警報発表、北部・南部でも発表。十島村は波浪注意報、強風注意報は継続。単一の波浪警報の明確な変化として続報候補。')
+  answer=c.editorial_answer(fixed,req,c.proof_candidates(req))
+  if not answer:continue
+  for v in group:
+   record(v,seq,raw,corrected_response=fixed);v['answer']=answer
+   if seq in (3,17):v.update(reason='prior_case_missing',editorial_correction='2027-01-02-second-audit');v.pop('peer_decision',None)
+   else:v['editorial_correction']='2027-01-02-second-audit'
+   stats['classification_rows']+=1
+ for seq,tid,eid in ((11,12,'820c0c38-20df-556b-b1ba-20fecff8729f'),(15,16,'d47e050d-fd7b-5abe-86b6-910dd54230bf'),(19,20,'082e403b-c38e-5766-904c-aa94e3be6ae7')):
+  a=exact(seq);t=_exact_audit(state,tid,'tracking',run=run)
+  if not a or not t:continue
+  req,raw,q,group,key=a;ti,tr=t
+  e=next((v for v in events if v.get('event_id')==eid),None);pub=next((v for v in public if v.get('event_id')==eid),None);path=state/'tracking'/(eid+'.json');priv=load(path,None);o=outbox.get(eid)
+  if not(e and pub==e and priv and o and o.get('status') not in ('conflict','withdrawn_editorial') and o.get('event') and all([x.get('verified_body_key') for x in v.get('articles',[])]==[key] and not v.get('merged_into') and v.get('publication_status')!='held' and all((v.get(f) or '')==(tr.get(f) or '') for f in ('latest','current_stage','next_watch')) for v in (e,pub,priv,o['event'])) and ti.get('current_article')==source_full(event_article(q)) and all(v.get('state')=='accepted' and v.get('event_id')==eid for v in group)):continue
+  if seq==11:
+   if not(raw.get('fact_basis')=='material_decision' and all(x in q['body'] for x in ('定番のプログラミング学習用ロボットの後継モデル','製品開発の初期段階から','共同研究契約を締結しています'))):continue
+   reason='既存教材ロボットの後継機の製品発売案内。共同研究は製品開発初期からの実施で、今回の新規契約締結時期は不明。独立した重要案件かを確認するまで掲載保留。'
+   fixed=dict(raw,category='企業・組織',fact_basis='uncertain',relation='unknown',reason=reason);answer=c.editorial_answer(fixed,req,c.proof_candidates(req))
+   if not answer:continue
+   for v in group:
+    record(v,seq,raw,tracking_sequence=tid,original_tracking_response=tr,corrected_response=fixed);v['previous_event_id']=v.pop('event_id');v.update(answer=answer,state='review',reason='unresolved',editorial_correction='2027-01-02-second-audit');v.pop('peer_decision',None);stats['classification_rows']+=1
+   e.update(publication_status='held',publication_reason=reason);public.remove(pub);o['status']='withdrawn_editorial';priv=copy.deepcopy(priv);priv.update(publication_status='held',publication_reason=reason);priv.setdefault('editorial_audit_history',[]).append({'run':run,'sequence':tid,'original_response':tr,'at':now.isoformat(),'decision':'importance_unconfirmed'});atomic_save(path,priv);stats['withdrawals']+=1;stats['tracking_answers']+=1
+   continue
+  if seq==15:
+   if not('2027年1月15日（金）13:00' in q['body'] and '今回、アプリに公的個人認証を導入' in q['body'] and tr.get('next_watch')=='本文に予定の記載なし'):continue
+   changed={'current_stage':'アプリ提供開始・公的個人認証による口座開設手続を導入済み','latest':'個人向け資産運用サービス「ALTERNA」のアプリ提供を開始し、公的個人認証を利用した口座開設手続を導入した。','next_watch':'公的個人認証による口座開設手続の運用状況を確認。発売記念キャンペーンは2027年1月15日13時まで予定されているが、販促自体は独立した追跡対象にしない。'}
+  else:
+   if not('説明日時：2027年1月7日' in q['body'] and '2027年春頃の提供開始を予定' in q['body'] and '1月7日' in tr.get('next_watch','')):continue
+   changed={'next_watch':'CES 2027での初公開の実施と、現地時間2027年1月7日9〜12時の代表者による説明の実施を確認。2027年春頃予定の集合住宅向け見守りサービスの提供開始を確認する。'}
+  projection=copy.deepcopy(pub);projection.update(changed,updated_at=now.isoformat());corrected=copy.deepcopy(priv);corrected.update(changed,updated_at=now.isoformat())
+  try:validate_saved_update(e,projection)
+  except UpdateHeld:continue
+  if publication_issues(projection):continue
+  corrected.setdefault('editorial_audit_history',[]).append({'run':run,'sequence':tid,'original_response':tr,'corrected_response':dict(tr,**changed),'at':now.isoformat()})
+  baseline=o.get('base_digest') if o.get('status')=='prepared' else _hash(e);outbox[eid]={'base_digest':baseline,'event':projection,'status':'prepared'};atomic_save(path,corrected);events[events.index(e)]=projection;public[public.index(pub)]=projection
+  for v in group:record(v,seq,raw,tracking_sequence=tid,original_tracking_response=tr,corrected_tracking_response=dict(tr,**changed))
+  stats['tracking_answers']+=1;stats['public_repairs']+=1
+ return stats
+
 def repair_dec30_first_audit(state,db,events,public,outbox,now,policy_revision):
  # Exact immutable audit replay. Preserve raw answers, body keys and source history.
  run='52617786340';stats={'classification_rows':0,'pair_answers':0,'requeued_rows':0,'tracking_answers':0,'withdrawals':0,'public_repairs':0}
@@ -5066,6 +5136,9 @@ def run(state,*,reader=None,collect=True,ask_fn=None,allow_ai=False,persist=lamb
  stats['jan2_first_audit_repaired']=repair_jan2_first_audit(state,db,events,public,outbox,now)
  if any(stats['jan2_first_audit_repaired'].values()):
   persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['jan2_first_audit_repaired']['public_repairs'])
+ stats['jan2_second_audit_repaired']=repair_jan2_second_audit(state,db,events,public,outbox,now)
+ if any(stats['jan2_second_audit_repaired'].values()):
+  persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['jan2_second_audit_repaired']['public_repairs'] or stats['jan2_second_audit_repaired']['withdrawals'])
  stats['dec30_first_audit_repaired']=repair_dec30_first_audit(state,db,events,public,outbox,now,policy_revision)
  if any(stats['dec30_first_audit_repaired'].values()):
   persist_verified_tracking_audit(state,db,outbox,events,public,persist,stats['dec30_first_audit_repaired']['withdrawals'] or stats['dec30_first_audit_repaired']['public_repairs'])
